@@ -1,0 +1,85 @@
+:root {
+  --bg: #FAFAF7; --ink: #111; --ink-2: #55554F; --accent: #2338D4;
+  --field: #EEEEE8; --grid: #DEDED6;
+  --serif: "Merriweather", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--serif); }
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.site-head { display: flex; justify-content: space-between; align-items: baseline;
+  padding-top: 20px; padding-bottom: 20px; font-family: var(--sans); }
+.brand { font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: .01em; }
+.site-head nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.site-foot { margin-top: 72px; padding-bottom: 40px; font: 14px/1.6 var(--sans); color: var(--ink-2); }
+.site-foot a { color: var(--ink-2); }
+
+.kicker { font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent); margin: 32px 0 12px; }
+h1 { font: 900 clamp(32px, 6vw, 52px)/1.1 var(--serif); margin: 0 0 32px; letter-spacing: -.01em; }
+h2 { font: 700 21px/1.35 var(--serif); margin: 0 0 14px; }
+.num, table, .tick, .endlabel, .endvalue, .legend, .badge, .note, dl, .tip, .download {
+  font-family: var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+
+.hero { display: grid; gap: 28px; }
+.figure { background: var(--field); padding: 28px 24px; }
+.num { display: block; font-size: clamp(64px, 16vw, 112px); font-weight: 600; line-height: 1;
+  color: var(--accent); letter-spacing: -.02em; }
+.num-label { display: block; margin-top: 12px; font: 500 15px/1.4 var(--sans); }
+.badge { display: inline-block; margin: 16px 0 0; padding: 6px 10px; background: var(--bg);
+  font-size: 13px; line-height: 1.4; }
+.explain p { margin: 0 0 1em; }
+
+.block { margin-top: 64px; }
+.two { display: grid; gap: 40px; }
+.legend { font-size: 14px; color: var(--ink-2); margin: 0 0 8px; }
+.key { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin: 0 6px 0 0; }
+.legend .key ~ .key { margin-left: 16px; }
+.hint { display: block; margin-top: 4px; }
+.chart-wrap { position: relative; }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .grid.zero { stroke: #B9B9B0; }
+.chart .tick { font-size: 12px; fill: var(--ink-2); }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .endlabel { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.chart .endvalue { font-size: 13px; fill: var(--ink-2); }
+.chart .hit { fill: transparent; }
+.chart .crosshair { stroke: var(--ink-2); stroke-width: 1; opacity: 0; pointer-events: none; }
+.chart-wrap.active .crosshair { opacity: .5; }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--bg);
+  font-size: 13px; line-height: 1.5; padding: 8px 10px; white-space: nowrap; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 15px; }
+th, td { padding: 7px 12px; text-align: right; }
+th:first-child { text-align: left; }
+thead th { font-weight: 600; font-size: 13px; color: var(--ink-2); }
+tbody tr:nth-child(odd) { background: var(--field); }
+td.na { color: var(--ink-2); }
+.flag { color: var(--accent); }
+.note, .download { font-size: 14px; color: var(--ink-2); }
+
+.source { background: var(--field); padding: 28px 24px; }
+dl { display: grid; grid-template-columns: 1fr; gap: 2px 24px; font-size: 15px; margin: 0 0 16px; }
+dt { font-weight: 600; margin-top: 10px; }
+dd { margin: 0; }
+.source > p, .reuse p { font-size: 15px; }
+
+.qotm .answer { font-size: clamp(19px, 2.6vw, 24px); line-height: 1.6; max-width: 34em; }
+.tile { display: block; background: var(--field); padding: 24px; max-width: 360px; color: var(--ink);
+  text-decoration: none; }
+.tile .num { font-size: 64px; }
+
+@media (min-width: 760px) {
+  .wrap { padding: 0 32px; }
+  .hero { grid-template-columns: 5fr 7fr; gap: 48px; align-items: start; }
+  .two { grid-template-columns: 1fr 1fr; gap: 48px; }
+  dl { grid-template-columns: 200px 1fr; }
+  dt { margin-top: 0; }
+}
+
+.chart.wide { display: none; }
+@media (min-width: 600px) { .chart.wide { display: block; } .chart.narrow { display: none; } }

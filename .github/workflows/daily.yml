@@ -1,0 +1,71 @@
+name: Daily data update
+
+on:
+  schedule:
+    - cron: "30 10 * * *"   # 10:30 UTC, after Eurostat's 11:00 CET releases
+  workflow_dispatch:
+  push:
+    branches: ["main", "claude/**"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: |
+          python tests/make_fixture.py
+          python -m unittest discover -s tests -v
+
+      - name: Fetch and validate Eurostat data
+        run: python scripts/fetch_inflation.py
+
+      - name: Build site
+        run: python scripts/build_site.py
+
+      - name: Commit data changes
+        run: |
+          if git diff --quiet -- data/inflation/hicp_annual_rate.csv && git ls-files --error-unmatch data/inflation/hicp_annual_rate.csv >/dev/null 2>&1; then
+            echo "Data unchanged, nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "Update inflation data ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Deploy to bulgariainnumbers.eu
+        if: github.ref == 'refs/heads/main'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: python scripts/deploy_ftps.py
+
+      - name: Flag the problem in an issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          num=$(gh issue list --state open --search "Data pipeline alert in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "Failed again on $(date -u +%Y-%m-%d). Nothing was published. Log: $url"
+          else
+            gh issue create --title "Data pipeline alert" --body "The daily update failed on $(date -u +%Y-%m-%d), so nothing was published. Check the log: $url"
+          fi

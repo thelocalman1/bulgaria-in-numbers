@@ -1,0 +1,81 @@
+"""Render a line chart as inline SVG. Pure functions, no dependencies."""
+from __future__ import annotations
+
+import html
+import math
+
+from common import month_short
+
+PAD_L, PAD_R, PAD_T, PAD_B = 40, 84, 16, 36
+
+
+def nice_ticks(lo: float, hi: float, n: int = 5) -> list[float]:
+    span = hi - lo or 1
+    raw = span / n
+    mag = 10 ** math.floor(math.log10(raw))
+    step = min((s * mag for s in (1, 2, 2.5, 5, 10) if s * mag >= raw), default=mag * 10)
+    start = math.floor(lo / step) * step
+    ticks, t = [], start
+    while t <= hi + step * 0.5:
+        ticks.append(round(t, 6))
+        t += step
+    return ticks
+
+
+def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "") -> str:
+    """series: [{name, key, color, points:[{period,value,status}]}]; first is primary."""
+    periods = sorted({p["period"] for s in series for p in s["points"]})
+    xi = {p: i for i, p in enumerate(periods)}
+    vals = [p["value"] for s in series for p in s["points"]]
+    ticks = nice_ticks(min(0, min(vals)), max(vals), 5 if H >= 340 else 4)
+    lo, hi = ticks[0], ticks[-1]
+    pw, ph = W - PAD_L - PAD_R, H - PAD_T - PAD_B
+
+    def x(p):
+        return PAD_L + pw * xi[p] / max(1, len(periods) - 1)
+
+    def y(v):
+        return PAD_T + ph * (hi - v) / (hi - lo)
+
+    out = [f'<svg class="chart {cls}" viewBox="0 0 {W} {H}" role="img" '
+           f'aria-label="{html.escape(title)}" preserveAspectRatio="xMidYMid meet">']
+    for t in ticks:
+        cls = "grid zero" if t == 0 else "grid"
+        out.append(f'<line class="{cls}" x1="{PAD_L}" x2="{W - PAD_R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>')
+        out.append(f'<text class="tick" x="{PAD_L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">'
+                   f'{t:g}%</text>')
+    for p in periods:
+        if p.endswith("-01"):
+            out.append(f'<text class="tick" x="{x(p):.1f}" y="{H - 12}" text-anchor="middle">{p[:4]}</text>')
+    # Draw secondary series first so the primary sits on top.
+    end_labels = []
+    for s in reversed(series):
+        pts = s["points"]
+        d = " ".join(f"{'M' if i == 0 else 'L'}{x(p['period']):.1f},{y(p['value']):.1f}"
+                     for i, p in enumerate(pts))
+        out.append(f'<path class="line" d="{d}" stroke="{s["color"]}"/>')
+        last = pts[-1]
+        hollow = last["status"] == "e"
+        fill = "var(--bg)" if hollow else s["color"]
+        out.append(f'<circle class="end" cx="{x(last["period"]):.1f}" cy="{y(last["value"]):.1f}" '
+                   f'r="4.5" fill="{fill}" stroke="{s["color"]}" stroke-width="2"/>')
+        end_labels.append([y(last["value"]), x(last["period"]), s["name"], last["value"]])
+    # Keep end labels from overlapping (simple vertical spread).
+    end_labels.sort()
+    for i in range(1, len(end_labels)):
+        if end_labels[i][0] - end_labels[i - 1][0] < 30:
+            end_labels[i][0] = end_labels[i - 1][0] + 30
+    for ly, lx, name, v in end_labels:
+        out.append(f'<text class="endlabel" x="{lx + 10:.1f}" y="{ly - 2:.1f}">{html.escape(name)}</text>')
+        out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly + 13:.1f}">{v:.1f}%</text>')
+    # Invisible hover columns carrying data for the tooltip script.
+    by_key = {s["key"]: {p["period"]: p for p in s["points"]} for s in series}
+    step = pw / max(1, len(periods) - 1)
+    for p in periods:
+        data = " ".join(f'data-{k}="{by_key[k][p]["value"]:.1f}{"*" if by_key[k][p]["status"] == "e" else ""}"'
+                        for k in by_key if p in by_key[k])
+        out.append(f'<rect class="hit" x="{x(p) - step / 2:.1f}" y="{PAD_T}" width="{step:.1f}" '
+                   f'height="{ph}" data-label="{month_short(p)}" data-x="{x(p):.1f}" {data}/>')
+    out.append(f'<line class="crosshair" x1="0" x2="0" y1="{PAD_T}" y2="{PAD_T + ph}"/>')
+    out.append("</svg>")
+    return "\n".join(out)
