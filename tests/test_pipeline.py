@@ -43,6 +43,12 @@ class Validate(unittest.TestCase):
         with self.assertRaises(fi.ValidationError):
             fi.validate(rows, [], date(2026, 12, 11))
 
+    def test_old_jump_is_note_on_first_run(self):
+        rows = [dict(r) for r in self.rows]
+        rows[20]["value"] += 5
+        notes = fi.validate(rows, [], date(2026, 12, 11))
+        self.assertTrue(any(n.startswith("CHECK") for n in notes))
+
     def test_big_revision_of_final_value(self):
         old = [dict(r) for r in self.rows]
         new = [dict(r) for r in self.rows]

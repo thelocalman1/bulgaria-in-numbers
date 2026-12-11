@@ -99,13 +99,23 @@ def validate(rows: list[dict], old: list[dict], today: date) -> list[str]:
     for r in rows:
         if not -20 <= r["value"] <= 50:
             raise ValidationError(f"Implausible value {r}.")
+    # Jumps are a hard stop only for months we have not stored before (or, on
+    # the very first run, the last three months). Older jumps are listed as
+    # notes for a human to check once.
+    notes = []
+    stored = {(o["geo"], o["period"]) for o in old}
     for g in GEOS:
         series = [r for r in rows if r["geo"] == g]
+        recent = {r["period"] for r in series[-3:]}
         for a, b in zip(series, series[1:]):
-            if abs(b["value"] - a["value"]) > MAX_MONTHLY_JUMP and b["period"] > "2023-12":
-                raise ValidationError(
-                    f"{g} jumped {a['value']} -> {b['value']} ({a['period']} -> {b['period']}).")
-    notes = []
+            if abs(b["value"] - a["value"]) <= MAX_MONTHLY_JUMP:
+                continue
+            msg = f"{g} jumped {a['value']} -> {b['value']} ({a['period']} -> {b['period']})."
+            is_new = (g, b["period"]) not in stored if old else b["period"] in recent
+            if is_new:
+                raise ValidationError(msg)
+            if not old:
+                notes.append("CHECK: " + msg)
     new_map = {(r["geo"], r["period"]): r for r in rows}
     for o in old:
         n = new_map.get((o["geo"], o["period"]))
