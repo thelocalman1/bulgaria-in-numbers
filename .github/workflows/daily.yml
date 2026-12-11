@@ -57,6 +57,15 @@ jobs:
           FTP_DIR: ${{ secrets.FTP_DIR }}
         run: python scripts/deploy_ftps.py
 
+      - name: Check the live page matches the build
+        if: github.ref == 'refs/heads/main'
+        run: |
+          sleep 5
+          want=$(grep -o '<title>[^<]*</title>' site/inflation/index.html)
+          got=$(curl -fsS https://bulgariainnumbers.eu/inflation/ | grep -o '<title>[^<]*</title>')
+          echo "built: $want"; echo "live:  $got"
+          [ "$want" = "$got" ]
+
       - name: Flag the problem in an issue
         if: failure() && github.event_name == 'schedule'
         env:
