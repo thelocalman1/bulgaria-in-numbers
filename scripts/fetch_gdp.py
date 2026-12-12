@@ -1,12 +1,14 @@
 """Fetch GDP per person in purchasing power standards (PPS) from Eurostat, validate, store.
 
 Sources:
-1. Eurostat prc_ppp_ind (Purchasing power parities, price level indices and real
-   expenditures for ESA 2010 aggregates), na_item VI_PPS_EU27_2020_HAB: volume index of
-   real expenditure per person in PPS, EU27_2020 = 100. Two aggregates (ppp_cat):
+1. Eurostat prc_ppp_ind_1 (purchasing power parities and real expenditures, the 2026
+   successor of prc_ppp_ind, which was based on COICOP 1999 and stopped at 2024 data in July
+   2025), na_item VI_PPS_EU27_2020_HAB: volume index of real expenditure per person in PPS,
+   EU27_2020 = 100. Two aggregates, found by their Eurostat labels so a renamed category
+   code does not break the fetch; stored under our own keys:
      GDP  gross domestic product
      A01  actual individual consumption (AIC), the goods and services households use
-   This is the series behind Eurostat's table tec00114. All 27 EU members.
+   All 27 EU members.
 2. Eurostat nama_10_pc (Main GDP aggregates per capita), na_item B1GQ, for Bulgaria and
    the EU: CP_EUR_HAB (current prices, euros per person) and CP_PPS_EU27_2020_HAB
    (current prices, PPS per person). Used to show the same comparison in money terms.
@@ -29,9 +31,9 @@ DATA_DIR = ROOT / "data" / "gdp"
 INDEX_CSV = DATA_DIR / "gdp_aic_pps_index.csv"
 MONEY_CSV = DATA_DIR / "gdp_per_person.csv"
 META_PATH = DATA_DIR / "meta.json"
-INDEX_DATASET = "prc_ppp_ind"
+INDEX_DATASET = "prc_ppp_ind_1"
 MONEY_DATASET = "nama_10_pc"
-INDEX_PARAMS = ([("na_item", "VI_PPS_EU27_2020_HAB"), ("ppp_cat", "GDP"), ("ppp_cat", "A01")]
+INDEX_PARAMS = ([("na_item", "VI_PPS_EU27_2020_HAB")]
                 + [("geo", g) for g in es.EU_MEMBERS + ["EU27_2020"]]
                 + [("sinceTimePeriod", "2000"), ("lang", "EN")])
 MONEY_PARAMS = [("na_item", "B1GQ"), ("unit", "CP_EUR_HAB"), ("unit", "CP_PPS_EU27_2020_HAB"),
@@ -49,10 +51,30 @@ class ValidationError(Exception):
     pass
 
 
-def select_index(raw: list[dict]) -> list[dict]:
+LABELS = {"GDP": "gross domestic product", "A01": "actual individual consumption"}
+
+
+def category_codes(doc: dict) -> tuple[str, dict]:
+    """Find the expenditure category dimension and the codes for GDP and AIC by label."""
+    dims = [d for d in doc["id"] if d not in ("freq", "na_item", "geo", "time", "unit")]
+    if len(dims) != 1:
+        raise ValidationError(f"Expected one category dimension, got {dims}.")
+    dim = dims[0]
+    labels = doc["dimension"][dim]["category"].get("label", {})
+    found = {}
+    for key, want in LABELS.items():
+        hits = [c for c, lab in labels.items() if lab.strip().lower() == want]
+        if len(hits) != 1:
+            raise ValidationError(f"No single '{want}' category in {dim}: {hits}. "
+                                  f"Categories: {list(labels.items())[:20]}")
+        found[hits[0]] = key
+    return dim, found
+
+
+def select_index(raw: list[dict], dim: str, codes: dict) -> list[dict]:
     keep = set(es.EU_MEMBERS) | {"EU27_2020"}
-    out = [{"geo": r["geo"], "ppp_cat": r["ppp_cat"], "period": r["period"], "value": r["value"],
-            "status": r["status"]} for r in raw if r["geo"] in keep and r["ppp_cat"] in ("GDP", "A01")]
+    out = [{"geo": r["geo"], "ppp_cat": codes[r[dim]], "period": r["period"], "value": r["value"],
+            "status": r["status"]} for r in raw if r["geo"] in keep and r[dim] in codes]
     out.sort(key=lambda r: (r["geo"], r["ppp_cat"], r["period"]))
     return out
 
@@ -115,7 +137,8 @@ def validate(index: list[dict], money: list[dict], old_index: list[dict], today:
 
 
 def run(index_doc: dict, money_doc: dict, queries: tuple[str, str], now: datetime) -> list[str]:
-    index = select_index(es.rows(index_doc))
+    dim, codes = category_codes(index_doc)
+    index = select_index(es.rows(index_doc), dim, codes)
     money = select_money(es.rows(money_doc))
     notes = validate(index, money, es.load_csv(INDEX_CSV), now.date())
     es.write_csv(INDEX_CSV, index, INDEX_FIELDS)
@@ -123,7 +146,7 @@ def run(index_doc: dict, money_doc: dict, queries: tuple[str, str], now: datetim
     meta = {
         "institution": "Eurostat",
         "index": {"dataset": INDEX_DATASET, "dataset_label": index_doc.get("label", ""),
-                  "series": "VI_PPS_EU27_2020_HAB, ppp_cat GDP and A01",
+                  "series": "VI_PPS_EU27_2020_HAB, " + ", ".join(f"{dim} {c} ({k})" for c, k in codes.items()),
                   "eurostat_updated": index_doc.get("updated", ""), "query_url": queries[0]},
         "money": {"dataset": MONEY_DATASET, "dataset_label": money_doc.get("label", ""),
                   "series": "B1GQ, CP_EUR_HAB and CP_PPS_EU27_2020_HAB",
@@ -137,7 +160,7 @@ def run(index_doc: dict, money_doc: dict, queries: tuple[str, str], now: datetim
     notes.append(f"BG GDP index {bg[0]['period']} to {bg[-1]['period']}, latest {bg[-1]['value']} "
                  f"({bg[-1]['status'] or 'no flag'}); AIC latest {aic[-1]['period']} {aic[-1]['value']}; "
                  f"EUR per person latest {eur[-1]['period']} {eur[-1]['value']}. "
-                 f"Countries: {len({r['geo'] for r in index})}.")
+                 f"Countries: {len({r['geo'] for r in index})}. Categories: {dim} {codes}.")
     return notes
 
 
