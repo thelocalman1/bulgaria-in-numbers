@@ -3,9 +3,9 @@
 Sources:
 1. Eurostat prc_ppp_ind_1 (purchasing power parities and real expenditures, the 2026
    successor of prc_ppp_ind, which was based on COICOP 1999 and stopped at 2024 data in July
-   2025), na_item VI_PPS_EU27_2020_HAB: volume index of real expenditure per person in PPS,
-   EU27_2020 = 100. Two aggregates, found by their Eurostat labels so a renamed category
-   code does not break the fetch; stored under our own keys:
+   2025), indic_ppp VI_PPS_EU27_2020_HAB: volume index of real expenditure per person in PPS,
+   EU27_2020 = 100. Two aggregates of dimension ppp_cat18 (checked by their Eurostat labels),
+   stored in our CSV under the column ppp_cat:
      GDP  gross domestic product
      A01  actual individual consumption (AIC), the goods and services households use
    All 27 EU members.
@@ -33,7 +33,7 @@ MONEY_CSV = DATA_DIR / "gdp_per_person.csv"
 META_PATH = DATA_DIR / "meta.json"
 INDEX_DATASET = "prc_ppp_ind_1"
 MONEY_DATASET = "nama_10_pc"
-INDEX_PARAMS = ([("na_item", "VI_PPS_EU27_2020_HAB")]
+INDEX_PARAMS = ([("indic_ppp", "VI_PPS_EU27_2020_HAB"), ("ppp_cat18", "GDP"), ("ppp_cat18", "A01")]
                 + [("geo", g) for g in es.EU_MEMBERS + ["EU27_2020"]]
                 + [("sinceTimePeriod", "2000"), ("lang", "EN")])
 MONEY_PARAMS = [("na_item", "B1GQ"), ("unit", "CP_EUR_HAB"), ("unit", "CP_PPS_EU27_2020_HAB"),
@@ -56,7 +56,7 @@ LABELS = {"GDP": "gross domestic product", "A01": "actual individual consumption
 
 def category_codes(doc: dict) -> tuple[str, dict]:
     """Find the expenditure category dimension and the codes for GDP and AIC by label."""
-    dims = [d for d in doc["id"] if d not in ("freq", "na_item", "geo", "time", "unit")]
+    dims = [d for d in doc["id"] if d not in ("freq", "na_item", "indic_ppp", "geo", "time", "unit")]
     if len(dims) != 1:
         raise ValidationError(f"Expected one category dimension, got {dims}.")
     dim = dims[0]
