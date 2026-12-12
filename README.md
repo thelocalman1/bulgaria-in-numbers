@@ -54,3 +54,13 @@ Add these under Settings > Secrets and variables > Actions:
 ## License
 
 Text and charts are published under CC BY 4.0. Data is © European Union, Eurostat, and from the National Statistical Institute of Bulgaria.
+
+## Newsletter signup
+
+The signup form (`scripts/page_newsletter.py`, PHP in `scripts/templates/newsletter_*.php`)
+runs on the web host with no outside service. A signup is stored as pending and gets a
+confirmation email (double opt-in). Only after the reader clicks the link is the address added
+to the list. The list lives in `newsletter-data/` beside `public_html`, which the web server
+does not serve; `subscribers.csv` there can be downloaded from cPanel's File Manager. The
+sender address is `NEWSLETTER_FROM` in `scripts/build_site.py`. Unsubscribe links are made by
+`nl_unsub_link()` in `newsletter/lib.php`. Sending the newsletter itself is not built yet.

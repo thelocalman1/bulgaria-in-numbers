@@ -195,3 +195,24 @@ table.decrees td.txt { text-align: left; font-size: 14px; line-height: 1.45; min
 .site-head nav a { white-space: nowrap; }
 @media (max-width: 359px) { .site-head nav { gap: 10px; } .site-head nav a { font-size: 14px; } }
 table.decrees thead th:last-child { text-align: left; }
+/* Newsletter signup (page_newsletter.py): a box at the end of the homepage and indicator
+   pages, and the full form on /newsletter/. */
+.signup { background: var(--field); padding: 28px 24px; max-width: 720px; }
+.signup p { margin: 0 0 4px; font-size: 16px; }
+.signup-form { display: grid; gap: 6px; margin: 24px 0 12px; font-family: var(--sans); max-width: 560px; }
+.signup-form.compact { margin-bottom: 0; }
+.signup-form > label:first-child { font-weight: 600; font-size: 15px; }
+.signup-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.signup-row input { flex: 1 1 220px; min-width: 0; font: 16px/1.5 var(--sans); color: var(--ink);
+  background: var(--bg); border: 1px solid var(--grid); border-radius: 0; padding: 10px 12px; }
+.contact .signup-row input { background: var(--field); }
+.signup-row input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.signup-row button { flex: none; padding: 12px 22px; border: 0; background: var(--accent); color: var(--bg);
+  font: 600 16px/1 var(--sans); cursor: pointer; }
+.signup-row button:hover { filter: brightness(1.1); }
+.signup-row button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.signup-form .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px;
+  font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.signup-form .consent input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.signup-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 440px) { .signup-row button { width: 100%; } }
