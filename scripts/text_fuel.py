@@ -71,7 +71,7 @@ def change_sentence(s: list[dict], product: str) -> str:
             out += f" It was about the same as a year earlier, in the week of {day(ya['period'])}."
         else:
             out += (f" A year earlier, in the week of {day(ya['period'])}, it was {eur(ya['value'])}, "
-                    f"so {name} is {pct(dy)} {'dearer' if dy > 0 else 'cheaper'} now.")
+                    f"so {name} costs {pct(dy)} {'more' if dy > 0 else 'less'} now.")
     # "Highest since" / "lowest since", only when the run goes back at least six months.
     if abs(cur["value"] - prev["value"]) >= 0.005:
         rising = cur["value"] > prev["value"]

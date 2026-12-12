@@ -49,11 +49,9 @@ def week_label(p: str) -> str:
     return tf.day_short(p)
 
 
-def first_week_of_year(periods: list[str]):
-    firsts = {}
-    for p in periods:
-        firsts.setdefault(p[:4], p)
-    keep = set(firsts.values())
+def first_week_of_year(periods: list[str], every: int = 1):
+    """Label the first bulletin of each January (not a stray December week at the left edge)."""
+    keep = {p for p in periods if p[5:7] == "01" and int(p[8:10]) <= 7 and int(p[:4]) % every == 0}
     return lambda p: p[:4] if p in keep else None
 
 
@@ -97,11 +95,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
              f"week of {tf.day(pts_bg[0]['period'])} to week of {tf.day(p)}")
     periods = sorted({r["period"] for s in series for r in s["points"]})
     opts = dict(tick_fmt=lambda t: f"€{t:.2f}", value_fmt=tf.eur, hover_label=week_label,
-                x_label=first_week_of_year(periods))
-    chart = (line_chart(series, title, 720, 360, "wide", **opts)
-             + line_chart(series, title, 360, 300, "narrow",
-                          **{**opts, "x_label": lambda q, f=first_week_of_year(periods):
-                             f(q) if f(q) and int(q[:4]) % 2 == 0 else None}))
+                floor_zero=False)
+    chart = (line_chart(series, title, 720, 360, "wide", x_label=first_week_of_year(periods), **opts)
+             + line_chart(series, title, 360, 300, "narrow", x_label=first_week_of_year(periods, 2), **opts))
 
     idx = {k: {r["period"]: r for r in s} for k, s in by.items()}
 
@@ -109,10 +105,13 @@ def build(page, fmt_date) -> tuple[str, dict]:
         r = idx.get((geo, prod), {}).get(period)
         return f"<td>{tf.eur(r['value'])}</td>" if r else '<td class="na">n/a</td>'
 
+    def row_label(q):
+        # Short dates keep the table narrow on phones; the year shows only when it differs.
+        return tf.day_short(q) if q[:4] != p[:4] else tf.day_short(q).rsplit(",", 1)[0]
+
     trows = "\n".join(
-        f'<tr><th scope="row">{week_label(r["period"])}</th>{cell("BG", "petrol", r["period"])}'
-        f'{cell("BG", "diesel", r["period"])}{cell("BG", "lpg", r["period"])}'
-        f'{cell("EU27_2020", "petrol", r["period"])}{cell("EU27_2020", "diesel", r["period"])}</tr>'
+        f'<tr><th scope="row">{row_label(r["period"])}</th>{cell("BG", "petrol", r["period"])}'
+        f'{cell("BG", "diesel", r["period"])}{cell("BG", "lpg", r["period"])}</tr>'
         for r in reversed(bg_p[-TABLE_WEEKS:]))
 
     # Bulgaria next to its EU neighbors and the two averages, latest bulletin.
@@ -192,16 +191,16 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Week by week for the last three months</h2>
+    <h2>Bulgarian prices week by week for the last three months</h2>
     <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Week of</th><th scope="col">Petrol</th><th scope="col">Diesel</th><th scope="col">LPG</th><th scope="col">EU petrol</th><th scope="col">EU diesel</th></tr></thead>
+      <thead><tr><th scope="col">Week of</th><th scope="col">Petrol</th><th scope="col">Diesel</th><th scope="col">LPG</th></tr></thead>
       <tbody>
 {trows}
       </tbody>
     </table>
     </div>
-    <p class="note">Bulgaria unless marked EU. Euros per liter including taxes.</p>
+    <p class="note">Bulgaria, euros per liter including taxes. Weeks are in {p[:4]} unless another year is shown.</p>
     <p class="download"><a href="/data/fuel-prices-weekly.csv" download>Download the weekly series as CSV</a> (from {tf.day(bg_p[0]['period'])}, Bulgaria, Greece, Romania, EU and euro area)
     and <a href="/data/fuel-prices-eu-latest.csv" download>the latest week for every EU country</a>, with prices before tax.</p>
   </section>
