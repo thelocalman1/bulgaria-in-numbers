@@ -69,10 +69,12 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          want=$(grep -o '<title>[^<]*</title>' site/inflation/index.html)
-          got=$(curl -fsS https://bulgariainnumbers.eu/inflation/ | grep -o '<title>[^<]*</title>')
-          echo "built: $want"; echo "live:  $got"
-          [ "$want" = "$got" ]
+          for page in inflation average-wage; do
+            want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
+            got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
+            echo "built: $want"; echo "live:  $got"
+            [ "$want" = "$got" ]
+          done
 
       - name: Fail the run if the wage update failed
         if: steps.wages.outcome == 'failure'

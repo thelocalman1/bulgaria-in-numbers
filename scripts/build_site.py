@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # noqa: E402
 from chart import line_chart  # noqa: E402
 import text_templates as tt  # noqa: E402
+import page_wages  # noqa: E402
 
 SITE_URL = "https://bulgariainnumbers.eu"
 CHART_MONTHS = 60
@@ -103,7 +104,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a href="/average-wage/">Wages</a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -244,7 +245,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     return page(title, lead, "/inflation/", body), summary
 
 
-def home_page(inf: dict) -> str:
+def home_page(inf: dict, wage: dict | None = None) -> str:
     e = html.escape
     body = f"""
 <section class="qotm">
@@ -259,9 +260,18 @@ def home_page(inf: dict) -> str:
     <span class="num">{tt.fmt_pct(inf['value'])}</span>
     <span class="num-label">Annual inflation, {month_name(inf['period'])}{' (flash)' if inf['flash'] else ''}</span>
   </a>
+  {wage_tile(wage)}
 </section>
 """
     return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
+
+
+def wage_tile(wage: dict | None) -> str:
+    if not wage:
+        return ""
+    from text_wages import eur, quarter_months
+    return (f'<a class="tile" href="/average-wage/"><span class="num">{eur(wage["value"])}</span>'
+            f'<span class="num-label">Average monthly wage before tax, {quarter_months(wage["period"])}</span></a>')
 
 
 def corrections_page() -> str:
@@ -360,7 +370,10 @@ def main() -> int:
         shutil.rmtree(SITE_DIR)
     shutil.copytree(STATIC_DIR, SITE_DIR)
     inf_html, summary = inflation_page(by_geo, meta)
-    for path, content in [("inflation/index.html", inf_html), ("index.html", home_page(summary)),
+    wage_html, wage_summary = page_wages.build(page, fmt_date, by_geo["BG"])
+    for path, content in [("inflation/index.html", inf_html),
+                          ("average-wage/index.html", wage_html),
+                          ("index.html", home_page(summary, wage_summary)),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
@@ -370,6 +383,8 @@ def main() -> int:
         out.write_text(content)
     (SITE_DIR / "data").mkdir(exist_ok=True)
     shutil.copy(DATA_DIR / "hicp_annual_rate.csv", SITE_DIR / "data" / "inflation-hicp-annual-rate.csv")
+    shutil.copy(page_wages.DATA_DIR / "average_wage_quarterly.csv", SITE_DIR / "data" / "average-wage-quarterly.csv")
+    shutil.copy(page_wages.DATA_DIR / "eu_salary_fte.csv", SITE_DIR / "data" / "eu-salary-full-time.csv")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     return 0
 
