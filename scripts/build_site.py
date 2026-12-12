@@ -22,6 +22,7 @@ import page_gdp  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_newsletter  # noqa: E402
+import home  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = "https://bulgariainnumbers.eu"
@@ -266,89 +267,11 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["value"], "period": cur["period"], "flash": flash, "lead": lead}
+    summary = {"value": cur["value"], "period": cur["period"], "flash": flash, "lead": lead, "paras": paras,
+               "source": {"label": f"Eurostat, dataset {meta['dataset']}", "url": DATABROWSER,
+                          "retrieved": meta["retrieved"]}}
     title = f"Inflation in Bulgaria: {tt.fmt_pct(cur['value'])} in {month_name(cur['period'])}"
     return page(title, lead, "/inflation/", body), summary
-
-
-def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
-              minw: dict | None = None, popn: dict | None = None, gdp: dict | None = None,
-              fuel: dict | None = None, basket: dict | None = None) -> str:
-    e = html.escape
-    body = f"""
-<section class="qotm">
-  <p class="kicker">Question of the month</p>
-  <h1>How fast are prices rising in Bulgaria?</h1>
-  <p class="answer">{e(inf['lead'])}</p>
-  <p><a class="more" href="/inflation/">See the inflation figures and how they compare with the euro area</a></p>
-</section>
-<section class="block numbers">
-  <h2>Numbers to know</h2>
-  <a class="tile" href="/inflation/">
-    <span class="num">{tt.fmt_pct(inf['value'])}</span>
-    <span class="num-label">Annual inflation, {month_name(inf['period'])}{' (flash)' if inf['flash'] else ''}</span>
-  </a>
-  {wage_tile(wage, minw)}
-  {unemp_tile(unemp)}
-  {pop_tile(popn)}
-  {gdp_tile(gdp)}
-  {fuel_tile(fuel)}
-  {basket_tile(basket)}
-</section>
-"""
-    return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
-
-
-def wage_tile(wage: dict | None, minw: dict | None = None) -> str:
-    """One tile for the wages page: the average wage, with the minimum wage under it."""
-    if not wage:
-        return ""
-    from text_wages import eur, quarter_months
-    from text_minwage import eur as eur_mw
-    extra = (f'<span class="tile-extra">Minimum wage: {eur_mw(minw["value"])} a month</span>'
-             if minw else "")
-    return (f'<a class="tile" href="/wages/"><span class="num">{eur(wage["value"])}</span>'
-            f'<span class="num-label">Average monthly wage before tax, {quarter_months(wage["period"])}</span>'
-            f'{extra}</a>')
-
-
-def unemp_tile(u: dict | None) -> str:
-    if not u:
-        return ""
-    return (f'<a class="tile" href="/unemployment/"><span class="num">{tt.fmt_pct(u["value"])}</span>'
-            f'<span class="num-label">Unemployment rate, {month_name(u["period"])}</span></a>')
-
-
-def pop_tile(p: dict | None) -> str:
-    if not p:
-        return ""
-    from text_population import millions
-    return (f'<a class="tile" href="/population/"><span class="num">{millions(p["value"]).split()[0]}M</span>'
-            f'<span class="num-label">Residents on January 1, {p["period"]}</span></a>')
-
-
-def gdp_tile(g: dict | None) -> str:
-    if not g:
-        return ""
-    from text_gdp import idx
-    return (f'<a class="tile" href="/gdp-per-person/"><span class="num">{idx(g["value"])}</span>'
-            f'<span class="num-label">GDP per person as a share of the EU average, adjusted for prices, {g["period"]}</span></a>')
-
-
-def fuel_tile(f: dict | None) -> str:
-    if not f:
-        return ""
-    from text_fuel import day, eur
-    return (f'<a class="tile" href="/fuel-prices/"><span class="num">{eur(f["value"])}</span>'
-            f'<span class="num-label">Average price of a liter of petrol, week of {day(f["period"])}</span></a>')
-
-
-def basket_tile(b: dict | None) -> str:
-    if not b:
-        return ""
-    from text_basket import day, eur
-    return (f'<a class="tile" href="/shopping-basket/"><span class="num">{eur(b["value"])}</span>'
-            f'<span class="num-label">Typical cost of {b["n"]} staple foods in Bulgarian shops, {day(b["date"])}</span></a>')
 
 
 def corrections_page() -> str:
@@ -465,8 +388,11 @@ def main() -> int:
                           ("gdp-per-person/index.html", gdp_html),
                           *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
-                          ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary,
-                                                   pop_summary, gdp_summary, fuel_summary, basket_summary)),
+                          ("index.html", home.build(page, fmt_date, {
+                              "inflation": summary, "average-wage": wage_summary,
+                              "minimum-wage": minw_summary, "unemployment": unemp_summary,
+                              "population": pop_summary, "gdp": gdp_summary,
+                              "petrol": fuel_summary, "basket": basket_summary})),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),

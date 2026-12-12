@@ -174,6 +174,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["value"], "period": p, "lead": lead}
+    summary = {"value": cur["value"], "period": p, "lead": lead, "paras": paras,
+               "source": {"label": f"Eurostat, dataset {meta['dataset']}", "url": BROWSER,
+                          "retrieved": meta["retrieved"]}}
     page_title = f"Unemployment in Bulgaria: {fmt_pct(cur['value'])} in {month_name(p)}"
     return page(page_title, lead, "/unemployment/", body), summary

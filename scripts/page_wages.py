@@ -155,7 +155,9 @@ def parts(fmt_date, hicp_bg: list[dict]) -> dict:
     </dl>
     <p>Wages are shown in whole euros, as NSI publishes them. Year-on-year changes are calculated from the published figures.</p>
 """
-    summary = {"value": cur["value"], "period": cur["period"], "lead": lead}
+    summary = {"value": cur["value"], "period": cur["period"], "lead": lead, "paras": paras,
+               "source": {"label": f"{nsi['institution']}, {nsi['file']}", "url": nsi["page_url"],
+                          "retrieved": nsi["retrieved"]}}
     return {"figure": figure, "paras": paras, "sections": sections, "source": source,
             "summary": summary}
 

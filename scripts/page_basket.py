@@ -257,6 +257,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["total"], "date": d, "n": len(BASKET), "lead": lead}
+    summary = {"value": cur["total"], "date": d, "n": len(BASKET), "lead": lead, "paras": paras,
+               "source": {"label": f"{meta['institution']}, {meta['portal']} open data",
+                          "url": meta["listing_url"], "retrieved": meta["retrieved"]}}
     page_title = f"Shopping basket in Bulgaria: {tb.eur(cur['total'])} on {tb.day(d)}"
     return page(page_title, lead, "/shopping-basket/", body), summary

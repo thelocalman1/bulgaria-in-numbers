@@ -212,7 +212,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["value"], "period": y, "lead": lead}
+    summary = {"value": cur["value"], "period": y, "lead": lead, "paras": paras,
+               "source": {"label": f"Eurostat, dataset {meta['dataset']}", "url": BROWSER,
+                          "retrieved": meta["retrieved"]}}
     page_title = f"Population of Bulgaria: {tp.millions(cur['value'])} on January 1, {y}"
     return page(page_title, lead, "/population/", body), summary
 

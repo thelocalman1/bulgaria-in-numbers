@@ -258,3 +258,28 @@ table.decrees thead th:last-child { text-align: left; }
 table.basket td { white-space: nowrap; }
 table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
 @media (max-width: 560px) { table.basket .tags { display: none; } }
+
+/* Homepage: question of the month, three numbers to know, questions readers ask. */
+.qotm h1 { max-width: 15em; margin-bottom: 24px; }
+.qotm-answer { max-width: 36em; }
+.qotm-answer p { margin: 0 0 16px; }
+.qotm .answer { margin-bottom: 20px; }
+.home-src { font: 14px/1.5 var(--sans); color: var(--ink-2); max-width: 46em; margin: 8px 0 0; }
+.home-src a { color: var(--ink-2); }
+.qotm .more { font: 600 16px/1.4 var(--sans); }
+.qotm .home-src + p { margin-top: 20px; }
+.home-numbers ul, .home-asked ul { list-style: none; margin: 0; padding: 0; }
+.home-numbers ul { display: grid; gap: 16px; }
+.home-num { background: var(--field); padding: 24px 24px 20px; display: flex; flex-direction: column; }
+.home-num > a { color: var(--ink); text-decoration: none; flex: 1; }
+.home-num > a:hover .num-label { color: var(--accent); }
+.home-num .num { font-size: clamp(52px, 12vw, 64px); }
+.home-num .home-src { margin-top: 16px; font-size: 13px; }
+.home-asked li { margin: 0; }
+.home-asked a { display: block; padding: 10px 0; font: 400 19px/1.45 var(--serif); text-decoration: none; }
+.home-asked a:hover { text-decoration: underline; }
+@media (min-width: 760px) {
+  .home-numbers ul { grid-template-columns: repeat(3, 1fr); }
+  .home-asked ul { columns: 2; column-gap: 48px; }
+  .home-asked li { break-inside: avoid; }
+}
