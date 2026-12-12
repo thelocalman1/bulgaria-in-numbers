@@ -1,0 +1,18 @@
+{
+  "institution": "Eurostat",
+  "index": {
+    "dataset": "prc_ppp_ind_1",
+    "dataset_label": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
+    "series": "VI_PPS_EU27_2020_HAB, ppp_cat18 GDP (GDP), ppp_cat18 A01 (A01)",
+    "eurostat_updated": "2026-07-09T23:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=VI_PPS_EU27_2020_HAB&ppp_cat18=GDP&ppp_cat18=A01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&sinceTimePeriod=2000&lang=EN"
+  },
+  "money": {
+    "dataset": "nama_10_pc",
+    "dataset_label": "Gross domestic product (GDP) and main components per capita - annual data",
+    "series": "B1GQ, CP_EUR_HAB and CP_PPS_EU27_2020_HAB",
+    "eurostat_updated": "2026-12-10T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?na_item=B1GQ&unit=CP_EUR_HAB&unit=CP_PPS_EU27_2020_HAB&geo=BG&geo=EU27_2020&sinceTimePeriod=2000&lang=EN"
+  },
+  "retrieved": "2026-12-12"
+}

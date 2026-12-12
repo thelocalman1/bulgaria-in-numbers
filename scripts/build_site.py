@@ -17,6 +17,8 @@ import page_pay  # noqa: E402
 import page_wages  # noqa: E402
 import page_unemployment  # noqa: E402
 import page_minwage  # noqa: E402
+import page_population  # noqa: E402
+import page_gdp  # noqa: E402
 import page_newsletter  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
@@ -123,7 +125,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a href="/population/"><span class="long">Population</span><span class="short">People</span></a><a href="/gdp-per-person/">GDP</a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -268,7 +270,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
 
 def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
-              minw: dict | None = None) -> str:
+              minw: dict | None = None, popn: dict | None = None, gdp: dict | None = None) -> str:
     e = html.escape
     body = f"""
 <section class="qotm">
@@ -285,6 +287,8 @@ def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
   </a>
   {wage_tile(wage, minw)}
   {unemp_tile(unemp)}
+  {pop_tile(popn)}
+  {gdp_tile(gdp)}
 </section>
 """
     return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
@@ -308,6 +312,22 @@ def unemp_tile(u: dict | None) -> str:
         return ""
     return (f'<a class="tile" href="/unemployment/"><span class="num">{tt.fmt_pct(u["value"])}</span>'
             f'<span class="num-label">Unemployment rate, {month_name(u["period"])}</span></a>')
+
+
+def pop_tile(p: dict | None) -> str:
+    if not p:
+        return ""
+    from text_population import millions
+    return (f'<a class="tile" href="/population/"><span class="num">{millions(p["value"]).split()[0]}M</span>'
+            f'<span class="num-label">Residents on January 1, {p["period"]}</span></a>')
+
+
+def gdp_tile(g: dict | None) -> str:
+    if not g:
+        return ""
+    from text_gdp import idx
+    return (f'<a class="tile" href="/gdp-per-person/"><span class="num">{idx(g["value"])}</span>'
+            f'<span class="num-label">GDP per person as a share of the EU average, adjusted for prices, {g["period"]}</span></a>')
 
 
 def corrections_page() -> str:
@@ -408,11 +428,16 @@ def main() -> int:
     inf_html, summary = inflation_page(by_geo, meta)
     wages_html, wage_summary, minw_summary = page_pay.build(page, fmt_date, by_geo["BG"])
     unemp_html, unemp_summary = page_unemployment.build(page, fmt_date)
+    pop_html, pop_summary = page_population.build(page, fmt_date)
+    gdp_html, gdp_summary = page_gdp.build(page, fmt_date)
     for path, content in [("inflation/index.html", inf_html),
                           ("wages/index.html", wages_html),
                           *page_pay.redirects(SITE_URL).items(),
                           ("unemployment/index.html", unemp_html),
-                          ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary)),
+                          ("population/index.html", pop_html),
+                          ("gdp-per-person/index.html", gdp_html),
+                          ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary,
+                                                   pop_summary, gdp_summary)),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
@@ -428,6 +453,9 @@ def main() -> int:
     shutil.copy(page_unemployment.DATA_DIR / "unemployment_rate.csv", SITE_DIR / "data" / "unemployment-rate.csv")
     shutil.copy(page_minwage.DATA_DIR / "minimum_wage_eurostat.csv", SITE_DIR / "data" / "minimum-wage-eu.csv")
     shutil.copy(page_minwage.DATA_DIR / "decrees.csv", SITE_DIR / "data" / "minimum-wage-decrees.csv")
+    shutil.copy(page_population.DATA_DIR / "population_change.csv", SITE_DIR / "data" / "population-change.csv")
+    shutil.copy(page_gdp.DATA_DIR / "gdp_aic_pps_index.csv", SITE_DIR / "data" / "gdp-aic-pps-index.csv")
+    shutil.copy(page_gdp.DATA_DIR / "gdp_per_person.csv", SITE_DIR / "data" / "gdp-per-person.csv")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     return 0
 

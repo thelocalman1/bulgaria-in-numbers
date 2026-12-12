@@ -204,6 +204,11 @@ table.decrees { max-width: 100%; }
 table.decrees td.txt { text-align: left; font-size: 14px; line-height: 1.45; min-width: 220px; }
 .site-head nav a { white-space: nowrap; }
 @media (max-width: 359px) { .site-head nav { gap: 10px; } .site-head nav a { font-size: 14px; } }
+/* Six indicator links (population and GDP added): tighten the phone nav, and let it wrap to a
+   second line rather than push the page sideways if a screen is narrower still. */
+@media (max-width: 430px) { .site-head nav { gap: 12px; flex-wrap: wrap; row-gap: 6px; }
+  .site-head nav a { font-size: 14px; } }
+@media (max-width: 359px) { .site-head nav { gap: 9px; } .site-head nav a { font-size: 13.5px; } }
 table.decrees thead th:last-child { text-align: left; }
 /* Newsletter signup (page_newsletter.py): a box at the end of the homepage and indicator
    pages, and the full form on /newsletter/. */
@@ -226,3 +231,5 @@ table.decrees thead th:last-child { text-align: left; }
 .signup-form .consent input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
 .signup-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 440px) { .signup-row button { width: 100%; } }
+/* Population page: a seven-digit headline figure needs a smaller size to fit on phones. */
+.num.num-long { font-size: clamp(44px, 12.5vw, 104px); }

@@ -50,6 +50,16 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_minimum_wage.py
 
+      - name: Fetch and validate population data (Eurostat demo_gind)
+        id: population
+        continue-on-error: true
+        run: python scripts/fetch_population.py
+
+      - name: Fetch and validate GDP per person data (Eurostat prc_ppp_ind, nama_10_pc)
+        id: gdp
+        continue-on-error: true
+        run: python scripts/fetch_gdp.py
+
       - name: Build site
         run: python scripts/build_site.py
 
@@ -79,7 +89,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          for page in inflation wages unemployment; do
+          for page in inflation wages unemployment population gdp-per-person; do
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
             got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
             echo "built: $want"; echo "live:  $got"
@@ -92,9 +102,9 @@ jobs:
           done
 
       - name: Fail the run if a secondary update failed
-        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure'
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure'
         run: |
-          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}"
+          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 
