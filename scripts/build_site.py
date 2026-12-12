@@ -14,6 +14,8 @@ from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # no
 from chart import line_chart  # noqa: E402
 import text_templates as tt  # noqa: E402
 import page_wages  # noqa: E402
+import page_unemployment  # noqa: E402
+import page_minwage  # noqa: E402
 
 SITE_URL = "https://bulgariainnumbers.eu"
 CHART_MONTHS = 60
@@ -112,7 +114,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/average-wage/">Wages</a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a href="/average-wage/">Wages</a><a href="/minimum-wage/"><span class="long">Minimum wage</span><span class="short">Min. wage</span></a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -254,7 +256,8 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     return page(title, lead, "/inflation/", body), summary
 
 
-def home_page(inf: dict, wage: dict | None = None) -> str:
+def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
+              minw: dict | None = None) -> str:
     e = html.escape
     body = f"""
 <section class="qotm">
@@ -270,6 +273,8 @@ def home_page(inf: dict, wage: dict | None = None) -> str:
     <span class="num-label">Annual inflation, {month_name(inf['period'])}{' (flash)' if inf['flash'] else ''}</span>
   </a>
   {wage_tile(wage)}
+  {minw_tile(minw)}
+  {unemp_tile(unemp)}
 </section>
 """
     return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
@@ -281,6 +286,21 @@ def wage_tile(wage: dict | None) -> str:
     from text_wages import eur, quarter_months
     return (f'<a class="tile" href="/average-wage/"><span class="num">{eur(wage["value"])}</span>'
             f'<span class="num-label">Average monthly wage before tax, {quarter_months(wage["period"])}</span></a>')
+
+
+def unemp_tile(u: dict | None) -> str:
+    if not u:
+        return ""
+    return (f'<a class="tile" href="/unemployment/"><span class="num">{tt.fmt_pct(u["value"])}</span>'
+            f'<span class="num-label">Unemployment rate, {month_name(u["period"])}</span></a>')
+
+
+def minw_tile(m: dict | None) -> str:
+    if not m:
+        return ""
+    from text_minwage import eur, long_date
+    return (f'<a class="tile" href="/minimum-wage/"><span class="num">{eur(m["value"])}</span>'
+            f'<span class="num-label">Minimum monthly wage before tax, from {long_date(m["effective_from"])}</span></a>')
 
 
 def corrections_page() -> str:
@@ -380,9 +400,14 @@ def main() -> int:
     shutil.copytree(STATIC_DIR, SITE_DIR)
     inf_html, summary = inflation_page(by_geo, meta)
     wage_html, wage_summary = page_wages.build(page, fmt_date, by_geo["BG"])
+    from text_wages import quarter_months
+    unemp_html, unemp_summary = page_unemployment.build(page, fmt_date)
+    minw_html, minw_summary = page_minwage.build(page, fmt_date, wage_summary, quarter_months)
     for path, content in [("inflation/index.html", inf_html),
                           ("average-wage/index.html", wage_html),
-                          ("index.html", home_page(summary, wage_summary)),
+                          ("unemployment/index.html", unemp_html),
+                          ("minimum-wage/index.html", minw_html),
+                          ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary)),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
@@ -394,6 +419,9 @@ def main() -> int:
     shutil.copy(DATA_DIR / "hicp_annual_rate.csv", SITE_DIR / "data" / "inflation-hicp-annual-rate.csv")
     shutil.copy(page_wages.DATA_DIR / "average_wage_quarterly.csv", SITE_DIR / "data" / "average-wage-quarterly.csv")
     shutil.copy(page_wages.DATA_DIR / "eu_salary_fte.csv", SITE_DIR / "data" / "eu-salary-full-time.csv")
+    shutil.copy(page_unemployment.DATA_DIR / "unemployment_rate.csv", SITE_DIR / "data" / "unemployment-rate.csv")
+    shutil.copy(page_minwage.DATA_DIR / "minimum_wage_eurostat.csv", SITE_DIR / "data" / "minimum-wage-eu.csv")
+    shutil.copy(page_minwage.DATA_DIR / "decrees.csv", SITE_DIR / "data" / "minimum-wage-decrees.csv")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     return 0
 
