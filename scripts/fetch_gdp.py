@@ -164,12 +164,26 @@ def run(index_doc: dict, money_doc: dict, queries: tuple[str, str], now: datetim
     return notes
 
 
+def diagnose() -> None:
+    """After a failed fetch, print the index dataset's dimensions so a renamed code is easy to fix."""
+    try:
+        d = es.download(es.url(INDEX_DATASET, [("geo", "BG"), ("lastTimePeriod", "1"), ("lang", "EN")]))
+        for k in d.get("id", []):
+            labels = d["dimension"][k]["category"].get("label", {})
+            print(f"  {k}: {list(labels.items())[:40]}", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"  Diagnosis failed too: {e}", file=sys.stderr)
+
+
 def main() -> int:
     queries = (es.url(INDEX_DATASET, INDEX_PARAMS), es.url(MONEY_DATASET, MONEY_PARAMS))
     try:
         docs = [es.download(q) for q in queries]
     except Exception as e:  # noqa: BLE001
         print(f"FETCH FAILED: {e}\nURLs: {queries}", file=sys.stderr)
+        if hasattr(e, "read"):
+            print(e.read()[:1000].decode("utf-8", "replace"), file=sys.stderr)
+        diagnose()
         return 1
     try:
         notes = run(docs[0], docs[1], queries, datetime.now(timezone.utc))
