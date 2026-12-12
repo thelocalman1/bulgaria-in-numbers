@@ -18,6 +18,10 @@ SITE_URL = "https://bulgariainnumbers.eu"
 CHART_MONTHS = 60
 TABLE_MONTHS = 24
 GEO_NAMES = {"BG": "Bulgaria", "EA": "Euro area", "EU27_2020": "EU"}
+# Where contact form messages go. Empty until the mailbox exists: the form then tells visitors
+# it is not connected yet and sends nothing. Set it to e.g. "contact@bulgariainnumbers.eu".
+CONTACT_EMAIL = ""
+TEMPLATES = Path(__file__).resolve().parent / "templates"
 DATABROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
 
 
@@ -99,14 +103,14 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
 </main>
 <footer class="site-foot wrap">
   <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
-  by code from the source named beside it. <a href="/corrections/">Corrections</a></p>
+  by code from the source named beside it. <a href="/corrections/">Corrections</a> &middot; <a href="/contact/">Contact</a></p>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
@@ -271,6 +275,85 @@ def corrections_page() -> str:
     return page("Corrections | Bulgaria in Numbers", "Dated record of corrections.", "/corrections/", body)
 
 
+CONTACT_ERRORS = {
+    "email": "That email address does not look right. Please check it and send the form again.",
+    "short": "The message is too short. A sentence or two is enough for us to understand what you need.",
+    "long": "The message is longer than 5,000 characters. Please shorten it, or split it into two messages.",
+    "limit": "Too many messages have come from your connection in the last hour. Please try again later.",
+    "send": "Your message could not be sent because of a problem on our side. Please try again in a few minutes.",
+    "offline": "The form is not connected to a mailbox yet, so your message was not sent. "
+               "Please check back in a few days.",
+}
+
+
+def contact_page() -> str:
+    errors = "\n".join(f'  <p class="notice" id="err-{k}" role="alert">{v}</p>'
+                       for k, v in CONTACT_ERRORS.items())
+    body = f"""
+<article class="indicator contact">
+  <h1>Contact</h1>
+  <p class="lead">Write to us if a figure looks wrong, if you want to reuse our charts or data, or if
+  there is a question about Bulgaria you would like us to answer with official numbers.</p>
+  <p>If you think something on the site is wrong, please name the page and the figure. We check every
+  report against the original source, and when we make a mistake we fix it and list it on the
+  <a href="/corrections/">corrections page</a>.</p>
+{errors}
+  <form class="contact-form" method="post" action="/contact/send.php">
+    <label for="c-name">Your name <span class="opt">(optional)</span></label>
+    <input id="c-name" name="name" type="text" maxlength="100" autocomplete="name">
+
+    <label for="c-email">Your email</label>
+    <input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email">
+    <span class="hint">We only use it to reply to you.</span>
+
+    <label for="c-topic">What is it about?</label>
+    <select id="c-topic" name="topic">
+      <option value="question">A question about a figure</option>
+      <option value="correction">A possible error or correction</option>
+      <option value="data">Data or reuse request</option>
+      <option value="media">Media inquiry</option>
+      <option value="other" selected>Something else</option>
+    </select>
+
+    <label for="c-message">Message</label>
+    <textarea id="c-message" name="message" rows="8" required minlength="10" maxlength="5000"></textarea>
+
+    <div class="hp" aria-hidden="true">
+      <label for="c-website">Leave this field empty</label>
+      <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="t" value="">
+
+    <button type="submit">Send message</button>
+  </form>
+  <p class="note">Your message reaches us by email. The website does not store it, and we do not
+  share your address with anyone or add it to any mailing list.</p>
+</article>
+<script>document.querySelector('.contact-form input[name="t"]').value=Math.floor(Date.now()/1000)</script>
+"""
+    return page("Contact | Bulgaria in Numbers",
+                "Send a question, a correction or a data request to Bulgaria in Numbers.", "/contact/", body)
+
+
+def contact_sent_page() -> str:
+    body = """
+<article class="indicator contact">
+  <h1>Thank you</h1>
+  <p class="lead">Your message is on its way. We read everything that comes in and usually reply
+  within a few days.</p>
+  <p><a href="/">Back to the homepage</a></p>
+</article>
+"""
+    return page("Message sent | Bulgaria in Numbers", "Your message was sent.", "/contact/sent/", body)
+
+
+def contact_handler() -> str:
+    import re
+    if CONTACT_EMAIL and not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", CONTACT_EMAIL):
+        raise SystemExit(f"CONTACT_EMAIL is not a valid address: {CONTACT_EMAIL!r}")
+    return (TEMPLATES / "contact_send.php").read_text().replace("__CONTACT_EMAIL__", CONTACT_EMAIL)
+
+
 def main() -> int:
     by_geo, meta = load()
     if SITE_DIR.exists():
@@ -278,7 +361,10 @@ def main() -> int:
     shutil.copytree(STATIC_DIR, SITE_DIR)
     inf_html, summary = inflation_page(by_geo, meta)
     for path, content in [("inflation/index.html", inf_html), ("index.html", home_page(summary)),
-                          ("corrections/index.html", corrections_page())]:
+                          ("corrections/index.html", corrections_page()),
+                          ("contact/index.html", contact_page()),
+                          ("contact/sent/index.html", contact_sent_page()),
+                          ("contact/send.php", contact_handler())]:
         out = SITE_DIR / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content)
