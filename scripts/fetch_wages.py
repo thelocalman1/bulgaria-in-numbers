@@ -247,6 +247,11 @@ def run(xlsx: bytes, eu_doc: dict, now: datetime, nsi_modified: str = "") -> lis
         },
     }
     META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    for name in sorted(n for n in sheets if YEAR_SHEET.match(n))[-3:]:
+        data = sheets[name]
+        marked = [label(r) for r in data[:12] if label(r).endswith("*") or label(r).startswith("*")]
+        hdr = next((data[i + 1][:8] for i, r in enumerate(data) if label(r, 1).lower().startswith("quarter")), [])
+        notes.append(f"Sheet {name!r}: starred labels {marked}; quarterly header {hdr}")
     notes.append(f"NSI: {rows[0]['period']} to {rows[-1]['period']}, latest {rows[-1]['value']} "
                  f"(status '{rows[-1]['status']}'). Eurostat years: "
                  f"{min(r['period'] for r in eu_rows)} to {max(r['period'] for r in eu_rows)}.")
