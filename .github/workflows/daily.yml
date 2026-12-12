@@ -33,18 +33,26 @@ jobs:
       - name: Fetch and validate Eurostat data
         run: python scripts/fetch_inflation.py
 
+      - name: Fetch and validate wage data (NSI, Eurostat)
+        id: wages
+        # A wage problem must not hold back the inflation update. The last good wage data
+        # stays on the site, and the job is marked failed at the end so an issue is opened.
+        continue-on-error: true
+        run: python scripts/fetch_wages.py
+
       - name: Build site
         run: python scripts/build_site.py
 
       - name: Commit data changes
         run: |
-          if git diff --quiet -- data/inflation/hicp_annual_rate.csv && git ls-files --error-unmatch data/inflation/hicp_annual_rate.csv >/dev/null 2>&1; then
+          # Commit only when a data file (CSV) changed, not just the retrieval date in meta.json.
+          if [ -z "$(git status --porcelain -- data | grep '\.csv$')" ]; then
             echo "Data unchanged, nothing to commit."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/
-            git commit -m "Update inflation data ($(date -u +%Y-%m-%d))"
+            git commit -m "Update data ($(date -u +%Y-%m-%d))"
             git push
           fi
 
@@ -65,6 +73,12 @@ jobs:
           got=$(curl -fsS https://bulgariainnumbers.eu/inflation/ | grep -o '<title>[^<]*</title>')
           echo "built: $want"; echo "live:  $got"
           [ "$want" = "$got" ]
+
+      - name: Fail the run if the wage update failed
+        if: steps.wages.outcome == 'failure'
+        run: |
+          echo "The wage fetch or validation failed. The site kept the last good wage data."
+          exit 1
 
       - name: Flag the problem in an issue
         if: failure() && github.event_name == 'schedule'
