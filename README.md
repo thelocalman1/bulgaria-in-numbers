@@ -28,8 +28,13 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    with its State Gazette issue and a news report, so the page can show a rate before
    Eurostat publishes it. Once Eurostat covers a decree's period, the two must agree within
    one euro or the update stops. Failures in these steps behave like the wage step.
-4. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
-5. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
+4. `scripts/fetch_population.py` downloads Eurostat `demo_gind` (population on January 1,
+   births, deaths, natural change, net migration plus statistical adjustment) for the EU
+   countries. `scripts/fetch_gdp.py` downloads GDP and actual individual consumption per
+   person in PPS, EU = 100 (Eurostat `prc_ppp_ind_1`, which replaced `prc_ppp_ind`), and GDP
+   per person in euros and PPS (`nama_10_pc`). Failures behave like the wage step.
+5. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
+6. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
 
@@ -48,6 +53,8 @@ Add these under Settings > Secrets and variables > Actions:
     python scripts/fetch_wages.py
     python scripts/fetch_unemployment.py
     python scripts/fetch_minimum_wage.py
+    python scripts/fetch_population.py
+    python scripts/fetch_gdp.py
     python scripts/build_site.py
     python -m http.server -d site
 

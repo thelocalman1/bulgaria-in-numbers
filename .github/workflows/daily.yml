@@ -89,7 +89,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          for page in inflation average-wage unemployment minimum-wage; do
+          for page in inflation average-wage unemployment minimum-wage population gdp-per-person; do
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
             got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
             echo "built: $want"; echo "live:  $got"
