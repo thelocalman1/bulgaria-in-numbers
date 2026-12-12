@@ -16,6 +16,8 @@ import text_templates as tt  # noqa: E402
 import page_wages  # noqa: E402
 import page_unemployment  # noqa: E402
 import page_minwage  # noqa: E402
+import page_newsletter  # noqa: E402
+from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = "https://bulgariainnumbers.eu"
 CHART_MONTHS = 60
@@ -24,6 +26,12 @@ GEO_NAMES = {"BG": "Bulgaria", "EA": "Euro area", "EU27_2020": "EU"}
 # Where contact form messages go. Empty until the mailbox exists: the form then tells visitors
 # it is not connected yet and sends nothing. Set it to e.g. "contact@bulgariainnumbers.eu".
 CONTACT_EMAIL = ""
+# Sender of newsletter confirmation emails. It does not need to be a real mailbox to send,
+# but replies and bounces go to it, so create it (or a forwarder) in cPanel when you can.
+# Empty turns the signup off: the form then says it is not connected yet.
+NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
+# Pages that show their own signup form or where one would be out of place.
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 DATABROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
 
@@ -118,14 +126,16 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </header>
 <main class="wrap">
 {body}
+{"" if path.startswith(NO_SIGNUP_PATHS) else signup_block()}
 </main>
 <footer class="site-foot wrap">
   <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
-  by code from the source named beside it. <a href="/corrections/">Corrections</a> &middot; <a href="/contact/">Contact</a></p>
+  by code from the source named beside it. <a href="/newsletter/">Newsletter</a> &middot; <a href="/corrections/">Corrections</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a></p>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>
+<script src="/assets/forms.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -411,7 +421,8 @@ def main() -> int:
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
-                          ("contact/send.php", contact_handler())]:
+                          ("contact/send.php", contact_handler()),
+                          *page_newsletter.build(page, NEWSLETTER_FROM).items()]:
         out = SITE_DIR / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content)
