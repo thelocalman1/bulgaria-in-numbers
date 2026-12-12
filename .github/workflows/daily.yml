@@ -46,7 +46,7 @@ jobs:
       - name: Commit data changes
         run: |
           # Commit only when a data file (CSV) changed, not just the retrieval date in meta.json.
-          if [ -z "$(git status --porcelain -- data | grep '\.csv$')" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- data | grep '\.csv$')" ]; then
             echo "Data unchanged, nothing to commit."
           else
             git config user.name "github-actions[bot]"

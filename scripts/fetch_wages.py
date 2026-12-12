@@ -247,6 +247,9 @@ def run(xlsx: bytes, eu_doc: dict, now: datetime, nsi_modified: str = "") -> lis
         },
     }
     META.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
+    notes.append(f"NSI: {rows[0]['period']} to {rows[-1]['period']}, latest {rows[-1]['value']} "
+                 f"(status '{rows[-1]['status']}'). Eurostat years: "
+                 f"{min(r['period'] for r in eu_rows)} to {max(r['period'] for r in eu_rows)}.")
     for p in ("2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2"):
         r = next((r for r in rows if r["period"] == p), None)
         notes.append(f"Check against NSI press releases: {p} = {r['value'] if r else 'missing'}")
