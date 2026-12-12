@@ -6,6 +6,7 @@ import json
 
 from common import ROOT
 from chart import line_chart
+import embed
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 import text_population as tp
 
@@ -126,17 +127,18 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>How the population has changed since {pop[0]['period']}</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="hint">Residents on January 1 of each year, millions. The axis does not start at zero.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("population", "/population/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="hint">Residents on January 1 of each year, millions. The axis does not start at zero.</span>""",
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER)}
   </section>
 
   <section class="block">
     <h2>{e(births_heading(births, deaths))}</h2>
-    <p class="legend"><span class="key s-bg"></span>Deaths
-       <span class="key s-ea"></span>Births
-       <span class="hint">Number per year, thousands.</span></p>
-    <div class="chart-wrap">{bd_chart}<div class="tip" hidden></div></div>
+    {embed.block("births-deaths", "/population/", bd_title,
+                 f"""<span class="key s-bg"></span>Deaths <span class="key s-ea"></span>Births <span class="hint">Number per year, thousands.</span>""",
+                 bd_chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER)}
   </section>
 
   <section class="block two">

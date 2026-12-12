@@ -89,7 +89,7 @@ h2 { font: 700 21px/1.35 var(--serif); margin: 0 0 14px; }
 .chart .hit { fill: transparent; }
 .chart .crosshair { stroke: var(--ink-2); stroke-width: 1; opacity: 0; pointer-events: none; }
 .chart-wrap.active .crosshair { opacity: .5; }
-.tip { position: absolute; top: 0; pointer-events: none; background: var(--ink); color: var(--bg);
+.tip { position: absolute; top: 0; z-index: 2; pointer-events: none; background: var(--ink); color: var(--bg);
   font-size: 13px; line-height: 1.5; padding: 8px 10px; white-space: nowrap; }
 
 .table-wrap { overflow-x: auto; }
@@ -284,6 +284,60 @@ table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
   .home-asked li { break-inside: avoid; }
 }
 
+/* Interactive charts (assets/chart.js). Sideways finger moves scrub the chart; vertical
+   swipes still scroll the page. */
+.chart { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.chart:focus { outline: none; }
+.chart:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.chart .focus { stroke: var(--bg); stroke-width: 2; pointer-events: none; }
+.chart .focus.s-bg { fill: var(--series-bg); } .chart .focus.s-ea { fill: var(--series-ea); }
+.tip .tip-row { display: inline-flex; align-items: center; }
+.tip .key { width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+
+/* PNG download and embed code under each chart. */
+.chart-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; margin-top: 12px;
+  font: 14px/1.5 var(--sans); color: var(--ink-2); }
+.chart-tools a { color: var(--ink-2); }
+.chart-tools a:hover { color: var(--accent); }
+.embed-box summary { cursor: pointer; color: var(--ink-2); text-decoration: underline;
+  text-underline-offset: 3px; list-style: none; }
+.embed-box summary::-webkit-details-marker { display: none; }
+.embed-box summary:hover { color: var(--accent); }
+.embed-box summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.embed-box[open] { flex-basis: 100%; }
+.embed-box p { margin: 10px 0 8px; max-width: 640px; }
+.embed-box textarea { display: block; width: 100%; max-width: 640px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink); background: var(--field); border: 1px solid var(--grid); border-radius: 0; padding: 10px 12px; resize: vertical; }
+.embed-box textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.embed-box .copy { margin-top: 8px; padding: 8px 14px; border: 0; background: var(--accent); color: var(--bg);
+  font: 600 14px/1 var(--sans); cursor: pointer; }
+.embed-box .copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Embedded chart page (/embed/<chart>/), shown inside other sites' iframes. The chart
+   stretches to whatever height the iframe gives it. */
+body.embed { font-size: 15px; line-height: 1.5; }
+html:has(body.embed), body.embed { height: 100%; }
+.embed-card { display: flex; flex-direction: column; height: 100%; padding: 14px 16px 12px; }
+.embed-title { font: 700 17px/1.35 var(--serif); margin: 0 0 8px; letter-spacing: 0; }
+.embed-title a { color: var(--ink); text-decoration: none; }
+.embed-title a:hover { text-decoration: underline; }
+.embed .legend { font-size: 13px; }
+@media (min-width: 600px) { .embed .hint { display: inline; margin: 0 0 0 12px; } }
+.embed .chart-wrap { flex: 1 1 auto; min-height: 160px; }
+.embed .chart { height: 100%; }
+.embed-foot { margin: 8px 0 0; font: 12px/1.45 var(--sans); color: var(--ink-2); }
+.embed-foot a { color: var(--ink-2); }
+.embed-url { display: none; }
+/* Still image for the PNG download (scripts/chart_png.py): fixed width, wide chart, site address. */
+body.embed.png, .png .embed-card { height: auto; }
+.png .embed-card { width: 960px; padding: 32px 36px 28px; }
+.png .embed-title { font-size: 24px; margin-bottom: 12px; }
+.png .legend { font-size: 15px; }
+.png .chart.wide { display: block; height: auto; } .png .chart.narrow { display: none; }
+.png .embed-foot { font-size: 14px; margin-top: 16px; display: flex; justify-content: space-between; gap: 24px; }
+.png .embed-url { display: inline; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.png .embed-foot a { color: inherit; text-decoration: none; }
+
 /* Prices since the euro: a third chart series for Croatia (flag red, softer in dark mode). */
 :root { --series-hr: #C0392B; }
 :root[data-theme="dark"] { --series-hr: #F07A6A; }
@@ -291,4 +345,5 @@ table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
 .chart .s-hr { stroke: var(--series-hr); }
 .chart .end.s-hr { color: var(--series-hr); }
 .key.s-hr { background: var(--series-hr); }
+.chart .focus.s-hr { fill: var(--series-hr); }
 .euro-cats tfoot th, .euro-cats tfoot td { font-weight: 600; }

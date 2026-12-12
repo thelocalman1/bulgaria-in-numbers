@@ -90,6 +90,12 @@ jobs:
         continue-on-error: true
         run: python scripts/social_cards.py
 
+      - name: Make chart PNGs for the download links
+        id: chartpngs
+        # A chart that cannot be photographed loses its download link; the site still goes out.
+        continue-on-error: true
+        run: python scripts/chart_png.py
+
       - name: Keep the social cards as a download on this run
         if: always() && hashFiles('site/social/*.png') != ''
         uses: actions/upload-artifact@v4
@@ -134,6 +140,12 @@ jobs:
             echo "built: $want"; echo "live:  $got"
             [ "$want" = "$got" ]
           done
+          # Embedded charts must load and be allowed inside other sites' iframes.
+          curl -fsS https://bulgariainnumbers.eu/embed/inflation/ | grep -q 'class="embed"'
+          if curl -sI https://bulgariainnumbers.eu/embed/inflation/ | grep -qi '^x-frame-options\|frame-ancestors'; then
+            echo "::warning::The server sends a header that blocks embedding in iframes."
+          fi
+          curl -fsSI https://bulgariainnumbers.eu/charts/inflation.png | grep -qi 'content-type: image/png' || echo "::warning::inflation.png is not live"
           for old in average-wage minimum-wage; do
             code=$(curl -s -o /dev/null -w '%{http_code}' https://bulgariainnumbers.eu/$old/)
             echo "/$old/ answers $code"
@@ -141,9 +153,9 @@ jobs:
           done
 
       - name: Fail the run if a secondary update failed
-        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.cards.outcome == 'failure'
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure'
         run: |
-          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}"
+          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 

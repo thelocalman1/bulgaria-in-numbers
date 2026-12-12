@@ -13,6 +13,7 @@ import json
 
 from common import ROOT, month_name, month_short
 from chart import line_chart
+import embed
 from text_templates import fmt_pct
 import text_euro as te
 
@@ -208,8 +209,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Bulgaria's first months with the euro next to Croatia's</h2>
-    <p class="legend">{legend}<span class="hint">Change in consumer prices since the month before the switch, %. Month 1 is January 2026 for Bulgaria and the euro area, January 2023 for Croatia. A hollow dot marks a flash estimate.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("prices-since-euro", PATH, title,
+                 legend + '<span class="hint">Change in consumer prices since the month before the switch, %. Month 1 is January 2026 for Bulgaria and the euro area, January 2023 for Croatia. A hollow dot marks a flash estimate.</span>',
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}", BROWSER)}
   </section>
 {cat_html}
   <section class="block two">
