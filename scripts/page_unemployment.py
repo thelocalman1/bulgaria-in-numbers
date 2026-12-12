@@ -6,6 +6,7 @@ import json
 
 from common import ROOT, month_name, month_short
 from chart import line_chart
+import embed
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 from text_templates import fmt_pct, trend_sentence
 import text_unemployment as tu
@@ -100,10 +101,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Five years of unemployment compared with the euro area</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="key s-ea"></span>Euro area
-       <span class="hint">Unemployed as a share of the labour force, ages 15 to 74, %, seasonally adjusted.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("unemployment", "/unemployment/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area <span class="hint">Unemployed as a share of the labour force, ages 15 to 74, %, seasonally adjusted.</span>""",
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER)}
   </section>
 
   <section class="block two">

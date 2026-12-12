@@ -8,6 +8,7 @@ from datetime import date
 
 from common import ROOT, month_name, month_short
 from chart import line_chart
+import embed
 from eurostat import load_csv
 from kzp import BASKET
 from text_templates import fmt_pct
@@ -114,9 +115,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
         daily_block = f"""
   <section class="block">
     <h2>The basket day by day since we started tracking</h2>
-    <p class="legend"><span class="key s-bg"></span>Basket total
-       <span class="hint">Sum of the {len(BASKET)} typical prices, in euros. KZP keeps only the last two weeks of files, so the history here begins on {tb.day(days[0]['date'])} and grows by one day at a time. The scale does not start at zero, so small changes look larger than they are.</span></p>
-    <div class="chart-wrap">{daily_chart}<div class="tip" hidden></div></div>
+    {embed.block("shopping-basket", "/shopping-basket/", title,
+                 f"""<span class="key s-bg"></span>Basket total <span class="hint">Sum of the {len(BASKET)} typical prices, in euros. KZP keeps only the last two weeks of files, so the history here begins on {tb.day(days[0]['date'])} and grows by one day at a time. The scale does not start at zero, so small changes look larger than they are.</span>""",
+                 daily_chart, f"Commission for Consumer Protection (KZP), Kolko struva open data, retrieved {fmt_date(meta['retrieved'])}",
+                 meta["listing_url"])}
   </section>"""
     else:
         daily_block = ""
@@ -131,10 +133,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
         food_block = f"""
   <section class="block">
     <h2>Five years of food price inflation compared with the euro area</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="key s-ea"></span>Euro area
-       <span class="hint">Food and non-alcoholic drinks, annual rate of change, %. A hollow dot marks a flash estimate.</span></p>
-    <div class="chart-wrap">{fchart}<div class="tip" hidden></div></div>
+    {embed.block("food-inflation", "/shopping-basket/", ftitle,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area <span class="hint">Food and non-alcoholic drinks, annual rate of change, %. A hollow dot marks a flash estimate.</span>""",
+                 fchart, f"Eurostat, dataset {fmeta['dataset']} (CP01), retrieved {fmt_date(fmeta['retrieved'])}",
+                 FOOD_BROWSER)}
   </section>"""
         fidx = {g: {r["period"]: r for r in s} for g, s in food.items()}
 
