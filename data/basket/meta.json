@@ -1,0 +1,130 @@
+{
+  "institution": "Commission for Consumer Protection (KZP)",
+  "portal": "Kolko struva",
+  "listing_url": "https://kolkostruva.bg/opendata",
+  "latest_archive": "2026-12-11",
+  "latest_archive_url": "https://kolkostruva.bg/opendata_files/2026-12-11.zip",
+  "first_archive": "2026-11-28",
+  "retrieved": "2026-12-12",
+  "basket": [
+    {
+      "id": "bread",
+      "group": 1,
+      "name": "White bread",
+      "unit": "1 kg",
+      "kind": "weight"
+    },
+    {
+      "id": "flour",
+      "group": 40,
+      "name": "Flour, type 500",
+      "unit": "1 kg",
+      "kind": "fixed"
+    },
+    {
+      "id": "rice",
+      "group": 35,
+      "name": "Rice",
+      "unit": "1 kg",
+      "kind": "fixed"
+    },
+    {
+      "id": "beans",
+      "group": 33,
+      "name": "Dry beans",
+      "unit": "1 kg",
+      "kind": "fixed"
+    },
+    {
+      "id": "sugar",
+      "group": 38,
+      "name": "White sugar",
+      "unit": "1 kg",
+      "kind": "fixed"
+    },
+    {
+      "id": "oil",
+      "group": 42,
+      "name": "Sunflower oil",
+      "unit": "1 liter",
+      "kind": "fixed"
+    },
+    {
+      "id": "milk",
+      "group": 6,
+      "name": "Fresh milk",
+      "unit": "1 liter",
+      "kind": "fixed"
+    },
+    {
+      "id": "yogurt",
+      "group": 7,
+      "name": "Yogurt",
+      "unit": "1 kg",
+      "kind": "weight"
+    },
+    {
+      "id": "cheese",
+      "group": 8,
+      "name": "White brine cheese, loose",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "eggs",
+      "group": 31,
+      "name": "Eggs, size M",
+      "unit": "10 eggs",
+      "kind": "count"
+    },
+    {
+      "id": "chicken",
+      "group": 15,
+      "name": "Whole chicken, fresh",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "mince",
+      "group": 25,
+      "name": "Minced pork and beef",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "potatoes",
+      "group": 61,
+      "name": "Potatoes",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "onions",
+      "group": 55,
+      "name": "Onions",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "tomatoes",
+      "group": 54,
+      "name": "Tomatoes",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "apples",
+      "group": 53,
+      "name": "Apples",
+      "unit": "1 kg",
+      "kind": "loose"
+    },
+    {
+      "id": "bananas",
+      "group": 52,
+      "name": "Bananas",
+      "unit": "1 kg",
+      "kind": "loose"
+    }
+  ]
+}

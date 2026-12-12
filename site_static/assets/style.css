@@ -254,3 +254,7 @@ table.decrees thead th:last-child { text-align: left; }
 @media (max-width: 389px) { .site-head nav { gap: 6px; } .site-head nav a { font-size: 13px; } }
 @media (max-width: 349px) { .site-head nav { gap: 4px; } .site-head nav a { font-size: 12px; }
   .site-head nav .theme-toggle { width: 26px; margin-right: -4px; } }
+/* Shopping basket page: keep prices on one line; drop the tag count on phones. */
+table.basket td { white-space: nowrap; }
+table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
+@media (max-width: 560px) { table.basket .tags { display: none; } }
