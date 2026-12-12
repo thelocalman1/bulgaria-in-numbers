@@ -15,8 +15,13 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    history in `data/inflation/`. If the fetch fails or a value looks wrong (a jump of more
    than 3 points in a month, a revision of more than 1 point to a final figure, a missing
    country or stale data), the script stops, nothing is published and an issue is opened.
-2. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
-3. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
+2. `scripts/fetch_wages.py` downloads NSI's quarterly average wage workbook
+   (`Labour_1.1.2.1_EUR_EN.xlsx`, total for all activities, in euros) and Eurostat's
+   full-time adjusted salary per employee (`nama_10_fte`) for the EU countries, validates
+   them and stores the history in `data/wages/`. A failure here leaves the last good wage
+   data on the site, lets the inflation update go ahead, and marks the run as failed.
+3. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
+4. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
 
@@ -32,9 +37,10 @@ Add these under Settings > Secrets and variables > Actions:
 ## Run locally
 
     python scripts/fetch_inflation.py
+    python scripts/fetch_wages.py
     python scripts/build_site.py
     python -m http.server -d site
 
 ## License
 
-Text and charts are published under CC BY 4.0. Data is © European Union, Eurostat.
+Text and charts are published under CC BY 4.0. Data is © European Union, Eurostat, and from the National Statistical Institute of Bulgaria.

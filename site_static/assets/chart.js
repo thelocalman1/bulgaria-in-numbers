@@ -4,13 +4,16 @@ document.querySelectorAll(".chart-wrap").forEach(function (wrap) {
   wrap.querySelectorAll("svg").forEach(function (svg) {
   var cross = svg.querySelector(".crosshair");
   var names = { bg: "Bulgaria", ea: "Euro area" };
+  // Charts marked data-raw carry ready-formatted values (for example euros).
+  var raw = svg.hasAttribute("data-raw");
   function show(rect) {
     var x = rect.getAttribute("data-x");
     cross.setAttribute("x1", x); cross.setAttribute("x2", x);
     var lines = ["<strong>" + rect.getAttribute("data-label") + "</strong>"];
     Object.keys(names).forEach(function (k) {
       var v = rect.getAttribute("data-" + k);
-      if (v) lines.push(names[k] + ": " + v.replace("*", "") + "%" + (v.indexOf("*") > -1 ? " (flash)" : ""));
+      if (v && raw) lines.push(names[k] + ": " + v);
+      else if (v) lines.push(names[k] + ": " + v.replace("*", "") + "%" + (v.indexOf("*") > -1 ? " (flash)" : ""));
     });
     tip.innerHTML = lines.join("<br>");
     tip.hidden = false; wrap.classList.add("active");

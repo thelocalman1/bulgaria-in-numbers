@@ -22,12 +22,27 @@ def nice_ticks(lo: float, hi: float, n: int = 5) -> list[float]:
     return ticks
 
 
-def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "") -> str:
-    """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>."""
+def _pct(v: float) -> str:
+    return f"{v:g}%"
+
+
+def _year_start(period: str) -> str | None:
+    return period[:4] if period.endswith("-01") else None
+
+
+def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
+               tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
+               floor_zero: bool = True) -> str:
+    """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>.
+
+    The defaults draw monthly percentages. Other charts pass their own formatters; when
+    value_fmt is given, the tooltip data carries the formatted text (svg data-raw)."""
+    raw = value_fmt is not None
+    value_fmt = value_fmt or (lambda v: f"{v:.1f}%")
     periods = sorted({p["period"] for s in series for p in s["points"]})
     xi = {p: i for i, p in enumerate(periods)}
     vals = [p["value"] for s in series for p in s["points"]]
-    ticks = nice_ticks(min(0, min(vals)), max(vals), 5 if H >= 340 else 4)
+    ticks = nice_ticks(min(0, min(vals)) if floor_zero else min(vals), max(vals), 5 if H >= 340 else 4)
     lo, hi = ticks[0], ticks[-1]
     pw, ph = W - PAD_L - PAD_R, H - PAD_T - PAD_B
 
@@ -38,15 +53,16 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         return PAD_T + ph * (hi - v) / (hi - lo)
 
     out = [f'<svg class="chart {cls}" viewBox="0 0 {W} {H}" role="img" '
-           f'aria-label="{html.escape(title)}" preserveAspectRatio="xMidYMid meet">']
+           f'aria-label="{html.escape(title)}" preserveAspectRatio="xMidYMid meet"{" data-raw" if raw else ""}>']
     for t in ticks:
         cls = "grid zero" if t == 0 else "grid"
         out.append(f'<line class="{cls}" x1="{PAD_L}" x2="{W - PAD_R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>')
         out.append(f'<text class="tick" x="{PAD_L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">'
-                   f'{t:g}%</text>')
+                   f'{tick_fmt(t)}</text>')
     for p in periods:
-        if p.endswith("-01"):
-            out.append(f'<text class="tick" x="{x(p):.1f}" y="{H - 12}" text-anchor="middle">{p[:4]}</text>')
+        lab = x_label(p)
+        if lab:
+            out.append(f'<text class="tick" x="{x(p):.1f}" y="{H - 12}" text-anchor="middle">{lab}</text>')
     # Draw secondary series first so the primary sits on top.
     end_labels = []
     for s in reversed(series):
@@ -68,15 +84,19 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
             end_labels[i][0] = end_labels[i - 1][0] + 30
     for ly, lx, name, v in end_labels:
         out.append(f'<text class="endlabel" x="{lx + 10:.1f}" y="{ly - 2:.1f}">{html.escape(name)}</text>')
-        out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly + 13:.1f}">{v:.1f}%</text>')
+        out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly + 13:.1f}">{html.escape(value_fmt(v))}</text>')
     # Invisible hover columns carrying data for the tooltip script.
     by_key = {s["key"]: {p["period"]: p for p in s["points"]} for s in series}
     step = pw / max(1, len(periods) - 1)
     for p in periods:
-        data = " ".join(f'data-{k}="{by_key[k][p]["value"]:.1f}{"*" if by_key[k][p]["status"] == "e" else ""}"'
-                        for k in by_key if p in by_key[k])
+        if raw:
+            data = " ".join(f'data-{k}="{html.escape(value_fmt(by_key[k][p]["value"]))}"'
+                            for k in by_key if p in by_key[k])
+        else:
+            data = " ".join(f'data-{k}="{by_key[k][p]["value"]:.1f}{"*" if by_key[k][p]["status"] == "e" else ""}"'
+                            for k in by_key if p in by_key[k])
         out.append(f'<rect class="hit" x="{x(p) - step / 2:.1f}" y="{PAD_T}" width="{step:.1f}" '
-                   f'height="{ph}" data-label="{month_short(p)}" data-x="{x(p):.1f}" {data}/>')
+                   f'height="{ph}" data-label="{hover_label(p)}" data-x="{x(p):.1f}" {data}/>')
     out.append(f'<line class="crosshair" x1="0" x2="0" y1="{PAD_T}" y2="{PAD_T + ph}"/>')
     out.append("</svg>")
     return "\n".join(out)
