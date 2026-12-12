@@ -34,7 +34,7 @@ SITE_URL = seo.SITE_URL
 # Google Analytics 4 measurement ID, like "G-ABC123XYZ9". Empty means no analytics and no
 # cookie banner at all. When set, nothing from Google loads until a reader accepts the banner
 # (assets/consent.js). The GA_MEASUREMENT_ID environment variable, if set, wins.
-GA_MEASUREMENT_ID = ""
+GA_MEASUREMENT_ID = "G-X1B8CD7WSX"
 # Search Console "HTML tag" verification: only the code inside content="...". Not needed if the
 # domain was verified with a DNS record. The GOOGLE_SITE_VERIFICATION environment variable wins.
 GOOGLE_SITE_VERIFICATION = ""
