@@ -173,3 +173,14 @@ dd { margin: 0; }
   .site-head nav { width: 100%; }
   .site-head nav .theme-toggle { margin-left: auto; }
 }
+/* Entrance motion (assets/motion.js). Only active under .motion-ok, which the head script
+   sets when the reader allows motion. Without it every element is in its final state. */
+@media screen {
+  .motion-ok .num:not(.shown) { visibility: hidden; }
+  .motion-ok .chart .line { stroke-dasharray: 1 2; stroke-dashoffset: 1.05;
+    transition: stroke-dashoffset 1s cubic-bezier(.33, 0, .2, 1); }
+  .motion-ok .chart .end, .motion-ok .chart .endlabel, .motion-ok .chart .endvalue {
+    opacity: 0; transition: opacity .35s ease-out .85s; }
+  .motion-ok .chart.drawn .line { stroke-dashoffset: 0; }
+  .motion-ok .chart.drawn .end, .motion-ok .chart.drawn .endlabel, .motion-ok .chart.drawn .endvalue { opacity: 1; }
+}

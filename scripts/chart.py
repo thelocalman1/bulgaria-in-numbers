@@ -70,7 +70,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         d = " ".join(f"{'M' if i == 0 else 'L'}{x(p['period']):.1f},{y(p['value']):.1f}"
                      for i, p in enumerate(pts))
         # Colors come from CSS (.s-<key>) so the chart follows light and dark mode.
-        out.append(f'<path class="line s-{s["key"]}" d="{d}"/>')
+        # pathLength="1" lets CSS draw the line in without measuring it (see motion.js).
+        out.append(f'<path class="line s-{s["key"]}" d="{d}" pathLength="1"/>')
         last = pts[-1]
         hollow = " hollow" if last["status"] == "e" else ""
         out.append(f'<circle class="end s-{s["key"]}{hollow}" cx="{x(last["period"]):.1f}" '
