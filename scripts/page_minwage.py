@@ -1,4 +1,5 @@
-"""The minimum wage page. build_site passes in its shared page() wrapper."""
+"""The minimum wage half of the wages page (/wages/). page_pay.py puts it together
+with the average wage half; this module only returns HTML fragments."""
 from __future__ import annotations
 
 import html
@@ -36,7 +37,7 @@ def ranked(data: list[dict], period: str, currency: str) -> list[dict]:
                   key=lambda r: -r["value"])
 
 
-def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None = None) -> tuple[str, dict]:
+def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None) -> dict:
     today = today or date.today()
     data, decrees, meta = load()
     cur, nxt = in_force(decrees, today)
@@ -81,22 +82,14 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
         f'<span class="v">{tm.eur(r["value"], False)}</span></li>' for r in r_eur)
     est = any(r["status"] == "e" for r in r_pps)
 
-    body = f"""
-<article class="indicator">
-  <p class="kicker">Pay</p>
-  <h1>Minimum wage in Bulgaria</h1>
-  <section class="hero">
-    <div class="figure">
+    figure = f"""<div class="figure">
       <span class="num">{tm.eur(cur['monthly_eur'])}</span>
       <span class="num-label">Minimum monthly wage before tax, from {tm.long_date(cur['effective_from'])}</span>
-    </div>
-    <div class="explain">
-      {''.join(f'<p>{e(x)}</p>' for x in paras)}
-    </div>
-  </section>
-
+      <a class="fig-link" href="#minimum">Minimum wage figures</a>
+    </div>"""
+    sections = f"""
   <section class="block">
-    <h2>How the minimum wage has risen since {pts[0]['period'][:4]}</h2>
+    <h3>How the minimum wage has risen since {pts[0]['period'][:4]}</h3>
     <p class="legend"><span class="key s-bg"></span>Bulgaria
        <span class="hint">Monthly minimum wage, euros, by half-year. Amounts before 2026 were set in leva and are converted at 1.95583 leva to the euro.</span></p>
     <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
@@ -104,7 +97,7 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
 
   <section class="block two">
     <div>
-      <h2>Who sets it and how</h2>
+      <h3>Who sets it and how</h3>
       <p>The Council of Ministers fixes the national minimum wage by decree, usually once a year,
       and the new amount takes effect on January 1. The Labour Code sets out how the amount is
       calculated and by when it must be decided, and employers and trade unions are consulted
@@ -112,7 +105,7 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
       and five days a week, and the hourly rate applies to shorter or irregular working time.</p>
     </div>
     <div>
-      <h2>Gross pay and take-home pay</h2>
+      <h3>Gross pay and take-home pay</h3>
       <p>The minimum is a gross amount. The employee's social security contributions and income tax
       are deducted from it, so a worker on the minimum wage takes home less than the figure at the
       top of this page.</p>
@@ -120,7 +113,7 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
   </section>
 
   <section class="block">
-    <h2>Every decree on this page</h2>
+    <h3>Every decree on this page</h3>
     <div class="table-wrap">
     <table class="decrees">
       <thead><tr><th scope="col">In force from</th><th scope="col">Monthly</th><th scope="col">Hourly</th><th scope="col">Legal act</th></tr></thead>
@@ -132,7 +125,7 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
   </section>
 
   <section class="block">
-    <h2>The minimum wage in Bulgaria and the rest of the EU</h2>
+    <h3>The minimum wage in Bulgaria and the rest of the EU</h3>
     <p>{e(tm.eu_sentence(latest, r_eur, r_pps, COUNTRY))} {e(tm.no_minimum_sentence(missing, COUNTRY))}</p>
     <ol class="ranking">
 {bars}
@@ -141,7 +134,7 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
   </section>
 
   <section class="block">
-    <h2>Half-year by half-year in euros and purchasing power</h2>
+    <h3>Half-year by half-year in euros and purchasing power</h3>
     <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Period</th><th scope="col">Euros</th><th scope="col">Purchasing power standards</th></tr></thead>
@@ -153,9 +146,8 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
     <p class="note">Purchasing power standards (PPS) are an artificial currency that removes price differences between countries.{' Eurostat marks the latest PPS figures as estimates.' if est else ''}</p>
     <p class="download"><a href="/data/minimum-wage-eu.csv" download>Download the EU figures as CSV</a> (from {tm.half_short(min(r['period'] for r in data))}) &middot; <a href="/data/minimum-wage-decrees.csv" download>Download the decrees as CSV</a></p>
   </section>
-
-  <section class="block source">
-    <h2>Source and method</h2>
+"""
+    source = f"""
     <dl>
       <dt>Headline amount</dt><dd>{e(cur['act'])}, published in the {e(cur['gazette'])}. <a href="{e(cur['source_url'])}">Report by {e(cur['source_name'])}</a></dd>
       <dt>History and EU comparison</dt><dd>Eurostat, <a href="{BROWSER}">{e(meta.get('dataset_label') or 'Monthly minimum wages, bi-annual data')}</a>, code {e(meta['dataset'])}, euros (EUR) and purchasing power standards (PPS)</dd>
@@ -168,19 +160,8 @@ def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None 
     Eurostat covers that period, and the update stops if they differ by more than one euro.
     Eurostat rounds to whole euros, so its figure for {cur['effective_from'][:4]} can differ by a few
     cents from the decree. The share of the average wage is our calculation from the decree amount
-    and the National Statistical Institute's figure on the <a href="/average-wage/">average wage page</a>.</p>
-  </section>
-
-  <section class="block reuse">
-    <h2>Reuse</h2>
-    <p>The text and chart on this page are licensed under
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
-    Bulgaria in Numbers with a link to this page. The EU data is &copy; European Union, published by
-    Eurostat and reused under its
-    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
-  </section>
-</article>
+    and the National Statistical Institute's figure in the <a href="#average">average wage section</a>.</p>
 """
     summary = {"value": cur["monthly_eur"], "effective_from": cur["effective_from"], "lead": lead}
-    page_title = f"Minimum wage in Bulgaria: {tm.eur(cur['monthly_eur'])} a month"
-    return page(page_title, lead, "/minimum-wage/", body), summary
+    return {"figure": figure, "paras": paras, "sections": sections, "source": source,
+            "summary": summary}

@@ -1,5 +1,5 @@
-"""The average wage page. Kept apart from build_site.py so other pages can change
-without touching it; build_site passes in its shared page() wrapper."""
+"""The average wage half of the wages page (/wages/). page_pay.py puts it together
+with the minimum wage half; this module only returns HTML fragments."""
 from __future__ import annotations
 
 import csv
@@ -48,7 +48,7 @@ def eu_ranking(eu: list[dict]):
     return year, ranked
 
 
-def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
+def parts(fmt_date, hicp_bg: list[dict]) -> dict:
     q, eu, meta = load()
     nsi, es = meta["nsi"], meta["eurostat"]
     by_p = {r["period"]: r for r in q}
@@ -86,22 +86,14 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
     missing_note = (f" Eurostat has no {year} figure yet for " + ", ".join(COUNTRY[g] for g in missing) + "."
                     if missing else "")
 
-    body = f"""
-<article class="indicator">
-  <p class="kicker">Pay</p>
-  <h1>Average wage in Bulgaria</h1>
-  <section class="hero">
-    <div class="figure">
+    figure = f"""<div class="figure">
       <span class="num">{tw.eur(cur['value'])}</span>
       <span class="num-label">Average monthly wage before tax, {tw.quarter_months(cur['period'])}</span>
-    </div>
-    <div class="explain">
-      {''.join(f'<p>{e(p)}</p>' for p in paras)}
-    </div>
-  </section>
-
+      <a class="fig-link" href="#average">Average wage figures</a>
+    </div>"""
+    sections = f"""
   <section class="block">
-    <h2>How the average monthly wage has grown since {q[0]['period'][:4]}</h2>
+    <h3>How the average monthly wage has grown since {q[0]['period'][:4]}</h3>
     <p class="legend"><span class="key s-bg"></span>Bulgaria
        <span class="hint">Average gross wage per month, euros, by quarter.</span></p>
     <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
@@ -109,7 +101,7 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
 
   <section class="block two">
     <div>
-      <h2>What the figure counts</h2>
+      <h3>What the figure counts</h3>
       <p>The National Statistical Institute (NSI) averages the gross pay of everyone working under
       an employment contract, before income tax and the employee's social security contributions
       are taken off. People who work for themselves or are paid under civil contracts are not
@@ -117,7 +109,7 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
       earlier years from leva at the fixed rate of 1.95583 leva to the euro.</p>
     </div>
     <div>
-      <h2>Why the fourth quarter leaves out bonuses</h2>
+      <h3>Why the fourth quarter leaves out bonuses</h3>
       <p>Many employers pay annual bonuses in December, and NSI publishes the October to December
       average twice, once with these bonuses and once without. This page uses the figure without
       them, so that every quarter is measured the same way and the chart does not jump each
@@ -126,7 +118,7 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Quarter by quarter for the last two years</h2>
+    <h3>Quarter by quarter for the last two years</h3>
     <div class="table-wrap">
     <table>
       <thead><tr><th scope="col">Quarter</th><th scope="col">Average monthly wage</th><th scope="col">Change on a year earlier</th></tr></thead>
@@ -139,7 +131,7 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Full-time pay in Bulgaria and the rest of the EU, {year}</h2>
+    <h3>Full-time pay in Bulgaria and the rest of the EU, {year}</h3>
     <p>{e(tw.eu_sentence(year, ranked, COUNTRY))}</p>
     <p>These are amounts in euros. Prices in Bulgaria are lower than in most of the EU, so the gap in
     what a salary buys is smaller than the gap shown here. Eurostat's yearly figure is calculated
@@ -150,9 +142,8 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
     <p class="note">Average yearly salary per employee, adjusted to a full-time job, euros.{missing_note}</p>
     <p class="download"><a href="/data/eu-salary-full-time.csv" download>Download the EU figures as CSV</a> (from {min(r['period'] for r in eu)})</p>
   </section>
-
-  <section class="block source">
-    <h2>Source and method</h2>
+"""
+    source = f"""
     <dl>
       <dt>Institution</dt><dd>{e(nsi['institution'])}</dd>
       <dt>Table</dt><dd><a href="{e(nsi['page_url'])}">Average monthly wages and salaries of employees under labour contract</a>, quarterly, in euros. Total for all economic activities, from the time series file <a href="{e(nsi['file_url'])}">{e(nsi['file'])}</a></dd>
@@ -162,23 +153,11 @@ def build(page, fmt_date, hicp_bg: list[dict]) -> tuple[str, dict]:
       <dt>EU comparison</dt><dd>Eurostat, <a href="{EUROSTAT_BROWSER}">{e(es['dataset_label'])}</a>, code {e(es['dataset'])}, euros, latest year {year}. Updated by Eurostat {fmt_date(es.get('eurostat_updated', ''))}, retrieved {fmt_date(es['retrieved'])}, <a href="{e(es['query_url'])}">API query</a></dd>
       <dt>Inflation comparison</dt><dd>Average of the three monthly annual HICP rates for Bulgaria in the quarter, from Eurostat dataset prc_hicp_minr, as on the <a href="/inflation/">inflation page</a></dd>
     </dl>
-    <p>Text is generated from the data by code. Wages are shown in whole euros, as NSI publishes them. Year-on-year changes are calculated from the published figures.</p>
-  </section>
-
-  <section class="block reuse">
-    <h2>Reuse</h2>
-    <p>The text and chart on this page are licensed under
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
-    Bulgaria in Numbers with a link to this page. The wage data is published by the National
-    Statistical Institute of Bulgaria. The EU comparison is &copy; European Union, published by
-    Eurostat and reused under its
-    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
-  </section>
-</article>
+    <p>Wages are shown in whole euros, as NSI publishes them. Year-on-year changes are calculated from the published figures.</p>
 """
     summary = {"value": cur["value"], "period": cur["period"], "lead": lead}
-    page_title = f"Average wage in Bulgaria: {tw.eur(cur['value'])} a month, {tw.quarter_months(cur['period'])}"
-    return page(page_title, lead, "/average-wage/", body), summary
+    return {"figure": figure, "paras": paras, "sections": sections, "source": source,
+            "summary": summary}
 
 
 def _http_date(s: str) -> str:

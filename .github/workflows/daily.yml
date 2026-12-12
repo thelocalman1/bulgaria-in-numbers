@@ -89,11 +89,16 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          for page in inflation average-wage unemployment minimum-wage population gdp-per-person; do
+          for page in inflation wages unemployment population gdp-per-person; do
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
             got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
             echo "built: $want"; echo "live:  $got"
             [ "$want" = "$got" ]
+          done
+          for old in average-wage minimum-wage; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://bulgariainnumbers.eu/$old/)
+            echo "/$old/ answers $code"
+            curl -fsSL https://bulgariainnumbers.eu/$old/ | grep -q 'Wages in Bulgaria'
           done
 
       - name: Fail the run if a secondary update failed
