@@ -23,7 +23,7 @@ def nice_ticks(lo: float, hi: float, n: int = 5) -> list[float]:
 
 
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "") -> str:
-    """series: [{name, key, color, points:[{period,value,status}]}]; first is primary."""
+    """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>."""
     periods = sorted({p["period"] for s in series for p in s["points"]})
     xi = {p: i for i, p in enumerate(periods)}
     vals = [p["value"] for s in series for p in s["points"]]
@@ -53,12 +53,12 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         pts = s["points"]
         d = " ".join(f"{'M' if i == 0 else 'L'}{x(p['period']):.1f},{y(p['value']):.1f}"
                      for i, p in enumerate(pts))
-        out.append(f'<path class="line" d="{d}" stroke="{s["color"]}"/>')
+        # Colors come from CSS (.s-<key>) so the chart follows light and dark mode.
+        out.append(f'<path class="line s-{s["key"]}" d="{d}"/>')
         last = pts[-1]
-        hollow = last["status"] == "e"
-        fill = "var(--bg)" if hollow else s["color"]
-        out.append(f'<circle class="end" cx="{x(last["period"]):.1f}" cy="{y(last["value"]):.1f}" '
-                   f'r="4.5" fill="{fill}" stroke="{s["color"]}" stroke-width="2"/>')
+        hollow = " hollow" if last["status"] == "e" else ""
+        out.append(f'<circle class="end s-{s["key"]}{hollow}" cx="{x(last["period"]):.1f}" '
+                   f'cy="{y(last["value"]):.1f}" r="4.5"/>')
         end_labels.append([y(last["value"]), x(last["period"]), s["name"], last["value"]])
     # Keep end labels from overlapping (simple vertical spread).
     end_labels.sort()

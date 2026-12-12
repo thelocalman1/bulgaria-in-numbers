@@ -17,7 +17,6 @@ import text_templates as tt  # noqa: E402
 SITE_URL = "https://bulgariainnumbers.eu"
 CHART_MONTHS = 60
 TABLE_MONTHS = 24
-BG_COLOR, EA_COLOR = "#2338D4", "#8A8A80"
 GEO_NAMES = {"BG": "Bulgaria", "EA": "Euro area", "EU27_2020": "EU"}
 DATABROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
 
@@ -58,6 +57,20 @@ def asset_version() -> str:
 
 ASSET_V = asset_version()
 
+# Runs in <head> before the page paints, so a saved choice never flashes the wrong colors.
+# With no saved choice the CSS follows the system setting (prefers-color-scheme).
+THEME_BOOT = ("try{var t=localStorage.getItem('theme');"
+              "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}")
+THEME_BUTTON = (
+    '<button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" '
+    'title="Light or dark mode">'
+    '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
+    '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+    '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    '</svg></button>')
+
 
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
@@ -71,6 +84,10 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<script>{THEME_BOOT}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
@@ -82,7 +99,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a></nav>
+  <nav><a href="/inflation/">Inflation</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -91,6 +108,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
   <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
   by code from the source named beside it. <a href="/corrections/">Corrections</a></p>
 </footer>
+<script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -112,9 +130,9 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
     start = bg[-CHART_MONTHS]["period"] if len(bg) >= CHART_MONTHS else bg[0]["period"]
     chart_series = [
-        {"name": "Bulgaria", "key": "bg", "color": BG_COLOR,
+        {"name": "Bulgaria", "key": "bg",
          "points": [r for r in bg if r["period"] >= start]},
-        {"name": "Euro area", "key": "ea", "color": EA_COLOR,
+        {"name": "Euro area", "key": "ea",
          "points": [r for r in ea if r["period"] >= start]},
     ]
     chart_title = f"Annual inflation, Bulgaria and euro area, {month_name(start)} to {month_name(cur['period'])}"
@@ -156,8 +174,8 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Five years of price growth compared with the euro area</h2>
-    <p class="legend"><span class="key" style="background:{BG_COLOR}"></span>Bulgaria
-       <span class="key" style="background:{EA_COLOR}"></span>Euro area
+    <p class="legend"><span class="key s-bg"></span>Bulgaria
+       <span class="key s-ea"></span>Euro area
        <span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.</span></p>
     <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
   </section>
