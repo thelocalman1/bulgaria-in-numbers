@@ -1,0 +1,565 @@
+"""Export 1080x1350 PNG social cards (Instagram and Facebook portrait) for every indicator.
+
+Run after build_site.py. Each card is built as a small HTML page from the same data and
+text helpers as the site, then photographed by headless Chrome (installed on GitHub's
+runners, so nothing extra is needed). Output goes to site/social/: one PNG per indicator,
+a caption text file beside each one, and an index page for downloading them.
+
+No figure is typed here. Every number comes from the files in data/.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT, SITE_DIR, month_name, month_short  # noqa: E402
+from eurostat import COUNTRY  # noqa: E402
+import text_templates as tt  # noqa: E402
+
+ASSETS = ROOT / "social"
+OUT_DIR = SITE_DIR / "social"
+W, H = 1080, 1350
+SITE = "bulgariainnumbers.eu"
+
+# Style F palette (see site_static/assets/style.css).
+BG, FIELD, INK, INK2 = "#FAFAF7", "#EEEEE8", "#111111", "#5C5C56"
+ACCENT, OTHER, GRID = "#2338D4", "#8E8E86", "#D6D6CE"
+
+BAR_LABEL_W = 250
+
+COUNTRY_NAMES = {**COUNTRY, "EU27_2020": "EU", "EA": "Euro area", "EA20": "Euro area",
+                 "EA21": "Euro area"}
+
+
+# ---------------------------------------------------------------------------
+# Small SVG charts drawn for the card size. Bulgaria is always the accent color.
+
+def _ticks(lo: float, hi: float, n: int = 4) -> list[float]:
+    from chart import nice_ticks
+    return nice_ticks(lo, hi, n)
+
+
+def svg_lines(series: list[dict], x_label, fmt, tick_fmt, w: int = 840, h: int = 300,
+              floor_zero: bool = True) -> str:
+    """series: [{name, color, points:[(period, value)]}], first is Bulgaria (drawn on top)."""
+    pl, pr, pt, pb = 64, 150, 14, 40
+    periods = sorted({p for s in series for p, _ in s["points"]})
+    xi = {p: i for i, p in enumerate(periods)}
+    vals = [v for s in series for _, v in s["points"]]
+    lo = min(0, min(vals)) if floor_zero else min(vals)
+    ticks = _ticks(lo, max(vals))
+    while ticks[-1] < max(vals):  # nice_ticks can stop just under the top value
+        ticks.append(round(ticks[-1] + ticks[1] - ticks[0], 6))
+    lo, hi = ticks[0], ticks[-1]
+    pw, ph = w - pl - pr, h - pt - pb
+
+    def x(p):
+        return pl + pw * xi[p] / max(1, len(periods) - 1)
+
+    def y(v):
+        return pt + ph * (hi - v) / (hi - lo)
+
+    out = [f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}">']
+    for t in ticks:
+        out.append(f'<line x1="{pl}" x2="{w - pr}" y1="{y(t):.1f}" y2="{y(t):.1f}" '
+                   f'stroke="{INK if t == 0 and lo < 0 else GRID}" stroke-width="{2 if t == 0 and lo < 0 else 1.5}"/>')
+        out.append(f'<text x="{pl - 12}" y="{y(t) + 8:.1f}" text-anchor="end" class="tick">{tick_fmt(t)}</text>')
+    for p in periods:
+        lab = x_label(p)
+        if lab:
+            out.append(f'<text x="{x(p):.1f}" y="{h - 6}" text-anchor="middle" class="tick">{lab}</text>')
+    labels = []
+    for s in reversed(series):
+        d = " ".join(f"{'M' if i == 0 else 'L'}{x(p):.1f},{y(v):.1f}" for i, (p, v) in enumerate(s["points"]))
+        width = 5 if s is series[0] else 3.5
+        out.append(f'<path d="{d}" fill="none" stroke="{s["color"]}" stroke-width="{width}" '
+                   f'stroke-linejoin="round" stroke-linecap="round"/>')
+        p, v = s["points"][-1]
+        out.append(f'<circle cx="{x(p):.1f}" cy="{y(v):.1f}" r="8" fill="{s["color"]}"/>')
+        labels.append([y(v), x(p), s["name"], fmt(v), s["color"]])
+    labels.sort()
+    for i in range(1, len(labels)):
+        if labels[i][0] - labels[i - 1][0] < 58:
+            labels[i][0] = labels[i - 1][0] + 58
+    for ly, lx, name, val, color in labels:
+        out.append(f'<text x="{lx + 18:.1f}" y="{ly - 4:.1f}" class="endname">{html.escape(name)}</text>')
+        out.append(f'<text x="{lx + 18:.1f}" y="{ly + 26:.1f}" class="endval" fill="{color}">{html.escape(val)}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def svg_bars(rows: list[dict], fmt, w: int = 840, row_h: int = 50, gap: int = 18) -> str:
+    """Horizontal bars from zero. rows: [{name, value, accent}] in display order."""
+    label_w, value_w = BAR_LABEL_W, 150
+    h = len(rows) * (row_h + gap) - gap
+    top = max(r["value"] for r in rows)
+    bw = w - label_w - value_w
+    out = [f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}">']
+    for i, r in enumerate(rows):
+        y0 = i * (row_h + gap)
+        length = max(4, bw * r["value"] / top)
+        color = ACCENT if r.get("accent") else OTHER
+        weight = ' font-weight="600"' if r.get("accent") else ""
+        out.append(f'<text x="0" y="{y0 + row_h / 2 + 11:.1f}" class="barname"{weight}>{html.escape(r["name"])}</text>')
+        out.append(f'<rect x="{label_w}" y="{y0}" width="{length:.1f}" height="{row_h}" fill="{color}"/>')
+        out.append(f'<text x="{label_w + length + 16:.1f}" y="{y0 + row_h / 2 + 11:.1f}" class="barval"'
+                   f'{weight}>{html.escape(fmt(r["value"]))}</text>')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
+# One function per indicator. Each returns a card dict, or None if its data is missing.
+
+def _pts(series: list[dict], key: str = "value") -> list[tuple[str, float]]:
+    return [(r["period"], r[key]) for r in series]
+
+
+def card_inflation() -> dict:
+    import build_site
+    by_geo, meta = build_site.load()
+    bg, ea, eu = by_geo["BG"], by_geo.get("EA", []), by_geo.get("EU27_2020", [])
+    cur = bg[-1]
+    ya = build_site.year_before(cur["period"])
+    ea_cur = next((r for r in ea if r["period"] == cur["period"]), None)
+    cost = 100 * (1 + cur["value"] / 100)
+    sentence = (f"A shopping trip that cost €100 in {month_name(ya)} cost about €{cost:.2f} "
+                f"in {month_name(cur['period'])}.")
+    if ea_cur:
+        sentence += f" Across the euro area, prices rose {tt.fmt_pct(ea_cur['value'])}."
+    start = bg[-36]["period"] if len(bg) >= 36 else bg[0]["period"]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts([r for r in bg if r["period"] >= start])},
+              {"name": "Euro area", "color": OTHER, "points": _pts([r for r in ea if r["period"] >= start])}]
+    flash = cur["status"] == "e"
+    lead = build_site.tt.headline_sentence(cur, ya)
+    return {
+        "slug": "inflation", "path": "/inflation/", "kicker": "Prices",
+        "question": "How fast are prices rising in Bulgaria?",
+        "figure": tt.fmt_pct(cur["value"]),
+        "label": f"Annual inflation, {month_name(cur['period'])}" + (", flash estimate" if flash else ""),
+        "sentence": sentence,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("-01") else None,
+                            lambda v: tt.fmt_pct(v), lambda t: f"{t:g}%"),
+        "caption": f"Annual inflation, %, {month_short(start)} to {month_short(cur['period'])}",
+        "source": f"Eurostat, HICP annual rate of change ({meta['dataset']})",
+        "post": [lead, sentence],
+    }
+
+
+def card_wages() -> dict:
+    import page_wages
+    import text_wages as tw
+    with (page_wages.DATA_DIR / "average_wage_quarterly.csv").open(newline="") as f:
+        rows = [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    cur = rows[-1]
+    prev = next((r for r in rows if r["period"] == tw.year_before(cur["period"])), None)
+    g = tw.growth(cur, prev)
+    sentence = ""
+    if g is not None:
+        sentence = (f"That is {tw.pct(abs(g))} {'more' if g >= 0 else 'less'} than in the same months "
+                    f"of {prev['period'][:4]}, when the average was {tw.eur(prev['value'])}.")
+    last = rows[-12:]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(last)}]
+    prov = "p" in cur["status"]
+    return {
+        "slug": "average-wage", "path": "/wages/", "kicker": "Pay",
+        "question": "How much do employees in Bulgaria earn?",
+        "figure": tw.eur(cur["value"]),
+        "label": f"Average monthly wage before tax, {tw.quarter_months(cur['period'])}"
+                 + (", provisional" if prov else ""),
+        "sentence": sentence,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("Q1") else None,
+                            tw.eur, lambda t: f"€{t:,.0f}"),
+        "caption": f"Average monthly wage, euros, by quarter, {tw.quarter_short(last[0]['period'])} "
+                   f"to {tw.quarter_short(cur['period'])}",
+        "source": "National Statistical Institute (NSI), average monthly wages and salaries",
+        "post": [tw.headline_sentence(cur, prev)],
+    }
+
+
+def card_minimum_wage() -> dict:
+    import page_minwage
+    import text_minwage as tm
+    data, decrees, meta = page_minwage.load()
+    cur, nxt = page_minwage.in_force(decrees, date.today())
+    sentence = f"That works out to {tm.eur(cur['hourly_eur'], True)} an hour."
+    if nxt:
+        sentence += (f" From {tm.long_date(nxt['effective_from'])}, the minimum rises to "
+                     f"{tm.eur(nxt['monthly_eur'])} a month.")
+    period = max(r["period"] for r in data if r["geo"] == "BG" and r["currency"] == "EUR")
+    by = {r["geo"]: r for r in data if r["period"] == period and r["currency"] == "EUR"}
+    bars = [{"name": COUNTRY_NAMES[g], "value": by[g]["value"], "accent": g == "BG"}
+            for g in ("BG", "RO", "HU", "HR", "EL") if g in by]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "minimum-wage", "path": "/wages/", "kicker": "Pay",
+        "question": "What is the lowest legal wage in Bulgaria?",
+        "figure": tm.eur(cur["monthly_eur"]),
+        "label": f"Monthly minimum wage before tax, since {tm.long_date(cur['effective_from'])}",
+        "sentence": sentence,
+        "visual": svg_bars(bars, lambda v: tm.eur(v)),
+        "caption": f"Monthly minimum wage in euros, {tm.half_name(period)}, Bulgaria and nearby EU countries",
+        "source": f"{cur['act']}; Eurostat ({meta['dataset']})",
+        "post": [tm.headline_sentence(cur, date.today()), sentence.split(". ", 1)[-1] if nxt else ""],
+    }
+
+
+def card_unemployment() -> dict:
+    import page_unemployment as pu
+    import text_unemployment as tu
+    by, meta = pu.load()
+    bg = by[("BG", "TOTAL")]
+    eu = by.get(("EU27_2020", "TOTAL"), [])
+    cur = bg[-1]
+    eu_cur = next((r for r in eu if r["period"] == cur["period"]), None)
+    lead = tu.headline_sentence(cur)
+    n = round(cur["value"])
+    share = f"about {tu.WORDS.get(n, str(n))} in every 100" if n >= 1 else "fewer than one in every 100"
+    sentence = f"That is {share} people who were working or looking for work."
+    if eu_cur:
+        sentence += f" The rate for the whole EU was {tt.fmt_pct(eu_cur['value'])}."
+    start = bg[-60]["period"] if len(bg) >= 60 else bg[0]["period"]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts([r for r in bg if r["period"] >= start])},
+              {"name": "EU", "color": OTHER, "points": _pts([r for r in eu if r["period"] >= start])}]
+    return {
+        "slug": "unemployment", "path": "/unemployment/", "kicker": "Jobs",
+        "question": "How many people in Bulgaria are out of work?",
+        "figure": tt.fmt_pct(cur["value"]),
+        "label": f"Unemployment rate, {month_name(cur['period'])}, seasonally adjusted",
+        "sentence": sentence,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("-01") else None,
+                            tt.fmt_pct, lambda t: f"{t:g}%"),
+        "caption": f"Unemployment rate, % of the labor force aged 15 to 74, {month_short(start)} "
+                   f"to {month_short(cur['period'])}",
+        "source": f"Eurostat, unemployment by sex and age, monthly ({meta['dataset']})",
+        "post": [lead, sentence.split(". ", 1)[1] if eu_cur else ""],
+    }
+
+
+def card_population() -> dict:
+    import page_population as pp
+    import text_population as tp
+    by, meta = pp.load()
+    pop = by[("BG", "JAN")]
+    cur = pop[-1]
+    prev = next((r for r in pop if int(r["period"]) == int(cur["period"]) - 1), None)
+    sentence = ""
+    if prev:
+        diff = cur["value"] - prev["value"]
+        if diff == 0:
+            sentence = "That was the same as a year earlier."
+        else:
+            sentence = (f"That was {tp.num(abs(diff))} {'fewer' if diff < 0 else 'more'} than a year "
+                        f"earlier, a {'fall' if diff < 0 else 'rise'} of "
+                        f"{tp.pct(abs(100 * diff / prev['value']))}.")
+    peak = max(pop, key=lambda r: r["value"])
+    if peak is not cur:
+        sentence += (f" The population was largest at the start of {peak['period']}, at "
+                     f"{tp.millions(peak['value'])}.")
+    first = max(pop[0]["period"], "1980")
+    pts = [(r["period"], r["value"] / 1e6) for r in pop if r["period"] >= first]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": pts}]
+    return {
+        "slug": "population", "path": "/population/", "kicker": "People",
+        "question": "How many people live in Bulgaria?",
+        "figure": f"{cur['value'] / 1e6:.2f}", "unit": "million",
+        "label": f"Residents on January 1, {cur['period']}",
+        "sentence": sentence,
+        "visual": svg_lines(series, lambda p: p if p.endswith("0") else None,
+                            lambda v: f"{v:.2f}M", lambda t: f"{t:g}M", floor_zero=False),
+        "caption": f"Residents on January 1, millions, {first} to {cur['period']}",
+        "source": f"Eurostat ({meta['dataset']}), from National Statistical Institute data",
+        "post": [tp.headline_sentence(cur, prev), tp.peak_sentence(pop)],
+    }
+
+
+def card_gdp() -> dict:
+    import page_gdp as pg
+    import text_gdp as tg
+    by, meta = pg.load()
+    gdp = by[("BG", "GDP")]
+    cur = gdp[-1]
+    then = next((r for r in gdp if r["period"] == tg.ACCESSION), None)
+    sentence = f"If the EU average is 100, Bulgaria scores {cur['value']:.0f}."
+    if then:
+        sentence += f" In {tg.ACCESSION}, the year it joined the EU, it scored {then['value']:.0f}."
+    y = cur["period"]
+    bars = [{"name": COUNTRY_NAMES[g], "value": r["value"], "accent": g == "BG"}
+            for g in ("BG", "RO", "HR", "EL", "EU27_2020")
+            for r in by.get((g, "GDP"), []) if r["period"] == y]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "gdp-per-person", "path": "/gdp-per-person/", "kicker": "Economy",
+        "question": "How rich is Bulgaria compared with the EU?",
+        "figure": tg.idx(cur["value"]),
+        "label": f"GDP per person as a share of the EU average, adjusted for prices, {y}"
+                 + (", provisional" if "p" in cur["status"] else ""),
+        "sentence": sentence,
+        "visual": svg_bars(bars, lambda v: f"{v:.0f}"),
+        "caption": f"GDP per person in purchasing power standards, EU = 100, {y}",
+        "source": f"Eurostat, price level indices and real expenditures ({meta['index']['dataset']})",
+        "post": [tg.headline_sentence(cur), sentence],
+    }
+
+
+def card_fuel() -> dict | None:
+    import page_fuel as pf
+    import text_fuel as tf
+    if not (pf.DATA_DIR / "meta.json").exists():
+        return None
+    by, _snap, meta = pf.load()
+    petrol = by[("BG", "petrol")][-1]
+    diesel = next((r for r in by.get(("BG", "diesel"), []) if r["period"] == petrol["period"]), None)
+    sentence = ""
+    if diesel:
+        sentence = f"A liter of diesel cost {tf.eur(diesel['value'])}. "
+    sentence += tf.tank_sentence(petrol)
+    p = petrol["period"]
+    bars = [{"name": COUNTRY_NAMES[g], "value": r["value"], "accent": g == "BG"}
+            for g in ("BG", "RO", "EL", "EU27_2020")
+            for r in by.get((g, "petrol"), []) if r["period"] == p]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "fuel-prices", "path": "/fuel-prices/", "kicker": "Prices",
+        "question": "How much does fuel cost in Bulgaria?",
+        "figure": tf.eur(petrol["value"]),
+        "label": f"Average price of a liter of Euro-super 95 petrol, week of {tf.day(p)}",
+        "sentence": sentence,
+        "visual": svg_bars(bars, tf.eur),
+        "caption": f"Euro-super 95 petrol, euros per liter including taxes, week of {tf.day(p)}",
+        "source": "European Commission, Weekly Oil Bulletin",
+        "post": [tf.headline_sentence(petrol, diesel), tf.tank_sentence(petrol)],
+    }
+
+
+def card_basket() -> dict | None:
+    import page_basket as pb
+    import text_basket as tb
+    if not pb.available():
+        return None
+    days, daily, meta, _by, _fmeta = pb.load()
+    cur = days[-1]
+    d = cur["date"]
+    items = pb.items_on(daily, d)
+    names = {b["id"]: (b["name"], b["unit"]) for b in meta["basket"]}
+    n = len(meta["basket"])
+    sentence = tb.change_sentence(days)
+    top = sorted(((k, float(r["value"])) for k, r in items.items() if k in names),
+                 key=lambda t: -t[1])[:5]
+    bars = [{"name": SHORT.get(k, names[k][0]), "value": v, "accent": True} for k, v in top]
+    return {
+        "slug": "shopping-basket", "path": "/shopping-basket/", "kicker": "Prices",
+        "question": "What does a basket of everyday food cost?",
+        "figure": tb.eur(cur["total"]),
+        "label": f"{n} staple foods at typical shop prices, {tb.day(d)}",
+        "sentence": ("One of each, from a kilo of bread to a liter of milk and ten eggs. " + sentence).strip(),
+        "visual": svg_bars(bars, tb.eur),
+        "caption": "The five most expensive items in the basket, typical price per kilo, liter or 10 eggs",
+        "source": f"{meta['institution']}, {meta['portal']} open data",
+        "post": [tb.headline_sentence(cur["total"], n, d), sentence],
+    }
+
+
+# Short display names for the basket bars (labels only; prices come from the data).
+SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chicken",
+         "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
+
+CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_population,
+         card_gdp, card_fuel, card_basket]
+
+
+# ---------------------------------------------------------------------------
+# HTML and rendering
+
+FIT_CHECK = """<script>
+// Layout check read by social_cards.py: flags text that runs off the card or into the bars.
+document.fonts.ready.then(function () {
+  var bad = [], card = document.querySelector('.card'), foot = document.querySelector('.foot');
+  if (card.scrollHeight > %(H)d + 1 || foot.getBoundingClientRect().bottom > %(H)d - 24) bad.push('height');
+  var panel = document.querySelector('.panel').getBoundingClientRect();
+  document.querySelectorAll('.panel svg text').forEach(function (t) {
+    if (t.getBoundingClientRect().right > panel.right - 8) bad.push('right:' + t.textContent);
+  });
+  document.querySelectorAll('text.barname').forEach(function (t) {
+    var b = t.getBBox(); if (b.x + b.width > %(LW)d - 14) bad.push('label:' + t.textContent);
+  });
+  document.body.setAttribute('data-fit', bad.length ? bad.join('|') : 'ok');
+});
+</script>
+""".replace("%(H)d", str(H)).replace("%(LW)d", str(BAR_LABEL_W))
+
+
+def card_html(c: dict) -> str:
+    e = html.escape
+    fonts = (ASSETS / "fonts").as_uri()
+    logo = (ASSETS / "logo-horizontal.svg").as_uri()
+    faces = "\n".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{wt};src:url('{fonts}/{f}-latin-{wt}-normal.woff2') format('woff2')}}"
+        for fam, f, weights in (("Merriweather", "merriweather", (400, 700, 900)),
+                                ("IBM Plex Sans", "ibm-plex-sans", (400, 500, 600)))
+        for wt in weights)
+    keep = lambda t: re.sub(r"(\w+) (\d{1,2}), (\d{4})", "\\1\u00a0\\2,\u00a0\\3", e(t))
+    unit = f'<span class="unit">{e(c["unit"])}</span>' if c.get("unit") else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+{faces}
+*{{box-sizing:border-box;margin:0;padding:0}}
+html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
+body{{color:{INK};font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}}
+.card{{width:{W}px;height:{H}px;padding:76px 80px 64px;display:flex;flex-direction:column}}
+.top{{display:flex;justify-content:space-between;align-items:center}}
+.top img{{height:54px;width:auto;display:block}}
+.kicker{{font-weight:500;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:{INK2}}}
+h1{{font-family:'Merriweather',serif;font-weight:700;font-size:54px;line-height:1.22;margin-top:64px;letter-spacing:-.005em}}
+.figure{{margin-top:34px;font-weight:600;font-size:184px;line-height:.95;color:{ACCENT};
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}}
+.unit{{font-size:64px;letter-spacing:0;margin-left:18px;font-weight:500}}
+.label{{margin-top:18px;font-size:29px;line-height:1.35;color:{INK2};font-weight:500;max-width:880px}}
+.sentence{{font-family:'Merriweather',serif;font-size:31px;line-height:1.55;margin-top:30px;max-width:900px}}
+.panel{{margin-top:auto;background:{FIELD};padding:34px 40px 30px}}
+.panel .cap{{font-size:22px;color:{INK2};margin-bottom:20px;font-weight:500}}
+.panel svg{{display:block;overflow:visible}}
+.tick{{font-size:22px;fill:{INK2};font-family:'IBM Plex Sans';font-variant-numeric:tabular-nums}}
+.endname{{font-size:23px;fill:{INK};font-weight:500}}
+.endval{{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}}
+.barname,.barval{{font-size:27px;fill:{INK};font-variant-numeric:tabular-nums}}
+.foot{{display:flex;justify-content:space-between;gap:40px;margin-top:30px;font-size:21px;line-height:1.4;color:{INK2}}}
+.foot .src{{max-width:640px}}
+.foot .url{{font-weight:600;color:{INK};white-space:nowrap}}
+</style></head>
+<body><div class="card">
+  <div class="top"><img src="{logo}" alt="Bulgaria in Numbers"><span class="kicker">{e(c['kicker'])}</span></div>
+  <h1>{e(c['question'])}</h1>
+  <div class="figure">{e(c['figure'])}{unit}</div>
+  <p class="label">{keep(c['label'])}</p>
+  <p class="sentence">{keep(c['sentence'])}</p>
+  <div class="panel"><p class="cap">{e(c['caption'])}</p>{c['visual']}</div>
+  <div class="foot"><span class="src">Source: {e(c['source'])}</span><span class="url">{SITE}{c['path'].rstrip('/')}</span></div>
+</div>
+{FIT_CHECK}</body></html>
+"""
+
+
+def find_chrome() -> str:
+    for cand in (os.environ.get("CHROME_BIN"), "google-chrome", "google-chrome-stable", "chromium",
+                 "chromium-browser", "/opt/pw-browsers/chromium/chrome-linux64/chrome"):
+        if cand and (shutil.which(cand) or Path(cand).exists()):
+            return shutil.which(cand) or cand
+    raise SystemExit("No Chrome or Chromium found. Set CHROME_BIN to its path.")
+
+
+def png_size(path: Path) -> tuple[int, int]:
+    head = path.read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        raise SystemExit(f"{path} is not a PNG")
+    return struct.unpack(">II", head[16:24])
+
+
+def render(chrome: str, src: Path, out: Path) -> None:
+    with tempfile.TemporaryDirectory() as profile:
+        cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+               "--allow-file-access-from-files", f"--user-data-dir={profile}",
+               "--force-device-scale-factor=1", f"--window-size={W},{H}",
+               "--virtual-time-budget=4000", "--default-background-color=FAFAF7FF",
+               f"--screenshot={out}", src.as_uri()]
+        subprocess.run(cmd, check=True, capture_output=True, timeout=120)
+    if png_size(out) != (W, H):
+        raise RuntimeError(f"{out.name} came out {png_size(out)}, expected {(W, H)}")
+
+
+def check_fit(chrome: str, src: Path) -> str:
+    """Load the card again and read the layout check its script writes into the page."""
+    with tempfile.TemporaryDirectory() as profile:
+        cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+               "--allow-file-access-from-files", f"--user-data-dir={profile}",
+               "--force-device-scale-factor=1", f"--window-size={W},{H}",
+               "--virtual-time-budget=4000", "--dump-dom", src.as_uri()]
+        dom = subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=120).stdout
+    m = re.search(r'data-fit="([^"]*)"', dom)
+    return html.unescape(m.group(1)) if m else "no layout check result"
+
+
+def post_text(c: dict) -> str:
+    body = " ".join(p for p in c["post"] if p)
+    return (f"{body}\n\nSource: {c['source']}.\n"
+            f"Figures, chart and method: https://{SITE}{c['path']}\n")
+
+
+def index_html(cards: list[dict]) -> str:
+    import build_site
+    e = html.escape
+    items = "\n".join(f"""  <figure class="social-card">
+    <a href="/social/{c['slug']}.png" download><img src="/social/{c['slug']}.png" width="540" height="675" loading="lazy" alt="{e(c['question'])} {e(c['figure'])}{(' ' + e(c['unit'])) if c.get('unit') else ''}, {e(c['label'])}."></a>
+    <figcaption><a href="/social/{c['slug']}.png" download>Download {e(c['slug'].replace('-', ' '))} card (PNG)</a>
+    &middot; <a href="/social/{c['slug']}.txt">Caption text</a></figcaption>
+  </figure>""" for c in cards)
+    body = f"""
+<article class="indicator">
+  <h1>Social cards</h1>
+  <p class="lead">Each card below is rebuilt from the latest official data every day, in the
+  1080 by 1350 pixel portrait size that Instagram and Facebook show in full. The caption file
+  beside each card holds the matching text, source and link.</p>
+  <style>.social-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px;margin:32px 0}}
+  .social-card img{{width:100%;height:auto;display:block;background:#EEEEE8}}
+  .social-card figcaption{{margin-top:10px;font-size:15px}}</style>
+  <div class="social-grid">
+{items}
+  </div>
+  <p>The cards are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</article>
+"""
+    return build_site.page("Social cards | Bulgaria in Numbers",
+                           "Daily social media cards with the latest figures for Bulgaria.",
+                           "/social/", body).replace(
+        '<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
+
+
+def main(argv: list[str]) -> int:
+    only = set(argv[1:])
+    chrome = find_chrome()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    made, failed = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        for fn in CARDS:
+            try:
+                c = fn()
+            except Exception as exc:  # one broken card must not stop the others
+                failed.append(f"{fn.__name__}: {exc!r}")
+                continue
+            if c is None or (only and c["slug"] not in only):
+                continue
+            src = Path(tmp) / f"{c['slug']}.html"
+            src.write_text(card_html(c))
+            fit = check_fit(chrome, src)
+            if fit != "ok":
+                failed.append(f"{c['slug']}: text does not fit the card ({fit})")
+                continue
+            try:
+                render(chrome, src, OUT_DIR / f"{c['slug']}.png")
+            except (subprocess.SubprocessError, RuntimeError) as exc:
+                failed.append(f"{c['slug']}: {exc}")
+                continue
+            (OUT_DIR / f"{c['slug']}.txt").write_text(post_text(c))
+            made.append(c)
+            print(f"card: {c['slug']}.png  {c['figure']} {c.get('unit', '')}  ({c['label']})")
+    if (SITE_DIR / "index.html").exists():
+        (OUT_DIR / "index.html").write_text(index_html(made))
+    for f in failed:
+        print(f"FAILED {f}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

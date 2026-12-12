@@ -78,6 +78,23 @@ jobs:
       - name: Build site
         run: python scripts/build_site.py
 
+      - name: Make social cards (1080x1350 PNG)
+        id: cards
+        # A card problem must not hold back the site. Cards that fail are left out and the
+        # run is marked failed at the end.
+        continue-on-error: true
+        run: python scripts/social_cards.py
+
+      - name: Keep the social cards as a download on this run
+        if: always() && hashFiles('site/social/*.png') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-cards
+          path: |
+            site/social/*.png
+            site/social/*.txt
+          retention-days: 30
+
       - name: Commit data changes
         run: |
           # Commit only when a data file (CSV) changed, not just the retrieval date in meta.json.
@@ -117,9 +134,9 @@ jobs:
           done
 
       - name: Fail the run if a secondary update failed
-        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure'
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.cards.outcome == 'failure'
         run: |
-          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}"
+          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, social cards: ${{ steps.cards.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 

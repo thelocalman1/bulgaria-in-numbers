@@ -47,7 +47,16 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    The average and minimum wage share one page, `/wages/` (`scripts/page_pay.py`), with each
    half built from its own data by `page_wages.py` and `page_minwage.py`. The old addresses
    `/average-wage/` and `/minimum-wage/` redirect to it.
-7. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
+7. `scripts/social_cards.py` exports a 1080x1350 PNG card for each indicator (the portrait
+   size Instagram and Facebook show in full) with a caption text file beside it, into
+   `site/social/`. Each card is a small HTML page built from the same data and text helpers
+   as the site, photographed by the headless Chrome that GitHub's runners already have
+   (set `CHROME_BIN` to use another browser). Fonts (Merriweather and IBM Plex Sans, SIL Open
+   Font License) and the logo are kept in `social/`. Before saving, each card checks that no
+   text runs off the card or into a chart, and a card that does not fit is left out. The
+   cards are published at `/social/` on the site and kept as the `social-cards` download on
+   each workflow run for 30 days.
+8. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
 
