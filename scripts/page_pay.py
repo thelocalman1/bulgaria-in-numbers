@@ -84,7 +84,7 @@ def redirects(site_url: str) -> dict[str, str]:
             "# This page moved to /wages/ in December 2026.\n"
             "<IfModule mod_rewrite.c>\n"
             "RewriteEngine On\n"
-            f"RewriteRule ^ {target} [R=301,NE,L]\n"
+            f"RewriteRule ^ {site_url}{target} [R=301,NE,L]\n"
             "</IfModule>\n")
         out[f"{old}/index.html"] = f"""<!DOCTYPE html>
 <html lang="en">
