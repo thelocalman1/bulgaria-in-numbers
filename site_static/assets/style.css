@@ -166,6 +166,16 @@ dd { margin: 0; }
 .ranking li.me { font-weight: 600; }
 .ranking li.me .bar i { background: var(--series-bg); }
 .ranking li.me .v { color: var(--ink); }
+/* Wages page: two headline figures, one part per indicator, block headings one level down. */
+.figures { display: grid; gap: 16px; }
+.figures .num { font-size: clamp(56px, 13vw, 88px); }
+.fig-link { display: inline-block; margin-top: 14px; font: 14px/1.4 var(--sans); color: var(--ink-2); }
+h3 { font: 700 21px/1.35 var(--serif); margin: 0 0 14px; }
+.source h3 { font-size: 17px; margin: 24px 0 10px; }
+.part { margin-top: 88px; scroll-margin-top: 16px; }
+.part-title { font: 900 clamp(26px, 4.4vw, 36px)/1.15 var(--serif); margin: 0; }
+.part + .block { margin-top: 28px; }
+.tile-extra { display: block; margin-top: 8px; font: 15px/1.4 var(--sans); color: var(--ink-2); }
 /* Narrow screens: with four indicator links the nav no longer fits beside the name, so it
    moves to its own row under the brand. On phones the two long links use short labels. */
 .site-head nav .short { display: none; }

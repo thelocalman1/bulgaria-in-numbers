@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # noqa: E402
 from chart import line_chart  # noqa: E402
 import text_templates as tt  # noqa: E402
+import page_pay  # noqa: E402
 import page_wages  # noqa: E402
 import page_unemployment  # noqa: E402
 import page_minwage  # noqa: E402
@@ -122,7 +123,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/average-wage/">Wages</a><a href="/minimum-wage/"><span class="long">Minimum wage</span><span class="short">Min. wage</span></a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -282,20 +283,24 @@ def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
     <span class="num">{tt.fmt_pct(inf['value'])}</span>
     <span class="num-label">Annual inflation, {month_name(inf['period'])}{' (flash)' if inf['flash'] else ''}</span>
   </a>
-  {wage_tile(wage)}
-  {minw_tile(minw)}
+  {wage_tile(wage, minw)}
   {unemp_tile(unemp)}
 </section>
 """
     return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
 
 
-def wage_tile(wage: dict | None) -> str:
+def wage_tile(wage: dict | None, minw: dict | None = None) -> str:
+    """One tile for the wages page: the average wage, with the minimum wage under it."""
     if not wage:
         return ""
     from text_wages import eur, quarter_months
-    return (f'<a class="tile" href="/average-wage/"><span class="num">{eur(wage["value"])}</span>'
-            f'<span class="num-label">Average monthly wage before tax, {quarter_months(wage["period"])}</span></a>')
+    from text_minwage import eur as eur_mw
+    extra = (f'<span class="tile-extra">Minimum wage: {eur_mw(minw["value"])} a month</span>'
+             if minw else "")
+    return (f'<a class="tile" href="/wages/"><span class="num">{eur(wage["value"])}</span>'
+            f'<span class="num-label">Average monthly wage before tax, {quarter_months(wage["period"])}</span>'
+            f'{extra}</a>')
 
 
 def unemp_tile(u: dict | None) -> str:
@@ -303,14 +308,6 @@ def unemp_tile(u: dict | None) -> str:
         return ""
     return (f'<a class="tile" href="/unemployment/"><span class="num">{tt.fmt_pct(u["value"])}</span>'
             f'<span class="num-label">Unemployment rate, {month_name(u["period"])}</span></a>')
-
-
-def minw_tile(m: dict | None) -> str:
-    if not m:
-        return ""
-    from text_minwage import eur, long_date
-    return (f'<a class="tile" href="/minimum-wage/"><span class="num">{eur(m["value"])}</span>'
-            f'<span class="num-label">Minimum monthly wage before tax, from {long_date(m["effective_from"])}</span></a>')
 
 
 def corrections_page() -> str:
@@ -409,14 +406,12 @@ def main() -> int:
         shutil.rmtree(SITE_DIR)
     shutil.copytree(STATIC_DIR, SITE_DIR)
     inf_html, summary = inflation_page(by_geo, meta)
-    wage_html, wage_summary = page_wages.build(page, fmt_date, by_geo["BG"])
-    from text_wages import quarter_months
+    wages_html, wage_summary, minw_summary = page_pay.build(page, fmt_date, by_geo["BG"])
     unemp_html, unemp_summary = page_unemployment.build(page, fmt_date)
-    minw_html, minw_summary = page_minwage.build(page, fmt_date, wage_summary, quarter_months)
     for path, content in [("inflation/index.html", inf_html),
-                          ("average-wage/index.html", wage_html),
+                          ("wages/index.html", wages_html),
+                          *page_pay.redirects(SITE_URL).items(),
                           ("unemployment/index.html", unemp_html),
-                          ("minimum-wage/index.html", minw_html),
                           ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary)),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
