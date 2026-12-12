@@ -88,14 +88,14 @@ def build(page, fmt_date) -> tuple[str, dict]:
             return ""
         diff = float(today[item_id]["value"]) - float(before[item_id]["value"])
         if abs(diff) < 0.005:
-            return "<td>no change</td>"
+            return "<td>€0.00</td>"
         return f"<td>{'+' if diff > 0 else '−'}{tb.eur(abs(diff))}</td>"
 
     week_col = bool(before)
     rows = "\n".join(
         f'<tr><th scope="row">{e(b["name"])}</th><td>{e(b["unit"])}</td>'
         f'<td>{tb.eur(float(today[b["id"]]["value"]))}</td>{chg(b["id"]) if week_col else ""}'
-        f'<td>{int(today[b["id"]]["listings"]):,}</td></tr>'
+        f'<td class="tags">{int(today[b["id"]]["listings"]):,}</td></tr>'
         for b in BASKET)
     week_head = '<th scope="col">Change in a week</th>' if week_col else ""
 
@@ -111,12 +111,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
                     hover_label=tb.day_short)
         daily_chart = (line_chart(series, title, 720, 300, "wide", **opts)
                        + line_chart(series, title, 360, 260, "narrow", **opts))
-        daily_chart = daily_chart.replace('<svg class="chart', '<svg data-names=\'{"bg":"Basket"}\' class="chart')
         daily_block = f"""
   <section class="block">
     <h2>The basket day by day since we started tracking</h2>
     <p class="legend"><span class="key s-bg"></span>Basket total
-       <span class="hint">Sum of the {len(BASKET)} typical prices, in euros. KZP keeps only the last two weeks of files, so the history here begins on {tb.day(days[0]['date'])} and grows by one day at a time.</span></p>
+       <span class="hint">Sum of the {len(BASKET)} typical prices, in euros. KZP keeps only the last two weeks of files, so the history here begins on {tb.day(days[0]['date'])} and grows by one day at a time. The scale does not start at zero, so small changes look larger than they are.</span></p>
     <div class="chart-wrap">{daily_chart}<div class="tip" hidden></div></div>
   </section>"""
     else:
@@ -184,11 +183,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>What each item cost on {tb.day(d)}</h2>
     <div class="table-wrap">
     <table class="basket">
-      <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Typical price</th>{week_head}<th scope="col">Price tags counted</th></tr></thead>
+      <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Typical price</th>{week_head}<th scope="col" class="tags">Price tags counted</th></tr></thead>
       <tbody>
 {rows}
       </tbody>
-      <tfoot><tr><th scope="row">Basket total</th><td></td><td>{tb.eur(cur['total'])}</td>{'<td></td>' if week_col else ''}<td></td></tr></tfoot>
+      <tfoot><tr><th scope="row">Basket total</th><td></td><td>{tb.eur(cur['total'])}</td>{'<td></td>' if week_col else ''}<td class="tags"></td></tr></tfoot>
     </table>
     </div>
     <p class="note">Regular shelf prices, before promotions. A price tag is one product in one shop,

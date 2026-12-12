@@ -233,3 +233,7 @@ table.decrees thead th:last-child { text-align: left; }
 @media (max-width: 440px) { .signup-row button { width: 100%; } }
 /* Population page: a seven-digit headline figure needs a smaller size to fit on phones. */
 .num.num-long { font-size: clamp(44px, 12.5vw, 104px); }
+/* Shopping basket page: keep prices on one line; drop the tag count on phones. */
+table.basket td { white-space: nowrap; }
+table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
+@media (max-width: 560px) { table.basket .tags { display: none; } }
