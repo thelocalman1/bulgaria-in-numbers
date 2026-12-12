@@ -110,3 +110,6 @@ every page shows a cookie banner and nothing from Google loads before a reader a
 Google Analytics admin, keep Google signals off and set data retention to 14 months or less, as
 the privacy page says. `GOOGLE_SITE_VERIFICATION` works the same way for the Search Console
 HTML tag; it is not needed if the domain was verified with a DNS record.
+
+`site_static/google3ae8fc2304a2c6dd.html` is the Search Console ownership file for
+https://bulgariainnumbers.eu/. Keep it: Google checks it again from time to time.
