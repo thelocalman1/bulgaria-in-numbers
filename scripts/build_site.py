@@ -61,11 +61,14 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-head wrap">
-  <a class="brand" href="/">Bulgaria in Numbers</a>
+  <a class="brand" href="/"><img src="/assets/logo.svg" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
   <nav><a href="/inflation/">Inflation</a></nav>
 </header>
 <main class="wrap">

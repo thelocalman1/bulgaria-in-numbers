@@ -11,7 +11,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .site-head { display: flex; justify-content: space-between; align-items: baseline;
   padding-top: 20px; padding-bottom: 20px; font-family: var(--sans); }
-.brand { font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: .01em; }
+.site-head { align-items: center; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 18px; line-height: 1; }
+.brand img { display: block; flex: none; }
+.brand b { font: 700 18px/1 var(--serif); }
+.brand span { font-weight: 500; color: #3D3D38; margin-left: -4px; }
 .site-head nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
 .site-foot { margin-top: 72px; padding-bottom: 40px; font: 14px/1.6 var(--sans); color: var(--ink-2); }
 .site-foot a { color: var(--ink-2); }
