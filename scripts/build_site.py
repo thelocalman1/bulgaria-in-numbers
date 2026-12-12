@@ -19,6 +19,7 @@ import page_unemployment  # noqa: E402
 import page_minwage  # noqa: E402
 import page_population  # noqa: E402
 import page_gdp  # noqa: E402
+import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_newsletter  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
@@ -126,7 +127,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <body>
 <header class="site-head wrap">
   <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a href="/population/"><span class="long">Population</span><span class="short">People</span></a><a href="/gdp-per-person/">GDP</a><a href="/shopping-basket/"><span class="long">Shopping basket</span><span class="short">Basket</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a href="/population/"><span class="long">Population</span><span class="short">People</span></a><a href="/gdp-per-person/">GDP</a><a href="/fuel-prices/">Fuel</a><a href="/shopping-basket/"><span class="long">Shopping basket</span><span class="short">Basket</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
 </header>
 <main class="wrap">
 {body}
@@ -272,7 +273,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
 def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
               minw: dict | None = None, popn: dict | None = None, gdp: dict | None = None,
-              basket: dict | None = None) -> str:
+              fuel: dict | None = None, basket: dict | None = None) -> str:
     e = html.escape
     body = f"""
 <section class="qotm">
@@ -291,6 +292,7 @@ def home_page(inf: dict, wage: dict | None = None, unemp: dict | None = None,
   {unemp_tile(unemp)}
   {pop_tile(popn)}
   {gdp_tile(gdp)}
+  {fuel_tile(fuel)}
   {basket_tile(basket)}
 </section>
 """
@@ -331,6 +333,14 @@ def gdp_tile(g: dict | None) -> str:
     from text_gdp import idx
     return (f'<a class="tile" href="/gdp-per-person/"><span class="num">{idx(g["value"])}</span>'
             f'<span class="num-label">GDP per person as a share of the EU average, adjusted for prices, {g["period"]}</span></a>')
+
+
+def fuel_tile(f: dict | None) -> str:
+    if not f:
+        return ""
+    from text_fuel import day, eur
+    return (f'<a class="tile" href="/fuel-prices/"><span class="num">{eur(f["value"])}</span>'
+            f'<span class="num-label">Average price of a liter of petrol, week of {day(f["period"])}</span></a>')
 
 
 def basket_tile(b: dict | None) -> str:
@@ -441,6 +451,9 @@ def main() -> int:
     unemp_html, unemp_summary = page_unemployment.build(page, fmt_date)
     pop_html, pop_summary = page_population.build(page, fmt_date)
     gdp_html, gdp_summary = page_gdp.build(page, fmt_date)
+    # The fuel page appears once its first fetch has stored data.
+    has_fuel = (page_fuel.DATA_DIR / "meta.json").exists()
+    fuel_html, fuel_summary = page_fuel.build(page, fmt_date) if has_fuel else ("", None)
     # The basket page appears once the first KZP archive has been stored.
     basket_html, basket_summary = (page_basket.build(page, fmt_date) if page_basket.available()
                                    else (None, None))
@@ -450,9 +463,10 @@ def main() -> int:
                           ("unemployment/index.html", unemp_html),
                           ("population/index.html", pop_html),
                           ("gdp-per-person/index.html", gdp_html),
+                          *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
                           ("index.html", home_page(summary, wage_summary, unemp_summary, minw_summary,
-                                                   pop_summary, gdp_summary, basket_summary)),
+                                                   pop_summary, gdp_summary, fuel_summary, basket_summary)),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
@@ -471,6 +485,9 @@ def main() -> int:
     shutil.copy(page_population.DATA_DIR / "population_change.csv", SITE_DIR / "data" / "population-change.csv")
     shutil.copy(page_gdp.DATA_DIR / "gdp_aic_pps_index.csv", SITE_DIR / "data" / "gdp-aic-pps-index.csv")
     shutil.copy(page_gdp.DATA_DIR / "gdp_per_person.csv", SITE_DIR / "data" / "gdp-per-person.csv")
+    if has_fuel:
+        shutil.copy(page_fuel.DATA_DIR / "fuel_prices_weekly.csv", SITE_DIR / "data" / "fuel-prices-weekly.csv")
+        shutil.copy(page_fuel.DATA_DIR / "fuel_prices_latest_eu.csv", SITE_DIR / "data" / "fuel-prices-eu-latest.csv")
     if basket_html:
         shutil.copy(page_basket.DATA_DIR / "basket_daily.csv", SITE_DIR / "data" / "shopping-basket-daily.csv")
     if (page_basket.DATA_DIR / "hicp_food_annual_rate.csv").exists():

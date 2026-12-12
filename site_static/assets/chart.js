@@ -3,7 +3,9 @@ document.querySelectorAll(".chart-wrap").forEach(function (wrap) {
   var tip = wrap.querySelector(".tip");
   wrap.querySelectorAll("svg").forEach(function (svg) {
   var cross = svg.querySelector(".crosshair");
+  // Series names come from the chart itself (data-names), so the tooltip says what the line is.
   var names = { bg: "Bulgaria", ea: "Euro area" };
+  try { if (svg.dataset.names) names = JSON.parse(svg.dataset.names); } catch (e) {}
   // Charts marked data-raw carry ready-formatted values (for example euros).
   var raw = svg.hasAttribute("data-raw");
   function show(rect) {

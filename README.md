@@ -33,11 +33,21 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    countries. `scripts/fetch_gdp.py` downloads GDP and actual individual consumption per
    person in PPS, EU = 100 (Eurostat `prc_ppp_ind_1`, which replaced `prc_ppp_ind`), and GDP
    per person in euros and PPS (`nama_10_pc`). Failures behave like the wage step.
-5. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
+5. `scripts/fetch_fuel.py` downloads the European Commission's Weekly Oil Bulletin price
+   history workbook (`Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx`, sheets "Prices
+   with taxes" and "Prices wo taxes"). It finds the file link on the bulletin page and falls
+   back to the last known address. It keeps Euro-super 95, diesel and LPG in euros per liter:
+   weekly history since 2015 for Bulgaria, Greece, Romania, the EU and the euro area in
+   `data/fuel/fuel_prices_weekly.csv`, and the latest week for every EU country, with prices
+   before tax, in `data/fuel/fuel_prices_latest_eu.csv`. It stops on a layout change, a
+   bulletin older than 24 days, a weekly move of more than 12% for petrol or diesel (25% for
+   LPG) in a new week, or a revision of more than 5% to a stored Bulgarian price. Failures
+   behave like the wage step.
+6. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
    The average and minimum wage share one page, `/wages/` (`scripts/page_pay.py`), with each
    half built from its own data by `page_wages.py` and `page_minwage.py`. The old addresses
    `/average-wage/` and `/minimum-wage/` redirect to it.
-6. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
+7. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
 
@@ -58,6 +68,7 @@ Add these under Settings > Secrets and variables > Actions:
     python scripts/fetch_minimum_wage.py
     python scripts/fetch_population.py
     python scripts/fetch_gdp.py
+    python scripts/fetch_fuel.py
     python scripts/build_site.py
     python -m http.server -d site
 
