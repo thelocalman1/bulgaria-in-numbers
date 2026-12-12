@@ -1,0 +1,243 @@
+"""The fuel prices page (/fuel-prices/). build_site passes in its shared page() wrapper."""
+from __future__ import annotations
+
+import csv
+import html
+import json
+from datetime import date, timedelta
+
+from common import ROOT
+from chart import line_chart
+from eurostat import COUNTRY, EU_MEMBERS
+import text_fuel as tf
+
+DATA_DIR = ROOT / "data" / "fuel"
+PATH = "/fuel-prices/"
+CHART_YEARS = 5
+TABLE_WEEKS = 12
+NEIGHBORS = [("Greece", "EL"), ("Romania", "RO")]
+
+
+def _rows(path):
+    with path.open(newline="") as f:
+        out = []
+        for r in csv.DictReader(f):
+            r["value"] = float(r["value"])
+            out.append(r)
+        return out
+
+
+def load():
+    weekly = _rows(DATA_DIR / "fuel_prices_weekly.csv")
+    snap = _rows(DATA_DIR / "fuel_prices_latest_eu.csv")
+    meta = json.loads((DATA_DIR / "meta.json").read_text())
+    by = {}
+    for r in weekly:
+        by.setdefault((r["geo"], r["product"]), []).append(r)
+    for s in by.values():
+        s.sort(key=lambda r: r["period"])
+    return by, snap, meta
+
+
+def ranking(snap: list[dict], product: str) -> list[dict]:
+    """EU countries with a price in the latest bulletin, cheapest first."""
+    rows = [r for r in snap if r["product"] == product and r["geo"] in EU_MEMBERS]
+    return sorted(rows, key=lambda r: (r["value"], COUNTRY[r["geo"]]))
+
+
+def week_label(p: str) -> str:
+    return tf.day_short(p)
+
+
+def first_week_of_year(periods: list[str], every: int = 1):
+    """Label the first bulletin of each January (not a stray December week at the left edge)."""
+    keep = {p for p in periods if p[5:7] == "01" and int(p[8:10]) <= 7 and int(p[:4]) % every == 0}
+    return lambda p: p[:4] if p in keep else None
+
+
+def build(page, fmt_date) -> tuple[str, dict]:
+    by, snap, meta = load()
+    bg_p, bg_d, bg_l = by[("BG", "petrol")], by.get(("BG", "diesel"), []), by.get(("BG", "lpg"), [])
+    eu_p, eu_d = by.get(("EU27_2020", "petrol"), []), by.get(("EU27_2020", "diesel"), [])
+    cur = bg_p[-1]
+    p = cur["period"]
+    at = lambda s: next((r for r in reversed(s) if r["period"] == p), None)  # noqa: E731
+    snap_at = lambda g, prod: next((r for r in snap if r["geo"] == g and r["product"] == prod), None)  # noqa: E731
+
+    rank_p, rank_d = ranking(snap, "petrol"), ranking(snap, "diesel")
+    pos_p = next((i for i, r in enumerate(rank_p) if r["geo"] == "BG"), None)
+    pos_d = next((i for i, r in enumerate(rank_d) if r["geo"] == "BG"), None)
+
+    lead = tf.headline_sentence(cur, at(bg_d))
+    paras = [
+        lead + " " + tf.tank_sentence(cur),
+        tf.change_sentence(bg_p, "petrol"),
+        " ".join(x for x in [
+            tf.eu_sentence(cur, at(eu_p), pos_p or 0, len(rank_p) if pos_p is not None else 0, "petrol"),
+            tf.eu_sentence(at(bg_d), at(eu_d), pos_d or 0, len(rank_d) if pos_d is not None else 0, "diesel")
+            if at(bg_d) else "",
+            tf.neighbors_sentence(cur, [(n, at(by.get((g, "petrol"), []))) for n, g in NEIGHBORS], "petrol"),
+        ] if x),
+        tf.tax_sentence(snap_at("BG", "petrol"), snap_at("EU27_2020", "petrol")),
+    ]
+    paras = [x.strip() for x in paras if x and x.strip()]
+    e = html.escape
+
+    start = (date.fromisoformat(p) - timedelta(days=365 * CHART_YEARS + 1)).isoformat()
+    pts_bg = [r for r in bg_p if r["period"] >= start]
+    pts_eu = [r for r in eu_p if r["period"] >= start]
+    for s in (pts_bg, pts_eu):
+        for r in s:
+            r.setdefault("status", "")
+    series = [{"name": "Bulgaria", "key": "bg", "points": pts_bg},
+              {"name": "EU average", "key": "ea", "points": pts_eu}]
+    title = (f"Price of a liter of Euro-super 95 petrol, Bulgaria and EU average, "
+             f"week of {tf.day(pts_bg[0]['period'])} to week of {tf.day(p)}")
+    periods = sorted({r["period"] for s in series for r in s["points"]})
+    opts = dict(tick_fmt=lambda t: f"€{t:.2f}", value_fmt=tf.eur, hover_label=week_label,
+                floor_zero=False)
+    chart = (line_chart(series, title, 720, 360, "wide", x_label=first_week_of_year(periods), **opts)
+             + line_chart(series, title, 360, 300, "narrow", x_label=first_week_of_year(periods, 2), **opts))
+
+    idx = {k: {r["period"]: r for r in s} for k, s in by.items()}
+
+    def cell(geo, prod, period):
+        r = idx.get((geo, prod), {}).get(period)
+        return f"<td>{tf.eur(r['value'])}</td>" if r else '<td class="na">n/a</td>'
+
+    def row_label(q):
+        # Short dates keep the table narrow on phones; the year shows only when it differs.
+        return tf.day_short(q) if q[:4] != p[:4] else tf.day_short(q).rsplit(",", 1)[0]
+
+    trows = "\n".join(
+        f'<tr><th scope="row">{row_label(r["period"])}</th>{cell("BG", "petrol", r["period"])}'
+        f'{cell("BG", "diesel", r["period"])}{cell("BG", "lpg", r["period"])}</tr>'
+        for r in reversed(bg_p[-TABLE_WEEKS:]))
+
+    # Bulgaria next to its EU neighbors and the two averages, latest bulletin.
+    comp_geos = [("Bulgaria", "BG"), *NEIGHBORS, ("EU average", "EU27_2020"), ("Euro area average", "EA")]
+
+    def snap_cell(g, prod):
+        r = snap_at(g, prod)
+        return f"<td>{tf.eur(r['value'])}</td>" if r else '<td class="na">n/a</td>'
+
+    comp_rows = "\n".join(
+        f'<tr{" class=\"me\"" if g == "BG" else ""}><th scope="row">{n}</th>{snap_cell(g, "petrol")}'
+        f'{snap_cell(g, "diesel")}{snap_cell(g, "lpg")}</tr>' for n, g in comp_geos)
+
+    top = max(r["value"] for r in rank_p)
+    bars = "\n".join(
+        f'<li class="{"me" if r["geo"] == "BG" else ""}"><span class="c">{COUNTRY[r["geo"]]}</span>'
+        f'<span class="bar"><i style="width:{100 * r["value"] / top:.1f}%"></i></span>'
+        f'<span class="v">{tf.eur(r["value"])}</span></li>' for r in rank_p)
+    missing = [COUNTRY[g] for g in EU_MEMBERS if g not in {r["geo"] for r in rank_p}]
+    missing_note = (" No petrol price for that week from " + ", ".join(missing) + "."
+                    if missing else "")
+
+    body = f"""
+<article class="indicator">
+  <p class="kicker">Prices</p>
+  <h1>Fuel prices in Bulgaria</h1>
+  <section class="hero">
+    <div class="figure">
+      <span class="num">{tf.eur(cur['value'])}</span>
+      <span class="num-label">Average price of a liter of Euro-super 95 petrol, week of {tf.day(p)}</span>
+    </div>
+    <div class="explain">
+      {''.join(f'<p>{e(x)}</p>' for x in paras)}
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Five years of petrol prices against the EU average</h2>
+    <p class="legend"><span class="key s-bg"></span>Bulgaria
+       <span class="key s-ea"></span>EU average
+       <span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span></p>
+    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+  </section>
+
+  <section class="block">
+    <h2>Bulgaria, its neighbors and the EU in the week of {tf.day(p)}</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Petrol</th><th scope="col">Diesel</th><th scope="col">LPG</th></tr></thead>
+      <tbody>
+{comp_rows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Euros per liter including taxes. The EU and euro area figures are weighted
+    averages calculated by the European Commission.</p>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Where the price at the pump comes from</h2>
+      <p>The pump price starts with the cost of crude oil and refining, which follows world
+      markets and the dollar exchange rate. Fuel companies add their costs for transport,
+      storage and retail, and the state adds an excise duty on every liter and VAT on top of the
+      whole amount. Because the excise duty is a fixed sum per liter, week-to-week changes in the
+      pump price mostly reflect oil markets and company margins.</p>
+    </div>
+    <div>
+      <h2>What the weekly average covers</h2>
+      <p>Each EU government reports to the European Commission the prices most often charged for
+      each fuel in its country, as a weighted average, and the Commission publishes the figures as
+      the Weekly Oil Bulletin. Prices at a single station can be higher or lower, and premium grades such as
+      100-octane petrol are not included. The Commission warns that comparisons between countries
+      have limits, because fuel quality, the way fuel is sold and the structure of the market
+      differ.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Bulgarian prices week by week for the last three months</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Week of</th><th scope="col">Petrol</th><th scope="col">Diesel</th><th scope="col">LPG</th></tr></thead>
+      <tbody>
+{trows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Bulgaria, euros per liter including taxes. Weeks are in {p[:4]} unless another year is shown.</p>
+    <p class="download"><a href="/data/fuel-prices-weekly.csv" download>Download the weekly series as CSV</a> (from {tf.day(bg_p[0]['period'])}, Bulgaria, Greece, Romania, EU and euro area)
+    and <a href="/data/fuel-prices-eu-latest.csv" download>the latest week for every EU country</a>, with prices before tax.</p>
+  </section>
+
+  <section class="block">
+    <h2>Petrol prices across the EU in the week of {tf.day(p)}</h2>
+    <p>Countries are listed from the cheapest petrol to the most expensive.</p>
+    <ol class="ranking">
+{bars}
+    </ol>
+    <p class="note">Euro-super 95, euros per liter including taxes.{missing_note}</p>
+  </section>
+
+  <section class="block source">
+    <h2>Source and method</h2>
+    <dl>
+      <dt>Institution</dt><dd>European Commission, Directorate-General for Energy, from prices reported by each EU member state</dd>
+      <dt>Dataset</dt><dd><a href="{e(meta['page_url'])}">Weekly Oil Bulletin</a>, <a href="{e(meta['file_url'])}">price history workbook</a>, sheets "Prices with taxes" and "Prices wo taxes"</dd>
+      <dt>Series</dt><dd>Euro-super 95 petrol, automotive diesel and LPG motor fuel, consumer prices with and without duties and taxes. The bulletin gives euros per 1,000 liters; this page divides by 1,000 and rounds to the cent. Prices before 2026 were reported in leva and converted to euros by the Commission.</dd>
+      <dt>Latest period</dt><dd>Bulletin dated {tf.day(p)}</dd>
+      <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
+    </dl>
+    <p>Text is generated from the data by code. The {tf.TANK_LITERS}-liter tank is an example size
+    chosen by us, not part of the source. Shares of tax are worked out from the prices with and
+    without taxes in the same bulletin.</p>
+  </section>
+
+  <section class="block reuse">
+    <h2>Reuse</h2>
+    <p>The text and chart on this page are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
+    Bulgaria in Numbers with a link to this page. The underlying data is
+    &copy; European Union, published by the European Commission, which allows reproduction
+    provided the source is acknowledged.</p>
+  </section>
+</article>
+"""
+    summary = {"value": cur["value"], "period": p, "lead": lead}
+    page_title = f"Fuel prices in Bulgaria: petrol at {tf.eur(cur['value'])} a liter, week of {tf.day(p)}"
+    return page(page_title, lead, PATH, body), summary

@@ -233,3 +233,24 @@ table.decrees thead th:last-child { text-align: left; }
 @media (max-width: 440px) { .signup-row button { width: 100%; } }
 /* Population page: a seven-digit headline figure needs a smaller size to fit on phones. */
 .num.num-long { font-size: clamp(44px, 12.5vw, 104px); }
+/* Seven or eight indicator links (fuel added, basket on the way): keep the nav on one line at
+   every width, theme toggle included. Short labels up to 720px, and the nav takes its own row
+   under the brand up to 960px. */
+@media (max-width: 960px) {
+  .site-head { flex-wrap: wrap; row-gap: 10px; }
+  .site-head nav { width: 100%; }
+  .site-head nav .theme-toggle { margin-left: auto; }
+}
+@media (max-width: 720px) {
+  .site-head nav .long { display: none; }
+  .site-head nav .short { display: inline; }
+  .site-head nav { gap: 14px; flex-wrap: nowrap; }
+  .site-head nav .nav-contact { display: none; }
+}
+@media (max-width: 560px) { .site-head nav { gap: 12px; } .site-head nav a { font-size: 14px; } }
+@media (max-width: 430px) { .site-head nav { gap: 9px; flex-wrap: nowrap; }
+  .site-head nav a { font-size: 13.5px; }
+  .site-head nav .theme-toggle { flex: none; width: 30px; margin-right: -6px; } }
+@media (max-width: 389px) { .site-head nav { gap: 6px; } .site-head nav a { font-size: 13px; } }
+@media (max-width: 349px) { .site-head nav { gap: 4px; } .site-head nav a { font-size: 12px; }
+  .site-head nav .theme-toggle { width: 26px; margin-right: -4px; } }

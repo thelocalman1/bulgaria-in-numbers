@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 import math
 
 from common import month_short
@@ -53,7 +54,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         return PAD_T + ph * (hi - v) / (hi - lo)
 
     out = [f'<svg class="chart {cls}" viewBox="0 0 {W} {H}" role="img" '
-           f'aria-label="{html.escape(title)}" preserveAspectRatio="xMidYMid meet"{" data-raw" if raw else ""}>']
+           f'aria-label="{html.escape(title)}" preserveAspectRatio="xMidYMid meet"{" data-raw" if raw else ""} '
+           f'data-names="{html.escape(json.dumps({s["key"]: s["name"] for s in series}))}">']
     for t in ticks:
         cls = "grid zero" if t == 0 else "grid"
         out.append(f'<line class="{cls}" x1="{PAD_L}" x2="{W - PAD_R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>')
