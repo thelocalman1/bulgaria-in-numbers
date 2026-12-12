@@ -347,3 +347,20 @@ body.embed.png, .png .embed-card { height: auto; }
 .key.s-hr { background: var(--series-hr); }
 .chart .focus.s-hr { fill: var(--series-hr); }
 .euro-cats tfoot th, .euro-cats tfoot td { font-weight: 600; }
+
+/* Cookie choice for Google Analytics (assets/consent.js). Shown only when analytics is set up.
+   Both buttons are equally easy to press, as EU consent rules expect. */
+.cookie-box { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px;
+  padding: 20px 22px; background: var(--field); color: var(--ink);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, .18); font: 15px/1.55 var(--sans); }
+.cookie-box p { margin: 0 0 14px; }
+.cookie-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.cookie-box button { flex: 1 1 120px; padding: 11px 18px; border: 0; cursor: pointer;
+  font: 600 15px/1.2 var(--sans); }
+.cookie-box button[data-v="granted"] { background: var(--accent); color: var(--bg); }
+.cookie-box button[data-v="denied"] { background: var(--ink); color: var(--bg); }
+.cookie-box button:hover { filter: brightness(1.1); }
+.cookie-box button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.cookie-settings { padding: 0; border: 0; background: none; color: var(--ink-2); cursor: pointer;
+  font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 640px) { .cookie-box { right: auto; } }

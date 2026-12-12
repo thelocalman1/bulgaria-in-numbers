@@ -81,6 +81,11 @@ jobs:
         run: python scripts/fetch_euro_prices.py
 
       - name: Build site
+        env:
+          # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
+          # When empty, the values in scripts/build_site.py are used.
+          GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python scripts/build_site.py
 
       - name: Make social cards (1080x1350 PNG)
@@ -95,6 +100,9 @@ jobs:
         # A chart that cannot be photographed loses its download link; the site still goes out.
         continue-on-error: true
         run: python scripts/chart_png.py
+
+      - name: Write sitemap.xml and robots.txt, check link preview images
+        run: python scripts/seo.py
 
       - name: Keep the social cards as a download on this run
         if: always() && hashFiles('site/social/*.png') != ''
@@ -140,6 +148,9 @@ jobs:
             echo "built: $want"; echo "live:  $got"
             [ "$want" = "$got" ]
           done
+          # Search engines must find the sitemap and robots.txt.
+          curl -fsS https://bulgariainnumbers.eu/sitemap.xml | grep -q '<loc>https://bulgariainnumbers.eu/inflation/</loc>'
+          curl -fsS https://bulgariainnumbers.eu/robots.txt | grep -q '^Sitemap: '
           # Embedded charts must load and be allowed inside other sites' iframes.
           curl -fsS https://bulgariainnumbers.eu/embed/inflation/ | grep -q 'class="embed"'
           if curl -sI https://bulgariainnumbers.eu/embed/inflation/ | grep -qi '^x-frame-options\|frame-ancestors'; then

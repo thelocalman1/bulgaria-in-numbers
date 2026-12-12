@@ -1,0 +1,257 @@
+"""Search engine and link preview tags, structured data, sitemap.xml and robots.txt.
+
+head() is called by build_site.page() for every page. It adds Open Graph and Twitter tags
+(title, description, URL, preview image) and schema.org JSON-LD: WebSite and Organization on
+the homepage, Dataset on each indicator page.
+
+finalize() runs as its own step after the chart PNGs are made (python scripts/seo.py). It
+points any preview image that was not made at the default image, drops CSV downloads from the
+Dataset markup if the file is missing, and writes sitemap.xml and robots.txt from the pages that
+were actually built. Pages with <meta name="robots" content="noindex"> stay out of the sitemap.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import SITE_DIR  # noqa: E402
+
+SITE_URL = "https://bulgariainnumbers.eu"
+SITE_NAME = "Bulgaria in Numbers"
+DEFAULT_IMAGE = "/assets/og-default.png"   # 1200x630, in site_static
+DEFAULT_IMAGE_ALT = "Bulgaria in Numbers logo: three bars in white, green and red on blue"
+LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+
+EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}
+NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
+EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
+KZP = {"@type": "Organization", "name": "Commission for Consumer Protection (Bulgaria)", "url": "https://kolkostruva.bg"}
+
+
+def databrowser(code: str) -> str:
+    return f"https://ec.europa.eu/eurostat/databrowser/view/{code}/default/table?lang=en"
+
+
+# One entry per indicator page. The descriptions are fixed text with no figures, so they never
+# go stale and never need a number checked. "chart" is the embed slug whose PNG is the preview.
+DATASETS = {
+    "/inflation/": {
+        "name": "Annual inflation in Bulgaria and the euro area (HICP)",
+        "description": "Monthly annual rate of change of the Harmonised Index of Consumer Prices (HICP) "
+                       "for Bulgaria, the euro area and the EU, from Eurostat, updated daily by code.",
+        "keywords": ["inflation", "consumer prices", "HICP", "Bulgaria", "euro area"],
+        "sources": [(EUROSTAT, "prc_hicp_minr")],
+        "csv": ["inflation-hicp-annual-rate.csv"],
+        "chart": "inflation",
+    },
+    "/wages/": {
+        "name": "Average and minimum wage in Bulgaria",
+        "description": "Quarterly average gross monthly wage in Bulgaria from the National Statistical "
+                       "Institute, the monthly minimum wage, and comparisons with other EU countries "
+                       "from Eurostat, in euros.",
+        "keywords": ["wages", "average wage", "minimum wage", "salaries", "Bulgaria", "EU"],
+        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/179/570"),
+                    (EUROSTAT, "nama_10_fte"), (EUROSTAT, "earn_mw_cur")],
+        "csv": ["average-wage-quarterly.csv", "eu-salary-full-time.csv",
+                "minimum-wage-eu.csv", "minimum-wage-decrees.csv"],
+        "chart": "average-wage",
+    },
+    "/unemployment/": {
+        "name": "Unemployment rate in Bulgaria and the EU",
+        "description": "Monthly seasonally adjusted unemployment rate for Bulgaria compared with the EU "
+                       "and the euro area, from the Eurostat labour force survey series.",
+        "keywords": ["unemployment", "jobs", "labour market", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "une_rt_m")],
+        "csv": ["unemployment-rate.csv"],
+        "chart": "unemployment",
+    },
+    "/population/": {
+        "name": "Population of Bulgaria, births and deaths",
+        "description": "Population of Bulgaria on January 1 of each year, with live births, deaths "
+                       "and net migration, from Eurostat demographic data.",
+        "keywords": ["population", "demography", "births", "deaths", "migration", "Bulgaria"],
+        "sources": [(EUROSTAT, "demo_gind")],
+        "csv": ["population-change.csv"],
+        "chart": "population",
+    },
+    "/gdp-per-person/": {
+        "name": "GDP per person in Bulgaria compared with the EU (PPS)",
+        "description": "Gross domestic product per person in Bulgaria in purchasing power standards, "
+                       "as an index of the EU average, with actual individual consumption, from Eurostat.",
+        "keywords": ["GDP per capita", "PPS", "purchasing power", "living standards", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "prc_ppp_ind_1"), (EUROSTAT, "nama_10_pc")],
+        "csv": ["gdp-aic-pps-index.csv", "gdp-per-person.csv"],
+        "chart": "gdp-per-person",
+    },
+    "/fuel-prices/": {
+        "name": "Petrol and diesel prices in Bulgaria and the EU",
+        "description": "Weekly retail prices of Euro-super 95 petrol and diesel in Bulgaria and the EU, "
+                       "taxes included, from the European Commission Weekly Oil Bulletin.",
+        "keywords": ["fuel prices", "petrol", "diesel", "gasoline", "Bulgaria", "EU"],
+        "sources": [(EC, "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en")],
+        "csv": ["fuel-prices-weekly.csv", "fuel-prices-eu-latest.csv"],
+        "chart": "petrol-prices",
+    },
+    "/shopping-basket/": {
+        "name": "Everyday food prices in Bulgarian shops",
+        "description": "Daily median shop prices of everyday foods in Bulgaria from the Commission for "
+                       "Consumer Protection open data, with annual food inflation from Eurostat.",
+        "keywords": ["food prices", "shopping basket", "groceries", "supermarket prices", "Bulgaria"],
+        "sources": [(KZP, "https://kolkostruva.bg"), (EUROSTAT, "prc_hicp_minr")],
+        "csv": ["shopping-basket-daily.csv", "food-inflation-hicp.csv"],
+        "chart": "shopping-basket",
+    },
+    "/prices-since-euro/": {
+        "name": "Consumer prices in Bulgaria since the euro changeover",
+        "description": "Change in consumer prices in Bulgaria since December 2025, before the country "
+                       "adopted the euro, by category of spending, from the Eurostat HICP index.",
+        "keywords": ["euro adoption", "euro changeover", "prices", "HICP", "Bulgaria"],
+        "sources": [(EUROSTAT, "prc_hicp_minr")],
+        "csv": ["hicp-index-since-euro.csv"],
+        "chart": "prices-since-euro",
+    },
+}
+
+ORGANIZATION = {"@type": "Organization", "@id": f"{SITE_URL}/#org", "name": SITE_NAME, "url": f"{SITE_URL}/",
+                "logo": f"{SITE_URL}/assets/icon-512.png"}
+
+
+def _source(org: dict, ref: str) -> dict:
+    if ref.startswith("http"):
+        return {"@type": "CreativeWork", "url": ref, "creator": org}
+    return {"@type": "Dataset", "name": f"Eurostat dataset {ref}", "identifier": ref,
+            "url": databrowser(ref), "creator": org}
+
+
+def json_ld(path: str, title: str, description: str) -> list[dict]:
+    if path == "/":
+        return [ORGANIZATION,
+                {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "name": SITE_NAME,
+                 "url": f"{SITE_URL}/", "description": description, "inLanguage": "en",
+                 "publisher": {"@id": f"{SITE_URL}/#org"}}]
+    d = DATASETS.get(path)
+    if not d:
+        return []
+    return [{
+        "@type": "Dataset",
+        "name": d["name"],
+        "description": d["description"],
+        "url": f"{SITE_URL}{path}",
+        "keywords": d["keywords"],
+        "license": LICENSE,
+        "isAccessibleForFree": True,
+        "inLanguage": "en",
+        "spatialCoverage": {"@type": "Place", "name": "Bulgaria"},
+        "creator": {"@id": f"{SITE_URL}/#org", "@type": "Organization", "name": SITE_NAME,
+                    "url": f"{SITE_URL}/"},
+        "isBasedOn": [_source(org, ref) for org, ref in d["sources"]],
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+                          "contentUrl": f"{SITE_URL}/data/{f}"} for f in d["csv"]],
+    }]
+
+
+def head(title: str, description: str, path: str) -> str:
+    """Tags for <head>, after <title>, the description and the canonical link."""
+    e = html.escape
+    chart = DATASETS.get(path, {}).get("chart")
+    image, alt = ((f"/charts/{chart}.png", f"Chart: {DATASETS[path]['name']}") if chart
+                  else (DEFAULT_IMAGE, DEFAULT_IMAGE_ALT))
+    tags = [
+        f'<meta property="og:type" content="{"website" if path == "/" else "article"}">',
+        f'<meta property="og:site_name" content="{SITE_NAME}">',
+        f'<meta property="og:url" content="{SITE_URL}{path}">',
+        f'<meta property="og:image" content="{SITE_URL}{image}">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta property="og:locale" content="en_US">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    blocks = json_ld(path, title, description)
+    if blocks:
+        data = {"@context": "https://schema.org", "@graph": blocks}
+        # "</" inside JSON could end the script element early; escape it.
+        tags.append('<script type="application/ld+json">'
+                    + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                    + "</script>")
+    return "\n".join(tags)
+
+
+# ---- after the build ---------------------------------------------------------------------------
+
+def is_noindex(text: str) -> bool:
+    return bool(re.search(r'<meta name="robots" content="[^"]*noindex', text))
+
+
+def url_for(file: Path, site: Path) -> str:
+    rel = file.relative_to(site).as_posix()
+    return "/" + rel[: -len("index.html")]
+
+
+def fix_images(text: str, site: Path) -> str:
+    """Point preview images that were not made (a chart PNG that failed) at the default image."""
+    def swap(m):
+        local = site / m.group(2).lstrip("/")
+        return m.group(0) if local.is_file() else f'{m.group(1)}{DEFAULT_IMAGE}"'
+    text = re.sub(r'(<meta property="og:image" content="' + re.escape(SITE_URL) + r')(/[^"]+)"', swap, text)
+    if f'content="{SITE_URL}{DEFAULT_IMAGE}"' in text:
+        text = re.sub(r'<meta property="og:image:alt" content="[^"]*">',
+                      f'<meta property="og:image:alt" content="{html.escape(DEFAULT_IMAGE_ALT)}">', text)
+    return text
+
+
+def fix_downloads(text: str, site: Path) -> str:
+    """Drop CSV downloads from the Dataset markup when the file was not copied into the site."""
+    def fix(m):
+        data = json.loads(m.group(1).replace("<\\/", "</"))
+        for node in data.get("@graph", []):
+            if "distribution" in node:
+                node["distribution"] = [d for d in node["distribution"]
+                                        if (site / d["contentUrl"][len(SITE_URL):].lstrip("/")).is_file()]
+                if not node["distribution"]:
+                    del node["distribution"]
+        return ('<script type="application/ld+json">'
+                + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                + "</script>")
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, text, flags=re.S)
+
+
+def sitemap(urls: list[str]) -> str:
+    def prio(u):
+        return "1.0" if u == "/" else "0.8" if u in DATASETS else "0.3"
+    items = "\n".join(f"  <url><loc>{SITE_URL}{u}</loc><priority>{prio(u)}</priority></url>" for u in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + items + "\n</urlset>\n")
+
+
+ROBOTS = f"""# Bulgaria in Numbers. Everything is open to crawlers; the form handlers have nothing to read.
+User-agent: *
+Disallow: /contact/send.php
+Disallow: /newsletter/subscribe.php
+Disallow: /newsletter/confirm.php
+Disallow: /newsletter/unsubscribe.php
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+
+
+def finalize(site: Path = SITE_DIR) -> list[str]:
+    urls = []
+    for f in sorted(site.rglob("index.html")):
+        text = f.read_text()
+        new = fix_downloads(fix_images(text, site), site)
+        if new != text:
+            f.write_text(new)
+        if not is_noindex(new):
+            urls.append(url_for(f, site))
+    urls.sort(key=lambda u: (u != "/", u not in DATASETS, u))
+    (site / "sitemap.xml").write_text(sitemap(urls))
+    (site / "robots.txt").write_text(ROBOTS)
+    return urls
+
+
+if __name__ == "__main__":
+    found = finalize()
+    print(f"sitemap.xml lists {len(found)} pages:", " ".join(found))
