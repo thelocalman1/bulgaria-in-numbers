@@ -184,6 +184,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["value"], "period": y, "status": cur["status"], "lead": lead}
+    summary = {"value": cur["value"], "period": y, "status": cur["status"], "lead": lead, "paras": paras,
+               "source": {"label": f"Eurostat, dataset {im['dataset']}", "url": INDEX_BROWSER,
+                          "retrieved": meta["retrieved"]}}
     page_title = f"GDP per person in Bulgaria: {tg.idx(cur['value'])} of the EU average in {y}"
     return page(page_title, lead, "/gdp-per-person/", body), summary

@@ -238,6 +238,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 </article>
 """
-    summary = {"value": cur["value"], "period": p, "lead": lead}
+    summary = {"value": cur["value"], "period": p, "lead": lead, "paras": paras,
+               "source": {"label": f"{meta['institution']}, Weekly Oil Bulletin",
+                          "url": meta["page_url"], "retrieved": meta["retrieved"]}}
     page_title = f"Fuel prices in Bulgaria: petrol at {tf.eur(cur['value'])} a liter, week of {tf.day(p)}"
     return page(page_title, lead, PATH, body), summary
