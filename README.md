@@ -20,8 +20,16 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    full-time adjusted salary per employee (`nama_10_fte`) for the EU countries, validates
    them and stores the history in `data/wages/`. A failure here leaves the last good wage
    data on the site, lets the inflation update go ahead, and marks the run as failed.
-3. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
-4. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
+3. `scripts/fetch_unemployment.py` downloads the monthly unemployment rate (Eurostat
+   `une_rt_m`, seasonally adjusted, ages 15-74 and under 25) for the EU countries, the EU and
+   the euro area. `scripts/fetch_minimum_wage.py` downloads monthly minimum wages (Eurostat
+   `earn_mw_cur`, euros and PPS) and checks them against `data/minimum-wage/decrees.csv`.
+   That file is the only hand-kept data on the site: each row is a Council of Ministers decree
+   with its State Gazette issue and a news report, so the page can show a rate before
+   Eurostat publishes it. Once Eurostat covers a decree's period, the two must agree within
+   one euro or the update stops. Failures in these steps behave like the wage step.
+4. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
+5. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
 
@@ -38,6 +46,8 @@ Add these under Settings > Secrets and variables > Actions:
 
     python scripts/fetch_inflation.py
     python scripts/fetch_wages.py
+    python scripts/fetch_unemployment.py
+    python scripts/fetch_minimum_wage.py
     python scripts/build_site.py
     python -m http.server -d site
 

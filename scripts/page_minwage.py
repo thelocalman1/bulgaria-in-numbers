@@ -1,0 +1,186 @@
+"""The minimum wage page. build_site passes in its shared page() wrapper."""
+from __future__ import annotations
+
+import html
+import json
+from datetime import date
+
+from common import ROOT
+from chart import line_chart
+from eurostat import COUNTRY, EU_MEMBERS, load_csv
+from fetch_minimum_wage import load_decrees
+import text_minwage as tm
+
+DATA_DIR = ROOT / "data" / "minimum-wage"
+CHART_FROM = "2008-S1"
+TABLE_HALVES = 10
+BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table?lang=en"
+
+
+def load():
+    data = load_csv(DATA_DIR / "minimum_wage_eurostat.csv")
+    meta = json.loads((DATA_DIR / "meta.json").read_text())
+    return data, load_decrees(DATA_DIR / "decrees.csv"), meta
+
+
+def in_force(decrees: list[dict], today: date) -> tuple[dict, dict | None]:
+    past = [d for d in decrees if d["effective_from"] <= today.isoformat()]
+    future = [d for d in decrees if d["effective_from"] > today.isoformat()]
+    if not past:
+        raise SystemExit("No minimum wage decree in force today in data/minimum-wage/decrees.csv.")
+    return past[-1], (future[0] if future else None)
+
+
+def ranked(data: list[dict], period: str, currency: str) -> list[dict]:
+    return sorted((r for r in data if r["period"] == period and r["currency"] == currency),
+                  key=lambda r: -r["value"])
+
+
+def build(page, fmt_date, wage: dict | None, quarter_months, today: date | None = None) -> tuple[str, dict]:
+    today = today or date.today()
+    data, decrees, meta = load()
+    cur, nxt = in_force(decrees, today)
+    bg = sorted((r for r in data if r["geo"] == "BG" and r["currency"] == "EUR"), key=lambda r: r["period"])
+    pps = {r["period"]: r for r in data if r["geo"] == "BG" and r["currency"] == "PPS"}
+    latest = bg[-1]["period"]
+    r_eur, r_pps = ranked(data, latest, "EUR"), ranked(data, latest, "PPS")
+    missing = [g for g in EU_MEMBERS if g not in {r["geo"] for r in r_eur}]
+    e = html.escape
+
+    lead = tm.headline_sentence(cur, today)
+    paras = [lead + " " + tm.average_sentence(cur, wage, quarter_months), tm.next_sentence(cur, nxt)]
+    paras = [x.strip() for x in paras if x.strip()]
+
+    pts = [r for r in bg if r["period"] >= CHART_FROM]
+    series = [{"name": "Bulgaria", "key": "bg", "points": pts}]
+    title = (f"Monthly minimum wage in Bulgaria, euros, {tm.half_short(pts[0]['period'])} "
+             f"to {tm.half_short(latest)}")
+    opts = dict(tick_fmt=lambda t: f"€{t:,.0f}", value_fmt=lambda v: tm.eur(v, False),
+                hover_label=tm.half_short)
+    chart = (line_chart(series, title, 720, 360, "wide",
+                        x_label=lambda p: p[:4] if p.endswith("S1") and int(p[:4]) % 2 == 0 else None, **opts)
+             + line_chart(series, title, 360, 300, "narrow",
+                          x_label=lambda p: p[:4] if p.endswith("S1") and int(p[:4]) % 6 == 2 else None, **opts))
+
+    def pps_cell(p):
+        r = pps.get(p)
+        return f"<td>{r['value']:,.0f}</td>" if r else '<td class="na">n/a</td>'
+
+    trows = "\n".join(f'<tr><th scope="row">{tm.half_short(r["period"])}</th><td>{tm.eur(r["value"], False)}</td>'
+                      f'{pps_cell(r["period"])}</tr>' for r in reversed(bg[-TABLE_HALVES:]))
+    drows = "\n".join(
+        f'<tr><th scope="row">{tm.long_date(d["effective_from"])}</th><td>{tm.eur(d["monthly_eur"])}</td>'
+        f'<td>{tm.eur(d["hourly_eur"], True)}</td><td class="txt">{e(d["act"])}, {e(d["gazette"])}. '
+        f'<a href="{e(d["source_url"])}">Report by {e(d["source_name"])}</a></td></tr>'
+        for d in reversed(decrees))
+
+    top = r_eur[0]["value"]
+    bars = "\n".join(
+        f'<li class="{"me" if r["geo"] == "BG" else ""}"><span class="c">{COUNTRY[r["geo"]]}</span>'
+        f'<span class="bar"><i style="width:{100 * r["value"] / top:.1f}%"></i></span>'
+        f'<span class="v">{tm.eur(r["value"], False)}</span></li>' for r in r_eur)
+    est = any(r["status"] == "e" for r in r_pps)
+
+    body = f"""
+<article class="indicator">
+  <p class="kicker">Pay</p>
+  <h1>Minimum wage in Bulgaria</h1>
+  <section class="hero">
+    <div class="figure">
+      <span class="num">{tm.eur(cur['monthly_eur'])}</span>
+      <span class="num-label">Minimum monthly wage before tax, from {tm.long_date(cur['effective_from'])}</span>
+    </div>
+    <div class="explain">
+      {''.join(f'<p>{e(x)}</p>' for x in paras)}
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>How the minimum wage has risen since {pts[0]['period'][:4]}</h2>
+    <p class="legend"><span class="key s-bg"></span>Bulgaria
+       <span class="hint">Monthly minimum wage, euros, by half-year. Amounts before 2026 were set in leva and are converted at 1.95583 leva to the euro.</span></p>
+    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>Who sets it and how</h2>
+      <p>The Council of Ministers fixes the national minimum wage by decree, usually once a year,
+      and the new amount takes effect on January 1. The Labour Code sets out how the amount is
+      calculated and by when it must be decided, and employers and trade unions are consulted
+      before the decree is adopted. The monthly amount is for a full-time job of eight hours a day
+      and five days a week, and the hourly rate applies to shorter or irregular working time.</p>
+    </div>
+    <div>
+      <h2>Gross pay and take-home pay</h2>
+      <p>The minimum is a gross amount. The employee's social security contributions and income tax
+      are deducted from it, so a worker on the minimum wage takes home less than the figure at the
+      top of this page.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Every decree on this page</h2>
+    <div class="table-wrap">
+    <table class="decrees">
+      <thead><tr><th scope="col">In force from</th><th scope="col">Monthly</th><th scope="col">Hourly</th><th scope="col">Legal act</th></tr></thead>
+      <tbody>
+{drows}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>The minimum wage in Bulgaria and the rest of the EU</h2>
+    <p>{e(tm.eu_sentence(latest, r_eur, r_pps, COUNTRY))} {e(tm.no_minimum_sentence(missing, COUNTRY))}</p>
+    <ol class="ranking">
+{bars}
+    </ol>
+    <p class="note">Monthly minimum wage, euros, {tm.half_name(latest)}. Eurostat rounds to whole euros.</p>
+  </section>
+
+  <section class="block">
+    <h2>Half-year by half-year in euros and purchasing power</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Period</th><th scope="col">Euros</th><th scope="col">Purchasing power standards</th></tr></thead>
+      <tbody>
+{trows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Purchasing power standards (PPS) are an artificial currency that removes price differences between countries.{' Eurostat marks the latest PPS figures as estimates.' if est else ''}</p>
+    <p class="download"><a href="/data/minimum-wage-eu.csv" download>Download the EU figures as CSV</a> (from {tm.half_short(min(r['period'] for r in data))}) &middot; <a href="/data/minimum-wage-decrees.csv" download>Download the decrees as CSV</a></p>
+  </section>
+
+  <section class="block source">
+    <h2>Source and method</h2>
+    <dl>
+      <dt>Headline amount</dt><dd>{e(cur['act'])}, published in the {e(cur['gazette'])}. <a href="{e(cur['source_url'])}">Report by {e(cur['source_name'])}</a></dd>
+      <dt>History and EU comparison</dt><dd>Eurostat, <a href="{BROWSER}">{e(meta.get('dataset_label') or 'Monthly minimum wages, bi-annual data')}</a>, code {e(meta['dataset'])}, euros (EUR) and purchasing power standards (PPS)</dd>
+      <dt>Latest Eurostat period</dt><dd>{tm.half_name(latest)}</dd>
+      <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
+      <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}, <a href="{e(meta['query_url'])}">API query</a></dd>
+    </dl>
+    <p>The decree amounts are the only figures on this site that are kept by hand, because Eurostat
+    adds a new year only after it has started. Each one is checked by code against Eurostat once
+    Eurostat covers that period, and the update stops if they differ by more than one euro.
+    Eurostat rounds to whole euros, so its figure for {cur['effective_from'][:4]} can differ by a few
+    cents from the decree. The share of the average wage is our calculation from the decree amount
+    and the National Statistical Institute's figure on the <a href="/average-wage/">average wage page</a>.</p>
+  </section>
+
+  <section class="block reuse">
+    <h2>Reuse</h2>
+    <p>The text and chart on this page are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
+    Bulgaria in Numbers with a link to this page. The EU data is &copy; European Union, published by
+    Eurostat and reused under its
+    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
+  </section>
+</article>
+"""
+    summary = {"value": cur["monthly_eur"], "effective_from": cur["effective_from"], "lead": lead}
+    page_title = f"Minimum wage in Bulgaria: {tm.eur(cur['monthly_eur'])} a month"
+    return page(page_title, lead, "/minimum-wage/", body), summary

@@ -166,9 +166,14 @@ dd { margin: 0; }
 .ranking li.me { font-weight: 600; }
 .ranking li.me .bar i { background: var(--series-bg); }
 .ranking li.me .v { color: var(--ink); }
-/* Phones: with two indicator links the nav no longer fits beside the name, so it moves to its
-   own row under the brand. */
-@media (max-width: 520px) {
+/* Narrow screens: with four indicator links the nav no longer fits beside the name, so it
+   moves to its own row under the brand. On phones the two long links use short labels. */
+.site-head nav .short { display: none; }
+@media (max-width: 560px) {
+  .site-head nav .long { display: none; }
+  .site-head nav .short { display: inline; }
+}
+@media (max-width: 860px) {
   .site-head { flex-wrap: wrap; row-gap: 10px; }
   .site-head nav { width: 100%; }
   .site-head nav .theme-toggle { margin-left: auto; }
@@ -184,3 +189,9 @@ dd { margin: 0; }
   .motion-ok .chart.drawn .line { stroke-dashoffset: 0; }
   .motion-ok .chart.drawn .end, .motion-ok .chart.drawn .endlabel, .motion-ok .chart.drawn .endvalue { opacity: 1; }
 }
+/* Minimum wage page: the decree table has a text column. */
+table.decrees { max-width: 100%; }
+table.decrees td.txt { text-align: left; font-size: 14px; line-height: 1.45; min-width: 220px; }
+.site-head nav a { white-space: nowrap; }
+@media (max-width: 359px) { .site-head nav { gap: 10px; } .site-head nav a { font-size: 14px; } }
+table.decrees thead th:last-child { text-align: left; }

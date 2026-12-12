@@ -40,6 +40,16 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_wages.py
 
+      - name: Fetch and validate unemployment data (Eurostat)
+        id: unemployment
+        continue-on-error: true
+        run: python scripts/fetch_unemployment.py
+
+      - name: Fetch and validate minimum wage data (Eurostat, decrees)
+        id: minwage
+        continue-on-error: true
+        run: python scripts/fetch_minimum_wage.py
+
       - name: Build site
         run: python scripts/build_site.py
 
@@ -69,17 +79,18 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          for page in inflation average-wage; do
+          for page in inflation average-wage unemployment minimum-wage; do
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
             got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
             echo "built: $want"; echo "live:  $got"
             [ "$want" = "$got" ]
           done
 
-      - name: Fail the run if the wage update failed
-        if: steps.wages.outcome == 'failure'
+      - name: Fail the run if a secondary update failed
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure'
         run: |
-          echo "The wage fetch or validation failed. The site kept the last good wage data."
+          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}"
+          echo "The site kept the last good data for anything that failed."
           exit 1
 
       - name: Flag the problem in an issue
