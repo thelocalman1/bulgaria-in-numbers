@@ -123,3 +123,32 @@ dd { margin: 0; }
 
 .chart.wide { display: none; }
 @media (min-width: 600px) { .chart.wide { display: block; } .chart.narrow { display: none; } }
+
+.contact { max-width: 640px; }
+.contact .lead { font-size: 19px; }
+.contact-form { display: grid; gap: 6px; margin: 32px 0 20px; font-family: var(--sans); }
+.contact-form label { font-weight: 600; font-size: 15px; margin-top: 14px; }
+.contact-form .opt, .contact-form .hint { font-weight: 400; color: var(--ink-2); font-size: 14px; }
+.contact-form .hint { margin-top: 0; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%; font: 16px/1.5 var(--sans); color: var(--ink); background: var(--field);
+  border: 1px solid var(--grid); border-radius: 0; padding: 10px 12px; }
+.contact-form textarea { resize: vertical; min-height: 160px; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.contact-form button { justify-self: start; margin-top: 22px; padding: 12px 22px; border: 0;
+  background: var(--accent); color: var(--bg); font: 600 16px/1 var(--sans); cursor: pointer; }
+.contact-form button:hover { filter: brightness(1.1); }
+.contact-form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notice { display: none; margin: 24px 0 0; padding: 14px 16px; background: var(--field);
+  border-left: 3px solid #C8102E; font: 15px/1.5 var(--sans); }
+.notice:target { display: block; }
+.brand { white-space: nowrap; }
+/* The .wrap padding rules would otherwise remove the header's top and bottom space. */
+.site-head.wrap { padding-top: 20px; padding-bottom: 20px; }
+/* Small phones: the footer carries the Contact link, so the header keeps one line. */
+@media (max-width: 440px) {
+  .site-head nav { gap: 14px; }
+  .site-head nav .nav-contact { display: none; }
+}
