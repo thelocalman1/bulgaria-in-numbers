@@ -29,6 +29,9 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    Eurostat publishes it. Once Eurostat covers a decree's period, the two must agree within
    one euro or the update stops. Failures in these steps behave like the wage step.
 4. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
+   The average and minimum wage share one page, `/wages/` (`scripts/page_pay.py`), with each
+   half built from its own data by `page_wages.py` and `page_minwage.py`. The old addresses
+   `/average-wage/` and `/minimum-wage/` redirect to it.
 5. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.
