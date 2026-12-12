@@ -162,6 +162,9 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
     cents from the decree. The share of the average wage is our calculation from the decree amount
     and the National Statistical Institute's figure in the <a href="#average">average wage section</a>.</p>
 """
-    summary = {"value": cur["monthly_eur"], "effective_from": cur["effective_from"], "lead": lead}
+    summary = {"value": cur["monthly_eur"], "effective_from": cur["effective_from"], "lead": lead,
+               "paras": paras,
+               "source": [{"label": f"{d['act']}, {d['gazette']}, as reported by {d['source_name']}",
+                           "url": d["source_url"], "retrieved": ""} for d in (cur, nxt) if d]}
     return {"figure": figure, "paras": paras, "sections": sections, "source": source,
             "summary": summary}

@@ -1,0 +1,28 @@
+# Homepage settings for bulgariainnumbers.eu
+#
+# Edit this file on GitHub (pencil icon), commit, and the site rebuilds within a few minutes.
+# Lines starting with # are notes and are ignored.
+#
+# The answers and figures are always written by code from the latest data. You only choose
+# which question and which numbers appear. If a line has a typo, the GitHub run stops and
+# says which value it did not recognize, and the live site keeps its last good version.
+#
+# Questions you can pick (id: default wording)
+#   prices:        How fast are prices rising in Bulgaria?
+#   wages:         Are wages in Bulgaria keeping up with prices?
+#   minimum-wage:  What is the minimum wage in Bulgaria?
+#   jobs:          How many people in Bulgaria are out of work?
+#   population:    Is Bulgaria's population shrinking?
+#   gdp:           How rich is Bulgaria compared with the rest of the EU?
+#   fuel:          How much does fuel cost in Bulgaria?
+#   basket:        What does a basket of staple foods cost in Bulgaria?
+
+question: minimum-wage
+
+# Optional: your own wording for the question. Leave empty to use the default above.
+# Keep it a question the answer below it actually answers.
+question_text:
+
+# Three numbers to know, by id, separated by commas. Ids:
+#   inflation, average-wage, minimum-wage, unemployment, population, gdp, petrol, basket
+numbers: inflation, average-wage, unemployment
