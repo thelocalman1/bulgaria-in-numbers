@@ -191,4 +191,6 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
   </ul>
 </section>
 """
-    return page("Bulgaria in Numbers", "Bulgaria explained through official statistics, in plain English.", "/", body)
+    return page("Bulgaria in Numbers: official statistics on Bulgaria in plain English",
+                "Bulgaria's inflation, wages, jobs, population and prices explained in plain English, "
+                "with official data from Eurostat and the National Statistical Institute.", "/", body)

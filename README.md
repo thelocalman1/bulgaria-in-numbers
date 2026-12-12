@@ -98,3 +98,15 @@ to the list. The list lives in `newsletter-data/` beside `public_html`, which th
 does not serve; `subscribers.csv` there can be downloaded from cPanel's File Manager. The
 sender address is `NEWSLETTER_FROM` in `scripts/build_site.py`. Unsubscribe links are made by
 `nl_unsub_link()` in `newsletter/lib.php`. Sending the newsletter itself is not built yet.
+
+## Search engines and Google Analytics
+
+`scripts/seo.py` adds link preview tags and schema.org markup (Dataset on indicator pages) to
+every page, and after the build writes `sitemap.xml` and `robots.txt`.
+
+Google Analytics is off until `GA_MEASUREMENT_ID` is set, either in `scripts/build_site.py` or
+as a repository variable (Settings > Secrets and variables > Actions > Variables). When it is set,
+every page shows a cookie banner and nothing from Google loads before a reader accepts. In the
+Google Analytics admin, keep Google signals off and set data retention to 14 months or less, as
+the privacy page says. `GOOGLE_SITE_VERIFICATION` works the same way for the Search Console
+HTML tag; it is not needed if the domain was verified with a DNS record.

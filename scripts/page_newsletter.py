@@ -77,14 +77,15 @@ def newsletter_page(page) -> str:
                 "Get Bulgaria's main official figures by email, about once a month.", "/newsletter/", body)
 
 
-def simple_page(page, path: str, title: str, heading: str, text: str, noindex: bool = False) -> str:
+def simple_page(page, path: str, title: str, heading: str, text: str, noindex: bool = False,
+                description: str = "") -> str:
     body = f"""
 <article class="indicator contact">
   <h1>{heading}</h1>
   {text}
 </article>
 """
-    out = page(f"{title} | Bulgaria in Numbers", title, path, body)
+    out = page(f"{title} | Bulgaria in Numbers", description or title, path, body)
     if noindex:
         out = out.replace("<head>\n", '<head>\n<meta name="robots" content="noindex">\n', 1)
     return out
@@ -130,10 +131,38 @@ def unsubscribed_page(page) -> str:
                        noindex=True)
 
 
-def privacy_page(page) -> str:
-    return simple_page(page, "/privacy/", "Privacy", "Privacy", """
+ANALYTICS_LEAD = """
+  <p class="lead">This site collects as little personal data as it can. It has no advertising.
+  It counts visits with Google Analytics only if you agree to it in the cookie banner.</p>
+"""
+NO_ANALYTICS_LEAD = """
   <p class="lead">This site collects as little personal data as it can. It has no advertising,
   no analytics and no tracking cookies.</p>
+"""
+ANALYTICS_SECTION = """
+  <h2 id="analytics">Visitor statistics (Google Analytics)</h2>
+  <p>With your consent we use Google Analytics 4, run by Google Ireland Limited, to count how many
+  people read each page, how they found the site and what kind of device they use. Until you press
+  Accept in the cookie banner, nothing from Google Analytics loads and no Analytics cookies are
+  set. If you decline, the site works exactly the same.</p>
+  <p>When you accept, Google Analytics sets first-party cookies named _ga and _ga_ followed by a
+  code. They hold a random number that tells visits from the same browser apart and last up to
+  two years unless you delete them. We have turned off Google signals and advertising features, so
+  the data is not linked to your Google account or used for ads. Google does not log or store IP
+  addresses in Google Analytics 4. We see only totals and keep the statistics for at most 14
+  months. Google may process the data in the United States under the EU-U.S. Data Privacy
+  Framework. The legal basis is your consent under Article 6(1)(a) of the GDPR.</p>
+  <p>You can change your mind at any time with the <a href="#" class="cookie-settings">Cookie
+  settings</a> link at the bottom of every page. If you decline after accepting, the Analytics
+  cookies are deleted from your browser. Your choice itself is saved only in your browser.
+  Google explains how it uses data at
+  <a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.</p>
+"""
+
+
+def privacy_page(page, analytics: bool = False) -> str:
+    return simple_page(page, "/privacy/", "Privacy", "Privacy", (ANALYTICS_LEAD if analytics else NO_ANALYTICS_LEAD)
+                       + (ANALYTICS_SECTION if analytics else "") + """
 
   <h2 id="newsletter">Newsletter</h2>
   <p>When you subscribe we keep your email address, the time you signed up and confirmed, and the
@@ -161,7 +190,9 @@ def privacy_page(page) -> str:
   by writing to us through the <a href="/contact/">contact page</a>. You also have the right to
   complain to a data protection authority. In Bulgaria that is the Commission for Personal Data
   Protection (<a href="https://www.cpdp.bg/en/">cpdp.bg</a>).</p>
-  <p class="note">Last updated: 12 December 2026.</p>""")
+  <p class="note">Last updated: 12 December 2026.</p>""",
+                       description="What personal data Bulgaria in Numbers collects, why, and how to "
+                                   "ask for it to be deleted.")
 
 
 def php_files(sender: str) -> dict[str, str]:
@@ -174,14 +205,14 @@ def php_files(sender: str) -> dict[str, str]:
     return out
 
 
-def build(page, sender: str) -> dict[str, str]:
+def build(page, sender: str, analytics: bool = False) -> dict[str, str]:
     files = {
         "newsletter/index.html": newsletter_page(page),
         "newsletter/check-email/index.html": check_email_page(page),
         "newsletter/confirmed/index.html": confirmed_page(page),
         "newsletter/unsubscribe/index.html": unsubscribe_page(page),
         "newsletter/unsubscribed/index.html": unsubscribed_page(page),
-        "privacy/index.html": privacy_page(page),
+        "privacy/index.html": privacy_page(page, analytics),
     }
     files.update(php_files(sender))
     return files

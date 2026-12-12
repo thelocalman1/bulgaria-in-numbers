@@ -4,6 +4,8 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -13,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # noqa: E402
 from chart import line_chart  # noqa: E402
 import embed  # noqa: E402
+import seo  # noqa: E402
 import text_templates as tt  # noqa: E402
 import page_pay  # noqa: E402
 import page_wages  # noqa: E402
@@ -27,7 +30,14 @@ import page_newsletter  # noqa: E402
 import home  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
-SITE_URL = "https://bulgariainnumbers.eu"
+SITE_URL = seo.SITE_URL
+# Google Analytics 4 measurement ID, like "G-ABC123XYZ9". Empty means no analytics and no
+# cookie banner at all. When set, nothing from Google loads until a reader accepts the banner
+# (assets/consent.js). The GA_MEASUREMENT_ID environment variable, if set, wins.
+GA_MEASUREMENT_ID = ""
+# Search Console "HTML tag" verification: only the code inside content="...". Not needed if the
+# domain was verified with a DNS record. The GOOGLE_SITE_VERIFICATION environment variable wins.
+GOOGLE_SITE_VERIFICATION = ""
 CHART_MONTHS = 60
 TABLE_MONTHS = 24
 GEO_NAMES = {"BG": "Bulgaria", "EA": "Euro area", "EU27_2020": "EU"}
@@ -123,8 +133,25 @@ def embed_pages() -> dict[str, str]:
     return embed.pages(head, scripts)
 
 
+def setting(name: str, value: str, pattern: str) -> str:
+    v = (os.environ.get(name) or value).strip()
+    if v and not re.fullmatch(pattern, v):
+        raise SystemExit(f"{name} does not look right: {v!r}")
+    return v
+
+
+GA_ID = setting("GA_MEASUREMENT_ID", GA_MEASUREMENT_ID, r"G-[A-Z0-9]{4,16}")
+SITE_VERIFICATION = setting("GOOGLE_SITE_VERIFICATION", GOOGLE_SITE_VERIFICATION, r"[A-Za-z0-9_-]{10,100}")
+
+
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
+    verify = (f'\n<meta name="google-site-verification" content="{SITE_VERIFICATION}">'
+              if SITE_VERIFICATION and path == "/" else "")
+    cookie_link = (' &middot; <button class="cookie-settings" type="button" hidden>Cookie settings</button>'
+                   if GA_ID else "")
+    consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
+               if GA_ID else "")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,6 +162,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
+{seo.head(title, description, path)}{verify}
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
@@ -156,12 +184,12 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </main>
 <footer class="site-foot wrap">
   <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
-  by code from the source named beside it. <a href="/newsletter/">Newsletter</a> &middot; <a href="/corrections/">Corrections</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a></p>
+  by code from the source named beside it. <a href="/newsletter/">Newsletter</a> &middot; <a href="/corrections/">Corrections</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a>{cookie_link}</p>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>
-<script src="/assets/forms.js?v={ASSET_V}" defer></script>
+<script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
 </body>
 </html>
 """
@@ -303,7 +331,9 @@ def corrections_page() -> str:
   <p>No corrections so far.</p>
 </article>
 """
-    return page("Corrections | Bulgaria in Numbers", "Dated record of corrections.", "/corrections/", body)
+    return page("Corrections | Bulgaria in Numbers",
+                "Every correction to figures or text on Bulgaria in Numbers, with the date it was made.",
+                "/corrections/", body)
 
 
 CONTACT_ERRORS = {
@@ -375,7 +405,8 @@ def contact_sent_page() -> str:
   <p><a href="/">Back to the homepage</a></p>
 </article>
 """
-    return page("Message sent | Bulgaria in Numbers", "Your message was sent.", "/contact/sent/", body)
+    out = page("Message sent | Bulgaria in Numbers", "Your message was sent.", "/contact/sent/", body)
+    return out.replace("<head>\n", '<head>\n<meta name="robots" content="noindex">\n', 1)
 
 
 def contact_handler() -> str:
@@ -422,7 +453,7 @@ def main() -> int:
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
-                          *page_newsletter.build(page, NEWSLETTER_FROM).items(),
+                          *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),
                           *embed_pages().items()]:
         out = SITE_DIR / path
         out.parent.mkdir(parents=True, exist_ok=True)
