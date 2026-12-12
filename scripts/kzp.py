@@ -32,6 +32,7 @@ import zipfile
 # One unit of each item. "group" is the KZP product group number (Art. 68p of the
 # Consumer Protection Act list); "kind" says how the price is converted:
 #   fixed   the group is defined as exactly this size (1 kg, 1 l); price used as filed
+# "exclude" drops names of a different product that retailers file in the same group.
 #   loose   sold by weight, price is per kg as filed
 #   weight  packs within a range; price converted to per kg from the pack size in the name
 #   count   eggs; price converted to per 10 eggs from the count in the name
@@ -48,9 +49,11 @@ BASKET = [
     {"id": "eggs", "group": 31, "name": "Eggs, size M", "unit": "10 eggs", "kind": "count", "range": (6, 10)},
     {"id": "chicken", "group": 15, "name": "Whole chicken, fresh", "unit": "1 kg", "kind": "loose"},
     {"id": "mince", "group": 25, "name": "Minced pork and beef", "unit": "1 kg", "kind": "loose"},
-    {"id": "potatoes", "group": 61, "name": "Potatoes", "unit": "1 kg", "kind": "loose"},
+    {"id": "potatoes", "group": 61, "name": "Potatoes", "unit": "1 kg", "kind": "loose",
+     "exclude": r"сладк|sweet|батат"},
     {"id": "onions", "group": 55, "name": "Onions", "unit": "1 kg", "kind": "loose"},
-    {"id": "tomatoes", "group": 54, "name": "Tomatoes", "unit": "1 kg", "kind": "loose"},
+    {"id": "tomatoes", "group": 54, "name": "Tomatoes", "unit": "1 kg", "kind": "loose",
+     "exclude": r"чери|cherry"},
     {"id": "apples", "group": 53, "name": "Apples", "unit": "1 kg", "kind": "loose"},
     {"id": "bananas", "group": 52, "name": "Bananas", "unit": "1 kg", "kind": "loose"},
 ]
@@ -60,7 +63,8 @@ ONLINE = re.compile(r"онлайн|online|интернет|e-?shop|\.bg\b|\.com\
 NUM = r"(\d+(?:[.,]\d+)?)"
 MULTI = re.compile(NUM + r"\s*[xх×*]\s*" + NUM + r"\s*(кг|kg|гр?|g|мл|ml|л|l)\b\.?", re.I)
 SIZE = re.compile(NUM + r"\s*(кг|kg|гр|г|g|мл|ml|л|l|ltr|литра?)(?![a-zа-я])", re.I)
-COUNT = re.compile(r"(\d+)\s*(?:бр|броя|pcs|pc|шт)\b|(\d+)\s*(?:яйца|eggs)", re.I)
+COUNT = re.compile(r"(\d+)\s*(?:бр|броя|pcs|pc|шт)(?![a-zа-я])|(\d+)\s*(?:яйца|eggs)"
+                   r"|(?<![a-zа-я])[MМ]\s*\(?(\d+)\)?(?![\d.,])", re.I)
 
 
 def to_float(s: str) -> float | None:
@@ -104,11 +108,13 @@ def egg_count(name: str) -> int | None:
     m = COUNT.search(name)
     if not m:
         return None
-    return int(m.group(1) or m.group(2))
+    return int(m.group(1) or m.group(2) or m.group(3))
 
 
 def unit_price(item: dict, name: str, price: float) -> float | None:
     """Price for one unit of the item, or None if the row does not fit the item."""
+    if item.get("exclude") and re.search(item["exclude"], name, re.I):
+        return None  # another product filed in the same group (sweet potatoes, cherry tomatoes)
     kind = item["kind"]
     if kind == "fixed":
         size = pack_size(name)

@@ -4,6 +4,10 @@ document.querySelectorAll(".chart-wrap").forEach(function (wrap) {
   wrap.querySelectorAll("svg").forEach(function (svg) {
   var cross = svg.querySelector(".crosshair");
   var names = { bg: "Bulgaria", ea: "Euro area" };
+  // A chart can rename its series, e.g. data-names='{"bg":"Basket"}'.
+  if (svg.hasAttribute("data-names")) {
+    try { names = JSON.parse(svg.getAttribute("data-names")); } catch (e) {}
+  }
   // Charts marked data-raw carry ready-formatted values (for example euros).
   var raw = svg.hasAttribute("data-raw");
   function show(rect) {
