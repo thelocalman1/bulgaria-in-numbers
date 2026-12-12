@@ -283,3 +283,12 @@ table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
   .home-asked ul { columns: 2; column-gap: 48px; }
   .home-asked li { break-inside: avoid; }
 }
+
+/* Prices since the euro: a third chart series for Croatia (flag red, softer in dark mode). */
+:root { --series-hr: #C0392B; }
+:root[data-theme="dark"] { --series-hr: #F07A6A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --series-hr: #F07A6A; } }
+.chart .s-hr { stroke: var(--series-hr); }
+.chart .end.s-hr { color: var(--series-hr); }
+.key.s-hr { background: var(--series-hr); }
+.euro-cats tfoot th, .euro-cats tfoot td { font-weight: 600; }

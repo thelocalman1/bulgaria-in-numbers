@@ -16,6 +16,7 @@
 #   gdp:           How rich is Bulgaria compared with the rest of the EU?
 #   fuel:          How much does fuel cost in Bulgaria?
 #   basket:        What does a basket of staple foods cost in Bulgaria?
+#   euro:          How have prices changed since Bulgaria adopted the euro?
 
 question: minimum-wage
 
@@ -24,5 +25,5 @@ question: minimum-wage
 question_text:
 
 # Three numbers to know, by id, separated by commas. Ids:
-#   inflation, average-wage, minimum-wage, unemployment, population, gdp, petrol, basket
+#   inflation, average-wage, minimum-wage, unemployment, population, gdp, petrol, basket, euro
 numbers: inflation, average-wage, unemployment

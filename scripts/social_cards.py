@@ -35,6 +35,7 @@ SITE = "bulgariainnumbers.eu"
 # Style F palette (see site_static/assets/style.css).
 BG, FIELD, INK, INK2 = "#FAFAF7", "#EEEEE8", "#111111", "#5C5C56"
 ACCENT, OTHER, GRID = "#2338D4", "#8E8E86", "#D6D6CE"
+RED = "#C0392B"  # Croatia on the prices since the euro card
 
 BAR_LABEL_W = 250
 
@@ -371,12 +372,41 @@ def card_basket() -> dict | None:
     }
 
 
+def card_euro() -> dict | None:
+    import page_euro as pe
+    import text_euro as te
+    if not pe.available():
+        return None
+    idx, meta, _studies = pe.load()
+    c = pe.compute(idx, meta)
+    sentence = te.cost_sentence(c["total"], c["bg_base"], c["cur"])
+    if c["ea_total"] is not None:
+        sentence += " " + te.euro_area_sentence(c["ea_total"])
+    colors = {"bg": ACCENT, "ea": OTHER, "hr": RED}
+    names = {"bg": "Bulgaria", "ea": "Euro area", "hr": "Croatia 2023"}
+    series = [{"name": names[s["key"]], "color": colors[s["key"]],
+               "points": [(p["period"], p["value"]) for p in s["points"]]} for s in pe.chart_series(idx, c)]
+    return {
+        "slug": "prices-since-euro", "path": pe.PATH, "kicker": "Prices",
+        "question": "How have prices changed since Bulgaria adopted the euro?",
+        "figure": te.signed(c["total"]),
+        "label": f"Change in consumer prices, {month_name(c['bg_base'])} to {month_name(c['cur'])}"
+                 + (", flash estimate" if c["flash"] else ""),
+        "sentence": sentence,
+        "visual": svg_lines(series, pe.x_label, te.signed, lambda t: f"{t:g}%"),
+        "caption": "Change since the month before the switch, %, by months with the euro. "
+                   "Bulgaria and euro area from December 2025, Croatia from December 2022",
+        "source": f"Eurostat, HICP index ({meta['dataset']})",
+        "post": [te.headline_sentence(c["total"], c["bg_base"], c["cur"]), sentence],
+    }
+
+
 # Short display names for the basket bars (labels only; prices come from the data).
 SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chicken",
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_population,
-         card_gdp, card_fuel, card_basket]
+         card_gdp, card_fuel, card_basket, card_euro]
 
 
 # ---------------------------------------------------------------------------
