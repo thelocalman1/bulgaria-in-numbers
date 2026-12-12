@@ -74,6 +74,14 @@ THEME_BUTTON = (
     'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
     '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
     '</svg></button>')
+# Turns on entrance motion (see assets/motion.js) before the page paints, so animated
+# elements never flash their final state first. Skipped for reduced motion. If motion.js has
+# not run within 4 seconds (blocked or failed), the class comes off and the page shows static.
+MOTION_BOOT = ("(function(){var r=document.documentElement;"
+               "if(!('IntersectionObserver' in window)||!window.matchMedia||"
+               "matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+               "r.classList.add('motion-ok');"
+               "setTimeout(function(){if(!window.binMotion)r.classList.remove('motion-ok')},4000)})()")
 
 
 def page(title: str, description: str, path: str, body: str) -> str:
@@ -91,7 +99,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
-<script>{THEME_BOOT}</script>
+<script>{THEME_BOOT};{MOTION_BOOT}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
@@ -114,6 +122,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
+<script src="/assets/motion.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
