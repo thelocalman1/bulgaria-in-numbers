@@ -22,6 +22,7 @@ import page_population  # noqa: E402
 import page_gdp  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
+import page_euro  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
@@ -40,6 +41,8 @@ NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
 NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
+EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
+             'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
 DATABROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
 
 
@@ -244,7 +247,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
       <h2>What the inflation rate measures</h2>
       <p>The annual rate compares the price of a fixed basket of goods and services with the
       same month a year earlier. It is an average. Your own costs can rise faster or slower
-      depending on how much of your budget goes on food, energy or rent.</p>
+      depending on how much of your budget goes on food, energy or rent.</p>{EURO_LINK if page_euro.available() else ""}
     </div>
   </section>
 
@@ -398,6 +401,8 @@ def main() -> int:
     # The basket page appears once the first KZP archive has been stored.
     basket_html, basket_summary = (page_basket.build(page, fmt_date) if page_basket.available()
                                    else (None, None))
+    # The prices since the euro page appears once its first fetch has stored data.
+    euro_html, euro_summary = (page_euro.build(page, fmt_date) if page_euro.available() else (None, None))
     for path, content in [("inflation/index.html", inf_html),
                           ("wages/index.html", wages_html),
                           *page_pay.redirects(SITE_URL).items(),
@@ -406,11 +411,13 @@ def main() -> int:
                           ("gdp-per-person/index.html", gdp_html),
                           *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
+                          *([("prices-since-euro/index.html", euro_html)] if euro_html else []),
                           ("index.html", home.build(page, fmt_date, {
                               "inflation": summary, "average-wage": wage_summary,
                               "minimum-wage": minw_summary, "unemployment": unemp_summary,
                               "population": pop_summary, "gdp": gdp_summary,
-                              "petrol": fuel_summary, "basket": basket_summary})),
+                              "petrol": fuel_summary, "basket": basket_summary,
+                              "euro": euro_summary})),
                           ("corrections/index.html", corrections_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
@@ -437,6 +444,8 @@ def main() -> int:
         shutil.copy(page_basket.DATA_DIR / "basket_daily.csv", SITE_DIR / "data" / "shopping-basket-daily.csv")
     if (page_basket.DATA_DIR / "hicp_food_annual_rate.csv").exists():
         shutil.copy(page_basket.DATA_DIR / "hicp_food_annual_rate.csv", SITE_DIR / "data" / "food-inflation-hicp.csv")
+    if euro_html:
+        shutil.copy(page_euro.DATA_DIR / "hicp_index.csv", SITE_DIR / "data" / "hicp-index-since-euro.csv")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     return 0
 

@@ -75,6 +75,11 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_basket.py
 
+      - name: Fetch and validate price index levels since the euro (Eurostat prc_hicp_minr)
+        id: euro
+        continue-on-error: true
+        run: python scripts/fetch_euro_prices.py
+
       - name: Build site
         run: python scripts/build_site.py
 
@@ -127,7 +132,9 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           sleep 5
-          for page in inflation wages unemployment population gdp-per-person fuel-prices shopping-basket; do
+          for page in inflation wages unemployment population gdp-per-person fuel-prices shopping-basket prices-since-euro; do
+            # A page whose first fetch has not succeeded yet is not built; its own step flags that.
+            [ -f site/$page/index.html ] || { echo "$page not built, skipped"; continue; }
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
             got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
             echo "built: $want"; echo "live:  $got"
@@ -146,9 +153,9 @@ jobs:
           done
 
       - name: Fail the run if a secondary update failed
-        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure'
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure'
         run: |
-          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}"
+          echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 

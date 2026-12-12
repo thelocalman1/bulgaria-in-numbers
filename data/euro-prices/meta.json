@@ -1,0 +1,36 @@
+{
+  "institution": "Eurostat",
+  "dataset": "prc_hicp_minr",
+  "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+  "unit": "I25",
+  "unit_label": "Index, 2025=100",
+  "categories": {
+    "CP01": "Food and non-alcoholic beverages",
+    "CP02": "Alcoholic beverages, tobacco and narcotics",
+    "CP03": "Clothing and footwear",
+    "CP04": "Housing, water, electricity, gas and other fuels",
+    "CP05": "Furnishings, household equipment and routine household maintenance",
+    "CP06": "Health",
+    "CP07": "Transport",
+    "CP08": "Information and communication",
+    "CP09": "Recreation, sport and culture",
+    "CP10": "Education services",
+    "CP11": "Restaurants and accommodation services",
+    "CP12": "Insurance and financial services",
+    "CP13": "Personal care, social protection and miscellaneous goods and services",
+    "TOTAL": "Total"
+  },
+  "changeover": {
+    "BG": {
+      "adopted": "2026-01-01",
+      "base": "2025-12"
+    },
+    "HR": {
+      "adopted": "2023-01-01",
+      "base": "2022-12"
+    }
+  },
+  "eurostat_updated": "2026-12-01T11:00:00+0100",
+  "retrieved": "2026-12-12",
+  "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&sinceTimePeriod=2022-01&lang=EN&geo=BG&geo=EA&geo=HR"
+}

@@ -34,12 +34,14 @@ QUESTIONS = {
                "href": "/shopping-basket/", "more": "See the price of each item in the basket",
                # The page's text points at its own table; there is no table on the homepage.
                "replace": (" everyday foods below,", " everyday foods in our basket,")},
+    "euro": {"q": "How have prices changed since Bulgaria adopted the euro?", "from": "euro", "paras": 3,
+             "href": "/prices-since-euro/", "more": "See which prices rose most and how Croatia compares"},
 }
 
 # The list at the bottom of the homepage, in this order. Uses the question wording above.
-READER_QUESTIONS = ["prices", "wages", "minimum-wage", "jobs", "population", "gdp", "fuel", "basket"]
+READER_QUESTIONS = ["prices", "euro", "wages", "minimum-wage", "jobs", "population", "gdp", "fuel", "basket"]
 
-NUMBERS = ["inflation", "average-wage", "minimum-wage", "unemployment", "population", "gdp", "petrol", "basket"]
+NUMBERS = ["inflation", "average-wage", "minimum-wage", "unemployment", "population", "gdp", "petrol", "basket", "euro"]
 
 
 class ConfigError(ValueError):
@@ -124,6 +126,11 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from text_basket import day, eur
         return (eur(s["value"]), f"Typical cost of {s['n']} staple foods in Bulgarian shops, {day(s['date'])}",
                 "/shopping-basket/")
+    if key == "euro":
+        from text_euro import signed
+        return (signed(s["value"]),
+                f"Change in consumer prices from {month_name(s['base'])} to {month_name(s['period'])}"
+                f"{' (flash estimate)' if s.get('flash') else ''}", "/prices-since-euro/")
     return None
 
 
