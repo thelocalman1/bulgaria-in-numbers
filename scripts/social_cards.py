@@ -394,8 +394,7 @@ def card_euro() -> dict | None:
                  + (", flash estimate" if c["flash"] else ""),
         "sentence": sentence,
         "visual": svg_lines(series, pe.x_label, te.signed, lambda t: f"{t:g}%"),
-        "caption": "Change since the month before the switch, %, by months with the euro. "
-                   "Bulgaria and euro area from December 2025, Croatia from December 2022",
+        "caption": "Change since the month before the switch, %, by months with the euro",
         "source": f"Eurostat, HICP index ({meta['dataset']})",
         "post": [te.headline_sentence(c["total"], c["bg_base"], c["cur"]), sentence],
     }

@@ -19,9 +19,6 @@ import text_euro as te
 DATA_DIR = ROOT / "data" / "euro-prices"
 PATH = "/prices-since-euro/"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table?lang=en"
-# How far the Croatia line runs on the chart: its first year with the euro, or as far as
-# Bulgaria has got if that is longer.
-HR_MIN_MONTHS = 12
 
 
 def available() -> bool:
@@ -112,7 +109,7 @@ def chart_series(idx: dict, c: dict) -> list[dict]:
            {"name": "Euro area, 2026", "key": "ea", "points": run(idx.get(("EA", "TOTAL"), {}), c["bg_base"], c["n"])}]
     if c["hr_total"] is not None:
         out.append({"name": "Croatia, 2023", "key": "hr",
-                    "points": run(idx[("HR", "TOTAL")], c["hr_base"], max(c["n"], HR_MIN_MONTHS))})
+                    "points": run(idx[("HR", "TOTAL")], c["hr_base"], c["n"])})
     return [s for s in out if len(s["points"]) >= 2]
 
 

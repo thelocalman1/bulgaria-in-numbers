@@ -15,7 +15,7 @@ SHORT = {
     "CP04": ("Housing", "Housing, water and energy"),
     "CP05": ("Furnishings", "Furniture and household goods"),
     "CP06": ("Health", "Health"),
-    "CP07": ("Transport", "Transport, including fuel"),
+    "CP07": ("Transport", "Transport and fuel"),
     "CP08": ("Information", "Phone, internet and computers"),
     "CP09": ("Recreation", "Recreation, sport and culture"),
     "CP10": ("Education", "Education"),
@@ -26,6 +26,8 @@ SHORT = {
 
 
 def label(code: str, eurostat_label: str) -> str:
+    if code == "TOTAL":
+        return SHORT["TOTAL"][1]
     want, short = SHORT.get(code, ("", ""))
     if want and eurostat_label.lower().startswith(want.lower()):
         return short

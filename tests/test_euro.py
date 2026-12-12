@@ -121,7 +121,7 @@ class Page(unittest.TestCase):
         idx, meta, _ = self.pe.load()
         s = self.pe.chart_series(idx, self.pe.compute(idx, meta))
         self.assertEqual(s[0]["points"][0], {"period": "00", "value": 0.0, "status": ""})
-        self.assertEqual(len(s[2]["points"]), 13)  # Croatia runs its first year
+        self.assertEqual(len(s[2]["points"]), 12)  # Croatia runs as many months as Bulgaria
 
 
 class Text(unittest.TestCase):
