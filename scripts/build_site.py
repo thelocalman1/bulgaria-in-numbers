@@ -46,6 +46,19 @@ def fmt_date(iso: str) -> str:
     return d.strftime("%B %-d, %Y") if d else "[NEEDS SOURCE]"
 
 
+def asset_version() -> str:
+    """Short hash of the static assets, added to their URLs so browsers fetch new versions."""
+    import hashlib
+    h = hashlib.sha256()
+    for f in sorted(STATIC_DIR.rglob("*")):
+        if f.is_file():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = asset_version()
+
+
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
     return f"""<!DOCTYPE html>
@@ -62,13 +75,13 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo.svg?v={ASSET_V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 </head>
 <body>
 <header class="site-head wrap">
-  <a class="brand" href="/"><img src="/assets/logo.svg" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
+  <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
   <nav><a href="/inflation/">Inflation</a></nav>
 </header>
 <main class="wrap">
@@ -78,7 +91,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
   <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
   by code from the source named beside it. <a href="/corrections/">Corrections</a></p>
 </footer>
-<script src="/assets/chart.js" defer></script>
+<script src="/assets/chart.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
