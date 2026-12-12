@@ -8,6 +8,7 @@ from datetime import date, timedelta
 
 from common import ROOT
 from chart import line_chart
+import embed
 from eurostat import COUNTRY, EU_MEMBERS
 import text_fuel as tf
 
@@ -150,10 +151,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Five years of petrol prices against the EU average</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="key s-ea"></span>EU average
-       <span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("petrol-prices", "/fuel-prices/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average <span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span>""",
+                 chart, f"European Commission, Weekly Oil Bulletin, retrieved {fmt_date(meta['retrieved'])}",
+                 meta["page_url"])}
   </section>
 
   <section class="block">

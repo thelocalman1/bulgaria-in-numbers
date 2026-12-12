@@ -8,6 +8,7 @@ from datetime import date
 
 from common import ROOT
 from chart import line_chart
+import embed
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 from fetch_minimum_wage import load_decrees
 import text_minwage as tm
@@ -90,9 +91,10 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
     sections = f"""
   <section class="block">
     <h3>How the minimum wage has risen since {pts[0]['period'][:4]}</h3>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="hint">Monthly minimum wage, euros, by half-year. Amounts before 2026 were set in leva and are converted at 1.95583 leva to the euro.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("minimum-wage", "/wages/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="hint">Monthly minimum wage, euros, by half-year. Amounts before 2026 were set in leva and are converted at 1.95583 leva to the euro.</span>""",
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER)}
   </section>
 
   <section class="block two">

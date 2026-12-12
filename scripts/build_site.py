@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # noqa: E402
 from chart import line_chart  # noqa: E402
+import embed  # noqa: E402
 import text_templates as tt  # noqa: E402
 import page_pay  # noqa: E402
 import page_wages  # noqa: E402
@@ -101,6 +102,24 @@ MOTION_BOOT = ("(function(){var r=document.documentElement;"
                "setTimeout(function(){if(!window.binMotion)r.classList.remove('motion-ok')},4000)})()")
 
 
+FONTS_HEAD = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">"""
+# Embedded charts follow the reader's system setting, or ?theme=light / ?theme=dark in the URL.
+EMBED_THEME_BOOT = ("try{var t=new URLSearchParams(location.search).get('theme');"
+                    "if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}")
+
+
+def embed_pages() -> dict[str, str]:
+    head = (f'<meta name="color-scheme" content="light dark">\n'
+            f'<script>{EMBED_THEME_BOOT};{MOTION_BOOT}</script>\n{FONTS_HEAD}\n'
+            f'<link rel="icon" href="/favicon.ico" sizes="any">\n'
+            f'<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">')
+    scripts = (f'<script src="/assets/chart.js?v={ASSET_V}" defer></script>\n'
+               f'<script src="/assets/motion.js?v={ASSET_V}" defer></script>')
+    return embed.pages(head, scripts)
+
+
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
     return f"""<!DOCTYPE html>
@@ -117,9 +136,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 <script>{THEME_BOOT};{MOTION_BOOT}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+{FONTS_HEAD}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/logo.svg?v={ASSET_V}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -206,10 +223,11 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Five years of price growth compared with the euro area</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="key s-ea"></span>Euro area
-       <span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("inflation", "/inflation/", chart_title,
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area '
+                 '<span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.</span>',
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 DATABROWSER)}
   </section>
 
   <section class="block two">
@@ -397,7 +415,8 @@ def main() -> int:
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
-                          *page_newsletter.build(page, NEWSLETTER_FROM).items()]:
+                          *page_newsletter.build(page, NEWSLETTER_FROM).items(),
+                          *embed_pages().items()]:
         out = SITE_DIR / path
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(content)

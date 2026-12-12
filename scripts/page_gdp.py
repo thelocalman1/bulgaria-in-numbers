@@ -6,6 +6,7 @@ import json
 
 from common import ROOT
 from chart import line_chart
+import embed
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 import text_gdp as tg
 
@@ -106,10 +107,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>How far Bulgaria has closed the gap since {gdp[0]['period']}</h2>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="key s-ea"></span>EU average
-       <span class="hint">GDP per person in purchasing power standards, EU average = 100.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("gdp-per-person", "/gdp-per-person/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average <span class="hint">GDP per person in purchasing power standards, EU average = 100.</span>""",
+                 chart, f"Eurostat, dataset {meta['index']['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 INDEX_BROWSER)}
   </section>
 
   <section class="block two">

@@ -8,6 +8,7 @@ import json
 
 from common import ROOT
 from chart import line_chart
+import embed
 import text_wages as tw
 
 DATA_DIR = ROOT / "data" / "wages"
@@ -94,9 +95,10 @@ def parts(fmt_date, hicp_bg: list[dict]) -> dict:
     sections = f"""
   <section class="block">
     <h3>How the average monthly wage has grown since {q[0]['period'][:4]}</h3>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria
-       <span class="hint">Average gross wage per month, euros, by quarter.</span></p>
-    <div class="chart-wrap">{chart}<div class="tip" hidden></div></div>
+    {embed.block("average-wage", "/wages/", title,
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="hint">Average gross wage per month, euros, by quarter.</span>""",
+                 chart, f"{nsi['institution']}, {nsi['file']}, retrieved {fmt_date(nsi['retrieved'])}",
+                 nsi["page_url"])}
   </section>
 
   <section class="block two">

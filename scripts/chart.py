@@ -87,18 +87,31 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
     for ly, lx, name, v in end_labels:
         out.append(f'<text class="endlabel" x="{lx + 10:.1f}" y="{ly - 2:.1f}">{html.escape(name)}</text>')
         out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly + 13:.1f}">{html.escape(value_fmt(v))}</text>')
-    # Invisible hover columns carrying data for the tooltip script.
+    # Invisible hover columns carrying data for the tooltip script (assets/chart.js). Each one
+    # also holds a <title>, so without JavaScript a mouse pointer still shows the month and
+    # values; the script removes the titles when it takes over.
     by_key = {s["key"]: {p["period"]: p for p in s["points"]} for s in series}
+    names = {s["key"]: s["name"] for s in series}
     step = pw / max(1, len(periods) - 1)
-    for p in periods:
+
+    def tip_value(pt):
         if raw:
-            data = " ".join(f'data-{k}="{html.escape(value_fmt(by_key[k][p]["value"]))}"'
-                            for k in by_key if p in by_key[k])
+            return value_fmt(pt["value"])
+        return f'{pt["value"]:.1f}%' + (" (flash)" if pt["status"] == "e" else "")
+
+    for p in periods:
+        here = [k for k in by_key if p in by_key[k]]
+        if raw:
+            data = " ".join(f'data-{k}="{html.escape(value_fmt(by_key[k][p]["value"]))}"' for k in here)
         else:
             data = " ".join(f'data-{k}="{by_key[k][p]["value"]:.1f}{"*" if by_key[k][p]["status"] == "e" else ""}"'
-                            for k in by_key if p in by_key[k])
+                            for k in here)
+        ys = " ".join(f'data-y-{k}="{y(by_key[k][p]["value"]):.1f}"' for k in here)
+        label = hover_label(p)
+        title = label + ": " + ", ".join(f"{names[k]} {tip_value(by_key[k][p])}" for k in here)
         out.append(f'<rect class="hit" x="{x(p) - step / 2:.1f}" y="{PAD_T}" width="{step:.1f}" '
-                   f'height="{ph}" data-label="{hover_label(p)}" data-x="{x(p):.1f}" {data}/>')
+                   f'height="{ph}" data-label="{html.escape(label)}" data-x="{x(p):.1f}" {data} {ys}>'
+                   f'<title>{html.escape(title)}</title></rect>')
     out.append(f'<line class="crosshair" x1="0" x2="0" y1="{PAD_T}" y2="{PAD_T + ph}"/>')
     out.append("</svg>")
     return "\n".join(out)
