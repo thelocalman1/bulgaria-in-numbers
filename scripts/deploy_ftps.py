@@ -3,6 +3,11 @@
 Reads FTP_HOST, FTP_USER, FTP_PASSWORD and optional FTP_DIR (default
 public_html) from the environment, which GitHub Actions fills from secrets.
 Keeps a manifest of file hashes on the server and uploads only what changed.
+
+It also keeps the HTTPS rules at the top of the server's root .htaccess (see HTTPS_RULES).
+That file is merged, not replaced, because cPanel writes its own lines there (for example the
+PHP version), and losing those would break the PHP forms. "--remove-https-rules" takes our block
+out again; the workflow runs it if the live HTTPS check after a deploy fails.
 """
 from __future__ import annotations
 
@@ -18,6 +23,63 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import SITE_DIR  # noqa: E402
 
 MANIFEST = ".deploy-manifest.json"
+BEGIN = "# BEGIN Bulgaria in Numbers HTTPS"
+END = "# END Bulgaria in Numbers HTTPS"
+# Every http:// or www. address goes permanently (301) to https://bulgariainnumbers.eu with the
+# same path. /.well-known/ is left alone so the SSL certificate can keep renewing itself.
+# X-Forwarded-Proto covers hosts where a front proxy ends HTTPS, so there is no redirect loop.
+# HSTS tells browsers to use HTTPS for 30 days; browsers ignore it on plain http responses.
+HTTPS_RULES = f"""{BEGIN}
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
+RewriteCond %{{HTTPS}} !=on
+RewriteCond %{{HTTP:X-Forwarded-Proto}} !=https
+RewriteRule ^ https://bulgariainnumbers.eu%{{REQUEST_URI}} [L,R=301,NE]
+RewriteCond %{{REQUEST_URI}} !^/\\.well-known/
+RewriteCond %{{HTTP_HOST}} ^www\\. [NC]
+RewriteRule ^ https://bulgariainnumbers.eu%{{REQUEST_URI}} [L,R=301,NE]
+</IfModule>
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=2592000"
+</IfModule>
+{END}
+"""
+
+
+def strip_rules(text: str) -> str:
+    start = text.find(BEGIN)
+    if start == -1:
+        return text
+    stop = text.find(END, start)
+    stop = len(text) if stop == -1 else stop + len(END)
+    return (text[:start] + text[stop:].lstrip("\n")).lstrip("\n")
+
+
+def merge_rules(text: str) -> str:
+    rest = strip_rules(text)
+    return HTTPS_RULES + ("\n" + rest if rest.strip() else "")
+
+
+def read_remote(ftp: ftplib.FTP_TLS, name: str) -> str | None:
+    buf = io.BytesIO()
+    try:
+        ftp.retrbinary(f"RETR {name}", buf.write)
+    except ftplib.error_perm:
+        return None
+    return buf.getvalue().decode("utf-8", "replace")
+
+
+def update_htaccess(ftp: ftplib.FTP_TLS, remove: bool = False) -> None:
+    old = read_remote(ftp, ".htaccess") or ""
+    new = strip_rules(old) if remove else merge_rules(old)
+    if new == old:
+        print("root .htaccess already up to date")
+        return
+    if not remove and read_remote(ftp, ".htaccess.before-https") is None:
+        ftp.storbinary("STOR .htaccess.before-https", io.BytesIO(strip_rules(old).encode()))
+    ftp.storbinary("STOR .htaccess", io.BytesIO(new.encode()))
+    print("root .htaccess: HTTPS rules " + ("removed" if remove else "written"))
 
 
 def local_hashes() -> dict[str, str]:
@@ -58,6 +120,10 @@ def main() -> int:
     ftp.login(user, pw)
     ftp.prot_p()
     ftp.cwd(target)
+    if "--remove-https-rules" in sys.argv:
+        update_htaccess(ftp, remove=True)
+        ftp.quit()
+        return 0
     local, remote = local_hashes(), remote_manifest(ftp)
     changed = [p for p, h in local.items() if remote.get(p) != h]
     made: set[str] = set()
@@ -67,6 +133,7 @@ def main() -> int:
             ftp.storbinary(f"STOR {rel}", f)
         print(f"uploaded {rel}")
     ftp.storbinary(f"STOR {MANIFEST}", io.BytesIO(json.dumps(local, indent=1).encode()))
+    update_htaccess(ftp)
     ftp.quit()
     print(f"Deploy done: {len(changed)} of {len(local)} files changed.")
     return 0

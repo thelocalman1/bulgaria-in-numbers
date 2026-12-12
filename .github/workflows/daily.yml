@@ -136,6 +136,32 @@ jobs:
           FTP_DIR: ${{ secrets.FTP_DIR }}
         run: python scripts/deploy_ftps.py
 
+      - name: Check HTTPS redirects
+        id: https
+        if: github.ref == 'refs/heads/main'
+        run: |
+          sleep 3
+          check() {  # url, expected status, expected Location (or empty)
+            out=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$1")
+            echo "$1 -> $out"
+            [ "${out%% *}" = "$2" ] || return 1
+            [ -z "$3" ] || [ "${out#* }" = "$3" ]
+          }
+          check http://bulgariainnumbers.eu/inflation/ 301 https://bulgariainnumbers.eu/inflation/
+          check http://www.bulgariainnumbers.eu/ 301 https://bulgariainnumbers.eu/ || echo "::warning::www over http did not redirect as expected"
+          check https://bulgariainnumbers.eu/inflation/ 200 ""
+          check https://bulgariainnumbers.eu/google3ae8fc2304a2c6dd.html 200 ""
+          curl -sSI https://bulgariainnumbers.eu/ | grep -qi '^strict-transport-security' || echo "::warning::No HSTS header"
+
+      - name: Take the HTTPS rules out again if the site broke
+        if: always() && steps.https.outcome == 'failure'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: python scripts/deploy_ftps.py --remove-https-rules
+
       - name: Check the live page matches the build
         if: github.ref == 'refs/heads/main'
         run: |
