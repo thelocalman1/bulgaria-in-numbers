@@ -555,3 +555,14 @@ table.incidents th:nth-child(2) { text-align: left; }
   table.incidents td.k::before { content: attr(data-l) " "; color: var(--ink-2); }
   table.incidents td.s { text-align: right; }
 }
+
+/* Lead photo of an analysis article, cropped to 16:9, with caption and Commons credit. */
+.lead-photo { margin: 0 0 40px; }
+.lead-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--field); }
+.lead-photo figcaption { margin-top: 8px; font: 14px/1.5 var(--sans); color: var(--ink-2); }
+.lead-photo .credit { color: var(--ink-2); }
+.lead-photo .credit a { color: var(--ink-2); }
+.a-item .a-photo { display: block; }
+.a-item .a-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 900px) { .a-item.has-photo { grid-template-columns: 200px 1fr 300px; }
+  .a-item.has-photo .a-photo { grid-column: 3; grid-row: 1 / span 3; } }

@@ -31,6 +31,14 @@ def _date(iso: str) -> str:
     return f"{d:%B} {d.day}, {d.year}"
 
 
+def _thumb(x: dict) -> str:
+    p = x.get("photo")
+    if not p:
+        return ""
+    return (f'<a class="a-photo" href="{x["path"]}" tabindex="-1" aria-hidden="true">'
+            f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy"></a>')
+
+
 def build(page) -> dict[str, str]:
     """Return {site path: html} for the index and every article that has its data."""
     e = html.escape
@@ -44,8 +52,8 @@ def build(page) -> dict[str, str]:
     entries.sort(key=lambda x: x["published"], reverse=True)
 
     items = "\n".join(
-        f"""<li class="a-item">
-      <p class="a-meta"><time datetime="{x['published']}">{_date(x['published'])}</time><span>{e(x['topic'])}</span></p>
+        f"""<li class="a-item{' has-photo' if x.get('photo') else ''}">
+      {_thumb(x)}<p class="a-meta"><time datetime="{x['published']}">{_date(x['published'])}</time><span>{e(x['topic'])}</span></p>
       <h2><a href="{x['path']}">{e(x['title'])}</a></h2>
       <p class="a-dek">{e(x['dek'])}</p>
       <p class="a-src">Data: {e(x['sources'])}</p>

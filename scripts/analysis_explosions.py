@@ -16,6 +16,7 @@ from datetime import date
 from common import ROOT
 from chart import line_chart
 import embed
+from analysis_photo import photo_html, photo_entry
 from eurostat import load_csv
 
 SLUG = "plant-explosions-bulgaria"
@@ -23,6 +24,7 @@ PATH = f"/analysis/{SLUG}/"
 PUBLISHED = "2026-12-13"
 LAST_YEAR = "2024"
 DATA_DIR = ROOT / "data" / "accidents"
+PHOTO_DIR = ROOT / "data" / "analysis" / "plant-explosions"
 INCIDENTS = ROOT / "data" / "analysis" / "plant-explosions" / "incidents.csv"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/hsw_ph3_06/default/table?lang=en"
 SERBIA = ("https://www.novinite.com/view_news.php?id=242048",
@@ -168,6 +170,7 @@ def build(page) -> tuple[str, dict]:
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>Eurostat data to {last}</span><span>About 4 minutes to read</span></p>
+  {photo_html(PHOTO_DIR, PATH)}
 
   <section class="hero">
     <div class="figure">
@@ -268,7 +271,7 @@ def build(page) -> tuple[str, dict]:
 </article>
 """
     entry = {"path": PATH, "title": TITLE, "dek": DEK, "topic": TOPIC, "published": PUBLISHED,
-             "sources": "Eurostat, Novinite.com"}
+             "sources": "Eurostat, Novinite.com", "photo": photo_entry(PHOTO_DIR, PATH)}
     return page(f"{TITLE} | Bulgaria in Numbers", DEK, PATH, body), entry
 
 

@@ -18,6 +18,8 @@ import html
 import json
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -26,16 +28,31 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "bulgaria-in-numbers/1.0 (static statistics site; photo credits)"
-WIDTH = 1600
+UA = "BulgariaInNumbersBot/1.0 (https://bulgariainnumbers.eu/contact/) python-urllib"
+WIDTH = 1280   # Wikimedia serves only standard thumbnail widths (e.g. 500, 960, 1280)
 FREE = re.compile(r"^(cc0|public domain|pd\b|cc by(-sa)? [0-9.]+)", re.I)
 
 
+def _open(url: str) -> bytes:
+    """GET with Wikimedia's requested User-Agent, retrying politely on 429 and 5xx."""
+    for attempt in range(5):
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 4:
+                raise
+            wait = int(e.headers.get("Retry-After") or 0) or 5 * (attempt + 1)
+            time.sleep(min(wait, 60))
+    raise RuntimeError("unreachable")
+
+
 def get(params: dict) -> dict:
-    u = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
-    req = urllib.request.Request(u, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    u = API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": "2",
+                                            "maxlag": "5"})
+    time.sleep(1)
+    return json.loads(_open(u))
 
 
 def plain(s: str) -> str:
@@ -61,9 +78,8 @@ def info(titles: list[str], width: int) -> list[dict]:
 
 
 def download(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return r.read()
+    time.sleep(1)
+    return _open(url)
 
 
 def search(queries: list[str]) -> None:
@@ -74,7 +90,7 @@ def search(queries: list[str]) -> None:
         doc = get({"action": "query", "list": "search", "srsearch": q, "srnamespace": "6", "srlimit": "12"})
         titles = [h["title"] for h in doc["query"]["search"]]
         if titles:
-            found += [dict(r, query=q) for r in info(titles, 480)]
+            found += [dict(r, query=q) for r in info(titles, 500)]
     found = [f for f in found if FREE.match(f["license"])]
     for i, f in enumerate(found):
         try:
