@@ -393,10 +393,42 @@ table { max-width: none; }
 @media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr repeat(4, 1fr); } }
 
 /* Homepage: intro, then the latest figure for every page grouped by topic. */
-.home-intro { padding: 48px 0 8px; display: grid; gap: 12px 48px; align-items: end; }
-.home-intro h1 { margin: 0; }
-.home-intro .lead { margin: 0; font-size: 18px; color: var(--ink-2); max-width: 34em; }
-@media (min-width: 900px) { .home-intro { grid-template-columns: 1fr 1fr; } .home-intro h1 { max-width: 9em; } }
+/* Homepage band: cobalt, with a field of figures and symbols in flag white, green and red that
+   keep changing (assets/hero.js). Without JavaScript or with reduced motion it stays still. */
+.home-intro { position: relative; overflow: hidden; display: grid; align-items: center;
+  margin: 0 calc(50% - 50vw); padding: 36px max(20px, calc(50vw - 508px)) 40px;
+  background: #2338D4; color: #fff; }
+:root[data-theme="dark"] .home-intro { background: #1C2BA8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home-intro { background: #1C2BA8; } }
+.intro-text { position: relative; z-index: 1; }
+.home-intro h1 { margin: 0 0 14px; color: #fff; }
+.home-intro .lead { margin: 0; font: 400 clamp(19px, 2.2vw, 24px)/1.5 var(--serif); color: #fff; max-width: 24em; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.figure-field { position: absolute; inset: 0; display: grid; grid-auto-flow: row; align-content: center;
+  justify-content: end; gap: 2px 0; padding: 0 max(20px, calc(50vw - 508px)); opacity: .30;
+  font: 500 15px/1 var(--sans); font-variant-numeric: tabular-nums; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 70%); mask-image: linear-gradient(90deg, transparent 0, #000 70%); }
+.figure-field span { display: inline-block; width: 1.5em; height: 1.45em; line-height: 1.45em; text-align: center;
+  color: #fff; transition: opacity .5s ease, color .5s ease; }
+.figure-field span.g { color: #3FE0A0; opacity: 1; }
+.figure-field span.r { color: #FF6B5A; opacity: 1; }
+.figure-field span.w { color: #fff; opacity: 1; }
+.figure-field span.dim { opacity: .35; }
+@media (min-width: 900px) {
+  .home-intro { grid-template-columns: 1fr 1fr; min-height: 200px; }
+  .figure-field { left: 50%; opacity: .9; }
+  .home-intro h1 { max-width: 9em; }
+}
+/* Phones and tablets: the field becomes a strip of three rows under the text. */
+@media (max-width: 899px) {
+  .home-intro { padding-top: 26px; padding-bottom: 22px; }
+  .figure-field { position: relative; inset: auto; height: 72px; margin-top: 18px; padding: 0; opacity: .95;
+    justify-content: start; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%); }
+}
+.home-intro + .home-topic, .home-intro + .topic-pair { margin-top: 36px; }
 .home-topic { margin-top: 48px; border-top: 2px solid var(--rule); padding-top: 16px; scroll-margin-top: 16px; }
 .topic-head { display: flex; align-items: center; gap: 10px; font: 600 14px/1 var(--sans); text-transform: uppercase;
   letter-spacing: .12em; margin: 0 0 18px; }

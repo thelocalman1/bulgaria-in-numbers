@@ -198,10 +198,13 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
 
     body = f"""
 <section class="home-intro">
-  <h1>Bulgaria in official figures</h1>
-  <p class="lead">The latest numbers on prices, pay, jobs and people, explained in plain English.
-  Each one comes from a public source, linked beside it, and the site checks for new data
-  every day.</p>
+  <div class="intro-text">
+    <h1 class="visually-hidden">Bulgaria in Numbers: official figures on Bulgaria</h1>
+    <p class="lead">The latest numbers on prices, pay, jobs and people, explained in plain English.
+    Each one comes from a public source, linked beside it, and the site checks for new data
+    every day.</p>
+  </div>
+  <div class="figure-field" aria-hidden="true"></div>
 </section>
 {''.join(rows)}
 
