@@ -390,11 +390,9 @@ def about_page() -> str:
   figures. Each number in the text is filled in by the code from the downloaded data, so a sentence
   such as "prices rose 6.0%" changes only when the official figure changes. A person reviews the
   code, the wording and the published pages, and checks the figures against the original sources.</p>
-  <h2>Mistakes and the code behind the site</h2>
+  <h2>When we get something wrong</h2>
   <p>If something looks wrong, please <a href="/contact/">tell us</a>. Every correction is listed
-  with its date on the <a href="/corrections/">corrections page</a>. The code and the full data
-  history are public on
-  <a href="https://github.com/thelocalman1/bulgaria-in-numbers">GitHub</a>.</p>
+  with its date on the <a href="/corrections/">corrections page</a>.</p>
 </article>
 """
     return page("How this site is made | Bulgaria in Numbers",
