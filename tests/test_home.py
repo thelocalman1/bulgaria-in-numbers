@@ -31,25 +31,14 @@ class Config(unittest.TestCase):
     def test_repository_file_is_valid(self):
         cfg = home.read_config()
         self.assertIn(cfg["question"], home.QUESTIONS)
-        self.assertEqual(len(cfg["numbers"]), 3)
 
     def test_parse(self):
         cfg = home.read_config("# note\nquestion: Prices\nquestion_text:\nnumbers: inflation, gdp ,petrol\n")
-        self.assertEqual(cfg, {"question": "prices", "question_text": "", "numbers": ["inflation", "gdp", "petrol"]})
+        self.assertEqual(cfg, {"question": "prices", "question_text": ""})
 
     def test_unknown_question(self):
         with self.assertRaises(home.ConfigError):
             home.read_config("question: rent\nnumbers: inflation, gdp, petrol")
-
-    def test_unknown_number(self):
-        with self.assertRaises(home.ConfigError):
-            home.read_config("question: prices\nnumbers: inflation, gdp, rent")
-
-    def test_needs_three_numbers(self):
-        with self.assertRaises(home.ConfigError):
-            home.read_config("question: prices\nnumbers: inflation, gdp")
-        with self.assertRaises(home.ConfigError):
-            home.read_config("question: prices\nnumbers: inflation, gdp, gdp")
 
     def test_custom_wording_must_be_a_question(self):
         with self.assertRaises(home.ConfigError):
@@ -60,13 +49,11 @@ class Config(unittest.TestCase):
         for k, q in home.QUESTIONS.items():
             self.assertIn(f"{k}:", text)
             self.assertIn(q["q"], text)
-        for k in home.NUMBERS:
-            self.assertIn(k, text)
 
 
 class Build(unittest.TestCase):
     def build(self, **cfg):
-        c = {"question": "prices", "question_text": "", "numbers": ["inflation", "average-wage", "unemployment"]}
+        c = {"question": "prices", "question_text": ""}
         c.update(cfg)
         return home.build(fake_page, fmt_date, SUMMARIES, c, date(2026, 12, 12))
 
@@ -84,9 +71,13 @@ class Build(unittest.TestCase):
         self.assertIn("Why are prices rising so fast?", h)
         self.assertNotIn("<h1>How fast", h)
 
-    def test_three_numbers(self):
+    def test_every_available_figure_by_topic(self):
         h = self.build()
-        self.assertEqual(h.count('class="home-num"'), 3)
+        self.assertEqual(h.count('class="home-num"'), 4)
+        self.assertIn('id="prices"', h)
+        self.assertIn('id="work"', h)
+        self.assertNotIn('id="people"', h)
+        self.assertLess(h.index('id="prices"'), h.index("Question of the month"))
         self.assertIn("6.0%", h)
         self.assertIn("€1,438", h)
 
