@@ -118,7 +118,7 @@ class Gdp(unittest.TestCase):
 
     def test_rank_tie(self):
         r = [{"geo": "BG", "value": 68.0}, {"geo": "EL", "value": 68.0}, {"geo": "LU", "value": 240.0}]
-        self.assertEqual(tg.rank_sentence(r, es.COUNTRY), "That was the lowest of the 3 EU countries, level with Greece.")
+        self.assertEqual(tg.rank_sentence(r, es.COUNTRY), "That was the lowest of the 3 EU countries, shared with Greece.")
         r = [{"geo": "EL", "value": 60.0}, {"geo": "BG", "value": 68.0}, {"geo": "LU", "value": 240.0}]
         self.assertIn("second lowest", tg.rank_sentence(r, es.COUNTRY))
         self.assertIn("Only Greece", tg.rank_sentence(r, es.COUNTRY))

@@ -25,6 +25,15 @@ def load():
     return data, load_decrees(DATA_DIR / "decrees.csv"), meta
 
 
+def gazette_link(d: dict) -> str:
+    """The State Gazette issue, linked to the official text (in Bulgarian) when we have it."""
+    e = html.escape
+    if d.get("gazette_url"):
+        return (f'<a href="{e(d["gazette_url"])}" hreflang="bg">{e(d["gazette"])}</a> '
+                f'(official text, in Bulgarian)')
+    return e(d["gazette"])
+
+
 def in_force(decrees: list[dict], today: date) -> tuple[dict, dict | None]:
     past = [d for d in decrees if d["effective_from"] <= today.isoformat()]
     future = [d for d in decrees if d["effective_from"] > today.isoformat()]
@@ -72,7 +81,7 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
                       f'{pps_cell(r["period"])}</tr>' for r in reversed(bg[-TABLE_HALVES:]))
     drows = "\n".join(
         f'<tr><th scope="row">{tm.long_date(d["effective_from"])}</th><td>{tm.eur(d["monthly_eur"])}</td>'
-        f'<td>{tm.eur(d["hourly_eur"], True)}</td><td class="txt">{e(d["act"])}, {e(d["gazette"])}. '
+        f'<td>{tm.eur(d["hourly_eur"], True)}</td><td class="txt">{e(d["act"])}, {gazette_link(d)}. '
         f'<a href="{e(d["source_url"])}">Report by {e(d["source_name"])}</a></td></tr>'
         for d in reversed(decrees))
 
@@ -151,7 +160,7 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
 """
     source = f"""
     <dl>
-      <dt>Headline amount</dt><dd>{e(cur['act'])}, published in the {e(cur['gazette'])}. <a href="{e(cur['source_url'])}">Report by {e(cur['source_name'])}</a></dd>
+      <dt>Headline amount</dt><dd>{e(cur['act'])}, published in the {gazette_link(cur)}. <a href="{e(cur['source_url'])}">Report by {e(cur['source_name'])}</a></dd>
       <dt>History and EU comparison</dt><dd>Eurostat, <a href="{BROWSER}">{e(meta.get('dataset_label') or 'Monthly minimum wages, bi-annual data')}</a>, code {e(meta['dataset'])}, euros (EUR) and purchasing power standards (PPS)</dd>
       <dt>Latest Eurostat period</dt><dd>{tm.half_name(latest)}</dd>
       <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
@@ -166,7 +175,8 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
 """
     summary = {"value": cur["monthly_eur"], "effective_from": cur["effective_from"], "lead": lead,
                "paras": paras,
-               "source": [{"label": f"{d['act']}, {d['gazette']}, as reported by {d['source_name']}",
-                           "url": d["source_url"], "retrieved": ""} for d in (cur, nxt) if d]}
+               "source": [{"label": f"{d['act']}, {d['gazette']}",
+                           "url": d.get("gazette_url") or d["source_url"], "retrieved": ""}
+                          for d in (cur, nxt) if d]}
     return {"figure": figure, "paras": paras, "sections": sections, "source": source,
             "summary": summary}

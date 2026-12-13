@@ -104,14 +104,23 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     idx = {k: {r["period"]: r for r in s} for k, s in by.items()}
 
+    odd = {prod: tf.odd_weeks(by.get(("BG", prod), []), prod) for prod in ("petrol", "diesel", "lpg")}
+
     def cell(geo, prod, period):
         r = idx.get((geo, prod), {}).get(period)
-        return f"<td>{tf.eur(r['value'])}</td>" if r else '<td class="na">n/a</td>'
+        if not r:
+            return '<td class="na">n/a</td>'
+        mark = "<sup>*</sup>" if geo == "BG" and period in odd.get(prod, ()) else ""
+        return f"<td>{tf.eur(r['value'])}{mark}</td>"
 
     def row_label(q):
         # Short dates keep the table narrow on phones; the year shows only when it differs.
         return tf.day_short(q) if q[:4] != p[:4] else tf.day_short(q).rsplit(",", 1)[0]
 
+    shown = {r["period"] for r in bg_p[-TABLE_WEEKS:]}
+    odd_note = (" * This figure differs from both the week before and the week after by more "
+                "than 5% (10% for LPG). It is shown as the Commission published it."
+                if any(shown & w for w in odd.values()) else "")
     trows = "\n".join(
         f'<tr><th scope="row">{row_label(r["period"])}</th>{cell("BG", "petrol", r["period"])}'
         f'{cell("BG", "diesel", r["period"])}{cell("BG", "lpg", r["period"])}</tr>'
@@ -203,7 +212,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       </tbody>
     </table>
     </div>
-    <p class="note">Bulgaria, euros per liter including taxes. Weeks are in {p[:4]} unless another year is shown.</p>
+    <p class="note">Bulgaria, euros per liter including taxes. Weeks are in {p[:4]} unless another year is shown.{odd_note}</p>
     <p class="download"><a href="/data/fuel-prices-weekly.csv" download>Download the weekly series as CSV</a> (from {tf.day(bg_p[0]['period'])}, Bulgaria, Greece, Romania, EU and euro area)
     and <a href="/data/fuel-prices-eu-latest.csv" download>the latest week for every EU country</a>, with prices before tax.</p>
   </section>

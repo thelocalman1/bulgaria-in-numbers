@@ -51,19 +51,47 @@ def year_ago(s: list[dict]) -> dict | None:
     return best if abs((date.fromisoformat(best["period"]) - target).days) <= 4 else None
 
 
+# A single week that sits well above or below both of its neighbors is most likely a
+# reporting blip in the bulletin, not a real move at the pump. Such weeks are kept and shown
+# as published, but marked, and the text compares with the week before instead.
+SPIKE = {"petrol": 0.05, "diesel": 0.05, "lpg": 0.10}
+
+
+def odd_weeks(s: list[dict], product: str) -> set[str]:
+    """Periods whose value differs from both the week before and the week after by more than
+    the SPIKE share, in the same direction."""
+    lim = SPIKE.get(product, 0.05)
+    out = set()
+    for a, b, c in zip(s, s[1:], s[2:]):
+        up = b["value"] / a["value"] - 1 > lim and b["value"] / c["value"] - 1 > lim
+        down = a["value"] / b["value"] - 1 > lim and c["value"] / b["value"] - 1 > lim
+        if up or down:
+            out.add(b["period"])
+    return out
+
+
 def change_sentence(s: list[dict], product: str) -> str:
-    """Change from the previous bulletin and from a year earlier, with a 'highest since' note."""
+    """Change from the previous bulletin and from a year earlier, with a 'highest since' note.
+    If the previous bulletin looks like a one-week blip, compare with the one before it."""
     if len(s) < 2:
         return ""
     cur, prev = s[-1], s[-2]
     name = NAMES[product]
+    odd = None
+    if len(s) >= 3 and prev["period"] in odd_weeks(s, product):
+        odd, prev = prev, s[-3]
     d = cur["value"] / prev["value"] - 1
+    when = (f"the bulletin of {day(prev['period'])}, two weeks earlier" if odd
+            else f"the previous bulletin, dated {day(prev['period'])}")
     if abs(cur["value"] - prev["value"]) < 0.005:
-        out = f"The {name} price was about the same as a week earlier."
+        out = f"The {name} price was about the same as in {when}."
     else:
         word = "up" if d > 0 else "down"
-        out = (f"The {name} price was {word} {pct(d)} from {eur(prev['value'])} in the previous "
-               f"bulletin, dated {day(prev['period'])}.")
+        out = f"The {name} price was {word} {pct(d)} from {eur(prev['value'])} in {when}."
+    if odd:
+        out += (f" The Commission's figure for the week in between, {eur(odd['value'])} on "
+                f"{day(odd['period'])}, is out of line with the weeks either side, so we do not "
+                f"compare with it.")
     ya = year_ago(s)
     if ya:
         dy = cur["value"] / ya["value"] - 1

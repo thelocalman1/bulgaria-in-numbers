@@ -127,3 +127,20 @@ class FuelText(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OddWeekTest(unittest.TestCase):
+    def test_spike_is_skipped(self):
+        import text_fuel as tf
+        s = [{"period": p, "value": v} for p, v in
+             [("2026-11-16", 1.52), ("2026-11-23", 1.48), ("2026-11-30", 1.59), ("2026-12-07", 1.43)]]
+        self.assertEqual(tf.odd_weeks(s, "petrol"), {"2026-11-30"})
+        out = tf.change_sentence(s, "petrol")
+        self.assertIn("from €1.48 in the bulletin of November 23, 2026, two weeks earlier", out)
+        self.assertIn("€1.59 on November 30, 2026, is out of line", out)
+
+    def test_level_shift_is_not_a_spike(self):
+        import text_fuel as tf
+        s = [{"period": p, "value": v} for p, v in
+             [("2026-11-16", 0.65), ("2026-11-23", 0.76), ("2026-11-30", 0.77), ("2026-12-07", 0.78)]]
+        self.assertEqual(tf.odd_weeks(s, "lpg"), set())
