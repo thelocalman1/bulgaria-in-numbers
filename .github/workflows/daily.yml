@@ -85,6 +85,15 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_accidents.py
 
+      - name: Fetch article photos and their credits (Wikimedia Commons)
+        id: photos
+        continue-on-error: true
+        run: python scripts/commons_photo.py
+
+      - name: TEMPORARY photo search for the analysis preview
+        continue-on-error: true
+        run: python scripts/commons_photo.py search "Kazanlak Arsenal" "Arsenal Kazanlak" "VMZ Sopot" "Gorni Lom" "Bulgaria factory explosion" "firefighters Bulgaria fire" "ammunition factory explosion" "industrial explosion fire smoke"
+
       - name: Build site
         env:
           # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
@@ -122,7 +131,7 @@ jobs:
       - name: Commit data changes
         run: |
           # Commit only when a data file (CSV) changed, not just the retrieval date in meta.json.
-          if [ -z "$(git status --porcelain --untracked-files=all -- data | grep '\.csv$')" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- data | grep -E '\.csv$|data/analysis/')" ]; then
             echo "Data unchanged, nothing to commit."
           else
             git config user.name "github-actions[bot]"
@@ -195,7 +204,7 @@ jobs:
           done
 
       - name: Fail the run if a secondary update failed
-        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure'
+        if: steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure'
         run: |
           echo "wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}"
           echo "The site kept the last good data for anything that failed."
