@@ -402,7 +402,9 @@ table { max-width: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home-intro { background: #1C2BA8; } }
 .intro-text { position: relative; z-index: 1; }
 .home-intro h1 { margin: 0 0 14px; color: #fff; }
-.home-intro .lead { margin: 0; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, .86); max-width: 32em; }
+.home-intro .lead { margin: 0; font: 400 clamp(19px, 2.2vw, 24px)/1.5 var(--serif); color: #fff; max-width: 24em; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .figure-field { position: absolute; inset: 0; display: grid; grid-auto-flow: row; align-content: center;
   justify-content: end; gap: 2px 0; padding: 0 max(20px, calc(50vw - 508px)); opacity: .30;
   font: 500 15px/1 var(--sans); font-variant-numeric: tabular-nums; pointer-events: none;
@@ -414,7 +416,7 @@ table { max-width: none; }
 .figure-field span.w { color: #fff; opacity: 1; }
 .figure-field span.dim { opacity: .35; }
 @media (min-width: 900px) {
-  .home-intro { grid-template-columns: 1fr 1fr; min-height: 230px; }
+  .home-intro { grid-template-columns: 1fr 1fr; min-height: 200px; }
   .figure-field { left: 50%; opacity: .9; }
   .home-intro h1 { max-width: 9em; }
 }
