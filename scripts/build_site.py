@@ -43,7 +43,7 @@ TABLE_MONTHS = 24
 GEO_NAMES = {"BG": "Bulgaria", "EA": "Euro area", "EU27_2020": "EU"}
 # Where contact form messages go. Empty until the mailbox exists: the form then tells visitors
 # it is not connected yet and sends nothing. Set it to e.g. "contact@bulgariainnumbers.eu".
-CONTACT_EMAIL = ""
+CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Sender of newsletter confirmation emails. It does not need to be a real mailbox to send,
 # but replies and bounces go to it, so create it (or a forwarder) in cPanel when you can.
 # Empty turns the signup off: the form then says it is not connected yet.
@@ -358,6 +358,7 @@ def contact_page() -> str:
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
+  <p>Use the form below, or write directly to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 {errors}
   <form class="contact-form" method="post" action="/contact/send.php">
     <label for="c-name">Your name <span class="opt">(optional)</span></label>
