@@ -50,8 +50,10 @@ def signup_block() -> str:
     """The box shown at the end of the homepage and of every indicator page."""
     return f"""
 <aside class="block signup" aria-labelledby="signup-h">
-  <h2 id="signup-h">Get the new figures by email</h2>
-  <p>{PROMISE}</p>
+  <div class="signup-text">
+    <h2 id="signup-h">Get the new figures by email</h2>
+    <p>{PROMISE}</p>
+  </div>
   {form("nl", compact=True)}
 </aside>"""
 

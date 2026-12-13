@@ -1,6 +1,8 @@
 """The shopping basket page (/shopping-basket/). build_site passes in its shared page() wrapper."""
 from __future__ import annotations
 
+import nav
+
 import csv
 import html
 import json
@@ -169,7 +171,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">Prices</p>
+  {nav.kicker("basket")}
   <h1>The daily shopping basket</h1>
   <section class="hero">
     <div class="figure">
@@ -233,8 +235,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     among loose potatoes, so rows whose name shows a pack size outside the group's definition are
     dropped, as are sweet potatoes and cherry tomatoes. Where a group allows a range of pack
     sizes, the price is converted to a common amount. The typical price is the median of what
-    remains. The code that does this is public in our
-    <a href="https://github.com/thelocalman1/bulgaria-in-numbers">GitHub repository</a>.</p>
+    remains.</p>
     <div class="table-wrap">
     <table class="method">
       <thead><tr><th scope="col">Item</th><th scope="col">KZP group</th><th scope="col">Group as KZP defines it</th><th scope="col">Price used</th></tr></thead>

@@ -7,6 +7,8 @@ from data/euro-prices/studies.csv with its source link.
 """
 from __future__ import annotations
 
+import nav
+
 import csv
 import html
 import json
@@ -194,7 +196,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">Prices</p>
+  {nav.kicker("euro")}
   <h1>Prices since the euro</h1>
   <section class="hero">
     <div class="figure">

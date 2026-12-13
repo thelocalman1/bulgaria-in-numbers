@@ -27,15 +27,10 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.7 var(--serif); }
 a { color: var(--accent); text-underline-offset: 3px; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.site-head { display: flex; justify-content: space-between; align-items: baseline;
-  padding-top: 20px; padding-bottom: 20px; font-family: var(--sans); }
-.site-head { align-items: center; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 18px; line-height: 1; }
 .brand img { display: block; flex: none; }
 .brand b { font: 700 18px/1 var(--serif); }
 .brand span { font-weight: 500; color: var(--brand-2); margin-left: -4px; }
-.site-head nav { display: flex; align-items: center; gap: 18px; }
-.site-head nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
   margin: -6px -8px -6px 0; padding: 0; border: 0; background: none; color: var(--ink-2); cursor: pointer; }
 .theme-toggle:hover { color: var(--ink); }
@@ -48,8 +43,6 @@ a { color: var(--accent); text-underline-offset: 3px; }
   :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
   :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
 }
-.site-foot { margin-top: 72px; padding-bottom: 40px; font: 14px/1.6 var(--sans); color: var(--ink-2); }
-.site-foot a { color: var(--ink-2); }
 
 .kicker { font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em;
   color: var(--accent); margin: 32px 0 12px; }
@@ -145,13 +138,6 @@ dd { margin: 0; }
   border-left: 3px solid #C8102E; font: 15px/1.5 var(--sans); }
 .notice:target { display: block; }
 .brand { white-space: nowrap; }
-/* The .wrap padding rules would otherwise remove the header's top and bottom space. */
-.site-head.wrap { padding-top: 20px; padding-bottom: 20px; }
-/* Small phones: the footer carries the Contact link, so the header keeps one line. */
-@media (max-width: 440px) {
-  .site-head nav { gap: 14px; }
-  .site-head nav .nav-contact { display: none; }
-}
 
 /* Average wage page: EU ranking as a simple bar list. */
 .numbers { display: grid; gap: 16px; }
@@ -176,18 +162,6 @@ h3 { font: 700 21px/1.35 var(--serif); margin: 0 0 14px; }
 .part-title { font: 900 clamp(26px, 4.4vw, 36px)/1.15 var(--serif); margin: 0; }
 .part + .block { margin-top: 28px; }
 .tile-extra { display: block; margin-top: 8px; font: 15px/1.4 var(--sans); color: var(--ink-2); }
-/* Narrow screens: with four indicator links the nav no longer fits beside the name, so it
-   moves to its own row under the brand. On phones the two long links use short labels. */
-.site-head nav .short { display: none; }
-@media (max-width: 560px) {
-  .site-head nav .long { display: none; }
-  .site-head nav .short { display: inline; }
-}
-@media (max-width: 860px) {
-  .site-head { flex-wrap: wrap; row-gap: 10px; }
-  .site-head nav { width: 100%; }
-  .site-head nav .theme-toggle { margin-left: auto; }
-}
 /* Entrance motion (assets/motion.js). Only active under .motion-ok, which the head script
    sets when the reader allows motion. Without it every element is in its final state. */
 @media screen {
@@ -202,13 +176,6 @@ h3 { font: 700 21px/1.35 var(--serif); margin: 0 0 14px; }
 /* Minimum wage page: the decree table has a text column. */
 table.decrees { max-width: 100%; }
 table.decrees td.txt { text-align: left; font-size: 14px; line-height: 1.45; min-width: 220px; }
-.site-head nav a { white-space: nowrap; }
-@media (max-width: 359px) { .site-head nav { gap: 10px; } .site-head nav a { font-size: 14px; } }
-/* Six indicator links (population and GDP added): tighten the phone nav, and let it wrap to a
-   second line rather than push the page sideways if a screen is narrower still. */
-@media (max-width: 430px) { .site-head nav { gap: 12px; flex-wrap: wrap; row-gap: 6px; }
-  .site-head nav a { font-size: 14px; } }
-@media (max-width: 359px) { .site-head nav { gap: 9px; } .site-head nav a { font-size: 13.5px; } }
 table.decrees thead th:last-child { text-align: left; }
 /* Newsletter signup (page_newsletter.py): a box at the end of the homepage and indicator
    pages, and the full form on /newsletter/. */
@@ -233,27 +200,6 @@ table.decrees thead th:last-child { text-align: left; }
 @media (max-width: 440px) { .signup-row button { width: 100%; } }
 /* Population page: a seven-digit headline figure needs a smaller size to fit on phones. */
 .num.num-long { font-size: clamp(44px, 12.5vw, 104px); }
-/* Seven or eight indicator links (fuel added, basket on the way): keep the nav on one line at
-   every width, theme toggle included. Short labels up to 720px, and the nav takes its own row
-   under the brand up to 960px. */
-@media (max-width: 960px) {
-  .site-head { flex-wrap: wrap; row-gap: 10px; }
-  .site-head nav { width: 100%; }
-  .site-head nav .theme-toggle { margin-left: auto; }
-}
-@media (max-width: 720px) {
-  .site-head nav .long { display: none; }
-  .site-head nav .short { display: inline; }
-  .site-head nav { gap: 14px; flex-wrap: nowrap; }
-  .site-head nav .nav-contact { display: none; }
-}
-@media (max-width: 560px) { .site-head nav { gap: 12px; } .site-head nav a { font-size: 14px; } }
-@media (max-width: 430px) { .site-head nav { gap: 9px; flex-wrap: nowrap; }
-  .site-head nav a { font-size: 13.5px; }
-  .site-head nav .theme-toggle { flex: none; width: 30px; margin-right: -6px; } }
-@media (max-width: 389px) { .site-head nav { gap: 6px; } .site-head nav a { font-size: 13px; } }
-@media (max-width: 349px) { .site-head nav { gap: 4px; } .site-head nav a { font-size: 12px; }
-  .site-head nav .theme-toggle { width: 26px; margin-right: -4px; } }
 /* Shopping basket page: keep prices on one line; drop the tag count on phones. */
 table.basket td { white-space: nowrap; }
 table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
@@ -364,3 +310,148 @@ body.embed.png, .png .embed-card { height: auto; }
 .cookie-settings { padding: 0; border: 0; background: none; color: var(--ink-2); cursor: pointer;
   font: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 640px) { .cookie-box { right: auto; } }
+
+/* ===== Site structure, December 2026 redesign =====
+   Header with topic menus, ruled sections, a footer band, icons, and blocks that use the
+   full width of the page. */
+:root { --rule: #111; }
+:root[data-theme="dark"] { --rule: #EDEDE8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rule: #EDEDE8; } }
+
+.ico { display: inline-block; flex: none; vertical-align: -4px; }
+
+/* Header: brand, topic menus, then Newsletter, Contact and the theme switch set apart on the right. */
+.site-head { border-bottom: 2px solid var(--rule); font-family: var(--sans); position: relative; z-index: 20; }
+.head-row { display: flex; align-items: center; gap: 32px; min-height: 68px; }
+.topics { display: flex; align-items: stretch; gap: 4px; flex: 1; align-self: stretch; }
+.menu { position: relative; display: flex; }
+.menu-btn { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: none;
+  color: var(--ink); font: 500 15px/1 var(--sans); cursor: pointer; white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.menu-btn .chev { color: var(--ink-2); transition: transform .15s; }
+.menu-btn:hover, .menu-btn[aria-expanded="true"] { color: var(--accent); }
+.menu.current .menu-btn { border-bottom-color: var(--accent); }
+.menu-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.menu-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.menu-list { display: none; position: absolute; top: 100%; left: 0; min-width: 250px; margin: 2px 0 0; padding: 8px 0;
+  list-style: none; background: var(--bg); border: 2px solid var(--rule); border-top: 0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .10); }
+.menu-btn[aria-expanded="true"] + .menu-list { display: block; }
+@media (hover: hover) and (min-width: 761px) {
+  .menu:hover .menu-list { display: block; }
+  .menu:hover .chev { transform: rotate(180deg); }
+}
+.menu-list a { display: flex; align-items: center; gap: 12px; padding: 10px 18px; color: var(--ink);
+  text-decoration: none; font-size: 15px; white-space: nowrap; }
+.menu-list a .ico { color: var(--accent); }
+.menu-list a:hover, .menu-list a:focus-visible { background: var(--field); color: var(--accent); outline: none; }
+.menu-list a[aria-current="page"] { font-weight: 600; }
+.util { display: flex; align-items: center; gap: 20px; padding-left: 24px; border-left: 1px solid var(--grid);
+  height: 28px; }
+.util a { color: var(--ink-2); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.util a:hover { color: var(--accent); }
+.util .theme-toggle { margin: 0 -8px 0 -4px; }
+
+/* Page label above the title: "Prices / Inflation", named as in the menu. */
+.kicker.crumb { display: flex; align-items: center; gap: 8px; margin-top: 40px; color: var(--ink-2); }
+.kicker.crumb .ico { color: var(--accent); }
+.kicker.crumb a { color: var(--accent); text-decoration: none; }
+.kicker.crumb a:hover { text-decoration: underline; }
+.kicker.crumb .sep { color: var(--grid-zero); }
+
+/* Sections start with a heavy rule across the page, so each block reads as its own part. */
+.indicator > .block:not(.source):not(.reuse), main > .signup, .part { border-top: 2px solid var(--rule); padding-top: 22px; }
+.part { margin-top: 80px; }
+.part + .block { border-top: 0; padding-top: 0; }
+.reuse { border-top: 1px solid var(--grid); padding-top: 22px; }
+.source { border-top: 2px solid var(--rule); }
+
+/* Blocks use the full width instead of hugging the left edge. */
+table { max-width: none; }
+.block .table-wrap table { width: 100%; }
+.ranking { max-width: none; }
+.signup { max-width: none; display: grid; gap: 8px 48px; align-items: end; background: var(--field); }
+.signup .signup-form { margin: 0; max-width: none; }
+@media (min-width: 900px) { .signup { grid-template-columns: 5fr 7fr; padding: 32px; } }
+
+/* Footer band. */
+.site-foot { margin-top: 88px; padding: 48px 0 32px; background: var(--field); border-top: 2px solid var(--rule);
+  font: 14px/1.6 var(--sans); color: var(--ink-2); }
+.site-foot a { color: var(--ink-2); text-decoration: none; }
+.site-foot a:hover { color: var(--accent); text-decoration: underline; }
+.foot-grid { display: grid; gap: 32px; }
+.foot-about p { margin: 14px 0 0; max-width: 26em; }
+.foot-about .brand { color: var(--ink); }
+.foot-about .brand b, .foot-about .brand span { font-size: 16px; }
+.foot-grid h2 { font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--ink);
+  margin: 6px 0 14px; }
+.foot-grid ul { list-style: none; margin: 0; padding: 0; }
+.foot-grid li { margin: 0 0 6px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 40px 0 0; padding-top: 18px;
+  border-top: 1px solid var(--grid); }
+.site-foot .cookie-settings { color: var(--ink-2); text-decoration: none; font-size: 14px; }
+@media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr repeat(4, 1fr); } }
+
+/* Homepage: intro, then the latest figure for every page grouped by topic. */
+.home-intro { padding: 48px 0 8px; display: grid; gap: 12px 48px; align-items: end; }
+.home-intro h1 { margin: 0; }
+.home-intro .lead { margin: 0; font-size: 18px; color: var(--ink-2); max-width: 34em; }
+@media (min-width: 900px) { .home-intro { grid-template-columns: 1fr 1fr; } .home-intro h1 { max-width: 9em; } }
+.home-topic { margin-top: 48px; border-top: 2px solid var(--rule); padding-top: 16px; scroll-margin-top: 16px; }
+.topic-head { display: flex; align-items: center; gap: 10px; font: 600 14px/1 var(--sans); text-transform: uppercase;
+  letter-spacing: .12em; margin: 0 0 18px; }
+.topic-head .ico { color: var(--accent); }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.home-num { background: var(--field); padding: 22px 22px 18px; display: flex; flex-direction: column; }
+.home-num > a { color: var(--ink); text-decoration: none; flex: 1; }
+.home-num > a:hover .tile-name { color: var(--accent); }
+.tile-name { display: flex; align-items: center; gap: 10px; font: 600 15px/1.3 var(--sans); margin-bottom: 18px; }
+.tile-name .ico { color: var(--accent); }
+.home-num .num { font-size: clamp(44px, 9vw, 52px); }
+.home-num .num-label { font-size: 14px; font-weight: 400; color: var(--ink); }
+.home-num .home-src { margin-top: 14px; font-size: 12.5px; }
+.topic-pair { display: grid; gap: 0 16px; }
+@media (min-width: 760px) {
+  .tiles.n2 { grid-template-columns: repeat(2, 1fr); }
+  .tiles.n3 { grid-template-columns: repeat(3, 1fr); }
+  .tiles.n4 { grid-template-columns: repeat(2, 1fr); }
+  .topic-pair { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1000px) { .tiles.n4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* Question of the month, now a feature below the figures, beside the reader questions. */
+.home-feature { display: grid; gap: 48px; border-top: 2px solid var(--rule); padding-top: 22px; }
+.qotm-q { font: 900 clamp(26px, 3.6vw, 34px)/1.2 var(--serif); margin: 0 0 18px; }
+.home-feature .kicker { margin-top: 0; }
+.qotm .answer { font-size: 19px; line-height: 1.6; }
+.home-asked h2 { font: 600 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; margin: 4px 0 12px; }
+.home-asked ul { columns: 1 !important; }
+.home-asked li { border-bottom: 1px solid var(--grid); }
+.home-asked a { font-size: 17px; padding: 12px 0; }
+@media (min-width: 900px) { .home-feature { grid-template-columns: 7fr 5fr; gap: 64px; } }
+
+/* Contact page: the form and the text side by side on wide screens. */
+.contact { max-width: 760px; }
+/* Pages without a topic label (contact, newsletter, privacy, corrections) keep space under the header. */
+main > article > h1:first-child, main > section > h1:first-child { margin-top: 48px; }
+.contact { max-width: none; }
+.contact-grid { display: grid; gap: 0 64px; }
+.contact-main .contact-form { margin-top: 0; }
+@media (min-width: 900px) {
+  .contact-grid { grid-template-columns: 5fr 7fr; align-items: start; }
+  .contact-main { padding-top: 6px; }
+}
+/* Narrow screens (a first pass; the phone layout is still to be reviewed): topic menus take
+   their own row under the brand; Newsletter and Contact stay in the footer. */
+@media (max-width: 900px) {
+  .head-row { flex-wrap: wrap; gap: 0 16px; padding-top: 12px; }
+  .util { margin-left: auto; border-left: 0; padding-left: 0; }
+  .topics { order: 3; flex-basis: 100%; margin: 0 -12px; min-height: 46px; }
+}
+@media (max-width: 560px) {
+  .util a { display: none; }
+  .menu { position: static; }
+  .menu-btn { padding: 0 9px; font-size: 14px; gap: 3px; }
+  .menu-list { left: 0; right: 0; min-width: 0; border-left: 0; border-right: 0; }
+}
+@media (max-width: 360px) { .menu-btn { padding: 0 6px; font-size: 13.5px; } .menu-btn .chev { display: none; } }

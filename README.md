@@ -47,8 +47,10 @@ A GitHub Actions workflow (`.github/workflows/daily.yml`) runs once a day:
    The average and minimum wage share one page, `/wages/` (`scripts/page_pay.py`), with each
    half built from its own data by `page_wages.py` and `page_minwage.py`. The old addresses
    `/average-wage/` and `/minimum-wage/` redirect to it.
-   The homepage (`scripts/home.py`) shows one question of the month, three numbers to know
-   and the questions readers ask. Which question and which three numbers appear is set in
+   The homepage (`scripts/home.py`) shows the latest figure from every page, grouped by
+   topic, then the question of the month beside the questions readers ask. Topics, page names
+   and icons for the header menus, page labels, homepage and footer live in `scripts/nav.py`.
+   Which question appears is set in
    `homepage.txt`, which can be edited on GitHub; the answers come from the indicator pages'
    own generated text, with their sources.
 7. `scripts/social_cards.py` exports a 1080x1350 PNG card for each indicator (the portrait

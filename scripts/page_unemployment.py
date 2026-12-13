@@ -1,6 +1,8 @@
 """The unemployment page. build_site passes in its shared page() wrapper."""
 from __future__ import annotations
 
+import nav
+
 import html
 import json
 
@@ -87,7 +89,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">Jobs</p>
+  {nav.kicker("unemployment")}
   <h1>Unemployment in Bulgaria</h1>
   <section class="hero">
     <div class="figure">

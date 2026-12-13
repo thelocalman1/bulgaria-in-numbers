@@ -1,7 +1,8 @@
-"""The homepage: one question of the month, three numbers to know, and the questions readers ask.
+"""The homepage: the latest figure from every page, grouped by topic, then the question of the
+month beside the questions readers ask.
 
-Which question and which numbers appear is set in homepage.txt at the top of the repository,
-so the choice can be changed on GitHub without touching code. Every answer and figure comes
+Which question appears is set in homepage.txt at the top of the repository, so the choice can
+be changed on GitHub without touching code. Every answer and figure comes
 from the summaries the indicator pages return; nothing here contains a number.
 """
 from __future__ import annotations
@@ -10,6 +11,7 @@ import html
 from datetime import date
 
 from common import ROOT, month_name
+import nav
 
 CONFIG = ROOT / "homepage.txt"
 
@@ -43,6 +45,16 @@ READER_QUESTIONS = ["prices", "euro", "wages", "minimum-wage", "jobs", "populati
 
 NUMBERS = ["inflation", "average-wage", "minimum-wage", "unemployment", "population", "gdp", "petrol", "basket", "euro"]
 
+# Homepage tiles under each topic (topic ids from nav.TOPICS): number id, tile name, icon.
+TILES = {
+    "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
+               ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket")],
+    "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
+             ("unemployment", "Unemployment", "job-search")],
+    "people": [("population", "Population", "population")],
+    "economy": [("gdp", "GDP per person", "factory")],
+}
+
 
 class ConfigError(ValueError):
     pass
@@ -60,24 +72,18 @@ def read_config(text: str | None = None) -> dict:
         key, sep, value = line.partition(":")
         key = key.strip().lower()
         if not sep or key not in ("question", "question_text", "numbers"):
-            raise ConfigError(f"homepage.txt line {n}: expected 'question:', 'question_text:' "
-                              f"or 'numbers:', found {line!r}")
+            raise ConfigError(f"homepage.txt line {n}: expected 'question:' or 'question_text:', "
+                              f"found {line!r}")
         cfg[key] = value.strip()
     q = cfg.get("question", "").lower()
     if q not in QUESTIONS:
         raise ConfigError(f"homepage.txt: question {q!r} is not one of: {', '.join(QUESTIONS)}")
-    nums = [x.strip().lower() for x in cfg.get("numbers", "").split(",") if x.strip()]
-    bad = [x for x in nums if x not in NUMBERS]
-    if bad:
-        raise ConfigError(f"homepage.txt: numbers {', '.join(map(repr, bad))} not recognized. "
-                          f"Use: {', '.join(NUMBERS)}")
-    if len(nums) != 3 or len(set(nums)) != 3:
-        raise ConfigError(f"homepage.txt: numbers needs three different ids, found {len(nums)}: "
-                          f"{', '.join(nums)}")
     text_q = cfg.get("question_text", "")
     if text_q and not text_q.endswith("?"):
         raise ConfigError(f"homepage.txt: question_text should end with a question mark: {text_q!r}")
-    return {"question": q, "question_text": text_q, "numbers": nums}
+    # A "numbers:" line from the old layout (three numbers to know) is accepted and ignored:
+    # the homepage now shows every figure.
+    return {"question": q, "question_text": text_q}
 
 
 def source_line(src: dict | list | None, fmt_date) -> str:
@@ -96,7 +102,7 @@ def source_line(src: dict | list | None, fmt_date) -> str:
 
 
 def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
-    """(figure, label, link) for one of the three numbers, from that page's summary."""
+    """(figure, label, link) for one homepage tile, from that page's summary."""
     import text_templates as tt
     if key == "inflation":
         return (tt.fmt_pct(s["value"]),
@@ -151,44 +157,69 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
     answer = (f'<p class="answer">{e(paras[0])}</p>'
               + "".join(f"<p>{e(p)}</p>" for p in paras[1:]))
 
-    tiles = []
-    for key in cfg["numbers"]:
-        ts = summaries.get(key)
-        parts = tile_parts(key, ts) if ts else None
-        if not parts:
-            continue
-        fig, label, href = parts
-        tiles.append(f"""
-    <li class="home-num">
-      <a href="{href}"><span class="num">{e(fig)}</span><span class="num-label">{e(label)}</span></a>
-      <p class="home-src">{source_line(ts.get('source'), fmt_date)}</p>
-    </li>""")
+    sections = []
+    for t in nav.TOPICS:
+        tiles = []
+        for key, name, ic in TILES.get(t["id"], []):
+            ts = summaries.get(key)
+            parts = tile_parts(key, ts) if ts else None
+            if not parts:
+                continue
+            fig, label, href = parts
+            tiles.append(f"""
+      <li class="home-num">
+        <a href="{href}"><span class="tile-name">{nav.icon(ic, "ico", 20)}{e(name)}</span>
+        <span class="num">{e(fig)}</span><span class="num-label">{e(label)}</span></a>
+        <p class="home-src">{source_line(ts.get('source'), fmt_date)}</p>
+      </li>""")
+        if tiles:
+            sections.append((len(tiles), f"""
+  <section class="home-topic" id="{t['id']}">
+    <h2 class="topic-head">{nav.icon(t['icon'], "ico", 22)}{e(t['name'])}</h2>
+    <ul class="tiles n{min(len(tiles), 4)}">{''.join(tiles)}
+    </ul>
+  </section>"""))
+    # Topics with a single figure share a row, so every row spans the page.
+    rows, single = [], []
+    for n, h in sections:
+        if n == 1:
+            single.append(h)
+            if len(single) == 2:
+                rows.append('\n<div class="topic-pair">' + "".join(single) + "\n</div>")
+                single = []
+        else:
+            rows.append(h)
+    if single:
+        rows.append("".join(single))
 
     asked = "".join(
         f'\n    <li><a href="{QUESTIONS[k]["href"]}">{e(QUESTIONS[k]["q"])}</a></li>'
         for k in READER_QUESTIONS if summaries.get(QUESTIONS[k]["from"]))
 
     body = f"""
-<section class="qotm">
-  <p class="kicker">Question of the month, {today:%B %Y}</p>
-  <h1>{e(question)}</h1>
-  <div class="qotm-answer">
-    {answer}
+<section class="home-intro">
+  <h1>Bulgaria in official figures</h1>
+  <p class="lead">The latest numbers on prices, pay, jobs and people, explained in plain English.
+  Each one comes from a public source, linked beside it, and the site checks for new data
+  every day.</p>
+</section>
+{''.join(rows)}
+
+<section class="block home-feature">
+  <div class="qotm">
+    <p class="kicker">Question of the month, {today:%B %Y}</p>
+    <h2 class="qotm-q">{e(question)}</h2>
+    <div class="qotm-answer">
+      {answer}
+    </div>
+    <p class="home-src">{source_line(s.get('source'), fmt_date)}</p>
+    <p><a class="more" href="{q['href']}">{e(q['more'])}</a></p>
   </div>
-  <p class="home-src">{source_line(s.get('source'), fmt_date)}</p>
-  <p><a class="more" href="{q['href']}">{e(q['more'])}</a></p>
-</section>
-
-<section class="block home-numbers">
-  <h2>Three numbers to know</h2>
-  <ul>{''.join(tiles)}
-  </ul>
-</section>
-
-<section class="block home-asked">
-  <h2>Questions readers ask</h2>
-  <ul>{asked}
-  </ul>
+  <div class="home-asked">
+    <h2>Questions readers ask</h2>
+    <ul>{asked}
+    </ul>
+  </div>
 </section>
 """
     return page("Bulgaria in Numbers: official statistics on Bulgaria in plain English",

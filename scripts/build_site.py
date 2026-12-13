@@ -28,6 +28,7 @@ import page_basket  # noqa: E402
 import page_euro  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
+import nav  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = seo.SITE_URL
@@ -144,11 +145,23 @@ GA_ID = setting("GA_MEASUREMENT_ID", GA_MEASUREMENT_ID, r"G-[A-Z0-9]{4,16}")
 SITE_VERIFICATION = setting("GOOGLE_SITE_VERIFICATION", GOOGLE_SITE_VERIFICATION, r"[A-Za-z0-9_-]{10,100}")
 
 
+def available_pages() -> set[str]:
+    """Page ids that are built (some appear only once their first data fetch has run)."""
+    out = {"inflation", "wages", "unemployment", "population", "gdp"}
+    if (page_fuel.DATA_DIR / "meta.json").exists():
+        out.add("fuel")
+    if page_basket.available():
+        out.add("basket")
+    if page_euro.available():
+        out.add("euro")
+    return out
+
+
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
     verify = (f'\n<meta name="google-site-verification" content="{SITE_VERIFICATION}">'
               if SITE_VERIFICATION and path == "/" else "")
-    cookie_link = (' &middot; <button class="cookie-settings" type="button" hidden>Cookie settings</button>'
+    cookie_link = ('<button class="cookie-settings" type="button" hidden>Cookie settings</button>'
                    if GA_ID else "")
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
@@ -174,19 +187,32 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 </head>
 <body>
-<header class="site-head wrap">
-  <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a href="/population/"><span class="long">Population</span><span class="short">People</span></a><a href="/gdp-per-person/">GDP</a><a href="/fuel-prices/">Fuel</a><a href="/shopping-basket/"><span class="long">Shopping basket</span><span class="short">Basket</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
+    <nav class="topics" aria-label="Topics">{nav.menus(available_pages())}</nav>
+    <div class="util"><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a>{THEME_BUTTON}</div>
+  </div>
 </header>
 <main class="wrap">
 {body}
 {"" if path.startswith(NO_SIGNUP_PATHS) else signup_block()}
 </main>
-<footer class="site-foot wrap">
-  <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
-  by code from the source named beside it. <a href="/newsletter/">Newsletter</a> &middot; <a href="/corrections/">Corrections</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a>{cookie_link}</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="24" height="24" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
+        <p>Bulgaria explained through official statistics. Every figure is pulled by code from the
+        source named beside it.</p>
+      </div>
+      {nav.footer_topics(available_pages())}
+    </div>
+    <p class="foot-links"><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
+  </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
+<script src="/assets/nav.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>
 <script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
@@ -239,7 +265,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     e = html.escape
     body = f"""
 <article class="indicator">
-  <p class="kicker">Prices</p>
+  {nav.kicker("inflation")}
   <h1>Inflation in Bulgaria</h1>
   <section class="hero">
     <div class="figure">
@@ -353,12 +379,15 @@ def contact_page() -> str:
     body = f"""
 <article class="indicator contact">
   <h1>Contact</h1>
+  <div class="contact-grid">
+  <div class="contact-intro">
   <p class="lead">Write to us if a figure looks wrong, if you want to reuse our charts or data, or if
   there is a question about Bulgaria you would like us to answer with official numbers.</p>
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
-  <p>Use the form below, or write directly to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+  </div>
+  <div class="contact-main">
 {errors}
   <form class="contact-form" method="post" action="/contact/send.php">
     <label for="c-name">Your name <span class="opt">(optional)</span></label>
@@ -390,6 +419,8 @@ def contact_page() -> str:
   </form>
   <p class="note">Your message reaches us by email. The website does not store it, and we do not
   share your address with anyone or add it to any mailing list.</p>
+  </div>
+  </div>
 </article>
 <script>document.querySelector('.contact-form input[name="t"]').value=Math.floor(Date.now()/1000)</script>
 """
