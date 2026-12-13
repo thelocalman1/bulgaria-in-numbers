@@ -165,6 +165,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
                    if GA_ID else "")
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
+    hero = f'\n<script src="/assets/hero.js?v={ASSET_V}" defer></script>' if path == "/" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -214,7 +215,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/nav.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
-<script src="/assets/motion.js?v={ASSET_V}" defer></script>
+<script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
 <script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
 </body>
 </html>
