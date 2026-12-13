@@ -92,7 +92,7 @@ jobs:
 
       - name: TEMPORARY photo search for the analysis preview
         continue-on-error: true
-        run: python scripts/commons_photo.py search "Arsenal Kazanlak" "VMZ Sopot" "Gorni Lom" "firefighters Bulgaria" "explosion factory" "industrial fire smoke"
+        run: python scripts/commons_photo.py search "Арсенал Казанлък" "Kazanlak factory" "ВМЗ Сопот" "Sopot plant" "пожарна Bulgaria fire truck" "Bulgaria fire smoke" "пожар завод" "Kazanlak panorama"
 
       - name: Build site
         env:
