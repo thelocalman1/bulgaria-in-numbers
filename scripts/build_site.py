@@ -50,7 +50,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -208,7 +208,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
+    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
   </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
@@ -354,12 +354,52 @@ def corrections_page() -> str:
 <article class="indicator">
   <h1>Corrections</h1>
   <p>When we get something wrong, we fix it and record the change here with the date.</p>
-  <p>No corrections so far.</p>
+  <h2>December 13, 2026: Fuel prices</h2>
+  <p>The page compared the latest Bulgarian petrol price with the European Commission's bulletin of
+  November 30, 2026, and said it had fallen 10.2% in a week. The Bulgarian figures in that bulletin
+  are far out of line with the weeks before and after it (petrol €1.59, against €1.48 a week earlier
+  and €1.43 a week later; LPG €0.65, against €0.76 and €0.77), and Bulgarian pump price trackers
+  show no such swing. The page now compares with the last bulletin before such a week, says why,
+  and marks these weeks in the table. The figures themselves are still shown as the Commission
+  published them.</p>
 </article>
 """
     return page("Corrections | Bulgaria in Numbers",
                 "Every correction to figures or text on Bulgaria in Numbers, with the date it was made.",
                 "/corrections/", body)
+
+
+def about_page() -> str:
+    body = """
+<article class="indicator">
+  <h1>How this site is made</h1>
+  <p class="lead">Bulgaria in Numbers is an independent site. Every figure on it comes from a
+  public source, which is named and linked beside the figure.</p>
+  <h2>Where the numbers come from</h2>
+  <p>A program runs once a day. It downloads the latest data from Eurostat, the National
+  Statistical Institute, the European Commission and the Commission for Consumer Protection,
+  checks it, and rebuilds the pages, charts and downloads from it. If a download fails or a value
+  moves in a way that looks implausible, the old figures stay up until the change has been checked
+  by hand. Only two kinds of figure are entered by hand: the minimum wage amounts, copied from the
+  decrees published in the State Gazette, and one estimate from the European Central Bank on the
+  prices since the euro page. Both are marked as such where they appear.</p>
+  <h2>How we use AI</h2>
+  <p>We use an AI assistant, Claude by Anthropic, to help write the code that runs the site and to
+  draft the sentence templates that turn the data into plain English. The AI does not supply any
+  figures. Each number in the text is filled in by the code from the downloaded data, so a sentence
+  such as "prices rose 6.0%" changes only when the official figure changes. A person reviews the
+  code, the wording and the published pages, and checks the figures against the original sources.</p>
+  <h2>Mistakes and the code behind the site</h2>
+  <p>If something looks wrong, please <a href="/contact/">tell us</a>. Every correction is listed
+  with its date on the <a href="/corrections/">corrections page</a>. The code and the full data
+  history are public on
+  <a href="https://github.com/thelocalman1/bulgaria-in-numbers">GitHub</a>.</p>
+</article>
+"""
+    return page("How this site is made | Bulgaria in Numbers",
+                "Where the figures on Bulgaria in Numbers come from, how they are checked, and how "
+                "we use AI to build the site.",
+                "/about/", body)
 
 
 CONTACT_ERRORS = {
@@ -482,6 +522,7 @@ def main() -> int:
                               "petrol": fuel_summary, "basket": basket_summary,
                               "euro": euro_summary})),
                           ("corrections/index.html", corrections_page()),
+                          ("about/index.html", about_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),

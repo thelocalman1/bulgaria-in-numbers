@@ -211,7 +211,9 @@ def card_minimum_wage() -> dict:
         "sentence": sentence,
         "visual": svg_bars(bars, lambda v: tm.eur(v)),
         "caption": f"Monthly minimum wage in euros, {tm.half_name(period)}, Bulgaria and nearby EU countries",
-        "source": f"{cur['act']}; Eurostat ({meta['dataset']})",
+        "source": (f"{cur['act']}; Eurostat ({meta['dataset']})" if not nxt else
+                   "Council of Ministers decrees in force now and from "
+                   f"{tm.long_date(nxt['effective_from'])}; Eurostat ({meta['dataset']})"),
         "post": [tm.headline_sentence(cur, date.today()), sentence.split(". ", 1)[-1] if nxt else ""],
     }
 
@@ -368,7 +370,7 @@ def card_basket() -> dict | None:
         "visual": svg_bars(bars, tb.eur),
         "caption": "The five most expensive items in the basket, typical price per kilo, liter or 10 eggs",
         "source": f"{meta['institution']}, {meta['portal']} open data",
-        "post": [tb.headline_sentence(cur["total"], n, d), sentence],
+        "post": [tb.headline_sentence(cur["total"], n, d, below=False), sentence],
     }
 
 

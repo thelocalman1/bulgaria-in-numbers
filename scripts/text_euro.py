@@ -127,5 +127,5 @@ def study_sentence(study: dict | None) -> str:
         return ""
     month = month_name(study["month"])
     return (f"A study published on the {study['publisher']} in {month_name(study['published'][:7])} "
-            f"estimated that the changeover itself added between {study['low_pp']} and "
+            f"gave a preliminary estimate that the changeover itself added between {study['low_pp']} and "
             f"{study['high_pp']} percentage points to Bulgarian inflation in {month}.")

@@ -51,8 +51,8 @@ def rank_sentence(ranked: list[dict], country: dict) -> str:
     lower = [r for r in ranked if r["value"] < bg["value"]]
     tied = [country[r["geo"]] for r in ranked if r["value"] == bg["value"] and r["geo"] != "BG"]
     if not lower:
-        s = f"That was the lowest of the {n} EU countries"
-        s += f", level with {names(tied)}." if tied else "."
+        s = (f"That was the lowest of the {n} EU countries, shared with {names(tied)}." if tied
+             else f"That was the lowest of the {n} EU countries.")
         return s
     pos = len(lower) + 1
     word = ORDINAL.get(pos, f"number {pos}")
