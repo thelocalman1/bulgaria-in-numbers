@@ -1,0 +1,410 @@
+"""Post to Bluesky, Facebook, Instagram, X and LinkedIn (through Buffer) from the daily run.
+
+Run after the site is deployed, because Instagram, Facebook and Buffer fetch the card image
+from its public address on bulgariainnumbers.eu.
+
+What gets posted, at most once per day:
+1. Every editorial post in social/queue.json whose date has come (news hooks, launch posts).
+   These are written by people and agreed before they go in the queue.
+2. Otherwise one data card, when its figure is new: the card's label names the reference
+   period, so a new label means a new release. Each card also waits a minimum number of days
+   (MIN_DAYS) so the daily shop prices or weekly fuel prices do not fill the feed.
+
+Every word of a data post comes from site/social/cards.json, written by social_cards.py from
+the stored data. Nothing is typed here.
+
+Modes (env SOCIAL_POSTING): "off" does nothing, "dry" (default) prints what would go out on
+each platform, "on" posts. A platform is used only when its keys are set as secrets.
+State lives in data/social/posted.json so a post never goes out twice.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import ROOT, SITE_DIR  # noqa: E402
+
+SITE_URL = "https://bulgariainnumbers.eu"
+STATE = ROOT / "data" / "social" / "posted.json"
+QUEUE = ROOT / "social" / "queue.json"
+CARDS = SITE_DIR / "social" / "cards.json"
+GRAPH = "https://graph.facebook.com/v24.0"
+UA = "bulgaria-in-numbers-poster/1.0"
+
+# Order to post data cards in when several are new on the same day, and the fewest days
+# between two posts of the same card.
+PRIORITY = ["inflation", "prices-since-euro", "average-wage", "unemployment", "minimum-wage",
+            "gdp-per-person", "population", "fuel-prices", "shopping-basket"]
+MIN_DAYS = {"fuel-prices": 14, "shopping-basket": 28}
+DEFAULT_MIN_DAYS = 20
+
+HASHTAGS = "#Bulgaria #BulgariaInNumbers"
+PLATFORMS = ["bluesky", "facebook", "instagram", "x", "linkedin"]
+
+
+# ---------------------------------------------------------------------------
+# Choosing what to post
+
+def label_key(label: str) -> str:
+    """A flash or provisional figure turning final is not a new release, so it is not posted again."""
+    return label.replace(", flash estimate", "").replace(", provisional", "").strip()
+
+
+def load_json(path: Path, default):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def pick(cards: list[dict], queue: list[dict], state: dict, today: str) -> list[dict]:
+    """Return the posts to send today, each {id, kind, text parts, image, link, alt}."""
+    if state.get("last_post_day") == today:
+        return []
+    done = set(state.get("queue_done", []))
+    due = [q for q in queue if q["id"] not in done and q["date"] <= today]
+    if due:
+        return [{"id": q["id"], "kind": "queue", "lead": q["text"], "more": q.get("more", ""),
+                 "source": q.get("source", ""), "image": q.get("image"),
+                 "link": q.get("link", ""), "alt": q.get("alt", ""),
+                 "platforms": q.get("platforms", PLATFORMS)} for q in due[:1]]
+    posted = state.get("cards", {})
+    order = {s: i for i, s in enumerate(PRIORITY)}
+    for c in sorted(cards, key=lambda c: order.get(c["slug"], 99)):
+        last = posted.get(c["slug"])
+        if last and last["label"] == label_key(c["label"]):
+            continue
+        if last:
+            gap = (datetime.fromisoformat(today) - datetime.fromisoformat(last["day"])).days
+            if gap < MIN_DAYS.get(c["slug"], DEFAULT_MIN_DAYS):
+                continue
+        return [{"id": c["slug"], "kind": "card", "label": label_key(c["label"]),
+                 "lead": c["post"][0], "more": " ".join(c["post"][1:]),
+                 "source": c["source"], "image": c["image"], "link": SITE_URL + c["path"],
+                 "alt": c["alt"], "platforms": PLATFORMS}]
+    return []
+
+
+def record(state: dict, post: dict, today: str) -> None:
+    state["last_post_day"] = today
+    if post["kind"] == "queue":
+        state.setdefault("queue_done", []).append(post["id"])
+    else:
+        state.setdefault("cards", {})[post["id"]] = {"label": post["label"], "day": today}
+
+
+def seed(state: dict, cards: list[dict], today: str) -> None:
+    """First run: mark today's cards as already posted, so the launch is not a flood of old news."""
+    for c in cards:
+        state.setdefault("cards", {})[c["slug"]] = {"label": label_key(c["label"]), "day": today}
+
+
+# ---------------------------------------------------------------------------
+# Text for each platform
+
+def graphemes(s: str) -> int:
+    """Close enough to Bluesky's grapheme count for our plain Latin text and euro signs."""
+    return sum(1 for ch in s if not unicodedata.combining(ch))
+
+
+def x_len(s: str) -> int:
+    """X counts a link as 23 characters and most other characters as one."""
+    return len(re.sub(r"https?://\S+", "x" * 23, s))
+
+
+def source_line(p: dict) -> str:
+    return f"Source: {p['source']}." if p["source"] else ""
+
+
+def text_full(p: dict, link: bool = True) -> str:
+    parts = [" ".join(x for x in (p["lead"], p["more"]) if x), source_line(p)]
+    if link and p["link"]:
+        parts.append(f"Figures, chart and method: {p['link']}")
+    return "\n\n".join(x for x in parts if x)
+
+
+def text_instagram(p: dict) -> str:
+    """Instagram does not make links in captions clickable, so it points to the bio."""
+    body = text_full(p, link=False)
+    if p["link"]:
+        body += "\n\nMore figures and the full method: link in bio."
+    return f"{body}\n\n{HASHTAGS}"[:2200]
+
+
+def text_short(p: dict, limit: int, count, link: bool) -> str:
+    """Lead sentence, then the source, the second sentence and the link as they fit."""
+    tail = f"\n\n{p['link']}" if link and p["link"] else ""
+    full = " ".join(x for x in (p["lead"], p["more"]) if x)
+    src = f"\n\n{source_line(p)}" if p["source"] else ""
+    # Keeping the source matters more than the second sentence.
+    first = p["lead"].split(". ")[0].rstrip(".") + "."
+    for s in (full + src, p["lead"] + src, first + src, full, p["lead"]):
+        if count(s + tail) <= limit:
+            return s + tail
+    sentences = p["lead"].split(". ")
+    while len(sentences) > 1 and count(". ".join(sentences) + tail) > limit:
+        sentences.pop()
+    s = ". ".join(sentences)
+    if not s.endswith("."):
+        s += "."
+    if count(s + tail) > limit:
+        raise ValueError(f"{p['id']}: the lead sentence alone is too long for this platform")
+    return s + tail
+
+
+def texts(p: dict, x_links: bool) -> dict:
+    return {
+        "bluesky": text_short(p, 300, graphemes, link=True),
+        "facebook": text_full(p),
+        "instagram": text_instagram(p),
+        "x": text_short(p, 280, x_len, link=x_links),
+        "linkedin": text_full(p),
+    }
+
+
+# ---------------------------------------------------------------------------
+# HTTP helpers (standard library only, like the rest of the pipeline)
+
+def http(method: str, url: str, data: bytes | None = None, headers: dict | None = None,
+         timeout: int = 60) -> dict:
+    req = urllib.request.Request(url, data=data, method=method,
+                                 headers={"User-Agent": UA, **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read()
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"{method} {url.split('?')[0]} -> {exc.code}: "
+                           f"{exc.read()[:500].decode('utf-8', 'replace')}") from None
+    return json.loads(body) if body else {}
+
+
+def post_json(url: str, payload: dict, headers: dict | None = None) -> dict:
+    return http("POST", url, json.dumps(payload).encode(),
+                {"Content-Type": "application/json", **(headers or {})})
+
+
+def post_form(url: str, fields: dict) -> dict:
+    return http("POST", url, urllib.parse.urlencode(fields).encode(),
+                {"Content-Type": "application/x-www-form-urlencoded"})
+
+
+def image_url(p: dict) -> str | None:
+    if not p.get("image"):
+        return None
+    return p["image"] if p["image"].startswith("http") else SITE_URL + p["image"]
+
+
+def image_bytes(p: dict) -> bytes | None:
+    """Read the card from the build when it is there, otherwise fetch it from the site."""
+    if not p.get("image"):
+        return None
+    if not p["image"].startswith("http"):
+        local = SITE_DIR / p["image"].lstrip("/")
+        if local.exists():
+            return local.read_bytes()
+    with urllib.request.urlopen(urllib.request.Request(image_url(p), headers={"User-Agent": UA}),
+                                timeout=60) as r:
+        return r.read()
+
+
+# ---------------------------------------------------------------------------
+# Platforms. Each returns the address or id of the new post.
+
+def to_bluesky(p: dict, text: str, env: dict) -> str:
+    host = "https://bsky.social/xrpc"
+    sess = post_json(f"{host}/com.atproto.server.createSession",
+                     {"identifier": env["BSKY_HANDLE"], "password": env["BSKY_APP_PASSWORD"]})
+    auth = {"Authorization": f"Bearer {sess['accessJwt']}"}
+    record = {"$type": "app.bsky.feed.post", "text": text,
+              "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "langs": ["en"]}
+    if p["link"] and p["link"] in text:  # Bluesky needs the link marked by byte position
+        start = text.encode().index(p["link"].encode())
+        record["facets"] = [{"index": {"byteStart": start, "byteEnd": start + len(p["link"].encode())},
+                             "features": [{"$type": "app.bsky.richtext.facet#link", "uri": p["link"]}]}]
+    img = image_bytes(p)
+    if img:
+        blob = http("POST", f"{host}/com.atproto.repo.uploadBlob", img,
+                    {**auth, "Content-Type": "image/png"})["blob"]
+        record["embed"] = {"$type": "app.bsky.embed.images", "images": [
+            {"alt": p["alt"], "image": blob, "aspectRatio": {"width": 1080, "height": 1350}}]}
+    res = post_json(f"{host}/com.atproto.repo.createRecord",
+                    {"repo": sess["did"], "collection": "app.bsky.feed.post", "record": record}, auth)
+    return res["uri"]
+
+
+def to_facebook(p: dict, text: str, env: dict) -> str:
+    page, token = env["META_PAGE_ID"], env["META_PAGE_TOKEN"]
+    if image_url(p):
+        res = post_form(f"{GRAPH}/{page}/photos",
+                        {"url": image_url(p), "caption": text, "access_token": token})
+        return res.get("post_id") or res["id"]
+    return post_form(f"{GRAPH}/{page}/feed",
+                     {"message": text, "link": p["link"], "access_token": token})["id"]
+
+
+def to_instagram(p: dict, text: str, env: dict) -> str:
+    if not image_url(p):
+        raise RuntimeError("Instagram needs an image")
+    ig, token = env["IG_USER_ID"], env["META_PAGE_TOKEN"]
+    box = post_form(f"{GRAPH}/{ig}/media", {"image_url": image_url(p), "caption": text,
+                                            "alt_text": p["alt"], "access_token": token})["id"]
+    for wait in (3, 5, 10, 20, 30):  # Instagram fetches the image before it can publish
+        status = http("GET", f"{GRAPH}/{box}?fields=status_code&access_token={token}")
+        if status.get("status_code") == "FINISHED":
+            break
+        if status.get("status_code") == "ERROR":
+            raise RuntimeError(f"Instagram could not process the image: {status}")
+        time.sleep(wait)
+    return post_form(f"{GRAPH}/{ig}/media_publish", {"creation_id": box, "access_token": token})["id"]
+
+
+def oauth1_header(method: str, url: str, env: dict, extra: dict | None = None,
+                  nonce: str | None = None, stamp: str | None = None) -> str:
+    """OAuth 1.0a for X. JSON bodies are not signed; form fields in `extra` are."""
+    q = lambda s: urllib.parse.quote(str(s), safe="~")  # noqa: E731
+    oauth = {"oauth_consumer_key": env["X_API_KEY"], "oauth_nonce": nonce or secrets.token_hex(16),
+             "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": stamp or str(int(time.time())),
+             "oauth_token": env["X_ACCESS_TOKEN"], "oauth_version": "1.0"}
+    base_url, _, query = url.partition("?")
+    params = {**oauth, **(extra or {}), **dict(urllib.parse.parse_qsl(query))}
+    pstr = "&".join(f"{k}={v}" for k, v in sorted((q(k), q(v)) for k, v in params.items()))
+    base = "&".join([method.upper(), q(base_url), q(pstr)])
+    key = f"{q(env['X_API_SECRET'])}&{q(env['X_ACCESS_SECRET'])}"
+    oauth["oauth_signature"] = base64.b64encode(
+        hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
+    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(oauth.items()))
+
+
+def to_x(p: dict, text: str, env: dict) -> str:
+    payload: dict = {"text": text}
+    img = image_bytes(p)
+    if img:
+        url = "https://api.x.com/2/media/upload"
+        media = post_json(url, {"media": base64.b64encode(img).decode(),
+                                "media_category": "tweet_image"},
+                          {"Authorization": oauth1_header("POST", url, env)})["data"]["id"]
+        meta = "https://api.x.com/2/media/metadata"
+        if p["alt"]:
+            try:  # alt text is a courtesy; the post still goes out without it
+                post_json(meta, {"id": media, "metadata": {"alt_text": {"text": p["alt"][:1000]}}},
+                          {"Authorization": oauth1_header("POST", meta, env)})
+            except RuntimeError as exc:
+                print(f"::warning::X alt text not set: {exc}")
+        payload["media"] = {"media_ids": [media]}
+    url = "https://api.x.com/2/tweets"
+    res = post_json(url, payload, {"Authorization": oauth1_header("POST", url, env)})
+    return res["data"]["id"]
+
+
+def buffer_gql(query: str, env: dict) -> dict:
+    res = post_json("https://api.buffer.com", {"query": query},
+                    {"Authorization": f"Bearer {env['BUFFER_API_KEY']}"})
+    if res.get("errors"):
+        raise RuntimeError(f"Buffer: {res['errors']}")
+    return res["data"]
+
+
+def to_linkedin(p: dict, text: str, env: dict) -> str:
+    """LinkedIn pages take posts by API only from approved companies, so this goes via Buffer."""
+    key = {"Authorization": f"Bearer {env['BUFFER_API_KEY']}"}
+    org = env.get("BUFFER_ORG_ID") or \
+        buffer_gql("query { account { organizations { id } } }", env)["account"]["organizations"][0]["id"]
+    assets = ""
+    if image_url(p):
+        up = post_json("https://uploads.buffer.com/uploads/url",
+                       {"url": image_url(p), "metadata": {"name": Path(image_url(p)).name,
+                                                          "organizationId": org}},
+                       {**key, "Prefer": "wait=30"})
+        asset, wait = up["id"], 5
+        while up.get("status") == "processing" and wait <= 60:
+            time.sleep(wait)
+            up = buffer_gql(f'query {{ assets(input: {{ids: ["{asset}"]}}) {{ id status }} }}',
+                            env)["assets"][0]
+            wait *= 2
+        assets = f'assets: [{{ image: {{ id: {json.dumps(asset)} }} }}]'
+    due = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    data = buffer_gql(f"""mutation {{ createPost(input: {{
+        text: {json.dumps(text)}, channelId: {json.dumps(env['BUFFER_LINKEDIN_CHANNEL'])},
+        schedulingType: automatic, mode: customScheduled, dueAt: "{due}" {assets} }}) {{
+        ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}""", env)
+    res = data["createPost"]
+    if "message" in res:
+        raise RuntimeError(f"Buffer: {res['message']}")
+    return res["post"]["id"]
+
+
+SENDERS = {
+    "bluesky": (to_bluesky, ["BSKY_HANDLE", "BSKY_APP_PASSWORD"]),
+    "facebook": (to_facebook, ["META_PAGE_ID", "META_PAGE_TOKEN"]),
+    "instagram": (to_instagram, ["IG_USER_ID", "META_PAGE_TOKEN"]),
+    "x": (to_x, ["X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"]),
+    "linkedin": (to_linkedin, ["BUFFER_API_KEY", "BUFFER_LINKEDIN_CHANNEL"]),
+}
+
+
+# ---------------------------------------------------------------------------
+
+def main() -> int:
+    mode = os.environ.get("SOCIAL_POSTING", "dry").strip().lower() or "dry"
+    if mode == "off":
+        print("Social posting is off.")
+        return 0
+    today = os.environ.get("SOCIAL_TODAY") or datetime.now(timezone.utc).date().isoformat()
+    cards = load_json(CARDS, [])
+    queue = load_json(QUEUE, [])
+    state = load_json(STATE, {})
+    if not cards:
+        print("No site/social/cards.json, so no data cards to post.")
+    if "cards" not in state and cards:
+        seed(state, cards, today)
+        print(f"First run: marked {len(cards)} current cards as already posted.")
+        if mode == "on":
+            STATE.parent.mkdir(parents=True, exist_ok=True)
+            STATE.write_text(json.dumps(state, indent=1) + "\n")
+    posts = pick(cards, queue, state, today)
+    if not posts:
+        print("Nothing new to post today.")
+        return 0
+    env = os.environ
+    x_links = env.get("X_LINKS", "").lower() in ("1", "true", "yes", "on")
+    failed = []
+    for p in posts:
+        words = texts(p, x_links)
+        print(f"\n=== {p['kind']} post: {p['id']} (image {image_url(p) or 'none'}) ===")
+        for name in p["platforms"]:
+            send, keys = SENDERS[name]
+            ready = all(env.get(k) for k in keys)
+            print(f"\n--- {name} ({'ready' if ready else 'no keys'}) ---\n{words[name]}")
+            if mode != "on" or not ready:
+                continue
+            try:
+                print(f"posted: {send(p, words[name], env)}")
+            except Exception as exc:  # one platform failing must not stop the others
+                failed.append(f"{name}: {exc}")
+                print(f"FAILED {name}: {exc}")
+        if mode == "on":
+            record(state, p, today)
+    if mode == "on":
+        STATE.parent.mkdir(parents=True, exist_ok=True)
+        STATE.write_text(json.dumps(state, indent=1) + "\n")
+    else:
+        print(f"\nMode is '{mode}', so nothing was posted.")
+    for f in failed:
+        print(f"::warning::Social post failed on {f}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
