@@ -1,0 +1,277 @@
+"""Analysis article: deaths at work from explosions, fires and electrical faults in Bulgaria.
+
+Figures come from Eurostat hsw_ph3_06 (data/accidents/, fetched by fetch_accidents.py) and,
+for the list of incidents, from data/analysis/plant-explosions/incidents.csv. That file is kept
+by hand: each row is one blast at an industrial site, copied from a Novinite.com report that is
+linked in the row. The article is dated, so it reads Eurostat's figures only up to LAST_YEAR and
+its text does not change when Eurostat adds a new year.
+"""
+from __future__ import annotations
+
+import csv
+import html
+import json
+from datetime import date
+
+from common import ROOT
+from chart import line_chart
+import embed
+from eurostat import load_csv
+
+SLUG = "plant-explosions-bulgaria"
+PATH = f"/analysis/{SLUG}/"
+PUBLISHED = "2026-12-13"
+LAST_YEAR = "2024"
+DATA_DIR = ROOT / "data" / "accidents"
+INCIDENTS = ROOT / "data" / "analysis" / "plant-explosions" / "incidents.csv"
+BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/hsw_ph3_06/default/table?lang=en"
+SERBIA = ("https://www.novinite.com/view_news.php?id=242048",
+          "Serbia Begins Three Days of Mourning After Explosions Leave 11 Dead and Over 1,700 Injured")
+
+TITLE = "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate"
+DEK = ("Serbia's blast at Prva Iskra has put arms plants back in the news. Official EU data shows how "
+       "often Bulgarian workers die in explosions, fires and electrical faults, and how that "
+       "compares with the rest of the EU.")
+TOPIC = "Safety at work"
+
+
+def available() -> bool:
+    return (DATA_DIR / "meta.json").exists() and INCIDENTS.exists()
+
+
+def _series(rows, geo, nace, unit, dev):
+    pts = [r for r in rows if r["geo"] == geo and r["nace_r2"] == nace and r["unit"] == unit
+           and r["deviation"] == dev and r["period"] <= LAST_YEAR]
+    return sorted(pts, key=lambda r: r["period"])
+
+
+def _n(v: float) -> str:
+    return f"{v:,.0f}"
+
+
+def _times(a: float, b: float) -> str:
+    r = a / b
+    return f"{r:.0f} times" if r >= 2.95 else f"{r:.1f} times"
+
+
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+
+
+def _arms_phrase(k: int, n: int) -> str:
+    if k == n:
+        return "All of them were"
+    if k == n - 1:
+        return "All but one were"
+    return f"{WORDS.get(k, str(k)).capitalize()} of them were"
+
+
+def _date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def load_incidents() -> list[dict]:
+    with INCIDENTS.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def build(page) -> tuple[str, dict]:
+    rows = load_csv(DATA_DIR / "fatal_accidents_by_cause.csv")
+    meta = json.loads((DATA_DIR / "meta.json").read_text())
+    e = html.escape
+
+    bg_all = _series(rows, "BG", "TOTAL", "NR", "TOTAL")
+    bg_fire = _series(rows, "BG", "TOTAL", "NR", "DEV_1")
+    bg_fire_c = _series(rows, "BG", "C", "NR", "DEV_1")
+    eu_all = _series(rows, "EU27_2020", "TOTAL", "NR", "TOTAL")
+    eu_fire = _series(rows, "EU27_2020", "TOTAL", "NR", "DEV_1")
+    bg_rate = _series(rows, "BG", "TOTAL", "RT_INC", "DEV_1")
+    eu_rate = _series(rows, "EU27_2020", "TOTAL", "RT_INC", "DEV_1")
+    first, last = bg_fire[0]["period"], bg_fire[-1]["period"]
+
+    total_fire = sum(r["value"] for r in bg_fire)
+    total_all = sum(r["value"] for r in bg_all)
+    total_fire_c = sum(r["value"] for r in bg_fire_c)
+    share_bg = 100 * total_fire / total_all
+    share_eu = 100 * sum(r["value"] for r in eu_fire) / sum(r["value"] for r in eu_all)
+    peak = max(bg_fire, key=lambda r: r["value"])
+    low = min(bg_fire, key=lambda r: r["value"])
+    r_bg, r_eu = bg_rate[-1]["value"], eu_rate[-1]["value"]
+    ratios = [b["value"] / u["value"] for b, u in zip(bg_rate, eu_rate) if u["value"]]
+
+    incidents = load_incidents()
+    inc_dead = sum(int(i["killed"] or 0) for i in incidents)
+    arms = [i for i in incidents if any(w in i["site"].lower() for w in ("arms", "ammunition", "explosives", "military"))]
+
+    # Text. Every number below is computed from the data above.
+    lead = (f"Between {first} and {last}, {_n(total_fire)} people died at work in Bulgaria in "
+            f"accidents that Eurostat puts down to an explosion, a fire or an electrical fault. "
+            f"That is {share_bg:.0f}% of all fatal work accidents in the country over those years, "
+            f"against {share_eu:.0f}% across the EU.")
+    hook = (f'The explosions at the Prva Iskra plant in Barič near Belgrade on December 12, 2026 left at '
+            f'least 11 people dead and sent more than 1,700 to seek medical help, '
+            f'<a href="{SERBIA[0]}">Novinite reported</a>. Bulgaria has had its own run of plant blasts, '
+            f'most of them at factories that make arms, ammunition or explosives.')
+    rate_txt = (f"In {last}, the death rate from these causes was {r_bg:.2f} per 100,000 workers in "
+                f"Bulgaria and {r_eu:.2f} in the EU, so a Bulgarian worker was about {_times(r_bg, r_eu)} "
+                f"as likely to die this way. The gap has been at least {min(ratios):.0f} times "
+                f"in every year since {first}.")
+    midzhur = ", the year of the Midzhur blast at Gorni Lom" if peak["period"] == "2014" else ""
+    trend_txt = (f"The worst year was {peak['period']}, with {_n(peak['value'])} deaths{midzhur}. "
+                 f"The lowest was {low['period']}, with {_n(low['value'])}. "
+                 f"Numbers this small move a lot from one year to the next, so a single accident can "
+                 f"double a year's total.")
+    c_txt = (f"Manufacturing, which includes the arms plants, accounts for {_n(total_fire_c)} of the "
+             f"{_n(total_fire)} deaths. The other {_n(total_fire - total_fire_c)} happened in other parts "
+             f"of the economy.")
+    c_head = ("Most of these deaths happen outside manufacturing" if total_fire_c < total_fire / 2
+              else "Most of these deaths happen in manufacturing")
+    peak_head = "The Midzhur year stands out" if midzhur else f"The worst year was {peak['period']}"
+    list_txt = (f"The table lists {len(incidents)} explosions at industrial sites since {incidents[0]['source_published'][:4]} "
+                f"that Novinite covered. Together they killed {inc_dead} people, according to the first "
+                f"official figures in those reports. {_arms_phrase(len(arms), len(incidents))} at plants "
+                f"that make arms, ammunition or explosives.")
+
+    # Chart: death rate from explosions, fires and electrical faults, Bulgaria and EU.
+    def pts(s):
+        return [{"period": r["period"], "value": r["value"], "status": r["status"]} for r in s]
+
+    series = [{"name": "Bulgaria", "key": "bg", "points": pts(bg_rate)},
+              {"name": "EU", "key": "ea", "points": pts(eu_rate)}]
+    ctitle = (f"Deaths at work from explosions, fires and electrical faults per 100,000 workers, "
+              f"Bulgaria and EU, {first} to {last}")
+    opts = dict(tick_fmt=lambda t: f"{t:g}", value_fmt=lambda v: f"{v:.2f}", hover_label=str)
+    chart = (line_chart(series, ctitle, 720, 340, "wide", x_label=lambda p: p if int(p) % 2 == 0 else None, **opts)
+             + line_chart(series, ctitle, 360, 280, "narrow", x_label=lambda p: p if int(p) % 4 == 0 else None, **opts))
+
+    # Year table.
+    by = lambda s: {r["period"]: r for r in s}  # noqa: E731
+    A, F, C, RB, RE = by(bg_all), by(bg_fire), by(bg_fire_c), by(bg_rate), by(eu_rate)
+    flag = lambda r: (f'<span class="flag" title="Eurostat flag: break in the series">{e(r["status"])}</span>'  # noqa: E731
+                      if r and r["status"] else "")
+    trows = "\n".join(
+        f'<tr><th scope="row">{p}</th><td>{_n(A[p]["value"])}{flag(A[p])}</td><td>{_n(F[p]["value"])}</td>'
+        f'<td>{_n(C[p]["value"])}</td><td>{RB[p]["value"]:.2f}</td><td>{RE[p]["value"]:.2f}</td></tr>'
+        for p in reversed([r["period"] for r in bg_fire]))
+
+    irows = "\n".join(
+        f'<tr><td class="d">{e(_date(i["source_published"]))}</td><td class="t">{e(i["site"])}<span>{e(i["place"])}</span></td>'
+        f'<td class="k" data-l="Killed">{e(i["killed"]) if i["killed"] != "" else "n/a"}</td>'
+        f'<td class="k" data-l="Injured">{e(i["injured"]) if i["injured"] != "" else "n/a"}</td>'
+        f'<td class="s"><a href="{e(i["source_url"])}">Novinite</a></td></tr>'
+        for i in reversed(incidents))
+
+    retrieved = _date(meta["retrieved"])
+    body = f"""
+<article class="indicator analysis-article">
+  <p class="kicker crumb">{_icon()}<a href="/analysis/">Analysis</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <h1>{e(TITLE)}</h1>
+  <p class="dek">{e(DEK)}</p>
+  <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>Eurostat data to {last}</span><span>About 4 minutes to read</span></p>
+
+  <section class="hero">
+    <div class="figure">
+      <span class="num">{_n(total_fire)}</span>
+      <span class="num-label">Deaths at work in Bulgaria from explosions, fires and electrical faults, {first} to {last}</span>
+    </div>
+    <div class="explain">
+      <p>{hook}</p>
+      <p>{e(lead)}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>A Bulgarian worker is far more likely to die in a blast or fire</h2>
+    <div class="prose"><p>{e(rate_txt)}</p></div>
+    {embed.block("analysis-explosion-fire-rate", PATH, ctitle,
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
+                 '<span class="hint">Deaths per 100,000 workers. Eurostat groups explosions, fires and electrical faults together.</span>',
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {retrieved}", BROWSER)}
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>{e(peak_head)}</h2>
+      <p>{e(trend_txt)}</p>
+    </div>
+    <div>
+      <h2>{e(c_head)}</h2>
+      <p>{e(c_txt)}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>The blasts behind the numbers</h2>
+    <div class="prose"><p>{e(list_txt)}</p></div>
+    <div class="table-wrap">
+    <table class="incidents">
+      <thead><tr><th scope="col">Reported</th><th scope="col">Site</th><th scope="col">Killed</th><th scope="col">Injured</th><th scope="col">Report</th></tr></thead>
+      <tbody>
+{irows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">We have not found an official public list of industrial explosions in Bulgaria, so
+    this table is built from news reports and may be incomplete. Casualty figures are those first given
+    by officials; n/a means the report gave no figure. If you know of an official register, please
+    <a href="/contact/">tell us</a>.</p>
+  </section>
+
+  <section class="block">
+    <h2>Year by year</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Year</th><th scope="col">All fatal accidents at work</th><th scope="col">From explosions, fires, electrical faults</th><th scope="col">Of which in manufacturing</th><th scope="col">Rate per 100,000, Bulgaria</th><th scope="col">Rate per 100,000, EU</th></tr></thead>
+      <tbody>
+{trows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">b = Eurostat marks a break in the series in 2020, so years before and after it are
+    not fully comparable.</p>
+  </section>
+
+  <section class="block two">
+    <div>
+      <h2>What the figures count</h2>
+      <p>Eurostat's figures come from the European Statistics on Accidents at Work. For Bulgaria they
+      are based on accidents reported to the National Social Security Institute. A fatal accident is one
+      that leads to the victim's death within a year. Eurostat records the event that went wrong just
+      before each accident, and one of its groups covers explosions, fires and electrical faults
+      together, so blasts cannot be counted on their own.</p>
+    </div>
+    <div>
+      <h2>What they leave out</h2>
+      <p>Only workers are counted. People who are hurt outside a plant, such as its neighbors, are not.
+      The rates compare deaths with the number of people in work, so they
+      allow a fair comparison between a small country and the EU as a whole.</p>
+    </div>
+  </section>
+
+  <section class="block source">
+    <h2>Sources</h2>
+    <dl>
+      <dt>Official data</dt><dd><a href="{BROWSER}">{e(meta.get('dataset_label') or 'Accidents at work by deviation')}</a>, Eurostat, code {e(meta['dataset'])}. Fatal accidents, all ages, both sexes; deviation group DEV_1 ({e(meta['deviation_labels'].get('DEV_1', ''))}).</dd>
+      <dt>Updated by Eurostat</dt><dd>{_date(meta['eurostat_updated'][:10]) if meta.get('eurostat_updated') else 'n/a'}</dd>
+      <dt>Retrieved</dt><dd>{retrieved}, <a href="{e(meta['query_url'])}">API query</a></dd>
+      <dt>Incident list</dt><dd>Novinite.com reports, linked in each row; Serbia: <a href="{SERBIA[0]}">{e(SERBIA[1])}</a></dd>
+    </dl>
+    <p>Totals, shares and the ratio between rates are our calculations from Eurostat's figures.</p>
+  </section>
+
+  <section class="block reuse">
+    <h2>Reuse</h2>
+    <p>The text and charts in this article are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
+    Bulgaria in Numbers with a link to this page. Eurostat data is &copy; European Union.</p>
+  </section>
+</article>
+"""
+    entry = {"path": PATH, "title": TITLE, "dek": DEK, "topic": TOPIC, "published": PUBLISHED,
+             "sources": "Eurostat, Novinite.com"}
+    return page(f"{TITLE} | Bulgaria in Numbers", DEK, PATH, body), entry
+
+
+def _icon() -> str:
+    import nav
+    return nav.icon("newspaper", "ico", 18)
