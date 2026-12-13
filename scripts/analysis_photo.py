@@ -47,5 +47,5 @@ def photo_html(folder: Path, page_path: str) -> str:
               f'<a href="{e(m["page"])}">Wikimedia Commons</a>')
     cap = f'{e(want["caption"])} ' if want.get("caption") else ""
     return (f'<figure class="lead-photo"><img src="{entry["src"]}" alt="{e(entry["alt"])}" '
-            f'width="1600" height="900" loading="eager" decoding="async">'
+            f'width="1280" height="720" loading="eager" decoding="async">'
             f'<figcaption>{cap}<span class="credit">{credit}</span></figcaption></figure>')
