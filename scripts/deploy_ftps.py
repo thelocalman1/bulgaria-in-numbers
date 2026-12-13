@@ -17,6 +17,7 @@ import io
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,15 +110,30 @@ def ensure_dirs(ftp: ftplib.FTP_TLS, rel: str, made: set[str]) -> None:
         made.add(d)
 
 
+def connect(host: str, user: str, pw: str, tries: int = 5) -> ftplib.FTP_TLS:
+    """The host sometimes stops answering for a few minutes; wait and try again."""
+    for n in range(1, tries + 1):
+        try:
+            ftp = ftplib.FTP_TLS(timeout=60)
+            ftp.connect(host, 21)
+            ftp.login(user, pw)
+            return ftp
+        except (OSError, ftplib.error_temp) as err:
+            if n == tries:
+                raise
+            wait = 30 * n
+            print(f"FTP connect attempt {n} failed ({err!r}); retrying in {wait} s.")
+            time.sleep(wait)
+    raise RuntimeError("unreachable")
+
+
 def main() -> int:
     host, user, pw = (os.environ.get(k) for k in ("FTP_HOST", "FTP_USER", "FTP_PASSWORD"))
     target = os.environ.get("FTP_DIR") or "public_html"
     if not (host and user and pw):
         print("FTP secrets not set; skipping deploy.")
         return 0
-    ftp = ftplib.FTP_TLS(timeout=60)
-    ftp.connect(host, 21)
-    ftp.login(user, pw)
+    ftp = connect(host, user, pw)
     ftp.prot_p()
     ftp.cwd(target)
     if "--remove-https-rules" in sys.argv:
