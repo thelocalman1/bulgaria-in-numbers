@@ -29,6 +29,7 @@ import page_euro  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
 import nav  # noqa: E402
+import analysis  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = seo.SITE_URL
@@ -209,7 +210,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
+    <p class="foot-links"><a href="/analysis/">Analysis</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
   </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
@@ -525,6 +526,7 @@ def main() -> int:
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
+                          *analysis.build(page).items(),
                           *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),
                           *embed_pages().items()]:
         out = SITE_DIR / path

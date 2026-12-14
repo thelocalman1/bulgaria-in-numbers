@@ -22,6 +22,12 @@
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
   });
+  [].forEach.call(document.querySelectorAll('.site-head .nav-link'), function (a) {
+    if (here.indexOf(a.getAttribute('data-prefix')) === 0) {
+      a.classList.add('current');
+      if (here === a.getAttribute('data-prefix')) a.setAttribute('aria-current', 'page');
+    }
+  });
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest || !ev.target.closest('.site-head .menu')) close(null);
   });
