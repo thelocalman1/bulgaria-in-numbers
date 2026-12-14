@@ -118,6 +118,12 @@ DATASETS = {
 
 ORGANIZATION = {"@type": "Organization", "@id": f"{SITE_URL}/#org", "name": SITE_NAME, "url": f"{SITE_URL}/",
                 "logo": f"{SITE_URL}/assets/icon-512.png"}
+try:  # the site's social profiles, for search engines
+    import social_links
+    if social_links.live():
+        ORGANIZATION["sameAs"] = [a["url"] for a in social_links.live()]
+except ImportError:
+    pass
 
 
 def _source(org: dict, ref: str) -> dict:
