@@ -75,7 +75,8 @@ def eu_sentence(period: str, ranked_eur: list[dict], ranked_pps: list[dict], nam
             if pp == m - 1:
                 where = "still the lowest"
             else:
-                below = ", ".join(names[r["geo"]] for r in ranked_pps[pp + 1:])
+                lst = [names[r["geo"]] for r in ranked_pps[pp + 1:]]
+                below = ", ".join(lst[:-1]) + (" and " if len(lst) > 1 else "") + lst[-1]
                 where = f"number {pp + 1} of {m}, ahead of {below}"
             s += (f" Prices are lower in Bulgaria than in most of the EU. Once Eurostat adjusts for "
                   f"what money buys in each country, Bulgaria's minimum wage is {where}.")

@@ -1,6 +1,8 @@
 """The population page. build_site passes in its shared page() wrapper."""
 from __future__ import annotations
 
+import nav
+
 import html
 import json
 
@@ -113,7 +115,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">People</p>
+  {nav.kicker("population")}
   <h1>Population of Bulgaria</h1>
   <section class="hero">
     <div class="figure">

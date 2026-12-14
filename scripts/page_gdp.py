@@ -1,6 +1,8 @@
 """The GDP per person page. build_site passes in its shared page() wrapper."""
 from __future__ import annotations
 
+import nav
+
 import html
 import json
 
@@ -93,7 +95,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">Economy</p>
+  {nav.kicker("gdp")}
   <h1>GDP per person in Bulgaria compared with the EU</h1>
   <section class="hero">
     <div class="figure">

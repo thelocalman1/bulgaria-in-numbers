@@ -174,7 +174,7 @@ def card_wages() -> dict:
     series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(last)}]
     prov = "p" in cur["status"]
     return {
-        "slug": "average-wage", "path": "/wages/", "kicker": "Pay",
+        "slug": "average-wage", "path": "/wages/", "kicker": "Work and pay",
         "question": "How much do employees in Bulgaria earn?",
         "figure": tw.eur(cur["value"]),
         "label": f"Average monthly wage before tax, {tw.quarter_months(cur['period'])}"
@@ -204,14 +204,16 @@ def card_minimum_wage() -> dict:
             for g in ("BG", "RO", "HU", "HR", "EL") if g in by]
     bars.sort(key=lambda r: r["value"])
     return {
-        "slug": "minimum-wage", "path": "/wages/", "kicker": "Pay",
+        "slug": "minimum-wage", "path": "/wages/", "kicker": "Work and pay",
         "question": "What is the lowest legal wage in Bulgaria?",
         "figure": tm.eur(cur["monthly_eur"]),
         "label": f"Monthly minimum wage before tax, since {tm.long_date(cur['effective_from'])}",
         "sentence": sentence,
         "visual": svg_bars(bars, lambda v: tm.eur(v)),
         "caption": f"Monthly minimum wage in euros, {tm.half_name(period)}, Bulgaria and nearby EU countries",
-        "source": f"{cur['act']}; Eurostat ({meta['dataset']})",
+        "source": (f"{cur['act']}; Eurostat ({meta['dataset']})" if not nxt else
+                   "Council of Ministers decrees in force now and from "
+                   f"{tm.long_date(nxt['effective_from'])}; Eurostat ({meta['dataset']})"),
         "post": [tm.headline_sentence(cur, date.today()), sentence.split(". ", 1)[-1] if nxt else ""],
     }
 
@@ -234,7 +236,7 @@ def card_unemployment() -> dict:
     series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts([r for r in bg if r["period"] >= start])},
               {"name": "EU", "color": OTHER, "points": _pts([r for r in eu if r["period"] >= start])}]
     return {
-        "slug": "unemployment", "path": "/unemployment/", "kicker": "Jobs",
+        "slug": "unemployment", "path": "/unemployment/", "kicker": "Work and pay",
         "question": "How many people in Bulgaria are out of work?",
         "figure": tt.fmt_pct(cur["value"]),
         "label": f"Unemployment rate, {month_name(cur['period'])}, seasonally adjusted",
@@ -368,7 +370,7 @@ def card_basket() -> dict | None:
         "visual": svg_bars(bars, tb.eur),
         "caption": "The five most expensive items in the basket, typical price per kilo, liter or 10 eggs",
         "source": f"{meta['institution']}, {meta['portal']} open data",
-        "post": [tb.headline_sentence(cur["total"], n, d), sentence],
+        "post": [tb.headline_sentence(cur["total"], n, d, below=False), sentence],
     }
 
 

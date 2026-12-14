@@ -6,6 +6,8 @@ addresses /average-wage/ and /minimum-wage/, so links shared before the merge st
 """
 from __future__ import annotations
 
+import nav
+
 import html
 from datetime import date
 
@@ -28,7 +30,7 @@ def build(page, fmt_date, hicp_bg: list[dict], today: date | None = None) -> tup
 
     body = f"""
 <article class="indicator">
-  <p class="kicker">Pay</p>
+  {nav.kicker("wages")}
   <h1>Wages in Bulgaria</h1>
   <section class="hero">
     <div class="figures">

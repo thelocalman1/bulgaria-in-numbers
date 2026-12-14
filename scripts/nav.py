@@ -1,0 +1,97 @@
+"""Site navigation: topics, the pages under each, and their icons.
+
+Every page belongs to one topic. The header menus, the label above each page title
+("Prices / Inflation"), the homepage sections and the footer all read from TOPICS, so a new
+page only needs one entry here to show up everywhere with the same name and icon.
+
+Icons are from Lucide (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and
+Contributors. Only the shapes are copied here; they draw in the current text color.
+"""
+from __future__ import annotations
+
+import html
+
+ICONS = {
+    # topics
+    "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+    "briefcase": '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    "people": '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
+    "landmark": '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+    # pages
+    "trending-up": '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+    "euro": '<path d="M15 9.4a4 4 0 1 0 0 5.2"/><path d="M7 12h5"/><circle cx="12" cy="12" r="10"/>',
+    "fuel": '<path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5"/><path d="M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16"/><path d="M2 21h13"/><path d="M3 9h11"/>',
+    "basket": '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+    "wallet": '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    "hand-coins": '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/>',
+    "job-search": '<circle cx="10" cy="8" r="5"/><path d="M2 21a8 8 0 0 1 10.434-7.62"/><circle cx="18" cy="18" r="3"/><path d="m22 22-1.9-1.9"/>',
+    "population": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
+    "factory": '<path d="M12 16h.01"/><path d="M16 16h.01"/><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M8 16h.01"/>',
+    # small chevron for the menu buttons
+    "chevron": '<path d="m6 9 6 6 6-6"/>',
+}
+
+# Topic id -> name, icon and pages (id, menu name, path, icon). Order is the menu order.
+TOPICS = [
+    {"id": "prices", "name": "Prices", "icon": "tag", "pages": [
+        ("inflation", "Inflation", "/inflation/", "trending-up"),
+        ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
+        ("fuel", "Fuel prices", "/fuel-prices/", "fuel"),
+        ("basket", "Shopping basket", "/shopping-basket/", "basket"),
+    ]},
+    {"id": "work", "name": "Work and pay", "icon": "briefcase", "pages": [
+        ("wages", "Wages", "/wages/", "wallet"),
+        ("unemployment", "Unemployment", "/unemployment/", "job-search"),
+    ]},
+    {"id": "people", "name": "People", "icon": "people", "pages": [
+        ("population", "Population", "/population/", "population"),
+    ]},
+    {"id": "economy", "name": "Economy", "icon": "landmark", "pages": [
+        ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
+    ]},
+]
+PAGES = {p[0]: {"topic": t, "name": p[1], "path": p[2], "icon": p[3]} for t in TOPICS for p in t["pages"]}
+
+
+def icon(name: str, cls: str = "ico", size: int = 20) -> str:
+    return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def kicker(page_id: str) -> str:
+    """'Prices / Inflation' above a page title, named exactly as in the header menu."""
+    p = PAGES[page_id]
+    t = p["topic"]
+    return (f'<p class="kicker crumb">{icon(p["icon"], "ico", 18)}'
+            f'<a href="/#{t["id"]}">{html.escape(t["name"])}</a>'
+            f'<span class="sep" aria-hidden="true">/</span><span>{html.escape(p["name"])}</span></p>')
+
+
+def menus(available: set[str] | None = None) -> str:
+    """The topic menus in the header. Pages not built yet (not in available) are left out."""
+    out = []
+    for t in TOPICS:
+        pages = [p for p in t["pages"] if available is None or p[0] in available]
+        if not pages:
+            continue
+        items = "".join(f'<li><a href="{path}" data-path="{path}">{icon(ic, "ico", 18)}{html.escape(name)}</a></li>'
+                        for _, name, path, ic in pages)
+        paths = " ".join(p[2] for p in pages)
+        out.append(
+            f'<div class="menu" data-paths="{paths}">'
+            f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-{t["id"]}">'
+            f'{html.escape(t["name"])}{icon("chevron", "chev", 14)}</button>'
+            f'<ul class="menu-list" id="m-{t["id"]}">{items}</ul></div>')
+    return "".join(out)
+
+
+def footer_topics(available: set[str] | None = None) -> str:
+    cols = []
+    for t in TOPICS:
+        pages = [p for p in t["pages"] if available is None or p[0] in available]
+        if not pages:
+            continue
+        links = "".join(f'<li><a href="{path}">{html.escape(name)}</a></li>' for _, name, path, _ in pages)
+        cols.append(f'<div><h2>{html.escape(t["name"])}</h2><ul>{links}</ul></div>')
+    return "".join(cols)

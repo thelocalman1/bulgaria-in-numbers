@@ -22,8 +22,8 @@ def day_short(iso: str) -> str:
     return f"{MONTHS[d.month - 1][:3]} {d.day}"
 
 
-def headline_sentence(total: float, n_items: int, d: str) -> str:
-    return (f"Buying one of each of the {n_items} everyday foods below, from a kilo of bread to a "
+def headline_sentence(total: float, n_items: int, d: str, below: bool = True) -> str:
+    return (f"Buying one of each of the {n_items} everyday foods{' below' if below else ''}, from a kilo of bread to a "
             f"liter of milk and ten eggs, came to about {eur(total)} at typical shop prices on "
             f"{day(d)}.")
 

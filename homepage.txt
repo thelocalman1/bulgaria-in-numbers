@@ -4,7 +4,7 @@
 # Lines starting with # are notes and are ignored.
 #
 # The answers and figures are always written by code from the latest data. You only choose
-# which question and which numbers appear. If a line has a typo, the GitHub run stops and
+# which question of the month appears. If a line has a typo, the GitHub run stops and
 # says which value it did not recognize, and the live site keeps its last good version.
 #
 # Questions you can pick (id: default wording)
@@ -24,6 +24,4 @@ question: minimum-wage
 # Keep it a question the answer below it actually answers.
 question_text:
 
-# Three numbers to know, by id, separated by commas. Ids:
-#   inflation, average-wage, minimum-wage, unemployment, population, gdp, petrol, basket, euro
-numbers: inflation, average-wage, unemployment
+# The homepage shows the latest figure from every page, so there are no numbers to pick.

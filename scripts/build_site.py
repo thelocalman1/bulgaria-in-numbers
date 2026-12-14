@@ -28,6 +28,7 @@ import page_basket  # noqa: E402
 import page_euro  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
+import nav  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = seo.SITE_URL
@@ -49,7 +50,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -144,14 +145,27 @@ GA_ID = setting("GA_MEASUREMENT_ID", GA_MEASUREMENT_ID, r"G-[A-Z0-9]{4,16}")
 SITE_VERIFICATION = setting("GOOGLE_SITE_VERIFICATION", GOOGLE_SITE_VERIFICATION, r"[A-Za-z0-9_-]{10,100}")
 
 
+def available_pages() -> set[str]:
+    """Page ids that are built (some appear only once their first data fetch has run)."""
+    out = {"inflation", "wages", "unemployment", "population", "gdp"}
+    if (page_fuel.DATA_DIR / "meta.json").exists():
+        out.add("fuel")
+    if page_basket.available():
+        out.add("basket")
+    if page_euro.available():
+        out.add("euro")
+    return out
+
+
 def page(title: str, description: str, path: str, body: str) -> str:
     e = html.escape
     verify = (f'\n<meta name="google-site-verification" content="{SITE_VERIFICATION}">'
               if SITE_VERIFICATION and path == "/" else "")
-    cookie_link = (' &middot; <button class="cookie-settings" type="button" hidden>Cookie settings</button>'
+    cookie_link = ('<button class="cookie-settings" type="button" hidden>Cookie settings</button>'
                    if GA_ID else "")
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
+    hero = f'\n<script src="/assets/hero.js?v={ASSET_V}" defer></script>' if path == "/" else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -174,21 +188,34 @@ def page(title: str, description: str, path: str, body: str) -> str:
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 </head>
 <body>
-<header class="site-head wrap">
-  <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-  <nav><a href="/inflation/">Inflation</a><a href="/wages/">Wages</a><a href="/unemployment/"><span class="long">Unemployment</span><span class="short">Jobs</span></a><a href="/population/"><span class="long">Population</span><span class="short">People</span></a><a href="/gdp-per-person/">GDP</a><a href="/fuel-prices/">Fuel</a><a href="/shopping-basket/"><span class="long">Shopping basket</span><span class="short">Basket</span></a><a class="nav-contact" href="/contact/">Contact</a>{THEME_BUTTON}</nav>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="28" height="28" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
+    <nav class="topics" aria-label="Topics">{nav.menus(available_pages())}</nav>
+    <div class="util"><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a>{THEME_BUTTON}</div>
+  </div>
 </header>
 <main class="wrap">
 {body}
 {"" if path.startswith(NO_SIGNUP_PATHS) else signup_block()}
 </main>
-<footer class="site-foot wrap">
-  <p>Bulgaria in Numbers explains Bulgaria through official statistics. Every figure is pulled
-  by code from the source named beside it. <a href="/newsletter/">Newsletter</a> &middot; <a href="/corrections/">Corrections</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact/">Contact</a>{cookie_link}</p>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="24" height="24" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
+        <p>Bulgaria explained through official statistics. Every figure is pulled by code from the
+        source named beside it.</p>
+      </div>
+      {nav.footer_topics(available_pages())}
+    </div>
+    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
+  </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
+<script src="/assets/nav.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
-<script src="/assets/motion.js?v={ASSET_V}" defer></script>
+<script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
 <script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
 </body>
 </html>
@@ -239,7 +266,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     e = html.escape
     body = f"""
 <article class="indicator">
-  <p class="kicker">Prices</p>
+  {nav.kicker("inflation")}
   <h1>Inflation in Bulgaria</h1>
   <section class="hero">
     <div class="figure">
@@ -328,12 +355,50 @@ def corrections_page() -> str:
 <article class="indicator">
   <h1>Corrections</h1>
   <p>When we get something wrong, we fix it and record the change here with the date.</p>
-  <p>No corrections so far.</p>
+  <h2>December 13, 2026: Fuel prices</h2>
+  <p>The page compared the latest Bulgarian petrol price with the European Commission's bulletin of
+  November 30, 2026, and said it had fallen 10.2% in a week. The Bulgarian figures in that bulletin
+  are far out of line with the weeks before and after it (petrol €1.59, against €1.48 a week earlier
+  and €1.43 a week later; LPG €0.65, against €0.76 and €0.77), and Bulgarian pump price trackers
+  show no such swing. The page now compares with the last bulletin before such a week, says why,
+  and marks these weeks in the table. The figures themselves are still shown as the Commission
+  published them.</p>
 </article>
 """
     return page("Corrections | Bulgaria in Numbers",
                 "Every correction to figures or text on Bulgaria in Numbers, with the date it was made.",
                 "/corrections/", body)
+
+
+def about_page() -> str:
+    body = """
+<article class="indicator">
+  <h1>How this site is made</h1>
+  <p class="lead">Bulgaria in Numbers is an independent site. Every figure on it comes from a
+  public source, which is named and linked beside the figure.</p>
+  <h2>Where the numbers come from</h2>
+  <p>A program runs once a day. It downloads the latest data from Eurostat, the National
+  Statistical Institute, the European Commission and the Commission for Consumer Protection,
+  checks it, and rebuilds the pages, charts and downloads from it. If a download fails or a value
+  moves in a way that looks implausible, the old figures stay up until the change has been checked
+  by hand. Only two kinds of figure are entered by hand: the minimum wage amounts, copied from the
+  decrees published in the State Gazette, and one estimate from the European Central Bank on the
+  prices since the euro page. Both are marked as such where they appear.</p>
+  <h2>How we use AI</h2>
+  <p>We use an AI assistant, Claude by Anthropic, to help write the code that runs the site and to
+  draft the sentence templates that turn the data into plain English. The AI does not supply any
+  figures. Each number in the text is filled in by the code from the downloaded data, so a sentence
+  such as "prices rose 6.0%" changes only when the official figure changes. A person reviews the
+  code, the wording and the published pages, and checks the figures against the original sources.</p>
+  <h2>When we get something wrong</h2>
+  <p>If something looks wrong, please <a href="/contact/">tell us</a>. Every correction is listed
+  with its date on the <a href="/corrections/">corrections page</a>.</p>
+</article>
+"""
+    return page("How this site is made | Bulgaria in Numbers",
+                "Where the figures on Bulgaria in Numbers come from, how they are checked, and how "
+                "we use AI to build the site.",
+                "/about/", body)
 
 
 CONTACT_ERRORS = {
@@ -353,12 +418,15 @@ def contact_page() -> str:
     body = f"""
 <article class="indicator contact">
   <h1>Contact</h1>
+  <div class="contact-grid">
+  <div class="contact-intro">
   <p class="lead">Write to us if a figure looks wrong, if you want to reuse our charts or data, or if
   there is a question about Bulgaria you would like us to answer with official numbers.</p>
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
-  <p>Use the form below, or write directly to <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+  </div>
+  <div class="contact-main">
 {errors}
   <form class="contact-form" method="post" action="/contact/send.php">
     <label for="c-name">Your name <span class="opt">(optional)</span></label>
@@ -390,6 +458,8 @@ def contact_page() -> str:
   </form>
   <p class="note">Your message reaches us by email. The website does not store it, and we do not
   share your address with anyone or add it to any mailing list.</p>
+  </div>
+  </div>
 </article>
 <script>document.querySelector('.contact-form input[name="t"]').value=Math.floor(Date.now()/1000)</script>
 """
@@ -451,6 +521,7 @@ def main() -> int:
                               "petrol": fuel_summary, "basket": basket_summary,
                               "euro": euro_summary})),
                           ("corrections/index.html", corrections_page()),
+                          ("about/index.html", about_page()),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
