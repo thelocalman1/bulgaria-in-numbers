@@ -70,34 +70,28 @@ def entries(page) -> list[dict]:
     return out
 
 
-def home_block(page, n: int = 4) -> str:
-    """The newest few entries for the homepage, with a link to the full Latest page."""
+def home_block(page, n: int = 3) -> str:
+    """The newest articles for the homepage (the figures are already there), with a link to Latest."""
     e = html.escape
     cards = []
-    for x in entries(page)[:n]:
+    for x in [x for x in entries(page) if x["kind"] == "article"][:n]:
         d = date.fromisoformat(x["date"])
-        when = f'<time datetime="{x["date"]}">{d:%B} {d.day}</time>'
-        if x["kind"] == "article":
-            cards.append(f"""
-      <li class="hl-item hl-article"><a href="{x['path']}">
-        <span class="l-meta">{when}<span class="l-tag">Article</span></span>
-        <span class="hl-title">{e(x['title'])}</span></a></li>""")
-        else:
-            cards.append(f"""
-      <li class="hl-item"><a href="{x['path']}">
-        <span class="l-meta">{when}<span class="l-tag data">New figures</span></span>
-        <span class="hl-page">{e(x['page'])}</span>
-        <span class="hl-num">{e(x['figure'])}</span>
-        <span class="hl-label">{e(x['label'])}</span></a></li>""")
+        p = x.get("photo")
+        img = (f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy">' if p else "")
+        cards.append(f"""
+      <li class="hl-item"><a href="{x['path']}">{img}
+        <span class="l-meta"><time datetime="{x['date']}">{d:%B} {d.day}, {d.year}</time><span>{e(x['topic'])}</span></span>
+        <span class="hl-title">{e(x['title'])}</span>
+        <span class="hl-dek">{e(x['dek'])}</span></a></li>""")
     if not cards:
         return ""
     return f"""
 <section class="home-topic home-latest" id="latest">
   <div class="hl-head">
-    <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest</h2>
+    <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest articles</h2>
     <a class="more" href="/latest/">See everything new</a>
   </div>
-  <ol class="hl-list">{''.join(cards)}
+  <ol class="hl-list n{len(cards)}">{''.join(cards)}
   </ol>
 </section>"""
 
