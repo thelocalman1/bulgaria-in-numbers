@@ -110,7 +110,8 @@ if (isset($_GET['code'], $_GET['state'])) {
     if (!xc_write("$dir/x-token.json", $saved)) {
         xc_page('Could not save', '<p>Signed in, but the server could not save the token.</p>');
     }
-    $images = strpos($saved['scope'], 'media.write') !== false;
+    // X reports the media.write grant as "media" in some answers, so accept either.
+    $images = preg_match('/(^|\s)media(\.write)?(\s|$)/', $saved['scope']) === 1;
     xc_page('X is connected', '<p>The daily update will now post as @' . htmlspecialchars($user) . '.</p>'
         . '<p>Permissions: ' . htmlspecialchars($saved['scope']) . '.</p>'
         . ($images ? '<p>Images are allowed, so posts will carry the chart.</p>'

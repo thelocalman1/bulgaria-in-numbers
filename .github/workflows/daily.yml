@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 10 * * *"   # 10:30 UTC, after Eurostat's 11:00 CET releases
   workflow_dispatch:
+    inputs:
+      social_post:
+        description: "Send today's social post now (needs SOCIAL_POSTING set to on or auto)"
+        type: boolean
+        default: false
   push:
     branches: ["main", "claude/**"]
 
@@ -209,9 +214,12 @@ jobs:
         # failed at the end so an issue is opened.
         continue-on-error: true
         env:
-          # Repository variable SOCIAL_POSTING: off, dry (default, prints the posts) or on.
+          # Repository variable SOCIAL_POSTING:
+          #   on    posts only from a manual run with "social_post" ticked (Pesho decides when)
+          #   auto  the daily run posts by itself as well
+          #   off / dry (default)  never posts; dry prints what would go out
           # Branches other than main only ever print.
-          SOCIAL_POSTING: ${{ github.ref == 'refs/heads/main' && vars.SOCIAL_POSTING || 'dry' }}
+          SOCIAL_POSTING: ${{ github.ref == 'refs/heads/main' && (vars.SOCIAL_POSTING == 'auto' || ((vars.SOCIAL_POSTING == 'on') && inputs.social_post)) && 'on' || (vars.SOCIAL_POSTING == 'off' && 'off' || 'dry') }}
           X_LINKS: ${{ vars.X_LINKS }}
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}

@@ -1,1 +1,8 @@
-[]
+[
+ {"id": "launch-plant-explosions-2026-12-14", "date": "2026-12-14", "platforms": ["x"],
+  "text": "Between 2014 and 2024, 127 people died at work in Bulgaria in explosions, fires and electrical faults. In 2024 the death rate was 0.27 per 100,000 workers, about 4 times the EU rate of 0.07.",
+  "source": "Eurostat, accidents at work (hsw_ph3_06); incident list from Novinite.com reports",
+  "image": "https://bulgariainnumbers.eu/charts/analysis-explosion-fire-rate.png",
+  "alt": "Chart: deaths at work from explosions, fires and electrical faults per 100,000 workers, Bulgaria compared with the EU average, 2014 to 2024.",
+  "link": "https://bulgariainnumbers.eu/analysis/plant-explosions-bulgaria/"}
+]
