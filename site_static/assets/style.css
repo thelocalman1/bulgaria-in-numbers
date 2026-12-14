@@ -568,3 +568,10 @@ table.incidents th:nth-child(2) { text-align: left; }
   .a-item.has-photo .a-photo { grid-column: 3; grid-row: 1 / span 3; } }
 .needs-source { background: #ffe066; color: #111; padding: 0 4px; font: 600 14px var(--sans); }
 .analysis-article .prose h2.sub { margin-top: 36px; }
+/* Analysis articles read as one story: tighter gaps between sections and paragraphs. */
+.analysis-article .block { margin-top: 36px; }
+.analysis-article > .block:not(.source):not(.reuse) { padding-top: 18px; }
+.analysis-article .prose p, .analysis-article .explain p { margin: 0 0 12px; }
+.analysis-article .prose h2.sub { margin-top: 24px; }
+.analysis-article .lead-photo { margin-bottom: 28px; }
+.analysis-article .byline { margin-bottom: 24px; }

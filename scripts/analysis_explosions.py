@@ -40,9 +40,7 @@ NOVA_EXPERTS = ("https://taralej.bg/mnenia/eksperti-dopuskat-diversiq-zad-vzrivo
 N_EMCO_SEP = "https://www.novinite.com/articles/240575/Yet+Another+EMCO+Warehouse+Fire+Raises+Sabotage+Fears+in+Bulgaria"
 
 TITLE = "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate"
-DEK = ("Serbia's blast at Prva Iskra has put arms plants back in the news. Official EU data shows how "
-       "often Bulgarian workers die in explosions, fires and electrical faults, and how that "
-       "compares with the rest of the EU.")
+DEK = "Serbia's blast at Prva Iskra has put arms plants back in the news."
 TOPIC = "Safety at work"
 
 
@@ -184,7 +182,7 @@ def build(page) -> tuple[str, dict]:
   <p class="kicker crumb">{_icon()}<a href="/analysis/">Analysis</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
-  <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>Eurostat data to {last}</span><span>About READ_MINUTES minutes to read</span></p>
+  <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>
   {photo_html(PHOTO_DIR, PATH)}
 
   <section class="hero">
