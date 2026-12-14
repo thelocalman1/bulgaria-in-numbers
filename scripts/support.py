@@ -14,6 +14,7 @@ import os
 
 SUPPORT_URL = "https://ko-fi.com/bginnumbers"
 PLATFORM = "Ko-fi"
+HEADLINE = "Help keep the numbers coming"
 
 
 def url() -> str:
@@ -35,6 +36,35 @@ def footer_link() -> str:
     return (f'<a class="support-link" href="/support/">{cup("cup", 18, False)}Support us</a>' if url() else "")
 
 
+def popup_on(path: str) -> bool:
+    """The pop-up appears on indicator pages and articles only, never on the homepage or on
+    pages such as newsletter, contact, privacy or this support page."""
+    import nav
+    if not url():
+        return False
+    if path in {p["path"] for p in nav.PAGES.values()}:
+        return True
+    return path.startswith("/analysis/") and path != "/analysis/"
+
+
+def popup_html() -> str:
+    e = html.escape
+    mini = "".join(f'<rect x="0" y="{y}" width="{w}" height="7" fill="{c}"/>'
+                   for c, w, y in (("#FFFFFF", 15.7, 3), ("#00966E", 22.9, 13), ("#D62612", 30, 23)))
+    return f"""<aside class="support-pop" role="dialog" aria-labelledby="support-pop-title" hidden>
+  <button class="support-pop-close" type="button" aria-label="Close">&times;</button>
+  <div class="support-pop-band"><svg viewBox="0 0 30 33" width="30" height="33" aria-hidden="true">{mini}</svg></div>
+  <div class="support-pop-body">
+    <p class="support-pop-title" id="support-pop-title">Finding this useful?</p>
+    <p>Bulgaria in Numbers is free and has no ads. A small donation helps keep it running.</p>
+    <div class="support-pop-actions">
+      <a class="support-pop-go" href="/support/">{cup("cup", 22, False)}Support us</a>
+      <button class="support-pop-later" type="button">Maybe later</button>
+    </div>
+  </div>
+</aside>"""
+
+
 def about_section() -> str:
     if not url():
         return ""
@@ -54,7 +84,8 @@ def privacy_section() -> str:
   see card or bank details. {PLATFORM} shows us the name and message you give, or none if you
   give to it anonymously, and its own privacy policy applies to the data it collects. Our pages
   only link to {PLATFORM} and load nothing from it, so it learns nothing about you unless you
-  click through.</p>"""
+  click through. When you close the support reminder on a page, that choice is saved only in your
+  own browser, so the reminder stays away for a while.</p>"""
 
 
 # Same colors and proportions as the logo (22 : 32 : 42): white shortest, then green, red longest.
@@ -83,8 +114,7 @@ def page_html(page) -> dict[str, str]:
     body = f"""
 <section class="support-hero">
   <div class="support-copy">
-    <p class="kicker">Support the site</p>
-    <h1>Keep Bulgaria in Numbers free for everyone</h1>
+    <h1>{e(HEADLINE)}</h1>
     <p class="lead">The site is free to read and to reuse. If it has saved you time or answered a
     question, a small donation helps keep it running.</p>
     <a class="support-button" href="{e(link)}" rel="noopener" target="_blank">{cup()}<span>Donate on {PLATFORM}</span>{nav.icon("arrow-right", "arrow", 22)}</a>
