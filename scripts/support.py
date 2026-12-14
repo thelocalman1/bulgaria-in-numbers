@@ -46,33 +46,73 @@ def privacy_section() -> str:
   click through.</p>"""
 
 
+BARS = [(70, 150, "#FFFFFF"), (165, 180, "#3FE0A0"), (260, 135, "#FF6B5A")]  # x, full height, color
+
+
+def scene() -> str:
+    """Three bars in the flag colors on the cobalt band. Coins drop in and each bar steps up,
+    like a chart filling up. Pure CSS animation (style.css, .sp-*); still with reduced motion."""
+    bars, coins = [], []
+    for i, (x, h, color) in enumerate(BARS):
+        bars.append(f'<rect class="sp-bar sp-bar{i}" x="{x}" y="{200 - h}" width="70" height="{h}" fill="{color}"/>')
+        coins.append(f'<g transform="translate({x + 35} 0)"><g class="sp-coin sp-coin{i}">'
+                     f'<circle r="13" fill="#FFD25A" stroke="#E0A800" stroke-width="2"/>'
+                     f'<text y="5" text-anchor="middle">€</text></g></g>')
+    return ('<svg class="support-scene" viewBox="0 0 400 214" aria-hidden="true" focusable="false">'
+            + "".join(coins) + "".join(bars)
+            + '<line x1="40" x2="360" y1="201" y2="201" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>')
+
+
+CUP = ('<svg class="cup" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" '
+       'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+       '<path class="steam s1" d="M11 4c-1.5 1.6 1.5 3.2 0 4.8"/><path class="steam s2" d="M16 3c-1.5 1.6 1.5 3.2 0 4.8"/>'
+       '<path class="steam s3" d="M21 4c-1.5 1.6 1.5 3.2 0 4.8"/>'
+       '<path d="M5 12h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z"/><path d="M24 14h1.5a3.5 3.5 0 0 1 0 7H24"/></svg>')
+
+
 def page_html(page) -> dict[str, str]:
     link = url()
     if not link:
         return {}
+    import nav
     e = html.escape
     body = f"""
-<article class="indicator support">
-  <h1>Support Bulgaria in Numbers</h1>
-  <p class="lead">This site is free to read and to reuse. If it has saved you time or answered a
-  question, you can help keep it running with a small donation.</p>
-  <p><a class="support-button" href="{e(link)}" rel="noopener" target="_blank">Donate on {PLATFORM}</a></p>
-  <h2>What the money pays for</h2>
-  <p>The site has no ads and no paywall, and it is run by one person in their spare time. Donations
-  cover the web hosting and the domain, and the rest buys time to add new topics, such as
-  electricity prices, the state budget and regional figures.</p>
-  <h2>What it does not buy</h2>
-  <p>Giving does not change what we publish. Every figure still comes from the official source
-  named beside it, and the text around it is written the same way whoever gives. We do not
-  accept money in return for coverage.</p>
-  <h2>How it works</h2>
-  <p>The button opens our page on {PLATFORM}, an outside service. You can give once or monthly,
-  with a card or PayPal, and you do not need an account. {PLATFORM} takes no cut of one-off
-  donations, though the payment provider charges its usual fee. See the
-  <a href="/privacy/#support">privacy note</a> for what data is involved.</p>
-  <p>If you would rather help in another way, sharing a chart or <a href="/contact/">telling us</a>
-  about a mistake or a missing topic helps as much.</p>
-</article>
+<section class="support-hero">
+  <div class="support-copy">
+    <p class="kicker">Support the site</p>
+    <h1>Keep Bulgaria in Numbers free for everyone</h1>
+    <p class="lead">The site is free to read and to reuse. If it has saved you time or answered a
+    question, a small donation helps keep it running.</p>
+    <a class="support-button" href="{e(link)}" rel="noopener" target="_blank">{CUP}<span>Donate on {PLATFORM}</span>{nav.icon("arrow-right", "arrow", 22)}</a>
+    <p class="support-small">Once or monthly, by card or PayPal. No account needed.</p>
+  </div>
+  {scene()}
+</section>
+<div class="support-cards">
+  <section class="support-card">
+    {nav.icon("server", "ico", 28)}
+    <h2>What the money pays for</h2>
+    <p>The site has no ads and no paywall, and it is run by one person in their spare time.
+    Donations cover the web hosting and the domain, and the rest buys time to add new topics, such
+    as electricity prices, the state budget and regional figures.</p>
+  </section>
+  <section class="support-card">
+    {nav.icon("shield-check", "ico", 28)}
+    <h2>What it does not buy</h2>
+    <p>Giving does not change what we publish. Every figure still comes from the official source
+    named beside it, and the text around it is written the same way whoever gives. We do not
+    accept money in return for coverage.</p>
+  </section>
+  <section class="support-card">
+    {nav.icon("credit-card", "ico", 28)}
+    <h2>How the payment works</h2>
+    <p>The button opens our page on {PLATFORM}, an outside service. {PLATFORM} takes no cut of
+    one-off donations, though the payment provider charges its usual fee. See the
+    <a href="/privacy/#support">privacy note</a> for what data is involved.</p>
+  </section>
+</div>
+<p class="support-other">{nav.icon("share", "ico", 22)}<span>Not able to give? Sharing a chart, or
+<a href="/contact/">telling us</a> about a mistake or a missing topic, helps the site too.</span></p>
 """
     return {"support/index.html": page(
         "Support the site | Bulgaria in Numbers",
