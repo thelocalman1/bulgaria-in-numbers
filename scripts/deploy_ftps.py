@@ -110,6 +110,22 @@ def ensure_dirs(ftp: ftplib.FTP_TLS, rel: str, made: set[str]) -> None:
         made.add(d)
 
 
+def write_x_app(ftp: ftplib.FTP_TLS) -> None:
+    """Give the Connect X page (site_static/x-connect/) the app keys, outside public_html."""
+    cid, secret = os.environ.get("X_CLIENT_ID"), os.environ.get("X_CLIENT_SECRET")
+    if not (cid and secret):
+        return
+    want = json.dumps({"client_id": cid, "client_secret": secret})
+    if read_remote(ftp, "social-data/x-app.json") == want:
+        return
+    try:
+        ftp.mkd("social-data")
+    except ftplib.error_perm:
+        pass  # already there
+    ftp.storbinary("STOR social-data/x-app.json", io.BytesIO(want.encode()))
+    print("social-data/x-app.json updated (X app keys for the Connect X page)")
+
+
 def connect(host: str, user: str, pw: str, tries: int = 5) -> ftplib.FTP_TLS:
     """The host sometimes stops answering for a few minutes; wait and try again."""
     for n in range(1, tries + 1):
@@ -135,6 +151,8 @@ def main() -> int:
         return 0
     ftp = connect(host, user, pw)
     ftp.prot_p()
+    if "--remove-https-rules" not in sys.argv:
+        write_x_app(ftp)  # in the FTP home folder, beside public_html, never served
     ftp.cwd(target)
     if "--remove-https-rules" in sys.argv:
         update_htaccess(ftp, remove=True)
