@@ -420,16 +420,17 @@ def check_x() -> int:
         print(f"X check FAILED: {exc}")
         return 1
     print(f"X check passed: signed in as @{me['data']['username']}")
-    card = SITE_DIR / "social" / "inflation.png"
-    if card.exists():  # upload only; an image never attached to a post is discarded by X
+    tests = [("card", {"image": "/social/inflation.png"})]
+    tests += [(q["id"], q) for q in load_json(QUEUE, []) if q.get("image")][:2]
+    for name, item in tests:  # upload only; an image never attached to a post is discarded by X
         try:
+            img = image_bytes(item)
             media = post_json("https://api.x.com/2/media/upload",
-                              {"media": base64.b64encode(card.read_bytes()).decode(),
-                               "media_category": "tweet_image"},
+                              {"media": base64.b64encode(img).decode(), "media_category": "tweet_image"},
                               {"Authorization": f"Bearer {token}"})["data"]["id"]
-            print(f"X image upload works (media id {media}); posts will carry the chart")
-        except RuntimeError as exc:
-            print(f"X image upload refused, posts will use a link: {exc}")
+            print(f"X image upload works for {name} ({len(img)} bytes, media id {media})")
+        except Exception as exc:
+            print(f"X image upload refused for {name}: {exc}")
     return 0
 
 
