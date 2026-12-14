@@ -9,6 +9,7 @@ published (ISO date) and sources.
 from __future__ import annotations
 
 import html
+import re
 from datetime import date
 
 import analysis_explosions
@@ -35,12 +36,12 @@ def _thumb(x: dict) -> str:
 
 
 def _share_row(entry: dict) -> str:
-    """Share controls at the end of an article, before its sources."""
+    """Share control for an article, shown at the right end of its byline."""
     chart = seo.ARTICLES.get(entry["path"], {}).get("chart")
     png = embed.png_path(chart) if chart else ""
     return f"""<div class="article-share chart-tools">
     {embed.share(entry["path"], entry["title"], png, "Share this article")}
-  </div>"""
+    </div>"""
 
 
 def build(page) -> dict[str, str]:
@@ -51,7 +52,10 @@ def build(page) -> dict[str, str]:
         if not mod.available():
             continue
         page_html, entry = mod.build(page)
-        page_html = page_html.replace('<section class="block source">', _share_row(entry) + '\n  <section class="block source">', 1)
+        # Share control on the right of the byline (date and reading time on the left).
+        page_html = re.sub(r'(<p class="byline">.*?</p>)',
+                           lambda m: f'<div class="byline-row">{m.group(1)}{_share_row(entry)}</div>',
+                           page_html, count=1, flags=re.S)
         out[entry["path"].strip("/") + "/index.html"] = page_html
         entries.append(entry)
     entries.sort(key=lambda x: x["published"], reverse=True)
