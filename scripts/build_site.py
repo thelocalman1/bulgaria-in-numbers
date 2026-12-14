@@ -208,11 +208,10 @@ def page(title: str, description: str, path: str, body: str) -> str:
         <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="24" height="24" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
         <p>Bulgaria explained through official statistics. Every figure is pulled by code from the
         source named beside it.</p>
-        {social_links.follow_html()}
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/analysis/">Analysis</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}</p>
+    <p class="foot-links"><a href="/analysis/">Analysis</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}{social_links.icons_html()}</p>
   </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
@@ -428,7 +427,8 @@ def contact_page() -> str:
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
-  {social_links.follow_html()}
+  <p class="follow-label">Follow us</p>
+  {social_links.icons_html("social-icons large")}
   </div>
   <div class="contact-main">
 {errors}
