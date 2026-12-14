@@ -150,7 +150,7 @@ def text_short(p: dict, limit: int, count, link: bool) -> str:
     first = p["lead"].split(". ")[0].rstrip(".") + "."
     # A source naming several bodies ("A; B") keeps only the first when space is short.
     short = f"\n\nSource: {p['source'].split('; ')[0]}." if "; " in p["source"] else src
-    for s in (full + src, p["lead"] + src, first + src, p["lead"] + short, first + short,
+    for s in (full + src, p["lead"] + src, p["lead"] + short, first + src, first + short,
               full, p["lead"]):
         if count(s + tail) <= limit:
             return s + tail
@@ -200,6 +200,15 @@ def post_json(url: str, payload: dict, headers: dict | None = None) -> dict:
 def post_form(url: str, fields: dict) -> dict:
     return http("POST", url, urllib.parse.urlencode(fields).encode(),
                 {"Content-Type": "application/x-www-form-urlencoded"})
+
+
+def reachable(url: str) -> bool:
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200
+    except (urllib.error.URLError, OSError):
+        return False
 
 
 def image_url(p: dict) -> str | None:
@@ -489,6 +498,12 @@ def main() -> int:
     for p in posts:
         words = texts(p, x_links)
         print(f"\n=== {p['kind']} post: {p['id']} (image {image_url(p) or 'none'}) ===")
+        missing = [u for u in (p["link"], image_url(p)) if mode == "on" and u and not reachable(u)]
+        if missing:  # e.g. the article is not published yet: hold the post, try again next run
+            print(f"::warning::Not posting {p['id']} yet, these addresses do not load: {', '.join(missing)}")
+            failed.append(f"{p['id']}: not live yet")
+            continue
+        sent = 0
         for name in p["platforms"]:
             send, keys = SENDERS[name]
             ready = all(env.get(k) for k in keys)
@@ -497,10 +512,11 @@ def main() -> int:
                 continue
             try:
                 print(f"posted: {send(p, words[name], env)}")
+                sent += 1
             except Exception as exc:  # one platform failing must not stop the others
                 failed.append(f"{name}: {exc}")
                 print(f"FAILED {name}: {exc}")
-        if mode == "on":
+        if mode == "on" and sent:  # a post that went nowhere is tried again next time
             record(state, p, today)
     if mode == "on":
         STATE.parent.mkdir(parents=True, exist_ok=True)
