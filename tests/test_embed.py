@@ -47,6 +47,18 @@ class EmbedTest(unittest.TestCase):
         self.assertIn("by/4.0", page)
         self.assertNotIn("—", html + page)
 
+    def test_block_offers_share_links_without_outside_scripts(self):
+        html = embed.block("test", "/inflation/", "Prices & wages", "l", "<svg></svg>", "S")
+        self.assertIn('class="share-box"', html)
+        self.assertIn('data-url="https://bulgariainnumbers.eu/inflation/"', html)
+        self.assertIn('data-png="/charts/test.png"', html)
+        html = embed.fill_share_title(html, "Prices & wages | Bulgaria in Numbers")
+        self.assertIn('data-title="Prices &amp; wages"', html)
+        self.assertIn("https://x.com/intent/post?text=Prices%20%26%20wages&amp;url=https%3A%2F%2Fbulgariainnumbers.eu%2Finflation%2F", html)
+        self.assertIn("facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbulgariainnumbers.eu%2Finflation%2F", html)
+        self.assertNotIn("<script", html)
+        self.assertNotIn("github", html.lower())
+
     def test_still_html_is_light_static_and_offline(self):
         embed.block("test", "/inflation/", "T", "l", "<svg></svg>", "S")
         page = embed.pages('<link rel="stylesheet" href="https://fonts.googleapis.com/x">\n'

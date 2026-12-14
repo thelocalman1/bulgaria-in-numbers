@@ -142,4 +142,46 @@
       }, function () { area.select(); });
     });
   });
+  // Share: on phones the phone's own share menu (with the chart image when allowed), elsewhere
+  // the box with X, Facebook and Copy link. Nothing is loaded from X or Facebook until a link is clicked.
+  var phone = window.matchMedia && matchMedia("(pointer: coarse)").matches && !!navigator.share;
+  document.querySelectorAll(".share-box").forEach(function (box) {
+    var url = box.getAttribute("data-url"), title = box.getAttribute("data-title"),
+        png = box.getAttribute("data-png"), copy = box.querySelector(".copy-link"), file = null;
+    if (copy && navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", function () {
+        navigator.clipboard.writeText(url).then(function () {
+          copy.textContent = "Link copied";
+          setTimeout(function () { copy.textContent = "Copy link"; }, 2000);
+        });
+      });
+    }
+    if (!phone) return;
+    // The image is fetched before the tap, because phones allow the share menu only right
+    // after a tap and a download in between can use that up.
+    function load() {
+      if (!png || file || !window.File || !navigator.canShare) return;
+      fetch(png).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+        if (!b) return;
+        var f = new File([b], "bulgaria-in-numbers-" + png.split("/").pop(), { type: "image/png" });
+        if (navigator.canShare({ files: [f] })) file = f;
+      }).catch(function () {});
+    }
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { load(); io.disconnect(); }
+      }, { rootMargin: "400px" });
+      io.observe(box);
+    } else load();
+    box.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      var data = file ? { files: [file], title: title, text: title + " " + url }
+                      : { title: title, text: title, url: url };
+      navigator.share(data).catch(function (err) {
+        // A refused image share (not the reader closing the menu) falls back to the link.
+        if (file && err && err.name !== "AbortError") navigator.share({ title: title, text: title, url: url }).catch(function () {});
+      });
+    });
+  });
 })();

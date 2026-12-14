@@ -12,6 +12,8 @@ import html
 from datetime import date
 
 import analysis_explosions
+import embed
+import seo
 import nav
 
 ARTICLES = [analysis_explosions]
@@ -31,6 +33,15 @@ def _thumb(x: dict) -> str:
             f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy"></a>')
 
 
+def _share_row(entry: dict) -> str:
+    """Share controls at the end of an article, before its sources."""
+    chart = seo.ARTICLES.get(entry["path"], {}).get("chart")
+    png = embed.png_path(chart) if chart else ""
+    return f"""<div class="article-share chart-tools">
+    {embed.share(entry["path"], entry["title"], png, "Share this article")}
+  </div>"""
+
+
 def build(page) -> dict[str, str]:
     """Return {site path: html} for the index and every article that has its data."""
     e = html.escape
@@ -39,6 +50,7 @@ def build(page) -> dict[str, str]:
         if not mod.available():
             continue
         page_html, entry = mod.build(page)
+        page_html = page_html.replace('<section class="block source">', _share_row(entry) + '\n  <section class="block source">', 1)
         out[entry["path"].strip("/") + "/index.html"] = page_html
         entries.append(entry)
     entries.sort(key=lambda x: x["published"], reverse=True)

@@ -259,6 +259,21 @@ table.basket tfoot th, table.basket tfoot td { font-weight: 600; }
   font: 600 14px/1 var(--sans); cursor: pointer; }
 .embed-box .copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+/* Share under each chart and at the end of articles. */
+.share-box summary { display: inline; cursor: pointer; list-style: none;
+  color: var(--accent); font-weight: 600; }
+.share-box summary::-webkit-details-marker { display: none; }
+.share-box summary svg { vertical-align: -2px; margin-right: 6px; }
+.share-box summary:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.share-box summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-box .share-links { display: none; }
+.share-box[open] { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.share-box[open] .share-links { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.share-box .copy-link { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.share-box .copy-link:hover { color: var(--accent); }
+.article-share { margin: 28px 0 8px; padding-top: 0; }
+
 /* Embedded chart page (/embed/<chart>/), shown inside other sites' iframes. The chart
    stretches to whatever height the iframe gives it. */
 body.embed { font-size: 15px; line-height: 1.5; }

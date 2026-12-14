@@ -168,6 +168,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
     hero = f'\n<script src="/assets/hero.js?v={ASSET_V}" defer></script>' if path == "/" else ""
+    body = embed.fill_share_title(body, title)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
