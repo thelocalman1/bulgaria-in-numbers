@@ -1,7 +1,46 @@
 {
  "last_post_day": "2026-12-14",
  "queue_done": [
-  "launch-plant-explosions-2026-12-14"
+  "launch-plant-explosions-2026-12-14",
+  "plant-explosions-headline-2026-12-14"
  ],
- "note": "First X post 2026-12-14, tweet 2132474497274204512. Cards are seeded on the next live run."
+ "note": "First X post 2026-12-14, tweet 2132474497274204512. Cards are seeded on the next live run.",
+ "cards": {
+  "inflation": {
+   "label": "Annual inflation, November 2026",
+   "day": "2026-12-14"
+  },
+  "average-wage": {
+   "label": "Average monthly wage before tax, July to September 2026",
+   "day": "2026-12-14"
+  },
+  "minimum-wage": {
+   "label": "Monthly minimum wage before tax, since January 1, 2026",
+   "day": "2026-12-14"
+  },
+  "unemployment": {
+   "label": "Unemployment rate, October 2026, seasonally adjusted",
+   "day": "2026-12-14"
+  },
+  "population": {
+   "label": "Residents on January 1, 2026",
+   "day": "2026-12-14"
+  },
+  "gdp-per-person": {
+   "label": "GDP per person as a share of the EU average, adjusted for prices, 2025",
+   "day": "2026-12-14"
+  },
+  "fuel-prices": {
+   "label": "Average price of a liter of Euro-super 95 petrol, week of December 7, 2026",
+   "day": "2026-12-14"
+  },
+  "shopping-basket": {
+   "label": "17 staple foods at typical shop prices, December 13, 2026",
+   "day": "2026-12-14"
+  },
+  "prices-since-euro": {
+   "label": "Change in consumer prices, December 2025 to November 2026",
+   "day": "2026-12-14"
+  }
+ }
 }
