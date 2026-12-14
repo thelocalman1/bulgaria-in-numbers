@@ -54,7 +54,9 @@ def photo_html(folder: Path, page_path: str) -> str:
                 f'width="1280" height="720" loading="eager" decoding="async">'
                 f'<figcaption>{cap}<span class="credit">Photo: {e(m["credit_text"])}</span></figcaption></figure>')
     lic = (f'<a href="{e(m["license_url"])}">{e(m["license"])}</a>' if m.get("license_url") else e(m["license"]))
-    credit = (f'Photo: {e(m.get("artist") or "unknown author")}, {lic}, via '
+    # photo.json may name the author when Commons gives only a link (for example a Flickr URL).
+    artist = want.get("artist") or m.get("artist") or "unknown author"
+    credit = (f'Photo: {e(artist)}, {lic}, via '
               f'<a href="{e(m["page"])}">Wikimedia Commons</a>')
     cap = f'{e(want["caption"])} ' if want.get("caption") else ""
     return (f'<figure class="lead-photo"><img src="{entry["src"]}" alt="{e(entry["alt"])}" '
