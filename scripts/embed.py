@@ -11,6 +11,7 @@ of the PNG, so it travels with the chart wherever it is reused.
 from __future__ import annotations
 
 import html
+from urllib.parse import quote
 
 SITE_URL = "https://bulgariainnumbers.eu"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
@@ -29,6 +30,33 @@ def embed_code(slug: str, title: str) -> str:
             f'height="{EMBED_HEIGHT}" style="border:0;max-width:800px" loading="lazy"></iframe>')
 
 
+X_HANDLE = "BGinNumbers"
+SHARE_ICON = ('<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" '
+              'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '
+              'focusable="false"><path d="M8 10.5V1.5M4.5 5 8 1.5 11.5 5M3 8.5v6h10v-6"/></svg>')
+
+
+def share(page_path: str, title: str, png: str = "", label: str = "Share") -> str:
+    """A Share control for one chart or article. Plain links (X, Facebook) and Copy link work on
+    every device; on phones chart.js opens the phone's own share menu instead, with the chart
+    image attached when the phone allows it. No outside scripts: the links only open X or
+    Facebook when the reader clicks them.
+    """
+    e = html.escape
+    url = SITE_URL + page_path
+    x = f"https://x.com/intent/post?text={quote(title)}&url={quote(url, safe='')}&via={X_HANDLE}"
+    fb = f"https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}"
+    png_attr = f' data-png="{e(png)}"' if png else ""
+    return f"""<details class="share-box" data-url="{e(url)}" data-title="{e(title)}"{png_attr}>
+        <summary>{SHARE_ICON}<span>{e(label)}</span></summary>
+        <span class="share-links">
+          <a href="{e(x)}" target="_blank" rel="noopener">X</a>
+          <a href="{e(fb)}" target="_blank" rel="noopener">Facebook</a>
+          <button type="button" class="copy-link" hidden>Copy link</button>
+        </span>
+      </details>"""
+
+
 def block(slug: str, page_path: str, title: str, legend: str, chart: str, source: str,
           source_url: str = "") -> str:
     """Legend, interactive chart and tools for one chart.
@@ -44,6 +72,7 @@ def block(slug: str, page_path: str, title: str, legend: str, chart: str, source
     return f"""<p class="legend">{legend}</p>
     <div class="chart-wrap">{chart}<div class="tip" role="status" hidden></div></div>
     <div class="chart-tools">
+      {share(page_path, title, png_path(slug))}
       <!--png:{slug}--><a class="png-link" href="{png_path(slug)}" download="bulgaria-in-numbers-{slug}.png">Download chart as PNG</a><!--/png:{slug}-->
       <details class="embed-box">
         <summary>Embed this chart</summary>
