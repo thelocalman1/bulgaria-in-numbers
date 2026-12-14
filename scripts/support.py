@@ -20,8 +20,19 @@ def url() -> str:
     return os.environ.get("SUPPORT_URL", SUPPORT_URL).strip()
 
 
+def cup(cls: str = "cup", size: int = 30, steam: bool = True) -> str:
+    """A coffee cup with a heart on it, in the spirit of a Ko-fi button (our own drawing)."""
+    st = ('<path class="steam s1" d="M11 4c-1.5 1.6 1.5 3.2 0 4.8"/><path class="steam s2" d="M16 3c-1.5 1.6 1.5 3.2 0 4.8"/>'
+          '<path class="steam s3" d="M21 4c-1.5 1.6 1.5 3.2 0 4.8"/>') if steam else ""
+    return (f'<svg class="{cls}" viewBox="0 0 32 32" width="{size}" height="{size}" aria-hidden="true" focusable="false" '
+            'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+            + st + '<path d="M5 12h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z"/><path d="M24 14h1.5a3.5 3.5 0 0 1 0 7H24"/>'
+            '<path class="heart" d="M14.5 23.2c-2.6-1.7-4-3.2-4-4.7a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 1.5-1.4 3-4 4.7z" '
+            'fill="#FF5E5B" stroke="none"/></svg>')
+
+
 def footer_link() -> str:
-    return '<a href="/support/">Support the site</a>' if url() else ""
+    return (f'<a class="support-link" href="/support/">{cup("cup", 18, False)}Support us</a>' if url() else "")
 
 
 def about_section() -> str:
@@ -63,13 +74,6 @@ def scene() -> str:
             + '<line x1="40" x2="360" y1="201" y2="201" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>')
 
 
-CUP = ('<svg class="cup" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false" '
-       'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-       '<path class="steam s1" d="M11 4c-1.5 1.6 1.5 3.2 0 4.8"/><path class="steam s2" d="M16 3c-1.5 1.6 1.5 3.2 0 4.8"/>'
-       '<path class="steam s3" d="M21 4c-1.5 1.6 1.5 3.2 0 4.8"/>'
-       '<path d="M5 12h19v8a7 7 0 0 1-7 7h-5a7 7 0 0 1-7-7z"/><path d="M24 14h1.5a3.5 3.5 0 0 1 0 7H24"/></svg>')
-
-
 def page_html(page) -> dict[str, str]:
     link = url()
     if not link:
@@ -83,7 +87,7 @@ def page_html(page) -> dict[str, str]:
     <h1>Keep Bulgaria in Numbers free for everyone</h1>
     <p class="lead">The site is free to read and to reuse. If it has saved you time or answered a
     question, a small donation helps keep it running.</p>
-    <a class="support-button" href="{e(link)}" rel="noopener" target="_blank">{CUP}<span>Donate on {PLATFORM}</span>{nav.icon("arrow-right", "arrow", 22)}</a>
+    <a class="support-button" href="{e(link)}" rel="noopener" target="_blank">{cup()}<span>Donate on {PLATFORM}</span>{nav.icon("arrow-right", "arrow", 22)}</a>
     <p class="support-small">Once or monthly, by card or PayPal. No account needed.</p>
   </div>
   {scene()}
