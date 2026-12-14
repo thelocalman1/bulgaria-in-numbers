@@ -16,10 +16,12 @@ from datetime import date
 from common import ROOT
 from chart import line_chart
 import embed
+import seo
 from analysis_photo import photo_html, photo_entry
 from eurostat import load_csv
 
 SLUG = "plant-explosions-bulgaria"
+CHART_SLUG = "analysis-explosion-fire-rate"
 PATH = f"/analysis/{SLUG}/"
 PUBLISHED = "2026-12-13"
 LAST_YEAR = "2024"
@@ -186,7 +188,7 @@ def build(page) -> tuple[str, dict]:
   <section class="block">
     <h2>A Bulgarian worker is far more likely to die in a blast or fire</h2>
     <div class="prose"><p>{e(rate_txt)}</p></div>
-    {embed.block("analysis-explosion-fire-rate", PATH, ctitle,
+    {embed.block(CHART_SLUG, PATH, ctitle,
                  '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
                  '<span class="hint">Deaths per 100,000 workers. Eurostat groups explosions, fires and electrical faults together.</span>',
                  chart, f"Eurostat, dataset {meta['dataset']}, retrieved {retrieved}", BROWSER)}
@@ -272,6 +274,8 @@ def build(page) -> tuple[str, dict]:
 """
     entry = {"path": PATH, "title": TITLE, "dek": DEK, "topic": TOPIC, "published": PUBLISHED,
              "sources": "Eurostat, Novinite.com", "photo": photo_entry(PHOTO_DIR, PATH)}
+    seo.ARTICLES[PATH] = {"title": TITLE, "published": PUBLISHED, "chart": CHART_SLUG,
+                          "chart_title": ctitle}
     return page(f"{TITLE} | Bulgaria in Numbers", DEK, PATH, body), entry
 
 

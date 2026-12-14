@@ -16,14 +16,6 @@ import nav
 
 ARTICLES = [analysis_explosions]
 
-# Shown under the list in the preview only, so the index can be judged with more than one entry.
-# Remove before publishing, or replace with real articles.
-PLANNED = [
-    ("People", "Where did Bulgaria's young people go?",
-     "Emigration and births by region since the 2011 census."),
-    ("Prices", "What a month of electricity costs a Bulgarian household",
-     "Regulated prices, the market and the EU average."),
-]
 
 
 def _date(iso: str) -> str:
@@ -58,12 +50,6 @@ def build(page) -> dict[str, str]:
       <p class="a-dek">{e(x['dek'])}</p>
       <p class="a-src">Data: {e(x['sources'])}</p>
     </li>""" for x in entries)
-    planned = "\n".join(
-        f"""<li class="a-item planned">
-      <p class="a-meta"><span>In preparation</span><span>{e(t)}</span></p>
-      <h2>{e(title)}</h2>
-      <p class="a-dek">{e(dek)}</p>
-    </li>""" for t, title, dek in PLANNED)
 
     body = f"""
 <article class="indicator analysis-index">
@@ -78,7 +64,6 @@ def build(page) -> dict[str, str]:
   </div>
   <ol class="a-list">
 {items}
-{planned}
   </ol>
 </article>
 """

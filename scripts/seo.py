@@ -127,7 +127,21 @@ def _source(org: dict, ref: str) -> dict:
             "url": databrowser(ref), "creator": org}
 
 
+# Analysis articles: path -> chart slug for the preview image, headline and publication date.
+# Filled in by analysis.build() before the pages are written.
+ARTICLES: dict[str, dict] = {}
+
+
 def json_ld(path: str, title: str, description: str) -> list[dict]:
+    a = ARTICLES.get(path)
+    if a:
+        return [{"@type": "Article", "headline": a["title"], "description": description,
+                 "url": f"{SITE_URL}{path}", "datePublished": a["published"], "inLanguage": "en",
+                 "image": f"{SITE_URL}/charts/{a['chart']}.png", "license": LICENSE,
+                 "isAccessibleForFree": True,
+                 "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{SITE_URL}/"},
+                 "publisher": {"@id": f"{SITE_URL}/#org", "@type": "Organization", "name": SITE_NAME,
+                               "logo": ORGANIZATION["logo"]}}]
     if path == "/":
         return [ORGANIZATION,
                 {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "name": SITE_NAME,
@@ -160,6 +174,9 @@ def head(title: str, description: str, path: str) -> str:
     chart = DATASETS.get(path, {}).get("chart")
     image, alt = ((f"/charts/{chart}.png", f"Chart: {DATASETS[path]['name']}") if chart
                   else (DEFAULT_IMAGE, DEFAULT_IMAGE_ALT))
+    if path in ARTICLES:
+        a = ARTICLES[path]
+        image, alt = f"/charts/{a['chart']}.png", f"Chart: {a['chart_title']}"
     tags = [
         f'<meta property="og:type" content="{"website" if path == "/" else "article"}">',
         f'<meta property="og:site_name" content="{SITE_NAME}">',
