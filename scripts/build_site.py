@@ -28,7 +28,8 @@ import page_basket  # noqa: E402
 import page_euro  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
-import nav  # noqa: E402
+import nav
+import social_links  # noqa: E402
 import analysis  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
@@ -207,6 +208,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
         <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="24" height="24" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
         <p>Bulgaria explained through official statistics. Every figure is pulled by code from the
         source named beside it.</p>
+        {social_links.follow_html()}
       </div>
       {nav.footer_topics(available_pages())}
     </div>
@@ -426,6 +428,7 @@ def contact_page() -> str:
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
+  {social_links.follow_html()}
   </div>
   <div class="contact-main">
 {errors}
