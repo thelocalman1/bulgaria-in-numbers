@@ -528,11 +528,23 @@ def post_text(c: dict) -> str:
             f"Figures, chart and method: https://{SITE}{c['path']}\n")
 
 
+def alt_text(c: dict) -> str:
+    unit = f" {c['unit']}" if c.get("unit") else ""
+    return f"{c['question']} {c['figure']}{unit}, {c['label']}."
+
+
+def manifest_entry(c: dict) -> dict:
+    """What scripts/social_post.py needs to post a card: the same words as the caption file."""
+    return {"slug": c["slug"], "path": c["path"], "label": c["label"], "alt": alt_text(c),
+            "post": [p for p in c["post"] if p], "source": c["source"],
+            "image": f"/social/{c['slug']}.png", "text": post_text(c)}
+
+
 def index_html(cards: list[dict]) -> str:
     import build_site
     e = html.escape
     items = "\n".join(f"""  <figure class="social-card">
-    <a href="/social/{c['slug']}.png" download><img src="/social/{c['slug']}.png" width="540" height="675" loading="lazy" alt="{e(c['question'])} {e(c['figure'])}{(' ' + e(c['unit'])) if c.get('unit') else ''}, {e(c['label'])}."></a>
+    <a href="/social/{c['slug']}.png" download><img src="/social/{c['slug']}.png" width="540" height="675" loading="lazy" alt="{e(alt_text(c))}"></a>
     <figcaption><a href="/social/{c['slug']}.png" download>Download {e(c['slug'].replace('-', ' '))} card (PNG)</a>
     &middot; <a href="/social/{c['slug']}.txt">Caption text</a></figcaption>
   </figure>""" for c in cards)
@@ -587,6 +599,9 @@ def main(argv: list[str]) -> int:
             print(f"card: {c['slug']}.png  {c['figure']} {c.get('unit', '')}  ({c['label']})")
     if (SITE_DIR / "index.html").exists():
         (OUT_DIR / "index.html").write_text(index_html(made))
+    if not only:  # the auto-poster reads this list; a partial run must not shrink it
+        (OUT_DIR / "cards.json").write_text(json.dumps([manifest_entry(c) for c in made],
+                                                       indent=1, ensure_ascii=False))
     for f in failed:
         print(f"FAILED {f}")
     return 1 if failed else 0
