@@ -12,7 +12,7 @@ from __future__ import annotations
 import html
 import os
 
-SUPPORT_URL = ""
+SUPPORT_URL = "https://ko-fi.com/bginnumbers"
 PLATFORM = "Ko-fi"
 
 
