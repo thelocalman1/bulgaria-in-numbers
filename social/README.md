@@ -25,6 +25,9 @@ Repository variable `SOCIAL_POSTING`: `off`, `dry` (default, prints the posts in
 $0.015 without). What has been posted is kept in `data/social/posted.json`.
 
 Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, `IG_USER_ID`,
-`X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN` (OAuth 2.0; the rotating refresh token is then kept in
-`social-data/x-token.json` in the FTP home folder, outside public_html; putting a new token in the secret starts over), `BUFFER_API_KEY`,
+`X_CLIENT_ID`, `X_CLIENT_SECRET` (OAuth 2.0). Connect the account once at
+https://bulgariainnumbers.eu/x-connect/ (needs that URL as a callback in the X app); that is the only way
+to get image permission. The rotating refresh token is kept in `social-data/x-token.json` in the FTP home
+folder, outside public_html. An optional `X_REFRESH_TOKEN` secret (console token, no images) is used only
+until the page has been used, `BUFFER_API_KEY`,
 `BUFFER_LINKEDIN_CHANNEL`, optional `BUFFER_ORG_ID`.

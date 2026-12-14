@@ -270,9 +270,10 @@ def to_instagram(p: dict, text: str, env: dict) -> str:
 
 # X allows only OAuth 2.0 for apps made since December 2026. Its access tokens last two hours
 # and every refresh token works once, so the newest refresh token is kept on the web host,
-# outside public_html (X_TOKEN_FILE, reached with the deploy's FTP login). The X_REFRESH_TOKEN
-# secret is only the starting point: when it changes (a token regenerated in the X console),
-# the pipeline starts again from it.
+# outside public_html (X_TOKEN_FILE, reached with the deploy's FTP login). It gets there from
+# the Connect X page (site_static/x-connect/, the only way to get image permission), or from
+# the optional X_REFRESH_TOKEN secret (a console token, text and link posts only); a new value
+# in that secret starts over from it, unless the Connect X page was used.
 X_TOKEN_FILE = "social-data/x-token.json"
 
 
@@ -324,10 +325,14 @@ class FtpStore:
 def x_access_token(env: dict, store, now: float | None = None, refresh=None) -> str:
     """Return a working X access token, refreshing (and saving the new refresh token) if needed."""
     now = time.time() if now is None else now
-    seed = fingerprint(env["X_REFRESH_TOKEN"])
     saved = store.load()
-    if saved.get("seed") != seed:  # first run, or a new token was put in the secret
-        saved = {"seed": seed, "refresh_token": env["X_REFRESH_TOKEN"]}
+    if saved.get("seed") != "connect" and env.get("X_REFRESH_TOKEN"):
+        # Tokens from the Connect X page win. Otherwise a new value in the secret starts over.
+        seed = fingerprint(env["X_REFRESH_TOKEN"])
+        if saved.get("seed") != seed:
+            saved = {"seed": seed, "refresh_token": env["X_REFRESH_TOKEN"]}
+    if not saved.get("refresh_token"):
+        raise RuntimeError("no X token yet: open https://bulgariainnumbers.eu/x-connect/ once")
     if saved.get("access_token") and saved.get("expires_at", 0) > now + 120:
         return saved["access_token"]
     got = (refresh or x_refresh)(env, saved["refresh_token"])
@@ -416,8 +421,7 @@ SENDERS = {
     "bluesky": (to_bluesky, ["BSKY_HANDLE", "BSKY_APP_PASSWORD"]),
     "facebook": (to_facebook, ["META_PAGE_ID", "META_PAGE_TOKEN"]),
     "instagram": (to_instagram, ["IG_USER_ID", "META_PAGE_TOKEN"]),
-    "x": (to_x, ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN", "FTP_HOST", "FTP_USER",
-                 "FTP_PASSWORD"]),
+    "x": (to_x, ["X_CLIENT_ID", "X_CLIENT_SECRET", "FTP_HOST", "FTP_USER", "FTP_PASSWORD"]),
     "linkedin": (to_linkedin, ["BUFFER_API_KEY", "BUFFER_LINKEDIN_CHANNEL"]),
 }
 

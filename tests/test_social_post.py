@@ -111,6 +111,16 @@ class XTokenTest(unittest.TestCase):
         sp.x_access_token({"X_REFRESH_TOKEN": "NEW"}, store, 1100, self.refresher(calls))
         self.assertEqual(calls, ["R0", "NEW"])
 
+    def test_connect_page_token_wins_over_the_secret(self):
+        store, calls = self.Store({"seed": "connect", "refresh_token": "C0", "expires_at": 0}), []
+        sp.x_access_token({"X_REFRESH_TOKEN": "R0"}, store, 1000, self.refresher(calls))
+        self.assertEqual(calls, ["C0"])
+        self.assertEqual(store.data["seed"], "connect")
+
+    def test_no_token_at_all_says_what_to_do(self):
+        with self.assertRaisesRegex(RuntimeError, "x-connect"):
+            sp.x_access_token({}, self.Store(), 1000, self.refresher([]))
+
     def test_refused_image_falls_back_to_link(self):
         sent = []
 

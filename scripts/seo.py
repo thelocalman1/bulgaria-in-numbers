@@ -232,6 +232,7 @@ Disallow: /contact/send.php
 Disallow: /newsletter/subscribe.php
 Disallow: /newsletter/confirm.php
 Disallow: /newsletter/unsubscribe.php
+Disallow: /x-connect/
 
 Sitemap: {SITE_URL}/sitemap.xml
 """
