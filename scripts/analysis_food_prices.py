@@ -34,22 +34,20 @@ NOVINITE_URL = ""
 
 # News reports and the union's own release.
 CITUB_RELEASE = "https://knsb-bg.org/index.php/2026/12/14/pkf-2/"
+# CITUB's presentation of its November 2026 survey (Google Slides); the source of every CITUB
+# figure in citub_claims.csv, citub_regional.csv and citub_markups.csv.
+CITUB_SLIDES = "https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit"
 BTA_BASKET = ("https://www.bta.bg/en/news/economy/1266833-small-consumer-basket-reaches-eur-62-45-in-"
               "november-confederation-of-independen")
 NEWSBG = "https://news.bg/society/62-45-evro-dostiga-stoynostta-na-malkata-potrebitelska-koshnitsa-prez-noemvri.html"
-BGONAIR = ("https://www.bgonair.bg/a/2-bulgaria/439570-obednyavame-metodichno-namalyava-pokupatelnata-"
-           "sposobnost-na-domakinstvata")
 BURGASMEDIA = "https://burgasmedia.com/news/hlyabat-poskapna-s-7-8-za-godina-gazat-vdigna-cenata-mu-s-blizo-32-2?lang=en"
 SOFIAGLOBE_GAS = "https://sofiaglobe.com/2026/11/02/bulgaria-utilities-regulator-raises-gas-prices-by-32-5-for-november-2026/"
 
 # CITUB's figures used in the text (as reported on December 14, 2026).
 CITUB_BASKET_EUR = 62.45
 CITUB_BASKET_OCT_EUR = 62.28
-CITUB_SHOPS = "more than 600 shops in 81 municipalities"
+CITUB_SHOPS = "more than 600 small and large shops in 81 municipalities"
 CITUB_SURVEY = "November 3 to 7"
-CITUB_PLEVEN_CHICKEN = 5.91
-CITUB_BURGAS_CHICKEN = 4.07
-CITUB_MARKUP_RANGE = (23.2, 115.2)
 
 # Official figures copied by hand, each with its source.
 # Regulated natural gas price, Bulgargaz (EWRC decisions C-18/01.10.2026 and C-19/02.11.2026),
@@ -72,8 +70,6 @@ ITEM_NAMES = {"flour": "Flour, type 500", "rice": "Rice", "beans": "Dry beans", 
               "cheese": "White brine cheese", "eggs": "Eggs, 10", "chicken": "Whole chicken",
               "bread": "White bread", "franks": "Frankfurters"}
 MARKUP_ITEMS = ["flour", "rice", "beans", "milk", "cheese", "eggs", "chicken"]
-TOWN_ORDER = ["56722", "07079", "87374", "10447", "68134"]
-TOWN_ITEMS = ["chicken", "franks", "beans", "rice", "cheese", "eggs"]
 
 
 PLACE = {"Sofia (stolitsa)": "Sofia city", "Sofia": "Sofia province"}
@@ -217,8 +213,10 @@ def build(page) -> tuple[str, dict]:
     ch_lo, ch_hi = chick[0][0], chick[-1][0]
     ch_hi_names = [n for v, n in chick if v == ch_hi]
     n_at_lo = sum(1 for v, _ in chick if v == ch_lo)
-    town = lambda c, i: S.get(("town", c, i))  # noqa: E731
-    pl_ch, bu_ch = float(town("56722", "chicken")["median"]), float(town("07079", "chicken")["median"])
+    regional = _read("citub_regional.csv")
+    markups = sorted(_read("citub_markups.csv"), key=lambda r: -float(r["gap"]))
+    MK = {r["item"]: r for r in markups}
+    prov = lambda code, i: S.get(("province", code, i))  # noqa: E731
     days = kz["archives"]
     d0, d1 = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
     period_txt = (f"{d0:%B} {d0.day} to {d1.day}, {d1.year}" if d0.month == d1.month
@@ -252,7 +250,7 @@ def build(page) -> tuple[str, dict]:
     # ---- Text. Every number below comes from the data above.
     novinite = (f' <a href="{e(NOVINITE_URL)}">Novinite</a> also covered the survey.' if NOVINITE_URL else "")
     hook = (f'The Confederation of Independent Trade Unions in Bulgaria (CITUB) <a href="{CITUB_RELEASE}">said on '
-            f'December 14</a> that its "small consumer basket" of 20 foods and a liter of petrol cost '
+            f'December 14</a>, in a <a href="{CITUB_SLIDES}">presentation</a> of its monthly survey, that its "small consumer basket" of 20 foods and a liter of petrol cost '
             f'{_eur(CITUB_BASKET_EUR)} in November, up from {_eur(CITUB_BASKET_OCT_EUR)} in October and '
             f'8.3% more than a year earlier, <a href="{BTA_BASKET}">BTA reported</a>.{novinite} The union also '
             f'said retail prices of some staples were more than 50% above wholesale prices and that the same '
@@ -287,18 +285,28 @@ def build(page) -> tuple[str, dict]:
     dairy_now = (f"Dairy prices are not rising fast now: the official index for milk, dairy products and "
                  f"eggs was up {_pct(dairy_bg, False)} in the year to {hmonth}.")
 
-    region_claim = (f"Dimitrov said price gaps of 20% or more between towns 50 to 120 km apart could not be "
-                    f"justified, and that some staples cost most in places where wages are about 20% below the "
-                    f"national average. As an example, he said a whole chilled chicken cost {_eur(CITUB_PLEVEN_CHICKEN)} "
-                    f"a kilogram in Pleven and {_eur(CITUB_BURGAS_CHICKEN)} in Burgas, "
-                    f'<a href="{NEWSBG}">News.bg reported</a>.')
+    rc = {r["item"]: r for r in regional}
+    ch = rc["chicken"]
+    region_claim = (f"Dimitrov said price gaps of 20% or more between places 50 to 120 km apart could not be "
+                    f"justified. The union's presentation compares provinces. It found whole chilled chicken at "
+                    f"{_eur(float(ch['high_price']))} a kilogram in Pleven province and {_eur(float(ch['low_price']))} in Burgas "
+                    f"province, against a national average of {_eur(float(ch['national_avg']))}. It also listed boneless pork "
+                    f"leg at {_eur(float(rc['pork']['high_price']))} in Yambol and {_eur(float(rc['pork']['low_price']))} in Sliven, "
+                    f"and frankfurters at {_eur(float(rc['franks']['high_price']))} in Veliko Tarnovo and "
+                    f"{_eur(float(rc['franks']['low_price']))} in Varna. The union noted that average wages in Pleven, "
+                    f"Yambol and Veliko Tarnovo are more than 20% below the national average.")
+    pch, bch = prov(ch["high_code"], "chicken"), prov(ch["low_code"], "chicken")
+    vf, wf = prov(rc["franks"]["high_code"], "franks"), prov(rc["franks"]["low_code"], "franks")
+    same = pch["median"] == bch["median"]
     region_ours = (f"The Commission for Consumer Protection (KZP) publishes every shelf price filed by large "
-                   f"retailers each day. We took the files for {period_txt}, placed each shop in its town and "
-                   f"province with the National Statistical Institute's settlement register, and worked out the "
-                   f"median price, the middle of all price tags. On that measure, a kilogram of whole chicken "
-                   f"cost {_eur(pl_ch)} in Pleven and {_eur(bu_ch)} in Burgas. Across the 28 provinces the median "
-                   f"ran from {_eur(ch_lo)}, the figure in {n_at_lo} of them, to {_eur(ch_hi)} in "
-                   f"{' and '.join(ch_hi_names)}.")
+                   f"retailers each day. We took the files for {period_txt}, placed each shop in its province "
+                   f"with the National Statistical Institute's settlement register, and worked out the median "
+                   f"price, the middle of all price tags. On that measure, a kilogram of whole chicken cost "
+                   f"{_eur(float(pch['median']))} in Pleven province and {_eur(float(bch['median']))} in Burgas province"
+                   f"{', the same price' if same else ''}. Across the 28 provinces the chicken median ran from "
+                   f"{_eur(ch_lo)}, the figure in {n_at_lo} of them, to {_eur(ch_hi)} in {' and '.join(ch_hi_names)}. "
+                   f"Frankfurters, filed by fewer shops, came out at {_eur(float(vf['median']))} in Veliko Tarnovo "
+                   f"province and {_eur(float(wf['median']))} in Varna province. Our basket does not include pork leg.")
     words = {5: "five", 6: "six", 7: "seven", 4: "four", 3: "three", 2: "two", 1: "one", 0: "none"}
     widest = sorted(prov_rows, key=lambda r: -r[6])[:2]
     region_why = (f"For chicken the medians sit close together, which suggests that the big chains charge much "
@@ -310,19 +318,26 @@ def build(page) -> tuple[str, dict]:
                   f"{ITEM_NAMES[widest[1][0]].lower()} ({widest[1][6]:.0f}%). In smaller provinces a median rests on "
                   f"fewer price tags, so a handful of shops can move it.")
 
-    markup_txt = (f"The union said retail prices were {CITUB_MARKUP_RANGE[0]:.1f}% to {CITUB_MARKUP_RANGE[1]:.1f}% "
-                  f"above wholesale exchange prices, depending on the product, and more than 50% above for flour, "
-                  f"rice, fresh milk, cheese, eggs and beans. For packed goods such as beans, flour and rice it put "
-                  f'the gap at 55% to 75%, and for fresh milk at about 55%, <a href="{BGONAIR}">Bulgaria ON AIR '
-                  f"reported</a>. Dimitrov said fuel costs could not explain the gap and called on the Commission "
-                  f"for Protection of Competition to finish the proceedings it has opened.")
+    lo_m, hi_m = markups[-1], markups[0]
+    durable = (f"dry beans ({float(MK['beans']['gap']):.1f}%), flour ({float(MK['flour']['gap']):.1f}%) and "
+               f"rice ({float(MK['rice']['gap']):.1f}%)")
+    markup_txt = (f"The union compared its November shop prices with wholesale prices from the State Commission "
+                  f"on Commodity Exchanges and Markets. The difference ran from {float(lo_m['gap']):.1f}% for "
+                  f"{lo_m['label'].lower()} to {float(hi_m['gap']):.1f}% for {hi_m['label'].lower()}, and was "
+                  f"{float(MK['apples']['gap']):.1f}% for apples. For goods that keep, such as {durable}, the union "
+                  f'said the gaps are hard to justify, <a href="{CITUB_SLIDES}">according to its presentation</a>. It '
+                  f"accepted that cold storage, short shelf life and waste can explain part of the gap for fresh milk "
+                  f"({float(MK['milk']['gap']):.1f}%), cheese ({float(MK['cheese']['gap']):.1f}%) and eggs "
+                  f"({float(MK['eggs']['gap']):.1f}%). Dimitrov called on the Commission for Protection of Competition to "
+                  f"finish the proceedings it has opened.")
     markup_ctx = (f"No Bulgarian institution publishes retailers' markups, so these figures cannot be checked "
                   f"against an official series. A gap between an exchange price and a shelf price is also not the "
                   f"same as a retailer's profit. It covers packing, transport, rent, wages and losses, and the shelf "
                   f"price includes VAT, charged at {VAT_FOOD}% on most food in Bulgaria. Where the ministry does publish "
                   f'both prices, the gap can be small. Its <a href="{MZH_CHICKEN_URL}">information board for chicken</a>, '
                   f"updated on September 8, put chilled chicken at {_eur(MZH_CHICKEN_WHOLESALE)} a kilogram wholesale and "
-                  f"{_eur(MZH_CHICKEN_RETAIL)} retail, both with VAT, a difference of {mzh_gap:.0f}%.")
+                  f"{_eur(MZH_CHICKEN_RETAIL)} retail, both with VAT, a difference of {mzh_gap:.0f}%. For November the union "
+                  f"put the same gap for chicken at {float(MK['chicken']['gap']):.1f}%.")
 
     costs_txt = (f"The union pointed to energy as a cost that will feed into food prices. The regulated natural "
                  f'gas price rose from €{GAS_OCT:.2f} to €{GAS_NOV:.2f} per megawatt-hour in November, an increase of '
@@ -336,8 +351,10 @@ def build(page) -> tuple[str, dict]:
     care_txt = (f'The government and eight retail chains launched the "Basket of Care" on June 8, 2026, '
                 f'<a href="{BASKET_OF_CARE}">according to the Ministry of Agriculture</a>. Each chain picked at '
                 f"least 30 essential products and either cut their price by at least 15% or kept it stable, for "
-                f"at least six months. The union concluded that the scheme is failing, because most shops include "
-                f'"a limited number of products that are not among those most frequently bought by households." '
+                f"at least six months. Six months on, the union concluded that the scheme had not met its aim. "
+                f"In many shops, it said, the label covers a few products that households rarely buy, such as salt, "
+                f"vinegar or tomato paste, and some products already on promotion were added without a further "
+                f"price cut. "
                 f"We did not find a published official assessment of the scheme, and its product lists are not "
                 f"part of the KZP open data, so we cannot test either view.")
 
@@ -365,15 +382,19 @@ def build(page) -> tuple[str, dict]:
         f'<tr><th scope="row">{e(ITEM_NAMES[i])}</th><td>{_eur(n)}</td><td>{_eur(lv)} <span class="where">{e(ln)}</span></td>'
         f'<td>{_eur(hv)} <span class="where">{e(hn)}</span></td><td>{g:.0f}%</td></tr>'
         for i, n, lv, ln, hv, hn, g, _ in prov_rows)
-    tnames = {c: S[("town", c, "chicken")]["name"] for c in TOWN_ORDER}
-    town_head = "".join(f'<th scope="col">{e(tnames[c])}</th>' for c in TOWN_ORDER)
+    def pcell(code, i, name):
+        r = prov(code, i)
+        if not (r and r["median"]):
+            return '<span class="where">Not in our basket</span>'
+        return f'{_eur(float(r["median"]))} <span class="where">{e(name)}</span>'
 
-    def tcell(c, i):
-        r = town(c, i)
-        return f"<td>{_eur(float(r['median']))}</td>" if r and r["median"] else '<td title="Too few price tags">n/a</td>'
-
-    town_tr = "\n".join(f'<tr><th scope="row">{e(ITEM_NAMES[i])}</th>' + "".join(tcell(c, i) for c in TOWN_ORDER) + "</tr>"
-                        for i in TOWN_ITEMS)
+    pair_tr = "\n".join(
+        f'<tr><th scope="row">{e(r["label"])}</th>'
+        f'<td>{_eur(float(r["high_price"]))} <span class="where">{e(r["high_name"])}</span></td>'
+        f'<td>{_eur(float(r["low_price"]))} <span class="where">{e(r["low_name"])}</span></td>'
+        f'<td>{pcell(r["high_code"], r["item"], r["high_name"])}</td>'
+        f'<td>{pcell(r["low_code"], r["item"], r["low_name"])}</td></tr>'
+        for r in regional)
     claim_tr = "\n".join(
         f'<tr><th scope="row">{e(r["label"])}</th><td>{_pct(r["a"])}</td><td>{_pct(r["b"])}</td><td class="t">{e(r["note"])}</td></tr>'
         for r in rows)
@@ -428,11 +449,11 @@ def build(page) -> tuple[str, dict]:
     </table>
     </div>
     <div class="table-wrap">
-    <table class="places towns">
-      <caption>Median shelf price in the towns the union named, and Sofia, {e(period_txt)}, euros</caption>
-      <thead><tr><th scope="col">Item</th>{town_head}</tr></thead>
+    <table class="places pairs">
+      <caption>The provinces CITUB compared: the union's prices in November and KZP median shelf prices, {e(period_txt)}, euros per kilogram</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">CITUB, dearest</th><th scope="col">CITUB, cheapest</th><th scope="col">KZP median, same province</th><th scope="col">KZP median, same province</th></tr></thead>
       <tbody>
-{town_tr}
+{pair_tr}
       </tbody>
     </table>
     </div>
@@ -485,7 +506,7 @@ def build(page) -> tuple[str, dict]:
       <dt>Shop prices</dt><dd>Commission for Consumer Protection (KZP), <a href="{e(kz['listing_url'])}">Kolko struva open data</a>, daily archives {e(period_txt)}.</dd>
       <dt>Places</dt><dd>National Statistical Institute, <a href="{e(meta['ekatte']['page'])}">EKATTE settlement register</a>, 2025 archive.</dd>
       <dt>Other official data</dt><dd>Regulated gas prices: <a href="{GAS_URL}">Bulgargaz</a>, EWRC decisions C-18/01.10.2026 and C-19/02.11.2026. Chicken prices: <a href="{MZH_CHICKEN_URL}">Ministry of Agriculture and Food</a>, SAPI data. Pump prices: European Commission, Weekly Oil Bulletin. Basket of Care: <a href="{BASKET_OF_CARE}">Ministry of Agriculture and Food</a>, June 8, 2026.</dd>
-      <dt>CITUB figures</dt><dd><a href="{CITUB_RELEASE}">CITUB</a>, December 14, 2026, as reported by <a href="{BTA_BASKET}">BTA</a>, <a href="{NEWSBG}">News.bg</a>, <a href="{BGONAIR}">Bulgaria ON AIR</a> and <a href="{BURGASMEDIA}">BurgasMedia</a>.</dd>
+      <dt>CITUB figures</dt><dd>CITUB, Institute for Social and Trade Union Research and Training, <a href="{CITUB_SLIDES}">presentation of the November 2026 survey</a> and <a href="{CITUB_RELEASE}">press release</a>, December 14, 2026. Also reported by <a href="{BTA_BASKET}">BTA</a>, <a href="{NEWSBG}">News.bg</a> and <a href="{BURGASMEDIA}">BurgasMedia</a>.</dd>
     </dl>
     <p>Medians, gaps between provinces and the changes in gas and fuel prices are our calculations
     from the official figures. The union's figures are its own and were not recalculated.</p>

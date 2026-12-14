@@ -617,3 +617,8 @@ table.claims th:last-child { text-align: left; }
 .byline-row .share-box[open] { justify-content: flex-end; }
 @media (max-width: 560px) { .byline-row { flex-direction: column; align-items: flex-start; }
   .byline-row .article-share { margin: 0; text-align: left; } }
+
+/* Shopping basket page: dated box on CITUB's own basket, linking the analysis. */
+.other-basket { background: var(--field); padding: 24px 28px; max-width: 46em; }
+.other-basket h2 { margin-top: 0; }
+.other-basket p { font-size: 17px; }

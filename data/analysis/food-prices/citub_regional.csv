@@ -1,0 +1,4 @@
+item,label,national_avg,high_code,high_name,high_price,low_code,low_name,low_price,source_url
+chicken,Whole chilled chicken,4.91,PVN,Pleven,5.91,BGS,Burgas,4.07,https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit
+pork,Boneless pork leg,6.93,JAM,Yambol,7.41,SLV,Sliven,5.25,https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit
+franks,Frankfurters,7.05,VTR,Veliko Tarnovo,8.25,VAR,Varna,4.85,https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit

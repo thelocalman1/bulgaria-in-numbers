@@ -217,11 +217,19 @@ def build(page, fmt_date) -> tuple[str, dict]:
       harmonized index, which follows the same products in the same shops over time, covers all
       foods and is measured the same way in every EU country. Use the basket to see what things
       cost now, and the inflation rate to see how fast food prices are rising.</p>
-      <p>We also used these shop files, town by town, to check a trade union's claims about
-      regional price gaps and markups in
-      <a href="/analysis/food-prices-markups-bulgaria/">an analysis published on December 15, 2026</a>.</p>
     </div>
   </section>
+  <aside class="block other-basket">
+    <h2>A trade union's basket, for comparison</h2>
+    <p>The Confederation of Independent Trade Unions (CITUB) prices its own "small consumer basket"
+    of 20 foods and a liter of petrol in more than 600 shops once a month. It put the basket at
+    &euro;62.45 in November 2026, 8.3% more than a year earlier. Its list, shops and method differ
+    from ours, so the two totals cannot be compared directly. We checked the union's figures against
+    official data <a href="/analysis/food-prices-markups-bulgaria/">in an analysis on December 15, 2026</a>.</p>
+    <p class="note">CITUB's figure as published by the union on December 14, 2026
+    (<a href="https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit">presentation</a>).
+    We do not update it.</p>
+  </aside>
 {food_block}
   <section class="block">
 {food_table}
