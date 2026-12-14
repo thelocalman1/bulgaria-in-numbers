@@ -1,0 +1,127 @@
+"""Append new figures to data/latest/updates.csv for the Latest page.
+
+Runs in the daily workflow after the fetch steps. For each topic page it reads the newest figure
+(through the social card builders, which already hold the headline sentence) and adds a row when
+that period is not in the log yet. A row is never changed afterwards, so the feed keeps the
+figures as they were first published. Revisions to an old period do not add a row; a flash
+estimate that becomes final does not either.
+
+Each row is dated by when the source published the figure: Eurostat's update stamp, the NSI file
+date, the State Gazette date of the decree, the Oil Bulletin week or the KZP archive day.
+The shopping basket changes every day, so it gets at most one row a week.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+import sys
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import social_cards as sc  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+LOG = DATA / "latest" / "updates.csv"
+FIELDS = ["date", "slug", "period", "page", "path", "figure", "label", "text", "source"]
+BASKET_GAP_DAYS = 7
+
+MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
+                                      "August", "September", "October", "November", "December"], 1)}
+
+
+def _meta(name: str) -> dict:
+    return json.loads((DATA / name / "meta.json").read_text())
+
+
+def _iso(stamp: str) -> str:
+    return datetime.fromisoformat(stamp).date().isoformat()
+
+
+def _gazette_date() -> str:
+    """State Gazette date of the minimum wage decree in force today."""
+    import page_minwage
+    _data, decrees, _meta_ = page_minwage.load()
+    cur, _next = page_minwage.in_force(decrees, date.today())
+    m = re.search(r"of (\w+) (\d+), (\d{4})", cur["gazette"])
+    return date(int(m[3]), MONTHS[m[1]], int(m[2])).isoformat()
+
+
+# slug of the social card -> (page name, icon, how to date it)
+RELEASED = {
+    "inflation": ("Inflation", "chart", lambda: _iso(_meta("inflation")["eurostat_updated"])),
+    "unemployment": ("Unemployment", "job-search", lambda: _iso(_meta("unemployment")["eurostat_updated"])),
+    "average-wage": ("Wages", "wallet",
+                     lambda: parsedate_to_datetime(_meta("wages")["nsi"]["file_last_modified"]).date().isoformat()),
+    "minimum-wage": ("Wages", "hand-coins", _gazette_date),
+    "population": ("Population", "population", lambda: _iso(_meta("population")["eurostat_updated"])),
+    "gdp-per-person": ("GDP per person", "factory", lambda: _iso(_meta("gdp")["index"]["eurostat_updated"])),
+    "fuel-prices": ("Fuel prices", "fuel", lambda: _meta("fuel")["latest_bulletin"]),
+    "shopping-basket": ("Shopping basket", "basket", lambda: _meta("basket")["latest_archive"]),
+}
+
+
+
+
+def period_key(label: str) -> str:
+    """The label without status notes, so a flash estimate turning final is the same period."""
+    return re.sub(r", (flash estimate|provisional)$", "", label)
+
+
+def read_log() -> list[dict]:
+    if not LOG.exists():
+        return []
+    with LOG.open(newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def new_rows(log: list[dict]) -> list[dict]:
+    seen = {(r["slug"], r["period"]) for r in log}
+    out = []
+    for fn in sc.CARDS:
+        try:
+            c = fn()
+        except Exception as exc:  # a page whose data is missing gets no row today
+            print(f"skip {fn.__name__}: {exc}")
+            continue
+        if not c or c["slug"] not in RELEASED:
+            continue
+        name, _icon, when = RELEASED[c["slug"]]
+        key = period_key(c["label"])
+        if (c["slug"], key) in seen:
+            continue
+        d = when()
+        if c["slug"] == "shopping-basket":
+            last = max((r["date"] for r in log if r["slug"] == c["slug"]), default=None)
+            if last and (date.fromisoformat(d) - date.fromisoformat(last)).days < BASKET_GAP_DAYS:
+                continue
+        out.append({"date": d, "slug": c["slug"], "period": key, "page": name, "path": c["path"],
+                    "figure": c["figure"] + (" " + c["unit"] if c.get("unit") else ""),
+                    "label": c["label"], "text": next((p for p in c["post"] if p), c["sentence"]),
+                    "source": c["source"]})
+    return out
+
+
+def main() -> int:
+    log = read_log()
+    rows = new_rows(log)
+    if not rows:
+        print("Latest: no new figures.")
+        return 0
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not LOG.exists()
+    with LOG.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        if write_header:
+            w.writeheader()
+        w.writerows(rows)
+    for r in rows:
+        print(f"Latest: {r['date']} {r['slug']} {r['period']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
