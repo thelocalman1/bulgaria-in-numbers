@@ -2,64 +2,24 @@
 
 Two kinds of entry, newest first:
 - articles, taken from analysis.ARTICLES (same title, dek, photo and date as the Analysis list);
-- short data entries, one per topic page, saying what the newest figure is. Their words come
-  from the same headline sentences the social cards use, so nothing here is new text about the
-  data. Each is dated by when the source last published the figure (Eurostat's update stamp,
-  the NSI file date, the Oil Bulletin week, the State Gazette date or the KZP archive day).
-
-PREVIEW: entries are built from the data as it is now. The live version would keep a log
-(data/latest/updates.csv) that the daily run appends to when a page's newest period changes,
-so the feed keeps past entries too.
+- short figure entries, read from data/latest/updates.csv. scripts/log_updates.py appends a row
+  there in the daily run whenever a topic page gets a new period, so old entries stay with the
+  figures they had. Their words are the headline sentences the social cards use, so nothing here
+  is new text about the data.
 """
 from __future__ import annotations
 
 import csv
 import html
-import re
-from datetime import date, datetime
-from email.utils import parsedate_to_datetime
+from datetime import date
 from pathlib import Path
 
 import analysis
 import nav
-import social_cards as sc
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-
-MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
-                                      "August", "September", "October", "November", "December"], 1)}
-
-
-def _meta(name: str) -> dict:
-    import json
-    return json.loads((DATA / name / "meta.json").read_text())
-
-
-def _iso(stamp: str) -> str:
-    return datetime.fromisoformat(stamp).date().isoformat()
-
-
-def _gazette_date() -> str:
-    with (DATA / "minimum-wage" / "decrees.csv").open(newline="") as f:
-        last = list(csv.DictReader(f))[-1]
-    m = re.search(r"of (\w+) (\d+), (\d{4})", last["gazette"])
-    return date(int(m[3]), MONTHS[m[1]], int(m[2])).isoformat()
-
-
-# slug of the social card -> (page name, icon, how to date it)
-RELEASED = {
-    "inflation": ("Inflation", "chart", lambda: _iso(_meta("inflation")["eurostat_updated"])),
-    "unemployment": ("Unemployment", "job-search", lambda: _iso(_meta("unemployment")["eurostat_updated"])),
-    "average-wage": ("Wages", "wallet",
-                     lambda: parsedate_to_datetime(_meta("wages")["nsi"]["file_last_modified"]).date().isoformat()),
-    "minimum-wage": ("Wages", "hand-coins", _gazette_date),
-    "population": ("Population", "population", lambda: _iso(_meta("population")["eurostat_updated"])),
-    "gdp-per-person": ("GDP per person", "factory", lambda: _iso(_meta("gdp")["index"]["eurostat_updated"])),
-    "fuel-prices": ("Fuel prices", "fuel", lambda: _meta("fuel")["latest_bulletin"]),
-    "shopping-basket": ("Shopping basket", "basket", lambda: _meta("basket")["latest_archive"]),
-}
-
+LOG = DATA / "latest" / "updates.csv"
 
 def _date(iso: str) -> str:
     d = date.fromisoformat(iso)
@@ -67,20 +27,10 @@ def _date(iso: str) -> str:
 
 
 def data_entries() -> list[dict]:
-    out = []
-    for fn in sc.CARDS:
-        try:
-            c = fn()
-        except Exception:  # a page without data simply has no entry
-            continue
-        if not c or c["slug"] not in RELEASED:
-            continue
-        name, ico, when = RELEASED[c["slug"]]
-        out.append({"kind": "data", "date": when(), "page": name, "icon": ico, "path": c["path"],
-                    "figure": c["figure"] + (" " + c["unit"] if c.get("unit") else ""),
-                    "label": c["label"], "text": next((p for p in c["post"] if p), c["sentence"]),
-                    "source": c["source"]})
-    return out
+    if not LOG.exists():
+        return []
+    with LOG.open(newline="") as f:
+        return [{"kind": "data", **r} for r in csv.DictReader(f)]
 
 
 def article_entries(page) -> list[dict]:
