@@ -705,3 +705,12 @@ table.incidents th:nth-child(2) { text-align: left; }
   .sp-coin { opacity: 0; } .support-button .steam { opacity: 1; }
   .support-button, .support-button .arrow, .support-card { transition: none; }
 }
+/* Footer "Support us" link: Ko-fi coral with a cup, so it stands out from the grey links. */
+.site-foot a.support-link { display: inline-flex; align-items: center; gap: 6px; color: #E5484D; font-weight: 600; }
+.site-foot a.support-link:hover { color: #C7303A; }
+:root[data-theme="dark"] .site-foot a.support-link { color: #FF7A76; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-foot a.support-link { color: #FF7A76; } }
+.site-foot a.support-link .heart { fill: currentColor; }
+.support-button .heart { animation: sp-beat 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes sp-beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .support-button .heart { animation: none; } }
