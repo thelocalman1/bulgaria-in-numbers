@@ -9,6 +9,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import support
+
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 
 PROMISE = ("About one email a month when Bulgaria's main figures change, with a short note on "
@@ -180,6 +182,8 @@ def privacy_page(page, analytics: bool = False) -> str:
   <h2 id="contact">Contact form</h2>
   <p>Messages sent through the <a href="/contact/">contact form</a> reach us by email. The
   website does not store them, and we use your address only to reply.</p>
+
+""" + support.privacy_section() + """
 
   <h2 id="fonts">Fonts and server logs</h2>
   <p>The site loads its fonts from Google Fonts, so your browser connects to Google's servers and
