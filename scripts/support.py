@@ -57,21 +57,21 @@ def privacy_section() -> str:
   click through.</p>"""
 
 
-BARS = [(70, 150, "#FFFFFF"), (165, 180, "#3FE0A0"), (260, 135, "#FF6B5A")]  # x, full height, color
+# Same colors and proportions as the logo (22 : 32 : 42): white shortest, then green, red longest.
+BARS = [("#FFFFFF", 146.7, 30), ("#00966E", 213.3, 88), ("#D62612", 280.0, 146)]  # color, full length, y
 
 
 def scene() -> str:
-    """Three bars in the flag colors on the cobalt band. Coins drop in and each bar steps up,
-    like a chart filling up. Pure CSS animation (style.css, .sp-*); still with reduced motion."""
+    """The logo's three bars on the cobalt band. Euro coins roll in from the right and each bar
+    grows a step as a coin reaches it. Pure CSS animation (style.css, .sp-*); still with reduced motion."""
     bars, coins = [], []
-    for i, (x, h, color) in enumerate(BARS):
-        bars.append(f'<rect class="sp-bar sp-bar{i}" x="{x}" y="{200 - h}" width="70" height="{h}" fill="{color}"/>')
-        coins.append(f'<g transform="translate({x + 35} 0)"><g class="sp-coin sp-coin{i}">'
+    for i, (color, length, y) in enumerate(BARS):
+        bars.append(f'<rect class="sp-bar sp-bar{i}" x="50" y="{y}" width="{length}" height="40" fill="{color}"/>')
+        coins.append(f'<g transform="translate(0 {y + 20})"><g class="sp-coin sp-coin{i}">'
                      f'<circle r="13" fill="#FFD25A" stroke="#E0A800" stroke-width="2"/>'
                      f'<text y="5" text-anchor="middle">€</text></g></g>')
     return ('<svg class="support-scene" viewBox="0 0 400 214" aria-hidden="true" focusable="false">'
-            + "".join(coins) + "".join(bars)
-            + '<line x1="40" x2="360" y1="201" y2="201" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>')
+            + "".join(bars) + "".join(coins) + '</svg>')
 
 
 def page_html(page) -> dict[str, str]:
