@@ -170,6 +170,9 @@ def page(title: str, description: str, path: str, body: str) -> str:
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
     hero = f'\n<script src="/assets/hero.js?v={ASSET_V}" defer></script>' if path == "/" else ""
+    support_pop_on = support.popup_on(path)
+    support_pop = "\n" + support.popup_html() if support_pop_on else ""
+    support_pop_js = f'\n<script src="/assets/support-popup.js?v={ASSET_V}" defer></script>' if support_pop_on else ""
     body = embed.fill_share_title(body, title)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -216,12 +219,12 @@ def page(title: str, description: str, path: str, body: str) -> str:
     </div>
     <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
   </div>
-</footer>
+</footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/nav.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
-<script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
+<script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}{support_pop_js}
 </body>
 </html>
 """
