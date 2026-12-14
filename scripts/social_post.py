@@ -431,7 +431,26 @@ SENDERS = {
 
 # ---------------------------------------------------------------------------
 
+def check_x() -> int:
+    """Sign in to X without posting: refresh the token (saving the new one) and read the account."""
+    env = os.environ
+    missing = [k for k in SENDERS["x"][1] if not env.get(k)]
+    if missing:
+        print(f"Missing secrets: {', '.join(missing)}")
+        return 1
+    try:
+        token = x_access_token(env, FtpStore(env))
+        me = http("GET", "https://api.x.com/2/users/me", headers={"Authorization": f"Bearer {token}"})
+    except Exception as exc:
+        print(f"X check FAILED: {exc}")
+        return 1
+    print(f"X check passed: signed in as @{me['data']['username']}")
+    return 0
+
+
 def main() -> int:
+    if "--check-x" in sys.argv:
+        return check_x()
     mode = os.environ.get("SOCIAL_POSTING", "dry").strip().lower() or "dry"
     if mode == "off":
         print("Social posting is off.")

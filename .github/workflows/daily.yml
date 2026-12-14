@@ -192,6 +192,17 @@ jobs:
             curl -fsSL https://bulgariainnumbers.eu/$old/ | grep -q 'Wages in Bulgaria'
           done
 
+      - name: Check the X sign-in without posting (commit message contains [check-x])
+        if: contains(github.event.head_commit.message, '[check-x]')
+        env:
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: python scripts/social_post.py --check-x
+
       - name: Post to social media (at most one post a day)
         id: social
         # A platform that refuses a post must not undo the site update; the run is marked
