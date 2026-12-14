@@ -211,7 +211,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/analysis/">Analysis</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}{social_links.icons_html()}</p>
+    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}{social_links.icons_html()}</p>
   </div>
 </footer>
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>

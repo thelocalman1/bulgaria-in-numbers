@@ -1,6 +1,6 @@
-"""Post to Bluesky, Facebook, Instagram, X and LinkedIn (through Buffer) from the daily run.
+"""Post to Bluesky, Facebook, Instagram and X from the daily run.
 
-Run after the site is deployed, because Instagram, Facebook and Buffer fetch the card image
+Run after the site is deployed, because Instagram and Facebook fetch the card image
 from its public address on bulgariainnumbers.eu.
 
 What gets posted, at most once per day:
@@ -51,8 +51,17 @@ PRIORITY = ["inflation", "prices-since-euro", "average-wage", "unemployment", "m
 MIN_DAYS = {"fuel-prices": 14, "shopping-basket": 28}
 DEFAULT_MIN_DAYS = 20
 
-HASHTAGS = "#Bulgaria #BulgariaInNumbers"
-PLATFORMS = ["bluesky", "facebook", "instagram", "x", "linkedin"]
+# Every post ends with hashtags: #Bulgaria, then the item's own ("hashtags" in the queue) or
+# the topic's. Posts carry no "Source:" line; the linked page names the source in full.
+BASE_TAGS = ["#Bulgaria"]
+TOPIC_TAGS = {
+    "inflation": ["#Inflation", "#Euro"], "prices-since-euro": ["#Euro", "#Prices"],
+    "average-wage": ["#Wages", "#Salaries"], "minimum-wage": ["#MinimumWage", "#Wages"],
+    "unemployment": ["#Unemployment", "#Jobs"], "gdp-per-person": ["#GDP", "#EU"],
+    "population": ["#Population", "#Demographics"], "fuel-prices": ["#FuelPrices", "#Petrol"],
+    "shopping-basket": ["#FoodPrices", "#Prices"],
+}
+PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 
 
 # ---------------------------------------------------------------------------
@@ -69,15 +78,19 @@ def load_json(path: Path, default):
 
 def pick(cards: list[dict], queue: list[dict], state: dict, today: str) -> list[dict]:
     """Return the posts to send today, each {id, kind, text parts, image, link, alt}."""
-    if state.get("last_post_day") == today:
-        return []
     done = set(state.get("queue_done", []))
     due = [q for q in queue if q["id"] not in done and q["date"] <= today]
     if due:
-        return [{"id": q["id"], "kind": "queue", "lead": q["text"], "more": q.get("more", ""),
+        # An article post leads with its headline, which is what people click.
+        return [{"id": q["id"], "kind": "queue", "lead": q.get("title") or q["text"],
+                 "more": "" if q.get("title") else q.get("more", ""),
+                 "tags": q.get("hashtags", []),
                  "source": q.get("source", ""), "image": q.get("image"),
                  "link": q.get("link", ""), "alt": q.get("alt", ""),
                  "platforms": q.get("platforms", PLATFORMS)} for q in due[:1]]
+    # Data cards go out at most once a day; queued posts only go out when Pesho asks for one.
+    if state.get("last_post_day") == today:
+        return []
     posted = state.get("cards", {})
     order = {s: i for i, s in enumerate(PRIORITY)}
     for c in sorted(cards, key=lambda c: order.get(c["slug"], 99)):
@@ -90,7 +103,7 @@ def pick(cards: list[dict], queue: list[dict], state: dict, today: str) -> list[
                 continue
         return [{"id": c["slug"], "kind": "card", "label": label_key(c["label"]),
                  "lead": c["post"][0], "more": " ".join(c["post"][1:]),
-                 "source": c["source"], "image": c["image"], "link": SITE_URL + c["path"],
+                 "tags": TOPIC_TAGS.get(c["slug"], []), "source": c["source"], "image": c["image"], "link": SITE_URL + c["path"],
                  "alt": c["alt"], "platforms": PLATFORMS}]
     return []
 
@@ -122,36 +135,39 @@ def x_len(s: str) -> int:
     return len(re.sub(r"https?://\S+", "x" * 23, s))
 
 
-def source_line(p: dict) -> str:
-    return f"Source: {p['source']}." if p["source"] else ""
+def hashtags(p: dict) -> str:
+    tags = []
+    for t in BASE_TAGS + list(p.get("tags") or []):
+        t = t if t.startswith("#") else "#" + t
+        if t.lower() not in (x.lower() for x in tags):
+            tags.append(t)
+    return " ".join(tags)
 
 
 def text_full(p: dict, link: bool = True) -> str:
-    parts = [" ".join(x for x in (p["lead"], p["more"]) if x), source_line(p)]
+    parts = [" ".join(x for x in (p["lead"], p["more"]) if x)]
     if link and p["link"]:
         parts.append(f"Figures, chart and method: {p['link']}")
+    parts.append(hashtags(p))
     return "\n\n".join(x for x in parts if x)
 
 
 def text_instagram(p: dict) -> str:
     """Instagram does not make links in captions clickable, so it points to the bio."""
-    body = text_full(p, link=False)
+    body = " ".join(x for x in (p["lead"], p["more"]) if x)
     if p["link"]:
         body += "\n\nMore figures and the full method: link in bio."
-    return f"{body}\n\n{HASHTAGS}"[:2200]
+    return f"{body}\n\n{hashtags(p)} #BulgariaInNumbers"[:2200]
 
 
 def text_short(p: dict, limit: int, count, link: bool) -> str:
-    """Lead sentence, then the source, the second sentence and the link as they fit."""
+    """Lead (or headline), then hashtags and the link, dropping the second sentence or the
+    tags when space is short."""
     tail = f"\n\n{p['link']}" if link and p["link"] else ""
+    tags = f"\n\n{hashtags(p)}"
     full = " ".join(x for x in (p["lead"], p["more"]) if x)
-    src = f"\n\n{source_line(p)}" if p["source"] else ""
-    # Keeping the source matters more than the second sentence.
     first = p["lead"].split(". ")[0].rstrip(".") + "."
-    # A source naming several bodies ("A; B") keeps only the first when space is short.
-    short = f"\n\nSource: {p['source'].split('; ')[0]}." if "; " in p["source"] else src
-    for s in (full + src, p["lead"] + src, p["lead"] + short, first + src, first + short,
-              full, p["lead"]):
+    for s in (full + tags, p["lead"] + tags, first + tags, full, p["lead"]):
         if count(s + tail) <= limit:
             return s + tail
     sentences = p["lead"].split(". ")
@@ -172,7 +188,6 @@ def texts(p: dict, x_links: bool) -> dict:
         "instagram": text_instagram(p),
         # Editorial posts point to an article, so they keep their link on X.
         "x": text_short(p, 280, x_len, link=x_links or p.get("kind") == "queue"),
-        "linkedin": text_full(p),
     }
 
 
@@ -394,49 +409,11 @@ def to_x(p: dict, text: str, env: dict) -> str:
     return post_json("https://api.x.com/2/tweets", payload, auth)["data"]["id"]
 
 
-def buffer_gql(query: str, env: dict) -> dict:
-    res = post_json("https://api.buffer.com", {"query": query},
-                    {"Authorization": f"Bearer {env['BUFFER_API_KEY']}"})
-    if res.get("errors"):
-        raise RuntimeError(f"Buffer: {res['errors']}")
-    return res["data"]
-
-
-def to_linkedin(p: dict, text: str, env: dict) -> str:
-    """LinkedIn pages take posts by API only from approved companies, so this goes via Buffer."""
-    key = {"Authorization": f"Bearer {env['BUFFER_API_KEY']}"}
-    org = env.get("BUFFER_ORG_ID") or \
-        buffer_gql("query { account { organizations { id } } }", env)["account"]["organizations"][0]["id"]
-    assets = ""
-    if image_url(p):
-        up = post_json("https://uploads.buffer.com/uploads/url",
-                       {"url": image_url(p), "metadata": {"name": Path(image_url(p)).name,
-                                                          "organizationId": org}},
-                       {**key, "Prefer": "wait=30"})
-        asset, wait = up["id"], 5
-        while up.get("status") == "processing" and wait <= 60:
-            time.sleep(wait)
-            up = buffer_gql(f'query {{ assets(input: {{ids: ["{asset}"]}}) {{ id status }} }}',
-                            env)["assets"][0]
-            wait *= 2
-        assets = f'assets: [{{ image: {{ id: {json.dumps(asset)} }} }}]'
-    due = (datetime.now(timezone.utc) + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data = buffer_gql(f"""mutation {{ createPost(input: {{
-        text: {json.dumps(text)}, channelId: {json.dumps(env['BUFFER_LINKEDIN_CHANNEL'])},
-        schedulingType: automatic, mode: customScheduled, dueAt: "{due}" {assets} }}) {{
-        ... on PostActionSuccess {{ post {{ id }} }} ... on MutationError {{ message }} }} }}""", env)
-    res = data["createPost"]
-    if "message" in res:
-        raise RuntimeError(f"Buffer: {res['message']}")
-    return res["post"]["id"]
-
-
 SENDERS = {
     "bluesky": (to_bluesky, ["BSKY_HANDLE", "BSKY_APP_PASSWORD"]),
     "facebook": (to_facebook, ["META_PAGE_ID", "META_PAGE_TOKEN"]),
     "instagram": (to_instagram, ["IG_USER_ID", "META_PAGE_TOKEN"]),
     "x": (to_x, ["X_CLIENT_ID", "X_CLIENT_SECRET", "FTP_HOST", "FTP_USER", "FTP_PASSWORD"]),
-    "linkedin": (to_linkedin, ["BUFFER_API_KEY", "BUFFER_LINKEDIN_CHANNEL"]),
 }
 
 
@@ -449,6 +426,9 @@ def check_x() -> int:
     if missing:
         print(f"Missing secrets: {', '.join(missing)}")
         return 1
+    saved = FtpStore(env).load()
+    print(f"Stored X token: from {'Connect X page' if saved.get('seed') == 'connect' else 'secret' if saved else 'nowhere'}"
+          f", scopes: {saved.get('scope', 'not recorded')}, connected: {saved.get('connected_at', '-')}")
     try:
         token = x_access_token(env, FtpStore(env))
         me = http("GET", "https://api.x.com/2/users/me", headers={"Authorization": f"Bearer {token}"})
@@ -456,16 +436,17 @@ def check_x() -> int:
         print(f"X check FAILED: {exc}")
         return 1
     print(f"X check passed: signed in as @{me['data']['username']}")
-    card = SITE_DIR / "social" / "inflation.png"
-    if card.exists():  # upload only; an image never attached to a post is discarded by X
+    tests = [("card", {"image": "/social/inflation.png"})]
+    tests += [(q["id"], q) for q in load_json(QUEUE, []) if q.get("image")][:2]
+    for name, item in tests:  # upload only; an image never attached to a post is discarded by X
         try:
+            img = image_bytes(item)
             media = post_json("https://api.x.com/2/media/upload",
-                              {"media": base64.b64encode(card.read_bytes()).decode(),
-                               "media_category": "tweet_image"},
+                              {"media": base64.b64encode(img).decode(), "media_category": "tweet_image"},
                               {"Authorization": f"Bearer {token}"})["data"]["id"]
-            print(f"X image upload works (media id {media}); posts will carry the chart")
-        except RuntimeError as exc:
-            print(f"X image upload refused, posts will use a link: {exc}")
+            print(f"X image upload works for {name} ({len(img)} bytes, media id {media})")
+        except Exception as exc:
+            print(f"X image upload refused for {name}: {exc}")
     return 0
 
 
