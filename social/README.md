@@ -25,5 +25,6 @@ Repository variable `SOCIAL_POSTING`: `off`, `dry` (default, prints the posts in
 $0.015 without). What has been posted is kept in `data/social/posted.json`.
 
 Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, `IG_USER_ID`,
-`X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`, `BUFFER_API_KEY`,
+`X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REFRESH_TOKEN` (OAuth 2.0; the rotating refresh token is then kept in
+`social-data/x-token.json` in the FTP home folder, outside public_html; putting a new token in the secret starts over), `BUFFER_API_KEY`,
 `BUFFER_LINKEDIN_CHANNEL`, optional `BUFFER_ORG_ID`.

@@ -21,11 +21,9 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import hmac
 import json
 import os
 import re
-import secrets
 import sys
 import time
 import unicodedata
@@ -270,42 +268,102 @@ def to_instagram(p: dict, text: str, env: dict) -> str:
     return post_form(f"{GRAPH}/{ig}/media_publish", {"creation_id": box, "access_token": token})["id"]
 
 
-def oauth1_header(method: str, url: str, env: dict, extra: dict | None = None,
-                  nonce: str | None = None, stamp: str | None = None) -> str:
-    """OAuth 1.0a for X. JSON bodies are not signed; form fields in `extra` are."""
-    q = lambda s: urllib.parse.quote(str(s), safe="~")  # noqa: E731
-    oauth = {"oauth_consumer_key": env["X_API_KEY"], "oauth_nonce": nonce or secrets.token_hex(16),
-             "oauth_signature_method": "HMAC-SHA1", "oauth_timestamp": stamp or str(int(time.time())),
-             "oauth_token": env["X_ACCESS_TOKEN"], "oauth_version": "1.0"}
-    base_url, _, query = url.partition("?")
-    params = {**oauth, **(extra or {}), **dict(urllib.parse.parse_qsl(query))}
-    pstr = "&".join(f"{k}={v}" for k, v in sorted((q(k), q(v)) for k, v in params.items()))
-    base = "&".join([method.upper(), q(base_url), q(pstr)])
-    key = f"{q(env['X_API_SECRET'])}&{q(env['X_ACCESS_SECRET'])}"
-    oauth["oauth_signature"] = base64.b64encode(
-        hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return "OAuth " + ", ".join(f'{q(k)}="{q(v)}"' for k, v in sorted(oauth.items()))
+# X allows only OAuth 2.0 for apps made since December 2026. Its access tokens last two hours
+# and every refresh token works once, so the newest refresh token is kept on the web host,
+# outside public_html (X_TOKEN_FILE, reached with the deploy's FTP login). The X_REFRESH_TOKEN
+# secret is only the starting point: when it changes (a token regenerated in the X console),
+# the pipeline starts again from it.
+X_TOKEN_FILE = "social-data/x-token.json"
+
+
+def fingerprint(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()[:16]
+
+
+class FtpStore:
+    """A small JSON file in the FTP home folder, beside public_html, never served."""
+
+    def __init__(self, env: dict, path: str = X_TOKEN_FILE):
+        self.env, self.path = env, path
+
+    def _ftp(self):
+        import ftplib
+        ftp = ftplib.FTP_TLS(timeout=60)
+        ftp.connect(self.env["FTP_HOST"], 21)
+        ftp.login(self.env["FTP_USER"], self.env["FTP_PASSWORD"])
+        ftp.prot_p()
+        return ftp
+
+    def load(self) -> dict:
+        import ftplib
+        import io
+        ftp, buf = self._ftp(), io.BytesIO()
+        try:
+            ftp.retrbinary(f"RETR {self.path}", buf.write)
+            return json.loads(buf.getvalue() or b"{}")
+        except (ftplib.error_perm, json.JSONDecodeError):
+            return {}
+        finally:
+            ftp.quit()
+
+    def save(self, data: dict) -> None:
+        import ftplib
+        import io
+        ftp = self._ftp()
+        try:
+            try:
+                ftp.mkd(self.path.rsplit("/", 1)[0])
+            except ftplib.error_perm:
+                pass  # already there
+            ftp.storbinary(f"STOR {self.path}.new", io.BytesIO(json.dumps(data).encode()))
+            ftp.rename(f"{self.path}.new", self.path)
+        finally:
+            ftp.quit()
+
+
+def x_access_token(env: dict, store, now: float | None = None, refresh=None) -> str:
+    """Return a working X access token, refreshing (and saving the new refresh token) if needed."""
+    now = time.time() if now is None else now
+    seed = fingerprint(env["X_REFRESH_TOKEN"])
+    saved = store.load()
+    if saved.get("seed") != seed:  # first run, or a new token was put in the secret
+        saved = {"seed": seed, "refresh_token": env["X_REFRESH_TOKEN"]}
+    if saved.get("access_token") and saved.get("expires_at", 0) > now + 120:
+        return saved["access_token"]
+    got = (refresh or x_refresh)(env, saved["refresh_token"])
+    if "scope" in got:
+        print(f"X token scopes: {got['scope']}")  # posting with an image needs media.write
+    saved.update(access_token=got["access_token"], expires_at=now + int(got.get("expires_in", 7200)),
+                 refresh_token=got.get("refresh_token", saved["refresh_token"]))
+    store.save(saved)  # straight away: the old refresh token no longer works
+    return saved["access_token"]
+
+
+def x_refresh(env: dict, refresh_token: str) -> dict:
+    basic = base64.b64encode(f"{env['X_CLIENT_ID']}:{env['X_CLIENT_SECRET']}".encode()).decode()
+    return http("POST", "https://api.x.com/2/oauth2/token",
+                urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh_token,
+                                        "client_id": env["X_CLIENT_ID"]}).encode(),
+                {"Content-Type": "application/x-www-form-urlencoded",
+                 "Authorization": f"Basic {basic}"})
 
 
 def to_x(p: dict, text: str, env: dict) -> str:
+    auth = {"Authorization": f"Bearer {x_access_token(env, FtpStore(env))}"}
     payload: dict = {"text": text}
     img = image_bytes(p)
-    if img:
-        url = "https://api.x.com/2/media/upload"
-        media = post_json(url, {"media": base64.b64encode(img).decode(),
-                                "media_category": "tweet_image"},
-                          {"Authorization": oauth1_header("POST", url, env)})["data"]["id"]
-        meta = "https://api.x.com/2/media/metadata"
+    if img:  # needs the media.write scope on the token
+        media = post_json("https://api.x.com/2/media/upload",
+                          {"media": base64.b64encode(img).decode(), "media_category": "tweet_image"},
+                          auth)["data"]["id"]
         if p["alt"]:
             try:  # alt text is a courtesy; the post still goes out without it
-                post_json(meta, {"id": media, "metadata": {"alt_text": {"text": p["alt"][:1000]}}},
-                          {"Authorization": oauth1_header("POST", meta, env)})
+                post_json("https://api.x.com/2/media/metadata",
+                          {"id": media, "metadata": {"alt_text": {"text": p["alt"][:1000]}}}, auth)
             except RuntimeError as exc:
                 print(f"::warning::X alt text not set: {exc}")
         payload["media"] = {"media_ids": [media]}
-    url = "https://api.x.com/2/tweets"
-    res = post_json(url, payload, {"Authorization": oauth1_header("POST", url, env)})
-    return res["data"]["id"]
+    return post_json("https://api.x.com/2/tweets", payload, auth)["data"]["id"]
 
 
 def buffer_gql(query: str, env: dict) -> dict:
@@ -349,7 +407,8 @@ SENDERS = {
     "bluesky": (to_bluesky, ["BSKY_HANDLE", "BSKY_APP_PASSWORD"]),
     "facebook": (to_facebook, ["META_PAGE_ID", "META_PAGE_TOKEN"]),
     "instagram": (to_instagram, ["IG_USER_ID", "META_PAGE_TOKEN"]),
-    "x": (to_x, ["X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"]),
+    "x": (to_x, ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN", "FTP_HOST", "FTP_USER",
+                 "FTP_PASSWORD"]),
     "linkedin": (to_linkedin, ["BUFFER_API_KEY", "BUFFER_LINKEDIN_CHANNEL"]),
 }
 

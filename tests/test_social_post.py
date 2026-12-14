@@ -78,17 +78,38 @@ class TextTest(unittest.TestCase):
                     self.assertNotIn("http", t["instagram"])
 
 
-class OAuthTest(unittest.TestCase):
-    def test_signature_matches_the_published_example(self):
-        # The worked example from X's "Creating a signature" documentation.
-        env = {"X_API_KEY": "xvz1evFS4wEEPTGEFPHBog",
-               "X_API_SECRET": "kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw",
-               "X_ACCESS_TOKEN": "370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb",
-               "X_ACCESS_SECRET": "LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE"}
-        h = sp.oauth1_header("POST", "https://api.twitter.com/1.1/statuses/update.json?include_entities=true",
-                             env, {"status": "Hello Ladies + Gentlemen, a signed OAuth request!"},
-                             nonce="kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg", stamp="1318622958")
-        self.assertIn('oauth_signature="hCtSmYh%2BiHYCEqBWrE7C7hYmtUk%3D"', h)
+class XTokenTest(unittest.TestCase):
+    class Store:
+        def __init__(self, data=None):
+            self.data, self.saves = data or {}, 0
+
+        def load(self):
+            return dict(self.data)
+
+        def save(self, data):
+            self.data, self.saves = dict(data), self.saves + 1
+
+    def refresher(self, calls):
+        def refresh(env, token):
+            calls.append(token)
+            return {"access_token": f"A{len(calls)}", "refresh_token": f"R{len(calls)}", "expires_in": 7200}
+        return refresh
+
+    def test_rotation_is_saved_and_reused(self):
+        env, store, calls = {"X_REFRESH_TOKEN": "R0"}, self.Store(), []
+        self.assertEqual(sp.x_access_token(env, store, 1000, self.refresher(calls)), "A1")
+        self.assertEqual(store.data["refresh_token"], "R1")
+        # Still valid an hour later: no refresh.
+        self.assertEqual(sp.x_access_token(env, store, 4600, self.refresher(calls)), "A1")
+        # Next day: refreshes with the saved token, not the original secret.
+        self.assertEqual(sp.x_access_token(env, store, 90000, self.refresher(calls)), "A2")
+        self.assertEqual(calls, ["R0", "R1"])
+
+    def test_new_secret_starts_over(self):
+        store, calls = self.Store(), []
+        sp.x_access_token({"X_REFRESH_TOKEN": "R0"}, store, 1000, self.refresher(calls))
+        sp.x_access_token({"X_REFRESH_TOKEN": "NEW"}, store, 1100, self.refresher(calls))
+        self.assertEqual(calls, ["R0", "NEW"])
 
 
 if __name__ == "__main__":
