@@ -1,0 +1,89 @@
+"""The Latest page: one dated feed of new articles and of fresh figures on the topic pages.
+
+Two kinds of entry, newest first:
+- articles, taken from analysis.ARTICLES (same title, dek, photo and date as the Analysis list);
+- short figure entries, read from data/latest/updates.csv. scripts/log_updates.py appends a row
+  there in the daily run whenever a topic page gets a new period, so old entries stay with the
+  figures they had. Their words are the headline sentences the social cards use, so nothing here
+  is new text about the data.
+"""
+from __future__ import annotations
+
+import csv
+import html
+from datetime import date
+from pathlib import Path
+
+import analysis
+import nav
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+LOG = DATA / "latest" / "updates.csv"
+
+def _date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def data_entries() -> list[dict]:
+    if not LOG.exists():
+        return []
+    with LOG.open(newline="") as f:
+        return [{"kind": "data", **r} for r in csv.DictReader(f)]
+
+
+def article_entries(page) -> list[dict]:
+    out = []
+    for mod in analysis.ARTICLES:
+        if mod.available():
+            _html, x = mod.build(page)
+            out.append({"kind": "article", "date": x["published"], **x})
+    return out
+
+
+def _item(x: dict) -> str:
+    e = html.escape
+    when = f'<time datetime="{x["date"]}">{_date(x["date"])}</time>'
+    if x["kind"] == "article":
+        p = x.get("photo")
+        thumb = (f'<a class="l-photo" href="{x["path"]}" tabindex="-1" aria-hidden="true">'
+                 f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy"></a>') if p else ""
+        return f"""<li class="l-item l-article{' has-photo' if p else ''}">
+      {thumb}<p class="l-meta">{when}<span class="l-tag">Article</span><span>{e(x['topic'])}</span></p>
+      <h2><a href="{x['path']}">{e(x['title'])}</a></h2>
+      <p class="l-dek">{e(x['dek'])}</p>
+    </li>"""
+    return f"""<li class="l-item l-data">
+      <p class="l-meta">{when}<span class="l-tag data">New figures</span><span>{e(x['page'])}</span></p>
+      <div class="l-row">
+        <p class="l-fig"><span class="l-num">{e(x['figure'])}</span><span class="l-label">{e(x['label'])}</span></p>
+        <p class="l-text">{e(x['text'])} <a href="{x['path']}">See the {e(x['page'][0].lower() + x['page'][1:] if x['page'] != 'GDP per person' else x['page'])} page</a></p>
+      </div>
+    </li>"""
+
+
+def build(page) -> dict[str, str]:
+    entries = article_entries(page) + data_entries()
+    # newest first; on the same day an article comes before data entries
+    entries.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
+    items = "\n".join(_item(x) for x in entries)
+    body = f"""
+<article class="indicator latest-index">
+  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Latest</span></p>
+  <h1>Latest</h1>
+  <div class="a-intro">
+    <p class="lead">What is new on Bulgaria in Numbers: our articles, and every time a topic page
+    gets fresh official figures.</p>
+    <p>Articles are dated and keep the figures they were written with. Figure updates link to the
+    topic page, which always shows the newest data and its source.</p>
+  </div>
+  <ol class="l-list">
+{items}
+  </ol>
+</article>
+"""
+    return {"latest/index.html": page(
+        "Latest | Bulgaria in Numbers",
+        "New articles and the newest official figures on Bulgaria's prices, pay, jobs and population.",
+        "/latest/", body)}

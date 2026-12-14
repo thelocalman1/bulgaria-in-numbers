@@ -31,6 +31,7 @@ import home  # noqa: E402
 import nav
 import social_links  # noqa: E402
 import analysis  # noqa: E402
+import latest  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
 
 SITE_URL = seo.SITE_URL
@@ -531,6 +532,7 @@ def main() -> int:
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
                           *analysis.build(page).items(),
+                          *latest.build(page).items(),
                           *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),
                           *embed_pages().items()]:
         out = SITE_DIR / path

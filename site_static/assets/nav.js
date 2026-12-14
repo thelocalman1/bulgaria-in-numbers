@@ -23,10 +23,12 @@
     });
   });
   [].forEach.call(document.querySelectorAll('.site-head .nav-link'), function (a) {
-    if (here.indexOf(a.getAttribute('data-prefix')) === 0) {
-      a.classList.add('current');
-      if (here === a.getAttribute('data-prefix')) a.setAttribute('aria-current', 'page');
-    }
+    a.getAttribute('data-prefix').split(' ').forEach(function (pre) {
+      if (here.indexOf(pre) === 0) {
+        a.classList.add('current');
+        if (here === pre) a.setAttribute('aria-current', 'page');
+      }
+    });
   });
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest || !ev.target.closest('.site-head .menu')) close(null);

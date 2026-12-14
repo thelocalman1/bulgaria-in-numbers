@@ -85,8 +85,8 @@ def menus(available: set[str] | None = None) -> str:
             f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-{t["id"]}">'
             f'{html.escape(t["name"])}{icon("chevron", "chev", 14)}</button>'
             f'<ul class="menu-list" id="m-{t["id"]}">{items}</ul></div>')
-    # The Analysis section is a plain link after the topic menus, not a menu of its own.
-    out.append('<a class="menu-btn nav-link" href="/analysis/" data-prefix="/analysis/">Analysis</a>')
+    # Latest (articles plus new figures) is a plain link after the topic menus, not a menu of its own.
+    out.append('<a class="menu-btn nav-link" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>')
     return "".join(out)
 
 
