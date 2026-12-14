@@ -52,6 +52,8 @@ class EmbedTest(unittest.TestCase):
         self.assertIn('class="share-box"', html)
         self.assertIn('data-url="https://bulgariainnumbers.eu/inflation/"', html)
         self.assertIn('data-png="/charts/test.png"', html)
+        html = embed.fill_share_title(html, "Prices & wages | Bulgaria in Numbers")
+        self.assertIn('data-title="Prices &amp; wages"', html)
         self.assertIn("https://x.com/intent/post?text=Prices%20%26%20wages&amp;url=https%3A%2F%2Fbulgariainnumbers.eu%2Finflation%2F", html)
         self.assertIn("facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbulgariainnumbers.eu%2Finflation%2F", html)
         self.assertNotIn("<script", html)
