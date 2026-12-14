@@ -14,7 +14,7 @@ import os
 
 SUPPORT_URL = "https://ko-fi.com/bginnumbers"
 PLATFORM = "Ko-fi"
-HEADLINE = "Support Bulgaria in Numbers"
+HEADLINE = "Help keep the numbers coming"
 
 
 def url() -> str:
