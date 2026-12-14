@@ -352,10 +352,19 @@ def to_x(p: dict, text: str, env: dict) -> str:
     auth = {"Authorization": f"Bearer {x_access_token(env, FtpStore(env))}"}
     payload: dict = {"text": text}
     img = image_bytes(p)
-    if img:  # needs the media.write scope on the token
-        media = post_json("https://api.x.com/2/media/upload",
-                          {"media": base64.b64encode(img).decode(), "media_category": "tweet_image"},
-                          auth)["data"]["id"]
+    media = None
+    if img:  # needs the media.write scope, which X's console tokens do not offer
+        try:
+            media = post_json("https://api.x.com/2/media/upload",
+                              {"media": base64.b64encode(img).decode(), "media_category": "tweet_image"},
+                              auth)["data"]["id"]
+        except RuntimeError as exc:
+            # Without the image, post the link instead: X shows the page's preview card, which
+            # carries the chart. A post with a link costs more ($0.20 instead of $0.015).
+            print(f"::warning::X refused the image, posting text and link instead: {exc}")
+            if p["link"]:
+                payload["text"] = text_short(p, 280, x_len, link=True)
+    if media:
         if p["alt"]:
             try:  # alt text is a courtesy; the post still goes out without it
                 post_json("https://api.x.com/2/media/metadata",

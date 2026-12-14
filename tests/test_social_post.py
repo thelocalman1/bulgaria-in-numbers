@@ -111,6 +111,26 @@ class XTokenTest(unittest.TestCase):
         sp.x_access_token({"X_REFRESH_TOKEN": "NEW"}, store, 1100, self.refresher(calls))
         self.assertEqual(calls, ["R0", "NEW"])
 
+    def test_refused_image_falls_back_to_link(self):
+        sent = []
+
+        def fake_post(url, payload, headers=None):
+            if url.endswith("/media/upload"):
+                raise RuntimeError("403 missing media.write")
+            sent.append(payload)
+            return {"data": {"id": "1"}}
+
+        p = {"id": "inflation", "lead": "Prices rose 6.0%.", "more": "", "source": "Eurostat",
+             "link": sp.SITE_URL + "/inflation/", "image": "https://x/y.png", "alt": ""}
+        saved = (sp.post_json, sp.image_bytes, sp.x_access_token)
+        sp.post_json, sp.image_bytes, sp.x_access_token = fake_post, lambda p: b"png", lambda e, s: "T"
+        try:
+            sp.to_x(p, "Prices rose 6.0%.", {"FTP_HOST": "h", "FTP_USER": "u", "FTP_PASSWORD": "p"})
+        finally:
+            sp.post_json, sp.image_bytes, sp.x_access_token = saved
+        self.assertNotIn("media", sent[0])
+        self.assertIn(p["link"], sent[0]["text"])
+
 
 if __name__ == "__main__":
     unittest.main()
