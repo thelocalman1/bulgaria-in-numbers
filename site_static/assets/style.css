@@ -643,3 +643,10 @@ table.incidents th:nth-child(2) { text-align: left; }
   .hl-list.n1 .hl-title { font-size: 26px; }
   .hl-list.n2 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Support page: a plain link styled as a button (no Ko-fi script is loaded). */
+.support-button { display: inline-block; margin: 6px 0 10px; padding: 13px 24px; background: var(--accent);
+  color: var(--bg); font: 600 16px/1 var(--sans); text-decoration: none; }
+.support-button:hover { filter: brightness(1.1); color: var(--bg); }
+.support-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 440px) { .support-button { display: block; text-align: center; } }
