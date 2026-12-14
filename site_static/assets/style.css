@@ -566,3 +566,5 @@ table.incidents th:nth-child(2) { text-align: left; }
 .a-item .a-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (min-width: 900px) { .a-item.has-photo { grid-template-columns: 200px 1fr 300px; }
   .a-item.has-photo .a-photo { grid-column: 3; grid-row: 1 / span 3; } }
+.needs-source { background: #ffe066; color: #111; padding: 0 4px; font: 600 14px var(--sans); }
+.analysis-article .prose h2.sub { margin-top: 36px; }

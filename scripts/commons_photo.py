@@ -107,6 +107,8 @@ def fetch_all() -> int:
     bad = 0
     for spec in sorted((ROOT / "data" / "analysis").glob("*/photo.json")):
         want = json.loads(spec.read_text())
+        if "file" not in want:
+            continue   # a photo supplied by hand, with its credit in photo.json
         meta_path, jpg = spec.with_name("photo_meta.json"), spec.with_name("photo.jpg")
         if jpg.exists() and meta_path.exists() and json.loads(meta_path.read_text()).get("file") == want["file"]:
             continue
