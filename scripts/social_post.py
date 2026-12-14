@@ -147,7 +147,10 @@ def text_short(p: dict, limit: int, count, link: bool) -> str:
     src = f"\n\n{source_line(p)}" if p["source"] else ""
     # Keeping the source matters more than the second sentence.
     first = p["lead"].split(". ")[0].rstrip(".") + "."
-    for s in (full + src, p["lead"] + src, first + src, full, p["lead"]):
+    # A source naming several bodies ("A; B") keeps only the first when space is short.
+    short = f"\n\nSource: {p['source'].split('; ')[0]}." if "; " in p["source"] else src
+    for s in (full + src, p["lead"] + src, first + src, p["lead"] + short, first + short,
+              full, p["lead"]):
         if count(s + tail) <= limit:
             return s + tail
     sentences = p["lead"].split(". ")
