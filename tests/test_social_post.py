@@ -59,7 +59,7 @@ class PickTest(unittest.TestCase):
 
 
 class TextTest(unittest.TestCase):
-    def test_every_card_fits_every_platform_and_keeps_its_source(self):
+    def test_every_card_fits_every_platform_with_hashtags_and_no_source_line(self):
         for c in manifest():
             p = {"id": c["slug"], "lead": c["post"][0], "more": " ".join(c["post"][1:]),
                  "source": c["source"], "link": sp.SITE_URL + c["path"]}
@@ -70,12 +70,27 @@ class TextTest(unittest.TestCase):
                     self.assertLessEqual(sp.x_len(t["x"]), 280)
                     self.assertLessEqual(len(t["instagram"]), 2200)
                     for name, text in t.items():
-                        self.assertIn("Source: ", text, name)
+                        self.assertNotIn("Source:", text, name)
+                        self.assertIn("#Bulgaria", text, name)
                         self.assertNotIn("—", text)
                     self.assertIn(p["link"], t["facebook"])
                     self.assertIn(p["link"], t["bluesky"])
                     self.assertEqual(p["link"] in t["x"], links)
                     self.assertNotIn("http", t["instagram"])
+
+
+class QueueTextTest(unittest.TestCase):
+    def test_article_post_leads_with_its_title_and_tags(self):
+        queue = [{"id": "a", "date": "2026-12-14", "title": "Explosions at Bulgarian plants",
+                  "text": "127 people died.", "source": "Eurostat", "hashtags": ["#Explosions"],
+                  "link": sp.SITE_URL + "/analysis/x/"}]
+        # A queued post still goes out on a day a post already went out.
+        p = sp.pick([], queue, {"last_post_day": "2026-12-14"}, "2026-12-14")[0]
+        x = sp.texts(p, False)["x"]
+        self.assertTrue(x.startswith("Explosions at Bulgarian plants\n\n#Bulgaria #Explosions"))
+        self.assertNotIn("127", x)
+        self.assertNotIn("Source", x)
+        self.assertTrue(x.endswith(p["link"]))
 
 
 class XTokenTest(unittest.TestCase):

@@ -6,12 +6,16 @@ to Bluesky, Facebook, Instagram and X.
 - Data posts: when a card's figure is new (new reference period), its card and caption go out.
   The words come from `site/social/cards.json`, written by `social_cards.py` from the data.
 - Editorial posts: add an entry to `queue.json`. Entries go out first, one a day, on or after
-  their date. Text is agreed with Pesho before it goes in.
+  their date. Text is agreed with Pesho before it goes in. An article post sets "title" to the
+  article headline, which is then used instead of "text". Posts carry hashtags (#Bulgaria plus
+  the entry's "hashtags" or the topic's) and no "Source:" line; the linked page names the source.
 
 ```json
 [
   {"id": "launch-2026-12-15", "date": "2026-12-15",
+   "title": "Article headline (optional; used instead of text)",
    "text": "First sentence, used alone where space is short.",
+   "hashtags": ["#Euro", "#Prices"],
    "more": "Optional further sentences.",
    "source": "Eurostat, HICP index (prc_hicp_minr)",
    "image": "/social/prices-since-euro.png",
