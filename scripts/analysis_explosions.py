@@ -38,8 +38,6 @@ N_WARRANTS = ("https://www.novinite.com/articles/223875/Bulgaria%E2%80%99s+Prose
               "Warrants+For+Six+Russian+Citizens+Accused+of+Terrorism")
 N_EMCO_SEP = "https://www.novinite.com/articles/240575/Yet+Another+EMCO+Warehouse+Fire+Raises+Sabotage+Fears+in+Bulgaria"
 N_EMCO_STATE = "https://www.novinite.com/articles/240581/The+EMCO+Blast:+Should+the+State+Guard+Ammunition+Depots"
-# Report on the Nova TV "Hello, Bulgaria" discussion of December 2026. Link to be supplied.
-N_EXPERTS = ""
 
 TITLE = "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate"
 DEK = ("Serbia's blast at Prva Iskra has put arms plants back in the news. Official EU data shows how "
@@ -175,8 +173,6 @@ def build(page) -> tuple[str, dict]:
         for i in reversed(incidents))
 
     retrieved = _date(meta["retrieved"])
-    experts_link = (f'(<a href="{N_EXPERTS}">Novinite</a>)' if N_EXPERTS
-                    else '<mark class="needs-source">[NEEDS SOURCE]</mark>')
     body = f"""
 <article class="indicator analysis-article">
   <p class="kicker crumb">{_icon()}<a href="/analysis/">Analysis</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
@@ -239,8 +235,8 @@ def build(page) -> tuple[str, dict]:
       <h2>After Barič, the question of sabotage</h2>
       <p>The cause of the Barič explosions had not been established when
       <a href="{N_CAUSE}">Novinite reported</a> on them on December 12. In Bulgaria the blast reopened a
-      debate about how exposed the country's own arms plants are. On Nova TV's "Hello, Bulgaria"
-      {experts_link}, munitions expert Nayden Iliev said he put the chance of sabotage at 80%, which he
+      debate about how exposed the country's own arms plants are. On Nova TV's "Hello, Bulgaria" on
+      December 14, munitions expert Nayden Iliev said he put the chance of sabotage at 80%, which he
       described as his personal assessment. Military security expert Col. Ivan Milanov declined to back
       any hypothesis before investigators had inspected the site, and analyst Ruslan Trad said it was for
       the Serbian authorities to determine the cause. All three urged Bulgarian institutions to review
