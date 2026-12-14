@@ -525,7 +525,7 @@ def main() -> int:
                               "minimum-wage": minw_summary, "unemployment": unemp_summary,
                               "population": pop_summary, "gdp": gdp_summary,
                               "petrol": fuel_summary, "basket": basket_summary,
-                              "euro": euro_summary})),
+                              "euro": euro_summary}, latest_html=latest.home_block(page))),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
                           ("contact/index.html", contact_page()),
