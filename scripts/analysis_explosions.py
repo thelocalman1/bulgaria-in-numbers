@@ -33,10 +33,10 @@ BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/hsw_ph3_06/default/tab
 # News reports cited in the text. Novinite is linked once in the text and at most twice in the
 # incident table, so readers see a range of outlets.
 BARIC_TOLL = "https://bta.bg/en/news/balkans/1266505-death-toll-from-serbian-explosives-factory-blasts-rises-to-14"
-BARIC_INJURED = ("https://www.sbs.com.au/news/article/serbia-explosives-factory-blast-baric-belgrade-"
-                 "prva-iskra-mourning/xgwnd5xv7")
-NOVA_EXPERTS = ("https://taralej.bg/mnenia/eksperti-dopuskat-diversiq-zad-vzrivovete-kray-belgrad-"
-                "prizovavat-za-po-stroga-ohrana-na-balgarskite-voenni-zavodi")
+NOVA_EXPERTS = ("https://nova.bg/news/view/2026/12/14/562812/%D1%81%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B6-%D0%B8%D0%BB%D0%B8-%D0%"
+                "BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0-%D0%B0%D0%B2%D0%B0%D1%80%D0%B"
+                "8%D1%8F-%D0%B7%D0%B0%D1%81%D1%82%D1%80%D0%B0%D1%88%D0%B5%D0%BD%D0%B8-%D0%BB%D0%B8-%D1%81%D0%B0-%D0%B1%D1%8A%D0"
+                "%BB%D0%B3%D0%B0%D1%80%D1%81%D0%BA%D0%B8%D1%82%D0%B5-%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%B8-%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%B8-%D1%81%D0%BB%D0%B5%D0%B4-%D1%82%D1%80%D0%B0%D0%B3%D0%B5%D0%B4%D0%B8%D1%8F%D1%82%D0%B0-%D0%B2-%D1%81%D1%8A%D1%80%D0%B1%D0%B8%D1%8F/")
 N_EMCO_SEP = "https://www.novinite.com/articles/240575/Yet+Another+EMCO+Warehouse+Fire+Raises+Sabotage+Fears+in+Bulgaria"
 
 TITLE = "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate"
@@ -119,7 +119,7 @@ def build(page) -> tuple[str, dict]:
             f"against {share_eu:.0f}% across the EU.")
     hook = (f'The explosions at the Prva Iskra plant in Barič near Belgrade on December 12, 2026 left '
             f'<a href="{BARIC_TOLL}">at least 14 people dead</a> and '
-            f'<a href="{BARIC_INJURED}">more than 1,700 injured</a>, according to Serbian officials on '
+            f'more than 1,700 injured, according to Serbian officials on '
             f'December 14. Bulgaria has had its own run of plant blasts, most of them at factories that '
             f'make arms, ammunition or explosives.')
     rate_txt = (f"In {last}, the death rate from these causes was {r_bg:.2f} per 100,000 workers in "
@@ -239,8 +239,8 @@ def build(page) -> tuple[str, dict]:
       <h2>After Barič, the question of sabotage</h2>
       <p>As of December 14, Serbian officials had not established the cause of the Barič explosions
       and had not ruled out sabotage. In Bulgaria the blast reopened a
-      debate about how exposed the country's own arms plants are. On Nova TV's "Hello, Bulgaria" on
-      December 14 (<a href="{NOVA_EXPERTS}">report by Taralej</a>), munitions expert Nayden Iliev said he put the chance of sabotage at 80%, which he
+      debate about how exposed the country's own arms plants are. On <a href="{NOVA_EXPERTS}">Nova TV's "Hello, Bulgaria"</a> on
+      December 14, munitions expert Nayden Iliev said he put the chance of sabotage at 80%, which he
       described as his personal assessment. Military security expert Col. Ivan Milanov declined to back
       any hypothesis before investigators had inspected the site, and analyst Ruslan Trad said it was for
       the Serbian authorities to determine the cause. All three urged Bulgarian institutions to review
@@ -298,7 +298,7 @@ def build(page) -> tuple[str, dict]:
       <dt>Official data</dt><dd><a href="{BROWSER}">{e(meta.get('dataset_label') or 'Accidents at work by deviation')}</a>, Eurostat, code {e(meta['dataset'])}. Fatal accidents, all ages, both sexes; deviation group DEV_1 ({e(meta['deviation_labels'].get('DEV_1', ''))}).</dd>
       <dt>Updated by Eurostat</dt><dd>{_date(meta['eurostat_updated'][:10]) if meta.get('eurostat_updated') else 'n/a'}</dd>
       <dt>Retrieved</dt><dd>{retrieved}, <a href="{e(meta['query_url'])}">API query</a></dd>
-      <dt>News reports</dt><dd>Incident table: {e(", ".join(outlets))}, linked in each row. Barič: BTA and SBS News, December 14, 2026. Expert views: Nova TV, "Hello, Bulgaria", December 14, 2026, as reported by Taralej. Prosecutions and the 2026 EMCO fires: Novinite, September 12, 2026.</dd>
+      <dt>News reports</dt><dd>Incident table: {e(", ".join(outlets))}, linked in each row. Barič: BTA, December 14, 2026; injured count from SBS News, December 14, 2026. Expert views: Nova TV, "Hello, Bulgaria", December 14, 2026. Prosecutions and the 2026 EMCO fires: Novinite, September 12, 2026.</dd>
     </dl>
     <p>Totals, shares and the ratio between rates are our calculations from Eurostat's figures.</p>
   </section>

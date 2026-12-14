@@ -48,7 +48,6 @@ def build(page) -> dict[str, str]:
       {_thumb(x)}<p class="a-meta"><time datetime="{x['published']}">{_date(x['published'])}</time><span>{e(x['topic'])}</span></p>
       <h2><a href="{x['path']}">{e(x['title'])}</a></h2>
       <p class="a-dek">{e(x['dek'])}</p>
-      <p class="a-src">Data: {e(x['sources'])}</p>
     </li>""" for x in entries)
 
     body = f"""
