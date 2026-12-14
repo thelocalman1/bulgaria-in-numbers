@@ -1,7 +1,7 @@
 # Social posting
 
 `scripts/social_post.py` runs at the end of the daily workflow and posts at most once a day
-to Bluesky, Facebook, Instagram, X and LinkedIn (LinkedIn through Buffer).
+to Bluesky, Facebook, Instagram and X.
 
 - Data posts: when a card's figure is new (new reference period), its card and caption go out.
   The words come from `site/social/cards.json`, written by `social_cards.py` from the data.
@@ -29,5 +29,4 @@ Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, 
 https://bulgariainnumbers.eu/x-connect/ (needs that URL as a callback in the X app); that is the only way
 to get image permission. The rotating refresh token is kept in `social-data/x-token.json` in the FTP home
 folder, outside public_html. An optional `X_REFRESH_TOKEN` secret (console token, no images) is used only
-until the page has been used, `BUFFER_API_KEY`,
-`BUFFER_LINKEDIN_CHANNEL`, optional `BUFFER_ORG_ID`.
+until the page has been used.

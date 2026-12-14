@@ -243,9 +243,6 @@ jobs:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-          BUFFER_LINKEDIN_CHANNEL: ${{ secrets.BUFFER_LINKEDIN_CHANNEL }}
-          BUFFER_ORG_ID: ${{ secrets.BUFFER_ORG_ID }}
         run: python scripts/social_post.py
 
       - name: Remember what was posted
@@ -256,7 +253,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/social/
             git commit -m "Record social posts ($(date -u +%Y-%m-%d))"
-            git pull --rebase origin main && git push
+            git pull --rebase --autostash origin main && git push
           fi
 
       - name: Fail the run if a secondary update failed
