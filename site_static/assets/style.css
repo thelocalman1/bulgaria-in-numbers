@@ -514,11 +514,7 @@ a.nav-link.current { border-bottom-color: var(--accent); }
 .a-src { margin: 2px 0 0; font: 14px/1.4 var(--sans); color: var(--ink-2); }
 .a-item.planned h2 { color: var(--ink-2); }
 .a-item.planned .a-meta span:first-child { color: var(--ink-2); border: 1px solid var(--grid-zero); padding: 0 6px; }
-@media (min-width: 900px) {
-  .a-item { grid-template-columns: 200px 1fr; }
-  .a-item > :not(.a-meta) { grid-column: 2; }
-  .a-item .a-meta { grid-row: 1 / span 3; flex-direction: column; align-items: flex-start; padding-top: 6px; }
-}
+
 
 .analysis-article h1 { max-width: 22em; margin-bottom: 18px; font-size: clamp(30px, 4.6vw, 46px); }
 .analysis-article .dek { font-size: clamp(18px, 2vw, 21px); line-height: 1.55; color: var(--ink-2);
@@ -564,8 +560,9 @@ table.incidents th:nth-child(2) { text-align: left; }
 .lead-photo .credit a { color: var(--ink-2); }
 .a-item .a-photo { display: block; }
 .a-item .a-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-@media (min-width: 900px) { .a-item.has-photo { grid-template-columns: 200px 1fr 300px; }
-  .a-item.has-photo .a-photo { grid-column: 3; grid-row: 1 / span 3; } }
+@media (min-width: 900px) { .a-item.has-photo { grid-template-columns: 1fr 300px; grid-template-rows: auto auto 1fr; }
+  .a-item.has-photo > :not(.a-photo) { grid-column: 1; }
+  .a-item.has-photo .a-photo { grid-column: 2; grid-row: 1 / span 3; } }
 .needs-source { background: #ffe066; color: #111; padding: 0 4px; font: 600 14px var(--sans); }
 .analysis-article .prose h2.sub { margin-top: 36px; }
 /* Analysis articles read as one story: tighter gaps between sections and paragraphs. */
