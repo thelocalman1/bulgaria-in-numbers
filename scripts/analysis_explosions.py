@@ -29,15 +29,9 @@ DATA_DIR = ROOT / "data" / "accidents"
 PHOTO_DIR = ROOT / "data" / "analysis" / "plant-explosions"
 INCIDENTS = ROOT / "data" / "analysis" / "plant-explosions" / "incidents.csv"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/hsw_ph3_06/default/table?lang=en"
-SERBIA = ("https://www.novinite.com/view_news.php?id=242048",
-          "Serbia Begins Three Days of Mourning After Explosions Leave 11 Dead and Over 1,700 Injured")
 
 # News reports cited in the sabotage section (Novinite.com).
-N_CAUSE = "https://www.novinite.com/view_news.php?id=242046"
-N_WARRANTS = ("https://www.novinite.com/articles/223875/Bulgaria%E2%80%99s+Prosecution+Renewed+The+Arrest+"
-              "Warrants+For+Six+Russian+Citizens+Accused+of+Terrorism")
 N_EMCO_SEP = "https://www.novinite.com/articles/240575/Yet+Another+EMCO+Warehouse+Fire+Raises+Sabotage+Fears+in+Bulgaria"
-N_EMCO_STATE = "https://www.novinite.com/articles/240581/The+EMCO+Blast:+Should+the+State+Guard+Ammunition+Depots"
 
 TITLE = "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate"
 DEK = ("Serbia's blast at Prva Iskra has put arms plants back in the news. Official EU data shows how "
@@ -119,10 +113,10 @@ def build(page) -> tuple[str, dict]:
             f"accidents that Eurostat puts down to an explosion, a fire or an electrical fault. "
             f"That is {share_bg:.0f}% of all fatal work accidents in the country over those years, "
             f"against {share_eu:.0f}% across the EU.")
-    hook = (f'The explosions at the Prva Iskra plant in Barič near Belgrade on December 12, 2026 left at '
-            f'least 11 people dead and sent more than 1,700 to seek medical help, '
-            f'<a href="{SERBIA[0]}">Novinite reported</a>. Bulgaria has had its own run of plant blasts, '
-            f'most of them at factories that make arms, ammunition or explosives.')
+    hook = ("The explosions at the Prva Iskra plant in Barič near Belgrade on December 12, 2026 left at "
+            "least 14 people dead and more than 1,700 injured, according to Serbian officials on "
+            "December 14. Bulgaria has had its own run of plant blasts, most of them at factories that "
+            "make arms, ammunition or explosives.")
     rate_txt = (f"In {last}, the death rate from these causes was {r_bg:.2f} per 100,000 workers in "
                 f"Bulgaria and {r_eu:.2f} in the EU, so a Bulgarian worker was about {_times(r_bg, r_eu)} "
                 f"as likely to die this way. The gap has been at least {min(ratios):.0f} times "
@@ -165,11 +159,30 @@ def build(page) -> tuple[str, dict]:
         f'<td>{_n(C[p]["value"])}</td><td>{RB[p]["value"]:.2f}</td><td>{RE[p]["value"]:.2f}</td></tr>'
         for p in reversed([r["period"] for r in bg_fire]))
 
+    # Only the two deadliest blasts link to their report; every report is listed under Sources.
+    linked = {i["source_url"] for i in sorted(incidents, key=lambda i: -int(i["killed"] or 0))[:2]}
+
+    def report_cell(i):
+        if i["source_url"] in linked:
+            return f'<a href="{e(i["source_url"])}">Novinite</a>'
+        return "Novinite"
+
+    reports = [(i["source_title"], i["source_published"]) for i in incidents] + [
+        ("Prosecution renewed the arrest warrants for six Russian citizens accused of terrorism", "2024-01-30"),
+        ("Yet Another EMCO Warehouse Fire Raises Sabotage Fears in Bulgaria", "2026-09-12"),
+        ("The EMCO Blast: Should the State Guard Ammunition Depots?", "2026-09-14")]
+    seen, uniq = set(), []
+    for t, d in sorted(reports, key=lambda r: r[1]):
+        if t not in seen:
+            seen.add(t)
+            uniq.append(f'"{e(t)}" ({_date(d)})')
+    news_list = "; ".join(uniq) + "."
+
     irows = "\n".join(
         f'<tr><td class="d">{e(_date(i["source_published"]))}</td><td class="t">{e(i["site"])}<span>{e(i["place"])}</span></td>'
         f'<td class="k" data-l="Killed">{e(i["killed"]) if i["killed"] != "" else "n/a"}</td>'
         f'<td class="k" data-l="Injured">{e(i["injured"]) if i["injured"] != "" else "n/a"}</td>'
-        f'<td class="s"><a href="{e(i["source_url"])}">Novinite</a></td></tr>'
+        f'<td class="s">{report_cell(i)}</td></tr>'
         for i in reversed(incidents))
 
     retrieved = _date(meta["retrieved"])
@@ -233,8 +246,8 @@ def build(page) -> tuple[str, dict]:
   <section class="block">
     <div class="prose">
       <h2>After Barič, the question of sabotage</h2>
-      <p>The cause of the Barič explosions had not been established when
-      <a href="{N_CAUSE}">Novinite reported</a> on them on December 12. In Bulgaria the blast reopened a
+      <p>As of December 14, Serbian officials had not established the cause of the Barič explosions
+      and had not ruled out sabotage. In Bulgaria the blast reopened a
       debate about how exposed the country's own arms plants are. On Nova TV's "Hello, Bulgaria" on
       December 14, munitions expert Nayden Iliev said he put the chance of sabotage at 80%, which he
       described as his personal assessment. Military security expert Col. Ivan Milanov declined to back
@@ -246,14 +259,12 @@ def build(page) -> tuple[str, dict]:
       at ammunition depots between 2011 and 2020: at an EMCO warehouse near Lovnidol in 2011, two near
       Iganovo in 2015 and one at an Arsenal site near Maglizh in 2020. No one was hurt in them. The Sofia
       Appellate Court found the evidence against each suspect limited and based on indirect sources, and
-      there has been no conviction (<a href="{N_WARRANTS}">Novinite</a>,
-      <a href="{N_EMCO_SEP}">Novinite</a>).</p>
+      there has been no conviction, <a href="{N_EMCO_SEP}">Novinite reported</a>.</p>
       <p>In 2026 two fires at EMCO depots in the Gabrovo region, near Belitsa on August 10 and near Gorni
       Varpishta on September 11, set off explosions without casualties. Prosecutors opened proceedings
       over the Belitsa fire on suspicion of arson, and EMCO said human error had been ruled out. No
       official finding on the cause of either fire had been published by mid-September, when Interior
-      Minister Ivan Demerdzhiev said the state was preparing a package of measures
-      (<a href="{N_EMCO_STATE}">Novinite</a>).</p>
+      Minister Ivan Demerdzhiev said the state was preparing a package of measures.</p>
       <p>Because none of these blasts killed anyone, they do not appear in the Eurostat figures above,
       which count deaths at work. The statistics also do not record whether an accident was deliberate.</p>
     </div>
@@ -296,7 +307,8 @@ def build(page) -> tuple[str, dict]:
       <dt>Official data</dt><dd><a href="{BROWSER}">{e(meta.get('dataset_label') or 'Accidents at work by deviation')}</a>, Eurostat, code {e(meta['dataset'])}. Fatal accidents, all ages, both sexes; deviation group DEV_1 ({e(meta['deviation_labels'].get('DEV_1', ''))}).</dd>
       <dt>Updated by Eurostat</dt><dd>{_date(meta['eurostat_updated'][:10]) if meta.get('eurostat_updated') else 'n/a'}</dd>
       <dt>Retrieved</dt><dd>{retrieved}, <a href="{e(meta['query_url'])}">API query</a></dd>
-      <dt>Incident list</dt><dd>Novinite.com reports, linked in each row; Serbia: <a href="{SERBIA[0]}">{e(SERBIA[1])}</a></dd>
+      <dt>News reports</dt><dd>Novinite.com: {news_list}</dd>
+      <dt>Other</dt><dd>Barič casualty figures: Serbian emergency services and health ministry, December 14, 2026. Expert views: Nova TV, "Hello, Bulgaria", December 14, 2026.</dd>
     </dl>
     <p>Totals, shares and the ratio between rates are our calculations from Eurostat's figures.</p>
   </section>
