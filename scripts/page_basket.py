@@ -217,6 +217,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
       harmonized index, which follows the same products in the same shops over time, covers all
       foods and is measured the same way in every EU country. Use the basket to see what things
       cost now, and the inflation rate to see how fast food prices are rising.</p>
+      <p>We also used these shop files, town by town, to check a trade union's claims about
+      regional price gaps and markups in
+      <a href="/analysis/food-prices-markups-bulgaria/">an analysis published on December 15, 2026</a>.</p>
     </div>
   </section>
 {food_block}

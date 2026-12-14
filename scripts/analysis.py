@@ -12,11 +12,12 @@ import html
 from datetime import date
 
 import analysis_explosions
+import analysis_food_prices
 import embed
 import seo
 import nav
 
-ARTICLES = [analysis_explosions]
+ARTICLES = [analysis_food_prices, analysis_explosions]
 
 
 

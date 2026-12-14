@@ -595,3 +595,16 @@ table.incidents th:nth-child(2) { text-align: left; }
 .analysis-article .prose h2.sub { margin-top: 24px; }
 .analysis-article .lead-photo { margin-bottom: 28px; }
 .analysis-article .byline { margin-bottom: 24px; }
+
+/* Food prices article: grouped bar chart (CITUB vs Eurostat) and price tables. */
+.chart.bars .lab { font: 600 13px/1 var(--sans); fill: var(--ink); }
+.chart.bars .lab.sub { font-weight: 400; font-size: 11.5px; fill: var(--ink-2); }
+.chart.bars .val { font: 12px/1 var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.chart.bars rect.b-a { fill: var(--series-ea); } .chart.bars rect.b-b { fill: var(--series-bg); }
+.key.b-a { background: var(--series-ea); } .key.b-b { background: var(--series-bg); }
+table.places caption { caption-side: top; text-align: left; font: 14px/1.4 var(--sans); color: var(--ink-2); padding: 0 0 8px; }
+table.places .where { display: block; font-size: 13px; color: var(--ink-2); }
+table.places + .table-wrap, .table-wrap + .table-wrap { margin-top: 24px; }
+table.claims td.t { text-align: left; font-size: 14px; color: var(--ink-2); }
+.food-prices .ranking li { grid-template-columns: 120px 1fr 48px; }
+table.claims th:last-child { text-align: left; }
