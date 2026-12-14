@@ -20,8 +20,8 @@ to Bluesky, Facebook, Instagram, X and LinkedIn (LinkedIn through Buffer).
 ]
 ```
 
-Repository variable `SOCIAL_POSTING`: `off`, `dry` (default, prints the posts in the log) or
-`on`. Set `X_LINKS` to `on` to put links in X posts (X charges $0.20 per post with a link,
+Repository variable `SOCIAL_POSTING`: `on` posts only from a manual run of the workflow with
+"social_post" ticked; `auto` lets the daily run post by itself; `off` or `dry` (default) never post. Set `X_LINKS` to `on` to put links in X posts (X charges $0.20 per post with a link,
 $0.015 without). What has been posted is kept in `data/social/posted.json`.
 
 Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, `IG_USER_ID`,

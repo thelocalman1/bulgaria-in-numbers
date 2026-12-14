@@ -13,8 +13,9 @@ What gets posted, at most once per day:
 Every word of a data post comes from site/social/cards.json, written by social_cards.py from
 the stored data. Nothing is typed here.
 
-Modes (env SOCIAL_POSTING): "off" does nothing, "dry" (default) prints what would go out on
-each platform, "on" posts. A platform is used only when its keys are set as secrets.
+Modes (env SOCIAL_POSTING, set by the workflow): "off" does nothing, "dry" (default) prints
+what would go out on each platform, "on" posts. The workflow passes "on" only for a manual run
+with "social_post" ticked, or for any run when the repository variable is "auto". A platform is used only when its keys are set as secrets.
 State lives in data/social/posted.json so a post never goes out twice.
 """
 from __future__ import annotations
@@ -169,7 +170,8 @@ def texts(p: dict, x_links: bool) -> dict:
         "bluesky": text_short(p, 300, graphemes, link=True),
         "facebook": text_full(p),
         "instagram": text_instagram(p),
-        "x": text_short(p, 280, x_len, link=x_links),
+        # Editorial posts point to an article, so they keep their link on X.
+        "x": text_short(p, 280, x_len, link=x_links or p.get("kind") == "queue"),
         "linkedin": text_full(p),
     }
 
