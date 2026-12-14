@@ -63,11 +63,48 @@ def _item(x: dict) -> str:
     </li>"""
 
 
+def entries(page) -> list[dict]:
+    """Articles and figure entries, newest first; on the same day an article comes first."""
+    out = article_entries(page) + data_entries()
+    out.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
+    return out
+
+
+def home_block(page, n: int = 4) -> str:
+    """The newest few entries for the homepage, with a link to the full Latest page."""
+    e = html.escape
+    cards = []
+    for x in entries(page)[:n]:
+        d = date.fromisoformat(x["date"])
+        when = f'<time datetime="{x["date"]}">{d:%B} {d.day}</time>'
+        if x["kind"] == "article":
+            cards.append(f"""
+      <li class="hl-item hl-article"><a href="{x['path']}">
+        <span class="l-meta">{when}<span class="l-tag">Article</span></span>
+        <span class="hl-title">{e(x['title'])}</span></a></li>""")
+        else:
+            cards.append(f"""
+      <li class="hl-item"><a href="{x['path']}">
+        <span class="l-meta">{when}<span class="l-tag data">New figures</span></span>
+        <span class="hl-page">{e(x['page'])}</span>
+        <span class="hl-num">{e(x['figure'])}</span>
+        <span class="hl-label">{e(x['label'])}</span></a></li>""")
+    if not cards:
+        return ""
+    return f"""
+<section class="home-topic home-latest" id="latest">
+  <div class="hl-head">
+    <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest</h2>
+    <a class="more" href="/latest/">See everything new</a>
+  </div>
+  <ol class="hl-list">{''.join(cards)}
+  </ol>
+</section>"""
+
+
 def build(page) -> dict[str, str]:
-    entries = article_entries(page) + data_entries()
-    # newest first; on the same day an article comes before data entries
-    entries.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
-    items = "\n".join(_item(x) for x in entries)
+    entries_ = entries(page)
+    items = "\n".join(_item(x) for x in entries_)
     body = f"""
 <article class="indicator latest-index">
   <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Latest</span></p>
