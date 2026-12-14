@@ -202,8 +202,7 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
   <div class="intro-text">
     <h1 class="visually-hidden">Bulgaria in Numbers: official figures on Bulgaria</h1>
     <p class="lead">The latest numbers on prices, pay, jobs and people, explained in plain English.
-    Each one comes from a public source, linked beside it, and the site checks for new data
-    every day.</p>
+    Each one comes from a public source, linked beside it.</p>
   </div>
   <div class="figure-field" aria-hidden="true"></div>
 </section>
