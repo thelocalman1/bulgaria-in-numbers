@@ -116,6 +116,15 @@ def run(doc: dict, query: str, now: datetime) -> list[str]:
 
 
 def main() -> int:
+    import urllib.request
+    try:  # TEMP: find the COICOP 2018 dataset
+        t = urllib.request.urlopen("https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en", timeout=90).read().decode("utf-8", "replace")
+        for line in t.splitlines():
+            l = line.lower()
+            if ("consumption expenditure" in l and ("purpose" in l or "coicop" in l)) or "nama_10_co" in l:
+                print("TOC:", line[:300])
+    except Exception as e:  # noqa: BLE001
+        print("TOC failed", e)
     doc, query, err = None, "", None
     for dim in ("coicop18", "coicop"):
         query = es.url(DATASET, params(dim))
