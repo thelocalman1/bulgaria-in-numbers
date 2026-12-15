@@ -30,6 +30,7 @@ import page_newsletter  # noqa: E402
 import home  # noqa: E402
 import nav
 import social_links  # noqa: E402
+import support  # noqa: E402
 import analysis  # noqa: E402
 import latest  # noqa: E402
 from page_newsletter import signup_block  # noqa: E402
@@ -53,7 +54,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -169,6 +170,9 @@ def page(title: str, description: str, path: str, body: str) -> str:
     consent = (f'\n<script src="/assets/consent.js?v={ASSET_V}" data-ga="{GA_ID}" defer></script>'
                if GA_ID else "")
     hero = f'\n<script src="/assets/hero.js?v={ASSET_V}" defer></script>' if path == "/" else ""
+    support_pop_on = support.popup_on(path)
+    support_pop = "\n" + support.popup_html() if support_pop_on else ""
+    support_pop_js = f'\n<script src="/assets/support-popup.js?v={ASSET_V}" defer></script>' if support_pop_on else ""
     body = embed.fill_share_title(body, title)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -213,14 +217,14 @@ def page(title: str, description: str, path: str, body: str) -> str:
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{cookie_link}{social_links.icons_html()}</p>
+    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
   </div>
-</footer>
+</footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/nav.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
-<script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}
+<script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}{support_pop_js}
 </body>
 </html>
 """
@@ -396,7 +400,7 @@ def about_page() -> str:
   code, the wording and the published pages, and checks the figures against the original sources.</p>
   <h2>When we get something wrong</h2>
   <p>If something looks wrong, please <a href="/contact/">tell us</a>. Every correction is listed
-  with its date on the <a href="/corrections/">corrections page</a>.</p>
+  with its date on the <a href="/corrections/">corrections page</a>.</p>""" + support.about_section() + """
 </article>
 """
     return page("How this site is made | Bulgaria in Numbers",
@@ -525,7 +529,7 @@ def main() -> int:
                               "minimum-wage": minw_summary, "unemployment": unemp_summary,
                               "population": pop_summary, "gdp": gdp_summary,
                               "petrol": fuel_summary, "basket": basket_summary,
-                              "euro": euro_summary})),
+                              "euro": euro_summary}, latest_html=latest.home_block(page))),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
                           ("contact/index.html", contact_page()),
@@ -534,6 +538,7 @@ def main() -> int:
                           *analysis.build(page).items(),
                           *latest.build(page).items(),
                           *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),
+                          *support.page_html(page).items(),
                           *embed_pages().items()]:
         out = SITE_DIR / path
         out.parent.mkdir(parents=True, exist_ok=True)

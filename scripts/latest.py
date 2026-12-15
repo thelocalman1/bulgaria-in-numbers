@@ -63,11 +63,42 @@ def _item(x: dict) -> str:
     </li>"""
 
 
+def entries(page) -> list[dict]:
+    """Articles and figure entries, newest first; on the same day an article comes first."""
+    out = article_entries(page) + data_entries()
+    out.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
+    return out
+
+
+def home_block(page, n: int = 3) -> str:
+    """The newest articles for the homepage (the figures are already there), with a link to Latest."""
+    e = html.escape
+    cards = []
+    for x in [x for x in entries(page) if x["kind"] == "article"][:n]:
+        d = date.fromisoformat(x["date"])
+        p = x.get("photo")
+        img = (f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy">' if p else "")
+        cards.append(f"""
+      <li class="hl-item"><a href="{x['path']}">{img}
+        <span class="l-meta"><time datetime="{x['date']}">{d:%B} {d.day}, {d.year}</time><span>{e(x['topic'])}</span></span>
+        <span class="hl-title">{e(x['title'])}</span>
+        <span class="hl-dek">{e(x['dek'])}</span></a></li>""")
+    if not cards:
+        return ""
+    return f"""
+<section class="home-topic home-latest" id="latest">
+  <div class="hl-head">
+    <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest articles</h2>
+    <a class="more" href="/latest/">See everything new</a>
+  </div>
+  <ol class="hl-list n{len(cards)}">{''.join(cards)}
+  </ol>
+</section>"""
+
+
 def build(page) -> dict[str, str]:
-    entries = article_entries(page) + data_entries()
-    # newest first; on the same day an article comes before data entries
-    entries.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
-    items = "\n".join(_item(x) for x in entries)
+    entries_ = entries(page)
+    items = "\n".join(_item(x) for x in entries_)
     body = f"""
 <article class="indicator latest-index">
   <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Latest</span></p>
