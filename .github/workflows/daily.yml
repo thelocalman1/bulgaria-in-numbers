@@ -22,7 +22,9 @@ permissions:
   issues: write
 
 concurrency:
-  group: daily-update
+  # One queue per branch. With a single queue, a push to a work branch cancelled a waiting
+  # main run (Dec 15, 2026), so a merge was not deployed.
+  group: daily-update-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
