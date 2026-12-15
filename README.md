@@ -118,9 +118,12 @@ https://bulgariainnumbers.eu/. Keep it: Google checks it again from time to time
 
 ## Release watch
 
-`.github/workflows/releases.yml` runs once a day (12:45 Sofia). `scripts/watch_releases.py`
-reads Eurostat's news and euro indicator feeds and NSI's press release feed, keeps new
-items that name Bulgaria, and opens a GitHub issue titled "Releases about Bulgaria, <date>"
-with the list, so GitHub sends it by email. Each item says whether the site already picks
-that data up by itself or is not on the site yet. Earlier lists are closed, and a release
-is never listed twice. Nothing on the site changes from this workflow.
+`.github/workflows/releases.yml` runs once a day (07:00 UTC, 09:00 Sofia in winter).
+`scripts/watch_releases.py` checks Eurostat (news and euro indicators), NSI press releases,
+BNB statistics, the ECB, the European Commission press corner, the Employment Agency's
+monthly bulletins and the energy regulator KEVR's news. It keeps new items that concern
+Bulgaria and opens a GitHub issue titled "Releases about Bulgaria, <date>", so GitHub sends
+it by email. Each Eurostat and NSI item says whether the site already picks that data up by
+itself or is not on the site yet. `data/releases/seen.json` remembers what was reported, so
+nothing is listed twice; a source that fails is named in the list and tried again the next
+day. Nothing on the site changes from this workflow.

@@ -1,18 +1,23 @@
 name: Release watch
 
-# Once a day, list new Eurostat and NSI releases that mention Bulgaria and open an
-# issue with them, so GitHub emails the list. Nothing on the site changes here.
+# Once a day, list new official releases that mention Bulgaria (Eurostat, NSI, BNB,
+# ECB, European Commission, Employment Agency, KEVR) and open an issue with them, so
+# GitHub emails the list. Nothing on the site changes here.
 on:
   schedule:
-    - cron: "45 10 * * *"     # 12:45 Sofia, after NSI (11:00) and Eurostat (11:00 CET)
+    - cron: "0 7 * * *"   # 09:00 Sofia in winter, 10:00 in summer (GitHub cron is UTC)
   workflow_dispatch:
   push:
     branches: ["claude/**"]
     paths: ["scripts/watch_releases.py", ".github/workflows/releases.yml"]
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+
+concurrency:
+  group: release-watch
+  cancel-in-progress: false
 
 jobs:
   watch:
@@ -24,15 +29,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Read earlier alerts so each release is reported once
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue list --state all --search "Releases about Bulgaria in:title" --limit 30 \
-            --json body --jq '.[].body' > seen.txt
-
       - name: Look for new releases
-        run: python scripts/watch_releases.py alert.md seen.txt
+        run: python scripts/watch_releases.py alert.md data/releases/seen.json
 
       - name: Open an issue with the list
         if: github.event_name != 'push' && hashFiles('alert.md') != ''
@@ -43,3 +41,17 @@ jobs:
             gh issue close "$n" --comment "Superseded by a newer list."
           done
           gh issue create --title "Releases about Bulgaria, $(date -u '+%-d %b %Y')" --body-file alert.md
+
+      - name: Remember what was seen
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/releases/seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Release watch state ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

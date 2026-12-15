@@ -29,13 +29,32 @@ RSS = """<?xml version="1.0"?><rss><channel>
 </channel></rss>"""
 
 
+LINKS_OLD = '<a href="/bg/stats/view/2/1/">Януари</a>'
+LINKS_NEW = LINKS_OLD + '<a href="/bg/stats/view/2/2/">Февруари</a>'
+EMPTY_RSS = '<?xml version="1.0"?><rss><channel></channel></rss>'
+
+
 class WatchTest(unittest.TestCase):
+    def setUp(self):
+        self.pages = {"https://ex/a": PAGE_A, "https://ex/b": PAGE_B, w.NSI_FEED: RSS,
+                      w.LINK_PAGES[0][1]: LINKS_OLD}
+
     def getter(self, url):
-        return {"https://ex/a": PAGE_A, "https://ex/b": PAGE_B, w.NSI_FEED: RSS}.get(url, ATOM)
+        if url in self.pages:
+            return self.pages[url]
+        if url in [u for _, u, _ in w.OTHER_FEEDS]:
+            return EMPTY_RSS
+        if url == w.LINK_PAGES[1][1]:
+            raise OSError("down")
+        return ATOM
+
+    def run_once(self, state, now=datetime(2026, 12, 15, 12, tzinfo=timezone.utc)):
+        lines, new = w.collect(state, now=now, getter=self.getter, pause=0)
+        return "\n".join(lines), new
 
     def test_collect(self):
-        now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
-        text = "\n".join(w.collect({"https://nsi/seen"}, now=now, getter=self.getter, pause=0))
+        state = {"NSI": ["Seen before https://nsi/seen"]}
+        text, new = self.run_once(state)
         self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · **on the site:** /unemployment/", text)
         self.assertIn("> Lowest in Romania (1.0%) and Bulgaria (2.0%).", text)
         self.assertIn("only in the release's tables", text)
@@ -44,10 +63,18 @@ class WatchTest(unittest.TestCase):
         self.assertIn("**on the site:** /inflation/", text)
         self.assertIn("**not on the site yet**", text)
         self.assertNotIn("Seen before", text)
+        self.assertIn("Could not read today: KEVR", text)
+        # first look at a page without a feed reports nothing, the second reports new links
+        self.assertNotIn("Monthly bulletin", text)
+        self.pages[w.LINK_PAGES[0][1]] = LINKS_NEW
+        text2, _ = self.run_once(new)
+        self.assertIn("[Monthly bulletin: Февруари](https://www.az.government.bg/bg/stats/view/2/2/)", text2)
+        self.assertNotIn("Януари", text2)
+        self.assertNotIn("Test news A", text2)  # reported once
 
     def test_nothing_new(self):
-        now = datetime(2027, 3, 1, tzinfo=timezone.utc)
-        self.assertEqual(w.collect(set(), now=now, getter=self.getter, pause=0), [])
+        text, _ = self.run_once({}, now=datetime(2027, 3, 1, tzinfo=timezone.utc))
+        self.assertEqual(text, "")
 
 
 if __name__ == "__main__":
