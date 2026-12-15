@@ -1,0 +1,81 @@
+"""Tests for the release watcher. All feed and page content here is SYNTHETIC."""
+import sys
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import watch_releases as w  # noqa: E402
+
+ATOM = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title>Test news A</title><link rel="alternate" href="https://ex/a"/>
+<published>2026-12-15T10:00:00Z</published></entry>
+<entry><title>Test news B</title><link rel="alternate" href="https://ex/b"/>
+<published>2026-12-14T10:00:00Z</published></entry>
+<entry><title>Old news</title><link rel="alternate" href="https://ex/old"/>
+<published>2026-11-01T10:00:00Z</published></entry>
+</feed>"""
+PAGE_A = """<p>The euro area includes Belgium, Bulgaria, Germany, Estonia, Ireland, Greece, Spain, France, Croatia and Italy.</p>
+<p>In 2026, 10.0% did X. Lowest in Romania (1.0%) and Bulgaria (2.0%).</p>
+<p>Source dataset: <a href="x">une_rt_m</a></p><p>Other text.</p>"""
+PAGE_B = """<p>No country named here.</p><table><tr><td>Bulgaria</td><td>1.0</td></tr></table>"""
+RSS = """<?xml version="1.0"?><rss><channel>
+<item><title>Inflation and Consumer Price Indices - November 2026</title>
+<link>https://nsi/x</link><description>Annual inflation was 9.9%.</description>
+<pubDate>Tue, 15 Dec 2026 11:00:00 +0200</pubDate></item>
+<item><title>Seen before</title><link>https://nsi/seen</link><description></description>
+<pubDate>Tue, 15 Dec 2026 11:00:00 +0200</pubDate></item>
+</channel></rss>"""
+
+
+LINKS_OLD = '<a href="/bg/stats/view/2/1/">Януари</a>'
+LINKS_NEW = LINKS_OLD + '<a href="/bg/stats/view/2/2/">Февруари</a>'
+EMPTY_RSS = '<?xml version="1.0"?><rss><channel></channel></rss>'
+
+
+class WatchTest(unittest.TestCase):
+    def setUp(self):
+        self.pages = {"https://ex/a": PAGE_A, "https://ex/b": PAGE_B, w.NSI_FEED: RSS,
+                      w.LINK_PAGES[0][1]: LINKS_OLD}
+
+    def getter(self, url):
+        if url in self.pages:
+            return self.pages[url]
+        if url in [u for _, u, _ in w.OTHER_FEEDS]:
+            return EMPTY_RSS
+        if url == w.LINK_PAGES[1][1]:
+            raise OSError("down")
+        return ATOM
+
+    def run_once(self, state, now=datetime(2026, 12, 15, 12, tzinfo=timezone.utc)):
+        lines, new = w.collect(state, now=now, getter=self.getter, pause=0)
+        return "\n".join(lines), new
+
+    def test_collect(self):
+        state = {"NSI": ["Seen before https://nsi/seen"]}
+        text, new = self.run_once(state)
+        self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · **on the site:** /unemployment/", text)
+        self.assertIn("> Lowest in Romania (1.0%) and Bulgaria (2.0%).", text)
+        self.assertIn("only in the release's tables", text)
+        self.assertNotIn("Old news", text)
+        self.assertNotIn("Estonia", text)
+        self.assertIn("**on the site:** /inflation/", text)
+        self.assertIn("**not on the site yet**", text)
+        self.assertNotIn("Seen before", text)
+        self.assertIn("Could not read today: KEVR", text)
+        # first look at a page without a feed reports nothing, the second reports new links
+        self.assertNotIn("Monthly bulletin", text)
+        self.pages[w.LINK_PAGES[0][1]] = LINKS_NEW
+        text2, _ = self.run_once(new)
+        self.assertIn("[Monthly bulletin: Февруари](https://www.az.government.bg/bg/stats/view/2/2/)", text2)
+        self.assertNotIn("Януари", text2)
+        self.assertNotIn("Test news A", text2)  # reported once
+
+    def test_nothing_new(self):
+        text, _ = self.run_once({}, now=datetime(2027, 3, 1, tzinfo=timezone.utc))
+        self.assertEqual(text, "")
+
+
+if __name__ == "__main__":
+    unittest.main()
