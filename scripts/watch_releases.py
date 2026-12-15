@@ -210,7 +210,7 @@ def rss_source(url, seen, since, getter, filter_bg, nsi=False):
             continue
         if filter_bg and not BG_WORDS.search(it["title"] + " " + it["summary"]):
             continue
-        quotes = [it["summary"][:300]] if it["summary"] and it["summary"] != it["title"] else []
+        quotes = [it["summary"][:300]] if it["summary"] and it["title"] not in it["summary"] else []
         found.append(item_line(it["date"], it["title"], it["link"],
                                nsi_fits(it["title"]) if nsi else None, quotes))
     return keys, found
