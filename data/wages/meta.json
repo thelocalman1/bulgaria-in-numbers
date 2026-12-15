@@ -6,7 +6,7 @@
     "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_1.1.2.1_EUR_EN.xlsx",
     "page_url": "https://www.nsi.bg/en/statistical-data/179/570",
     "file_last_modified": "Thu, 12 Nov 2026 11:19:40 GMT",
-    "retrieved": "2026-12-14"
+    "retrieved": "2026-12-15"
   },
   "eurostat": {
     "institution": "Eurostat",
@@ -14,7 +14,7 @@
     "dataset_label": "Average full time adjusted salary per employee",
     "unit": "EUR per year",
     "eurostat_updated": "2026-11-06T11:00:00+0100",
-    "retrieved": "2026-12-14",
+    "retrieved": "2026-12-15",
     "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?unit=EUR&sinceTimePeriod=2015&lang=EN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK"
   }
 }
