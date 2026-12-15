@@ -33,7 +33,7 @@ def _year_start(period: str) -> str | None:
 
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
                tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
-               floor_zero: bool = True) -> str:
+               floor_zero: bool = True, pad_r: int = PAD_R) -> str:
     """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>.
 
     The defaults draw monthly percentages. Other charts pass their own formatters; when
@@ -45,7 +45,7 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
     vals = [p["value"] for s in series for p in s["points"]]
     ticks = nice_ticks(min(0, min(vals)) if floor_zero else min(vals), max(vals), 5 if H >= 340 else 4)
     lo, hi = ticks[0], ticks[-1]
-    pw, ph = W - PAD_L - PAD_R, H - PAD_T - PAD_B
+    pw, ph = W - PAD_L - pad_r, H - PAD_T - PAD_B
 
     def x(p):
         return PAD_L + pw * xi[p] / max(1, len(periods) - 1)
@@ -78,15 +78,21 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         hollow = " hollow" if last["status"] == "e" else ""
         out.append(f'<circle class="end s-{s["key"]}{hollow}" cx="{x(last["period"]):.1f}" '
                    f'cy="{y(last["value"]):.1f}" r="4.5"/>')
-        end_labels.append([y(last["value"]), x(last["period"]), s["name"], last["value"]])
+        # An optional end_label (lines split by "\n") replaces the name at the line's end.
+        lines = s.get("end_label", s["name"]).split("\n")
+        end_labels.append([y(last["value"]), x(last["period"]), lines, last["value"], s["key"],
+                           "end_label" in s])
     # Keep end labels from overlapping (simple vertical spread).
     end_labels.sort()
     for i in range(1, len(end_labels)):
-        if end_labels[i][0] - end_labels[i - 1][0] < 30:
-            end_labels[i][0] = end_labels[i - 1][0] + 30
-    for ly, lx, name, v in end_labels:
-        out.append(f'<text class="endlabel" x="{lx + 10:.1f}" y="{ly - 2:.1f}">{html.escape(name)}</text>')
-        out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly + 13:.1f}">{html.escape(value_fmt(v))}</text>')
+        gap = 15 * len(end_labels[i - 1][2]) + 15
+        if end_labels[i][0] - end_labels[i - 1][0] < gap:
+            end_labels[i][0] = end_labels[i - 1][0] + gap
+    for ly, lx, lines, v, key, colored in end_labels:
+        cls = f"endlabel c-{key}" if colored else "endlabel"
+        for k, line in enumerate(lines):
+            out.append(f'<text class="{cls}" x="{lx + 10:.1f}" y="{ly - 2 + 15 * k:.1f}">{html.escape(line)}</text>')
+        out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly - 2 + 15 * len(lines):.1f}">{html.escape(value_fmt(v))}</text>')
     # Invisible hover columns carrying data for the tooltip script (assets/chart.js). Each one
     # also holds a <title>, so without JavaScript a mouse pointer still shows the month and
     # values; the script removes the titles when it takes over.

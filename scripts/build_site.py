@@ -266,11 +266,15 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
          "points": [r for r in ea if r["period"] >= start]},
     ]
     if cpi:
-        chart_series.insert(1, {"name": "NSI CPI", "key": "cpi", "points": [
+        chart_series[0]["name"] = "Bulgaria, EU method"
+        chart_series[0]["end_label"] = "Bulgaria,\nEU method"
+        chart_series[1]["end_label"] = "Euro area"
+        chart_series.insert(1, {"name": "Bulgaria, national method", "end_label": "Bulgaria,\nnational", "key": "cpi", "points": [
             {**r, "status": "e" if r["status"] == "p" else ""} for r in cpi if r["period"] >= start]})
     chart_title = f"Annual inflation, Bulgaria and euro area, {month_name(start)} to {month_name(cur['period'])}"
-    chart = (line_chart(chart_series, chart_title, 720, 360, "wide")
-             + line_chart(chart_series, chart_title, 360, 300, "narrow"))
+    pad = 96 if cpi else 84
+    chart = (line_chart(chart_series, chart_title, 720, 360, "wide", pad_r=pad)
+             + line_chart(chart_series, chart_title, 360, 300, "narrow", pad_r=pad))
 
     idx = {g: {r["period"]: r for r in s} for g, s in by_geo.items()}
     if cpi:
@@ -316,9 +320,13 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
   <section class="block">
     <h2>Five years of price growth compared with the euro area</h2>
     {embed.block("inflation", "/inflation/", chart_title,
-                 ('<span class="key s-bg"></span>Bulgaria, EU method (HICP) <span class="key s-cpi"></span>Bulgaria, national CPI (NSI) '
-                  if cpi else '<span class="key s-bg"></span>Bulgaria ') + '<span class="key s-ea"></span>Euro area '
-                 '<span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.</span>',
+                 ('<span class="key s-bg"></span>Bulgaria, EU method (HICP, Eurostat) '
+                  '<span class="key s-cpi"></span>Bulgaria, national method (CPI, NSI) '
+                  if cpi else '<span class="key s-bg"></span>Bulgaria ') + '<span class="key s-ea"></span>Euro area, EU method '
+                 '<span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.'
+                 + (' Bulgaria has two lines because it has two official measures: the EU method, used to '
+                    'compare countries, and the national method of its statistics institute (NSI), which '
+                    'Bulgarian news usually quotes.' if cpi else '') + '</span>',
                  chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}"
                  + (f"; national CPI: NSI, {cpi_meta['file']}" if cpi else ""),
                  DATABROWSER)}

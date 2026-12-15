@@ -786,3 +786,8 @@ table.claims th:last-child { text-align: left; }
 .chart .end.s-cpi { color: var(--series-cpi); }
 .key.s-cpi { background: var(--series-cpi); }
 .chart .focus.s-cpi { fill: var(--series-cpi); }
+/* Colored end labels on charts whose series set end_label */
+.chart text.endlabel[class*="c-"] { stroke: none; }
+.chart .endlabel.c-bg { fill: var(--series-bg); }
+.chart .endlabel.c-cpi { fill: var(--series-cpi); }
+.chart .endlabel.c-ea { fill: var(--series-ea); }
