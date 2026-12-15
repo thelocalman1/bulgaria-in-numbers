@@ -262,6 +262,9 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
         {"name": "Euro area", "key": "ea",
          "points": [r for r in ea if r["period"] >= start]},
     ]
+    if cpi:
+        chart_series.insert(1, {"name": "NSI CPI", "key": "cpi", "points": [
+            {**r, "status": "e" if r["status"] == "p" else ""} for r in cpi if r["period"] >= start]})
     chart_title = f"Annual inflation, Bulgaria and euro area, {month_name(start)} to {month_name(cur['period'])}"
     chart = (line_chart(chart_series, chart_title, 720, 360, "wide")
              + line_chart(chart_series, chart_title, 360, 300, "narrow"))
@@ -290,7 +293,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
 
     flash_note = ('<p class="badge">Flash estimate. Eurostat publishes the final figure '
                   'around the middle of the following month.</p>') if flash else ""
-    flash_note += page_nsi.hicp_final_note(cur)
+    flash_note = page_nsi.hicp_final_note(cur) or flash_note
     e = html.escape
     body = f"""
 <article class="indicator">
@@ -310,9 +313,11 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
   <section class="block">
     <h2>Five years of price growth compared with the euro area</h2>
     {embed.block("inflation", "/inflation/", chart_title,
-                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area '
+                 ('<span class="key s-bg"></span>Bulgaria, EU method (HICP) <span class="key s-cpi"></span>Bulgaria, national CPI (NSI) '
+                  if cpi else '<span class="key s-bg"></span>Bulgaria ') + '<span class="key s-ea"></span>Euro area '
                  '<span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.</span>',
-                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}"
+                 + (f"; national CPI: NSI, {cpi_meta['file']}" if cpi else ""),
                  DATABROWSER)}
   </section>
 
