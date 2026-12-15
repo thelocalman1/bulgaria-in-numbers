@@ -8,6 +8,7 @@ import html
 import json
 from datetime import date
 
+import page_nsi
 from common import ROOT, month_name, month_short
 from chart import line_chart
 import embed
@@ -235,7 +236,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 {food_table}
   </section>
 
-  <section class="block source">
+{page_nsi.basket_section(fmt_date)}  <section class="block source">
     <h2>Source and method</h2>
     <dl>
       <dt>Shop prices</dt><dd>Commission for Consumer Protection (KZP), <a href="{e(meta['listing_url'])}">Kolko struva open data</a>, daily archive dated {tb.day(d)} (<a href="{e(meta.get('latest_archive_url') or meta['listing_url'])}">ZIP file</a>). Retrieved {fmt_date(meta['retrieved'])}.</dd>{food_source}

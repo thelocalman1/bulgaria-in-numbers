@@ -1,0 +1,5754 @@
+{
+ "period": "2026-11",
+ "status": "",
+ "cpi_annual": {
+  "period": "2026-11",
+  "rows": [
+   {
+    "code": "TOTAL",
+    "name": "Total CPI",
+    "value": 5.9
+   },
+   {
+    "code": "01",
+    "name": "Food and non-alcoholic beverages",
+    "value": 2.2
+   },
+   {
+    "code": "02",
+    "name": "Alcoholic beverages, tobacco and narcotics",
+    "value": 9.0
+   },
+   {
+    "code": "03",
+    "name": "Clothing and footwear",
+    "value": -0.1
+   },
+   {
+    "code": "04",
+    "name": "Housing, water, electricity, gas and other fuels",
+    "value": 6.6
+   },
+   {
+    "code": "05",
+    "name": "Furnishings, household equipment and routine household maintenance",
+    "value": -1.2
+   },
+   {
+    "code": "06",
+    "name": "Health",
+    "value": 3.4
+   },
+   {
+    "code": "07",
+    "name": "Transport",
+    "value": 22.4
+   },
+   {
+    "code": "08",
+    "name": "Information and communication",
+    "value": 3.3
+   },
+   {
+    "code": "09",
+    "name": "Recreation, sport and culture",
+    "value": 6.9
+   },
+   {
+    "code": "10",
+    "name": "Education services",
+    "value": 9.2
+   },
+   {
+    "code": "11",
+    "name": "Restaurants and accommodation services",
+    "value": 10.4
+   },
+   {
+    "code": "12",
+    "name": "Insurance and financial services",
+    "value": 1.5
+   },
+   {
+    "code": "13",
+    "name": "Personal care, social protection and miscellaneous goods and services",
+    "value": 4.9
+   },
+   {
+    "code": "H",
+    "name": "Foods",
+    "value": 2.2
+   },
+   {
+    "code": "N",
+    "name": "Non-foods",
+    "value": 7.1
+   },
+   {
+    "code": "O",
+    "name": "Catering",
+    "value": 9.9
+   },
+   {
+    "code": "U",
+    "name": "Services",
+    "value": 7.5
+   },
+   {
+    "code": "01.1",
+    "name": "Food",
+    "value": 2.2
+   },
+   {
+    "code": "01.1.1",
+    "name": "Cereals and cereal products",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.1.1",
+    "name": "Cereals",
+    "value": -0.4
+   },
+   {
+    "code": "01.1.1.2",
+    "name": "Flour of cereals",
+    "value": -0.4
+   },
+   {
+    "code": "01.1.1.3",
+    "name": "Bread and bakery products",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.1.4",
+    "name": "Breakfast cereals",
+    "value": -2.5
+   },
+   {
+    "code": "01.1.1.5",
+    "name": "Macaroni, noodles, couscous and similar pasta products",
+    "value": -1.1
+   },
+   {
+    "code": "01.1.1.9",
+    "name": "Other milled cereal and grain products",
+    "value": 4.1
+   },
+   {
+    "code": "01.1.2",
+    "name": "Live animals, and meat and other parts of slaughtered land animals",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.2.2",
+    "name": "Meat, fresh, chilled or frozen",
+    "value": 0.8
+   },
+   {
+    "code": "01.1.2.3",
+    "name": "Meat, dried, salted, in brine or smoked",
+    "value": -1.1
+   },
+   {
+    "code": "01.1.2.4",
+    "name": "Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",
+    "value": -1.6
+   },
+   {
+    "code": "01.1.2.5",
+    "name": "Preparations of meat, offal, blood and other parts of slaughtered animals",
+    "value": 2.0
+   },
+   {
+    "code": "01.1.3",
+    "name": "Fish and other seafood",
+    "value": 8.9
+   },
+   {
+    "code": "01.1.3.1",
+    "name": "Fish, live, fresh, chilled or frozen",
+    "value": 9.6
+   },
+   {
+    "code": "01.1.3.3",
+    "name": "Fish preparations",
+    "value": 2.4
+   },
+   {
+    "code": "01.1.4",
+    "name": "Milk, other dairy products and eggs",
+    "value": 0.0
+   },
+   {
+    "code": "01.1.4.1",
+    "name": "Raw and whole milk",
+    "value": -3.5
+   },
+   {
+    "code": "01.1.4.2",
+    "name": "Skimmed milk",
+    "value": -2.1
+   },
+   {
+    "code": "01.1.4.3",
+    "name": "Other milk and cream",
+    "value": 2.8
+   },
+   {
+    "code": "01.1.4.5",
+    "name": "Cheese",
+    "value": 0.2
+   },
+   {
+    "code": "01.1.4.6",
+    "name": "Yoghurt and similar products",
+    "value": 0.7
+   },
+   {
+    "code": "01.1.4.8",
+    "name": "Eggs",
+    "value": 1.4
+   },
+   {
+    "code": "01.1.5",
+    "name": "Oils and fats",
+    "value": -5.4
+   },
+   {
+    "code": "01.1.5.1",
+    "name": "Vegetable oils",
+    "value": 0.3
+   },
+   {
+    "code": "01.1.5.2",
+    "name": "Butter and other oils and fats derived from milk",
+    "value": -15.8
+   },
+   {
+    "code": "01.1.5.3",
+    "name": "Margarine and similar preparations",
+    "value": -0.1
+   },
+   {
+    "code": "01.1.6",
+    "name": "Fruits and nuts",
+    "value": 2.0
+   },
+   {
+    "code": "01.1.6.1",
+    "name": "Dates, figs and tropical fruits, fresh",
+    "value": 2.2
+   },
+   {
+    "code": "01.1.6.2",
+    "name": "Citrus fruits, fresh",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.6.3",
+    "name": "Stone fruits and pome fruits, fresh",
+    "value": -6.6
+   },
+   {
+    "code": "01.1.6.4",
+    "name": "Berries, fresh",
+    "value": 5.7
+   },
+   {
+    "code": "01.1.6.5",
+    "name": "Other fruits, fresh",
+    "value": 15.7
+   },
+   {
+    "code": "01.1.6.8",
+    "name": "Nuts, in shell or shelled",
+    "value": 3.5
+   },
+   {
+    "code": "01.1.6.9",
+    "name": "Fruits and nuts, ground, and in other preparations",
+    "value": 3.5
+   },
+   {
+    "code": "01.1.7",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses",
+    "value": 10.4
+   },
+   {
+    "code": "01.1.7.1",
+    "name": "Leafy or stem vegetables, fresh or chilled",
+    "value": 18.0
+   },
+   {
+    "code": "01.1.7.2",
+    "name": "Fruit-bearing vegetables, fresh or chilled",
+    "value": 16.3
+   },
+   {
+    "code": "01.1.7.3",
+    "name": "Green leguminous vegetables, fresh or chilled",
+    "value": 8.3
+   },
+   {
+    "code": "01.1.7.4",
+    "name": "Other vegetables, fresh or chilled",
+    "value": 6.4
+   },
+   {
+    "code": "01.1.7.5",
+    "name": "Tubers, plantains and cooking bananas, fresh or chilled",
+    "value": 19.2
+   },
+   {
+    "code": "01.1.7.6",
+    "name": "Pulses",
+    "value": -3.5
+   },
+   {
+    "code": "01.1.7.8",
+    "name": "Vegetables, tubers, plantains and cooking bananas, frozen",
+    "value": 2.6
+   },
+   {
+    "code": "01.1.7.9",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations",
+    "value": -1.1
+   },
+   {
+    "code": "01.1.8",
+    "name": "Sugar, confectionery and desserts",
+    "value": -0.7
+   },
+   {
+    "code": "01.1.8.1",
+    "name": "Cane sugar and beet sugar",
+    "value": -1.5
+   },
+   {
+    "code": "01.1.8.3",
+    "name": "Jams, marmalades, fruit jellies, purées and pastes, and honey",
+    "value": 3.0
+   },
+   {
+    "code": "01.1.8.5",
+    "name": "Chocolate, cocoa and cocoa-based food products",
+    "value": 0.7
+   },
+   {
+    "code": "01.1.8.6",
+    "name": "Ice, ice cream and sorbets",
+    "value": -10.2
+   },
+   {
+    "code": "01.1.8.9",
+    "name": "Other sugar confectionery and desserts n.e.c.",
+    "value": 2.3
+   },
+   {
+    "code": "01.1.9",
+    "name": "Ready-made food and other food products",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.9.1",
+    "name": "Ready-made food",
+    "value": 0.7
+   },
+   {
+    "code": "01.1.9.2",
+    "name": "Baby food",
+    "value": 1.5
+   },
+   {
+    "code": "01.1.9.3",
+    "name": "Salt, condiments and sauces",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.9.4",
+    "name": "Spices, culinary herbs and seeds",
+    "value": 7.4
+   },
+   {
+    "code": "01.1.9.9",
+    "name": "Other food products n.e.c.",
+    "value": 0.9
+   },
+   {
+    "code": "01.2",
+    "name": "Non-alcoholic beverages",
+    "value": 1.7
+   },
+   {
+    "code": "01.2.1",
+    "name": "Fruit and vegetable juices",
+    "value": 1.1
+   },
+   {
+    "code": "01.2.1.0",
+    "name": "Fruit and vegetable juices",
+    "value": 1.1
+   },
+   {
+    "code": "01.2.2",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.2.0",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.3",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 1.8
+   },
+   {
+    "code": "01.2.3.0",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 1.8
+   },
+   {
+    "code": "01.2.4",
+    "name": "Cocoa drinks",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.4.0",
+    "name": "Cocoa drinks",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.5",
+    "name": "Water",
+    "value": 2.8
+   },
+   {
+    "code": "01.2.5.0",
+    "name": "Water",
+    "value": 2.8
+   },
+   {
+    "code": "01.2.6",
+    "name": "Soft drinks",
+    "value": 6.2
+   },
+   {
+    "code": "01.2.6.0",
+    "name": "Soft drinks",
+    "value": 6.2
+   },
+   {
+    "code": "01.2.9",
+    "name": "Other non-alcoholic beverages",
+    "value": 0.6
+   },
+   {
+    "code": "01.2.9.0",
+    "name": "Other non-alcoholic beverages",
+    "value": 0.6
+   },
+   {
+    "code": "02.1",
+    "name": "Alcoholic beverages",
+    "value": 3.7
+   },
+   {
+    "code": "02.1.1",
+    "name": "Spirits and liquors",
+    "value": 3.2
+   },
+   {
+    "code": "02.1.1.0",
+    "name": "Spirits and liquors",
+    "value": 3.2
+   },
+   {
+    "code": "02.1.2",
+    "name": "Wine",
+    "value": 4.7
+   },
+   {
+    "code": "02.1.2.1",
+    "name": "Wine from grapes",
+    "value": 4.7
+   },
+   {
+    "code": "02.1.3",
+    "name": "Beer",
+    "value": 3.6
+   },
+   {
+    "code": "02.1.3.0",
+    "name": "Beer",
+    "value": 3.6
+   },
+   {
+    "code": "02.2",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.2.0",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.2.0.0",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.3",
+    "name": "Tobacco",
+    "value": 10.9
+   },
+   {
+    "code": "02.3.0",
+    "name": "Tobacco",
+    "value": 10.9
+   },
+   {
+    "code": "02.3.0.1",
+    "name": "Cigarettes",
+    "value": 10.9
+   },
+   {
+    "code": "03.1",
+    "name": "Clothing",
+    "value": 1.1
+   },
+   {
+    "code": "03.1.1",
+    "name": "Clothing materials",
+    "value": 3.8
+   },
+   {
+    "code": "03.1.1.0",
+    "name": "Clothing materials",
+    "value": 3.8
+   },
+   {
+    "code": "03.1.2",
+    "name": "Garments",
+    "value": 0.8
+   },
+   {
+    "code": "03.1.2.1",
+    "name": "Garments for men or boys",
+    "value": -0.5
+   },
+   {
+    "code": "03.1.2.2",
+    "name": "Garments for women or girls",
+    "value": 1.7
+   },
+   {
+    "code": "03.1.2.3",
+    "name": "Garments for infants (under 2 years of age)",
+    "value": 5.3
+   },
+   {
+    "code": "03.1.3",
+    "name": "Other articles of clothing and clothing accessories",
+    "value": 3.1
+   },
+   {
+    "code": "03.1.3.1",
+    "name": "Other articles of clothing",
+    "value": 1.6
+   },
+   {
+    "code": "03.1.3.2",
+    "name": "Clothing accessories",
+    "value": 7.7
+   },
+   {
+    "code": "03.1.4",
+    "name": "Cleaning, repair, tailoring and hire of clothing",
+    "value": 16.8
+   },
+   {
+    "code": "03.1.4.1",
+    "name": "Cleaning of clothing",
+    "value": 7.5
+   },
+   {
+    "code": "03.1.4.2",
+    "name": "Repair, tailoring and hire of clothing",
+    "value": 28.8
+   },
+   {
+    "code": "03.2",
+    "name": "Footwear",
+    "value": -2.7
+   },
+   {
+    "code": "03.2.1",
+    "name": "Shoes and other footwear",
+    "value": -2.8
+   },
+   {
+    "code": "03.2.1.1",
+    "name": "Footwear for men",
+    "value": -3.9
+   },
+   {
+    "code": "03.2.1.2",
+    "name": "Footwear for women",
+    "value": -0.9
+   },
+   {
+    "code": "03.2.1.3",
+    "name": "Footwear for infants and children",
+    "value": -6.4
+   },
+   {
+    "code": "03.2.2",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 14.7
+   },
+   {
+    "code": "03.2.2.0",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 14.7
+   },
+   {
+    "code": "04.1",
+    "name": "Actual rental payments made for housing",
+    "value": 6.9
+   },
+   {
+    "code": "04.1.1",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 6.5
+   },
+   {
+    "code": "04.1.1.0",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 6.5
+   },
+   {
+    "code": "04.1.2",
+    "name": "Other actual rental payments",
+    "value": 11.8
+   },
+   {
+    "code": "04.1.2.2",
+    "name": "Garage rental payments and other rental payments made by tenants",
+    "value": 11.8
+   },
+   {
+    "code": "04.3",
+    "name": "Maintenance, repair and security of the dwelling",
+    "value": 10.4
+   },
+   {
+    "code": "04.3.1",
+    "name": "Security equipment and materials for dwelling maintenance and repair",
+    "value": 5.7
+   },
+   {
+    "code": "04.3.1.1",
+    "name": "Materials for the maintenance and repair of the dwelling",
+    "value": 5.7
+   },
+   {
+    "code": "04.3.2",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 16.6
+   },
+   {
+    "code": "04.3.2.0",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 16.6
+   },
+   {
+    "code": "04.4",
+    "name": "Water supply and miscellaneous services relating to the dwelling",
+    "value": 5.8
+   },
+   {
+    "code": "04.4.1",
+    "name": "Water supply",
+    "value": 5.5
+   },
+   {
+    "code": "04.4.1.1",
+    "name": "Water supply delivered through network systems",
+    "value": 5.5
+   },
+   {
+    "code": "04.4.2",
+    "name": "Refuse collection",
+    "value": -0.3
+   },
+   {
+    "code": "04.4.2.0",
+    "name": "Refuse collection",
+    "value": -0.3
+   },
+   {
+    "code": "04.4.3",
+    "name": "Sewage collection",
+    "value": 5.2
+   },
+   {
+    "code": "04.4.3.1",
+    "name": "Sewage collection through sewer systems",
+    "value": 5.2
+   },
+   {
+    "code": "04.4.4",
+    "name": "Other services related to the dwelling",
+    "value": 10.0
+   },
+   {
+    "code": "04.4.4.1",
+    "name": "Charges for maintenance of multi-occupied buildings",
+    "value": 10.0
+   },
+   {
+    "code": "04.5",
+    "name": "Electricity, gas and other fuels",
+    "value": 6.2
+   },
+   {
+    "code": "04.5.1",
+    "name": "Electricity",
+    "value": 3.0
+   },
+   {
+    "code": "04.5.1.0",
+    "name": "Electricity",
+    "value": 3.0
+   },
+   {
+    "code": "04.5.2",
+    "name": "Gas",
+    "value": 41.1
+   },
+   {
+    "code": "04.5.2.1",
+    "name": "Natural gas through networks",
+    "value": 45.3
+   },
+   {
+    "code": "04.5.2.2",
+    "name": "Liquefied hydrocarbons",
+    "value": 23.1
+   },
+   {
+    "code": "04.5.4",
+    "name": "Solid fuels",
+    "value": 11.5
+   },
+   {
+    "code": "04.5.4.1",
+    "name": "Coal, coal briquettes, peat and peat briquettes",
+    "value": 19.7
+   },
+   {
+    "code": "04.5.4.2",
+    "name": "Wood fuel, including pellets and briquettes",
+    "value": 11.4
+   },
+   {
+    "code": "04.5.4.3",
+    "name": "Charcoal",
+    "value": 4.8
+   },
+   {
+    "code": "04.5.5",
+    "name": "Other energy for heating and cooling",
+    "value": 5.3
+   },
+   {
+    "code": "04.5.5.0",
+    "name": "Other energy for heating and cooling",
+    "value": 5.3
+   },
+   {
+    "code": "05.1",
+    "name": "Furniture, furnishings, and loose carpets",
+    "value": 0.2
+   },
+   {
+    "code": "05.1.1",
+    "name": "Furniture, furnishings and loose carpets",
+    "value": 0.2
+   },
+   {
+    "code": "05.1.1.1",
+    "name": "Household furniture",
+    "value": 1.2
+   },
+   {
+    "code": "05.1.1.3",
+    "name": "Lighting equipment",
+    "value": -3.4
+   },
+   {
+    "code": "05.1.1.4",
+    "name": "Furnishings, loose carpets and rugs",
+    "value": -4.7
+   },
+   {
+    "code": "05.2",
+    "name": "Household textiles",
+    "value": -2.5
+   },
+   {
+    "code": "05.2.1",
+    "name": "Household textiles",
+    "value": -2.5
+   },
+   {
+    "code": "05.2.1.1",
+    "name": "Furnishing fabrics and curtains",
+    "value": -2.0
+   },
+   {
+    "code": "05.2.1.2",
+    "name": "Bed linen and bedding",
+    "value": -4.7
+   },
+   {
+    "code": "05.2.1.3",
+    "name": "Table linen and bathroom linen",
+    "value": 1.1
+   },
+   {
+    "code": "05.3",
+    "name": "Household appliances",
+    "value": -4.6
+   },
+   {
+    "code": "05.3.1",
+    "name": "Major electric and other household appliances",
+    "value": -4.7
+   },
+   {
+    "code": "05.3.1.1",
+    "name": "Major kitchen appliances",
+    "value": -2.1
+   },
+   {
+    "code": "05.3.1.2",
+    "name": "Major laundry appliances",
+    "value": -5.0
+   },
+   {
+    "code": "05.3.1.3",
+    "name": "Heaters and air conditioners",
+    "value": -6.0
+   },
+   {
+    "code": "05.3.1.4",
+    "name": "Cleaning equipment",
+    "value": -11.1
+   },
+   {
+    "code": "05.3.2",
+    "name": "Small household appliances",
+    "value": -6.6
+   },
+   {
+    "code": "05.3.2.1",
+    "name": "Small appliances for the cooking and processing of food",
+    "value": -4.7
+   },
+   {
+    "code": "05.3.2.2",
+    "name": "Small appliances for the preparation of beverages",
+    "value": -9.6
+   },
+   {
+    "code": "05.3.2.9",
+    "name": "Other small household appliances",
+    "value": -7.0
+   },
+   {
+    "code": "05.3.3",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 16.2
+   },
+   {
+    "code": "05.3.3.0",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 16.2
+   },
+   {
+    "code": "05.4",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.2
+   },
+   {
+    "code": "05.4.0",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.2
+   },
+   {
+    "code": "05.4.0.1",
+    "name": "Glassware, crystal ware, ceramic ware and china ware",
+    "value": 1.2
+   },
+   {
+    "code": "05.4.0.2",
+    "name": "Cutlery, flatware and silverware",
+    "value": -1.2
+   },
+   {
+    "code": "05.4.0.3",
+    "name": "Kitchen utensils and articles",
+    "value": -0.4
+   },
+   {
+    "code": "05.5",
+    "name": "Tools and equipment for house and garden",
+    "value": 0.6
+   },
+   {
+    "code": "05.5.1",
+    "name": "Motorized tools and equipment",
+    "value": 0.4
+   },
+   {
+    "code": "05.5.1.0",
+    "name": "Motorized tools and equipment",
+    "value": 0.4
+   },
+   {
+    "code": "05.5.2",
+    "name": "Non-motorized tools and miscellaneous accessories",
+    "value": 0.2
+   },
+   {
+    "code": "05.5.2.1",
+    "name": "Non-motorized tools",
+    "value": 4.0
+   },
+   {
+    "code": "05.5.2.2",
+    "name": "Miscellaneous accessories",
+    "value": -1.3
+   },
+   {
+    "code": "05.5.3",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 13.0
+   },
+   {
+    "code": "05.5.3.0",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 13.0
+   },
+   {
+    "code": "05.6",
+    "name": "Goods and services for routine household maintenance",
+    "value": 0.7
+   },
+   {
+    "code": "05.6.1",
+    "name": "Non-durable household goods",
+    "value": 0.0
+   },
+   {
+    "code": "05.6.1.1",
+    "name": "Household cleaning and maintenance products",
+    "value": 0.0
+   },
+   {
+    "code": "05.6.1.9",
+    "name": "Other non-durable household goods",
+    "value": 0.5
+   },
+   {
+    "code": "05.6.2",
+    "name": "Domestic services and household services",
+    "value": 21.2
+   },
+   {
+    "code": "05.6.2.9",
+    "name": "Other household services",
+    "value": 21.2
+   },
+   {
+    "code": "06.1",
+    "name": "Medicines and health products",
+    "value": 0.6
+   },
+   {
+    "code": "06.1.1",
+    "name": "Medicines",
+    "value": 0.5
+   },
+   {
+    "code": "06.1.1.1",
+    "name": "Medicines, vaccines and other pharmaceutical preparations",
+    "value": 0.3
+   },
+   {
+    "code": "06.1.1.2",
+    "name": "Herbal medicines and homeopathic products",
+    "value": 4.9
+   },
+   {
+    "code": "06.1.2",
+    "name": "Medical products",
+    "value": 1.8
+   },
+   {
+    "code": "06.1.2.1",
+    "name": "Medical diagnostic products",
+    "value": 1.7
+   },
+   {
+    "code": "06.1.2.2",
+    "name": "Preventive and protective devices",
+    "value": 4.5
+   },
+   {
+    "code": "06.1.2.3",
+    "name": "Treatment devices for personal use",
+    "value": 1.7
+   },
+   {
+    "code": "06.1.3",
+    "name": "Assistive products",
+    "value": 2.6
+   },
+   {
+    "code": "06.1.3.1",
+    "name": "Assistive products for vision",
+    "value": 2.6
+   },
+   {
+    "code": "06.1.4",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 11.3
+   },
+   {
+    "code": "06.1.4.0",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 11.3
+   },
+   {
+    "code": "06.2",
+    "name": "Outpatient care services",
+    "value": 17.1
+   },
+   {
+    "code": "06.2.2",
+    "name": "Outpatient dental services",
+    "value": 14.9
+   },
+   {
+    "code": "06.2.2.9",
+    "name": "Other outpatient dental services",
+    "value": 14.9
+   },
+   {
+    "code": "06.2.3",
+    "name": "Other outpatient care services",
+    "value": 19.9
+   },
+   {
+    "code": "06.2.3.1",
+    "name": "Outpatient curative and rehabilitative services",
+    "value": 19.9
+   },
+   {
+    "code": "06.3",
+    "name": "Inpatient care services",
+    "value": -0.0
+   },
+   {
+    "code": "06.3.1",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": -0.0
+   },
+   {
+    "code": "06.3.1.0",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": -0.0
+   },
+   {
+    "code": "06.4",
+    "name": "Other health services",
+    "value": 11.9
+   },
+   {
+    "code": "06.4.1",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 11.9
+   },
+   {
+    "code": "06.4.1.0",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 11.9
+   },
+   {
+    "code": "07.1",
+    "name": "Purchase of vehicles",
+    "value": -1.0
+   },
+   {
+    "code": "07.1.1",
+    "name": "Motor cars",
+    "value": -1.2
+   },
+   {
+    "code": "07.1.1.1",
+    "name": "New motor cars",
+    "value": 1.2
+   },
+   {
+    "code": "07.1.1.2",
+    "name": "Second-hand motor cars",
+    "value": -2.2
+   },
+   {
+    "code": "07.1.3",
+    "name": "Bicycles",
+    "value": 2.7
+   },
+   {
+    "code": "07.1.3.0",
+    "name": "Bicycles",
+    "value": 2.7
+   },
+   {
+    "code": "07.2",
+    "name": "Operation of personal transport equipment",
+    "value": 27.6
+   },
+   {
+    "code": "07.2.1",
+    "name": "Parts and accessories for personal transport equipment",
+    "value": 1.4
+   },
+   {
+    "code": "07.2.1.1",
+    "name": "Tyres",
+    "value": -0.0
+   },
+   {
+    "code": "07.2.1.2",
+    "name": "Parts for personal transport equipment",
+    "value": 3.4
+   },
+   {
+    "code": "07.2.1.3",
+    "name": "Accessories for personal transport equipment",
+    "value": 5.9
+   },
+   {
+    "code": "07.2.2",
+    "name": "Fuels and lubricants for personal transport equipment",
+    "value": 34.7
+   },
+   {
+    "code": "07.2.2.1",
+    "name": "Diesel",
+    "value": 47.5
+   },
+   {
+    "code": "07.2.2.2",
+    "name": "Petrol",
+    "value": 24.7
+   },
+   {
+    "code": "07.2.2.3",
+    "name": "Other fuels for personal transport equipment",
+    "value": 29.8
+   },
+   {
+    "code": "07.2.2.4",
+    "name": "Lubricants",
+    "value": 10.1
+   },
+   {
+    "code": "07.2.3",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 15.2
+   },
+   {
+    "code": "07.2.3.0",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 15.2
+   },
+   {
+    "code": "07.2.4",
+    "name": "Other services related to personal transport equipment",
+    "value": 14.0
+   },
+   {
+    "code": "07.2.4.1",
+    "name": "Parking services",
+    "value": 7.1
+   },
+   {
+    "code": "07.2.4.2",
+    "name": "Toll facilities",
+    "value": 19.3
+   },
+   {
+    "code": "07.2.4.3",
+    "name": "Driving lessons, tests, licences and roadworthiness tests",
+    "value": 11.9
+   },
+   {
+    "code": "07.3",
+    "name": "Passenger transport services",
+    "value": 2.8
+   },
+   {
+    "code": "07.3.1",
+    "name": "Passenger transport by railway",
+    "value": -0.9
+   },
+   {
+    "code": "07.3.1.1",
+    "name": "Passenger transport by train",
+    "value": -0.0
+   },
+   {
+    "code": "07.3.1.2",
+    "name": "Passenger transport by rapid transit and tram",
+    "value": -1.7
+   },
+   {
+    "code": "07.3.2",
+    "name": "Passenger transport by road",
+    "value": 6.5
+   },
+   {
+    "code": "07.3.2.1",
+    "name": "Passenger transport by bus and coach",
+    "value": 2.2
+   },
+   {
+    "code": "07.3.2.2",
+    "name": "Passenger transport by taxi and hired vehicle with driver",
+    "value": 16.7
+   },
+   {
+    "code": "07.3.3",
+    "name": "Passenger transport by air",
+    "value": -6.3
+   },
+   {
+    "code": "07.3.3.1",
+    "name": "Passenger transport by air, domestic",
+    "value": -2.4
+   },
+   {
+    "code": "07.3.3.2",
+    "name": "Passenger transport by air, international",
+    "value": -5.4
+   },
+   {
+    "code": "07.4",
+    "name": "Transport services for goods",
+    "value": 8.9
+   },
+   {
+    "code": "07.4.1",
+    "name": "Postal and courier services",
+    "value": 8.9
+   },
+   {
+    "code": "07.4.1.1",
+    "name": "Letter handling services",
+    "value": 1.3
+   },
+   {
+    "code": "07.4.1.2",
+    "name": "Courier and parcel delivery services",
+    "value": 9.4
+   },
+   {
+    "code": "08.1",
+    "name": "Information and communication equipment",
+    "value": -4.2
+   },
+   {
+    "code": "08.1.2",
+    "name": "Mobile telephone equipment",
+    "value": 4.0
+   },
+   {
+    "code": "08.1.2.0",
+    "name": "Mobile telephone equipment",
+    "value": 4.0
+   },
+   {
+    "code": "08.1.3",
+    "name": "Information processing equipment",
+    "value": -0.2
+   },
+   {
+    "code": "08.1.3.1",
+    "name": "Computers, laptops and tablets",
+    "value": 3.1
+   },
+   {
+    "code": "08.1.3.2",
+    "name": "Peripheral equipment and its consumable components",
+    "value": -16.2
+   },
+   {
+    "code": "08.1.4",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -20.3
+   },
+   {
+    "code": "08.1.4.0",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -20.3
+   },
+   {
+    "code": "08.1.5",
+    "name": "Unrecorded recording media",
+    "value": 22.8
+   },
+   {
+    "code": "08.1.5.0",
+    "name": "Unrecorded recording media",
+    "value": 22.8
+   },
+   {
+    "code": "08.1.9",
+    "name": "Other information and communication equipment and accessories",
+    "value": -3.7
+   },
+   {
+    "code": "08.1.9.1",
+    "name": "Other information and communication equipment",
+    "value": -0.9
+   },
+   {
+    "code": "08.1.9.2",
+    "name": "Other information and communication accessories",
+    "value": -5.4
+   },
+   {
+    "code": "08.3",
+    "name": "Information and communication services",
+    "value": 4.5
+   },
+   {
+    "code": "08.3.1",
+    "name": "Fixed communication services",
+    "value": -0.1
+   },
+   {
+    "code": "08.3.1.0",
+    "name": "Fixed communication services",
+    "value": -0.1
+   },
+   {
+    "code": "08.3.2",
+    "name": "Mobile communication services",
+    "value": 4.6
+   },
+   {
+    "code": "08.3.2.0",
+    "name": "Mobile communication services",
+    "value": 4.6
+   },
+   {
+    "code": "08.3.3",
+    "name": "Internet access provision services and online storage services",
+    "value": 7.1
+   },
+   {
+    "code": "08.3.3.0",
+    "name": "Internet access provision services and online storage services",
+    "value": 7.1
+   },
+   {
+    "code": "08.3.4",
+    "name": "Bundled telecommunication services",
+    "value": -0.8
+   },
+   {
+    "code": "08.3.4.0",
+    "name": "Bundled telecommunication services",
+    "value": -0.8
+   },
+   {
+    "code": "08.3.5",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 19.9
+   },
+   {
+    "code": "08.3.5.0",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 19.9
+   },
+   {
+    "code": "08.3.9",
+    "name": "Other information and communication services",
+    "value": 1.4
+   },
+   {
+    "code": "08.3.9.2",
+    "name": "Subscriptions to audiovisual streaming services and rental of audiovisual content",
+    "value": 1.4
+   },
+   {
+    "code": "09.1",
+    "name": "Recreational durables",
+    "value": -4.4
+   },
+   {
+    "code": "09.1.1",
+    "name": "Photographic and cinematographic equipment and optical instruments",
+    "value": -4.4
+   },
+   {
+    "code": "09.1.1.1",
+    "name": "Cameras",
+    "value": -4.4
+   },
+   {
+    "code": "09.2",
+    "name": "Other recreational goods",
+    "value": 0.6
+   },
+   {
+    "code": "09.2.1",
+    "name": "Games, toys and hobby-related articles",
+    "value": 1.8
+   },
+   {
+    "code": "09.2.1.1",
+    "name": "Video game computers, consoles, game applications and software",
+    "value": -7.8
+   },
+   {
+    "code": "09.2.1.2",
+    "name": "Other games, toys and hobby-related articles",
+    "value": 2.0
+   },
+   {
+    "code": "09.2.2",
+    "name": "Sporting, camping and open-air recreation equipment",
+    "value": -5.2
+   },
+   {
+    "code": "09.2.2.1",
+    "name": "Sporting equipment",
+    "value": -5.2
+   },
+   {
+    "code": "09.3",
+    "name": "Garden products and pets",
+    "value": 5.1
+   },
+   {
+    "code": "09.3.1",
+    "name": "Garden products, plants and flowers",
+    "value": 14.3
+   },
+   {
+    "code": "09.3.1.1",
+    "name": "Garden products",
+    "value": 5.0
+   },
+   {
+    "code": "09.3.1.2",
+    "name": "Plants, seeds and flowers",
+    "value": 17.0
+   },
+   {
+    "code": "09.3.2",
+    "name": "Pets and pet products",
+    "value": 0.9
+   },
+   {
+    "code": "09.3.2.2",
+    "name": "Products for pets and other household animals",
+    "value": 0.9
+   },
+   {
+    "code": "09.4",
+    "name": "Recreational services",
+    "value": 12.1
+   },
+   {
+    "code": "09.4.5",
+    "name": "Veterinary and other services for pets",
+    "value": 22.3
+   },
+   {
+    "code": "09.4.5.0",
+    "name": "Veterinary and other services for pets",
+    "value": 22.3
+   },
+   {
+    "code": "09.4.6",
+    "name": "Recreational and sporting services",
+    "value": 10.7
+   },
+   {
+    "code": "09.4.6.1",
+    "name": "Recreational and leisure services",
+    "value": 17.1
+   },
+   {
+    "code": "09.4.6.2",
+    "name": "Services associated with the practice of sports",
+    "value": 10.0
+   },
+   {
+    "code": "09.5",
+    "name": "Cultural goods",
+    "value": -5.9
+   },
+   {
+    "code": "09.5.1",
+    "name": "Musical instruments",
+    "value": -5.9
+   },
+   {
+    "code": "09.5.1.0",
+    "name": "Musical instruments",
+    "value": -5.9
+   },
+   {
+    "code": "09.6",
+    "name": "Cultural services",
+    "value": 2.8
+   },
+   {
+    "code": "09.6.1",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": 2.3
+   },
+   {
+    "code": "09.6.1.0",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": 2.3
+   },
+   {
+    "code": "09.6.3",
+    "name": "Photographic services",
+    "value": 10.2
+   },
+   {
+    "code": "09.6.3.0",
+    "name": "Photographic services",
+    "value": 10.2
+   },
+   {
+    "code": "09.7",
+    "name": "Newspapers, books and stationery",
+    "value": 5.3
+   },
+   {
+    "code": "09.7.1",
+    "name": "Books",
+    "value": 2.9
+   },
+   {
+    "code": "09.7.1.1",
+    "name": "Educational books and textbooks",
+    "value": 1.6
+   },
+   {
+    "code": "09.7.1.9",
+    "name": "Other books",
+    "value": 3.2
+   },
+   {
+    "code": "09.7.2",
+    "name": "Newspapers and periodicals",
+    "value": 13.8
+   },
+   {
+    "code": "09.7.2.1",
+    "name": "Newspapers",
+    "value": 13.0
+   },
+   {
+    "code": "09.7.2.2",
+    "name": "Magazines and periodicals",
+    "value": 16.8
+   },
+   {
+    "code": "09.7.4",
+    "name": "Stationery and drawing materials",
+    "value": 3.4
+   },
+   {
+    "code": "09.7.4.0",
+    "name": "Stationery and drawing materials",
+    "value": 3.4
+   },
+   {
+    "code": "09.8",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "09.8.0",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "09.8.0.0",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "10.2",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.2.0",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.2.0.0",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.4",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.4.0",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.4.0.0",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.5",
+    "name": "Education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "10.5.0",
+    "name": "Education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "10.5.0.9",
+    "name": "Other education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "11.1",
+    "name": "Food and beverage serving services",
+    "value": 9.9
+   },
+   {
+    "code": "11.1.1",
+    "name": "Restaurants, cafés and the like",
+    "value": 10.0
+   },
+   {
+    "code": "11.1.1.1",
+    "name": "Restaurants, cafés and the like – with full service",
+    "value": 9.6
+   },
+   {
+    "code": "11.1.1.2",
+    "name": "Restaurants, cafés and the like – with limited service",
+    "value": 10.6
+   },
+   {
+    "code": "11.1.2",
+    "name": "Canteens, cafeterias and refectories",
+    "value": 9.3
+   },
+   {
+    "code": "11.1.2.1",
+    "name": "Canteens and cafeterias of universities, schools and kindergartens",
+    "value": 14.3
+   },
+   {
+    "code": "11.1.2.9",
+    "name": "Other canteens, cafeterias and refectories",
+    "value": 7.4
+   },
+   {
+    "code": "11.2",
+    "name": "Accommodation services",
+    "value": 13.3
+   },
+   {
+    "code": "11.2.0",
+    "name": "Accommodation services",
+    "value": 13.3
+   },
+   {
+    "code": "11.2.0.1",
+    "name": "Hotels, motels, inns and similar accommodation services",
+    "value": 11.1
+   },
+   {
+    "code": "11.2.0.2",
+    "name": "Holiday centres, camping sites, youth hostels and similar accommodation services",
+    "value": 16.0
+   },
+   {
+    "code": "12.1",
+    "name": "Insurance",
+    "value": 2.1
+   },
+   {
+    "code": "12.1.3",
+    "name": "Insurance connected with dwellings",
+    "value": 2.9
+   },
+   {
+    "code": "12.1.3.0",
+    "name": "Insurance connected with dwellings",
+    "value": 2.9
+   },
+   {
+    "code": "12.1.4",
+    "name": "Insurance connected with transport",
+    "value": 2.0
+   },
+   {
+    "code": "12.1.4.1",
+    "name": "Personal transport insurance",
+    "value": 2.0
+   },
+   {
+    "code": "12.2",
+    "name": "Financial services",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2.0",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "13.1",
+    "name": "Personal care",
+    "value": 4.1
+   },
+   {
+    "code": "13.1.1",
+    "name": "Electric appliances for personal care",
+    "value": -3.0
+   },
+   {
+    "code": "13.1.1.1",
+    "name": "Purchase of electric appliances for personal care",
+    "value": -3.0
+   },
+   {
+    "code": "13.1.2",
+    "name": "Other appliances, articles and products for personal care",
+    "value": 0.4
+   },
+   {
+    "code": "13.1.2.0",
+    "name": "Other appliances, articles and products for personal care",
+    "value": 0.4
+   },
+   {
+    "code": "13.1.3",
+    "name": "Hairdressing salons and personal grooming establishments",
+    "value": 15.4
+   },
+   {
+    "code": "13.1.3.1",
+    "name": "Hairdressing",
+    "value": 16.1
+   },
+   {
+    "code": "13.1.3.2",
+    "name": "Personal grooming treatments",
+    "value": 14.2
+   },
+   {
+    "code": "13.2",
+    "name": "Other personal effects",
+    "value": 7.4
+   },
+   {
+    "code": "13.2.1",
+    "name": "Jewellery and watches",
+    "value": 15.6
+   },
+   {
+    "code": "13.2.1.1",
+    "name": "Purchase of jewellery and watches",
+    "value": 15.6
+   },
+   {
+    "code": "13.2.1.2",
+    "name": "Repair and hire of jewellery, clocks and watches",
+    "value": 19.6
+   },
+   {
+    "code": "13.2.9",
+    "name": "Other personal effects n.e.c.",
+    "value": 2.7
+   },
+   {
+    "code": "13.2.9.1",
+    "name": "Travel goods, baby articles and other personal effects n.e.c.",
+    "value": 2.7
+   },
+   {
+    "code": "13.3",
+    "name": "Social protection",
+    "value": 7.4
+   },
+   {
+    "code": "13.3.0",
+    "name": "Social protection",
+    "value": 7.4
+   },
+   {
+    "code": "13.3.0.3",
+    "name": "Home care services for elderly and disabled",
+    "value": 7.4
+   },
+   {
+    "code": "13.9",
+    "name": "Other services",
+    "value": 14.2
+   },
+   {
+    "code": "13.9.0",
+    "name": "Other services",
+    "value": 14.2
+   },
+   {
+    "code": "13.9.0.2",
+    "name": "Religious services",
+    "value": 21.2
+   },
+   {
+    "code": "13.9.0.9",
+    "name": "Other services n.e.c.",
+    "value": 13.5
+   }
+  ]
+ },
+ "cpi_monthly": {
+  "period": "2026-11",
+  "rows": [
+   {
+    "code": "TOTAL",
+    "name": "Total CPI",
+    "value": 0.3
+   },
+   {
+    "code": "01",
+    "name": "Food and non-alcoholic beverages",
+    "value": 0.3
+   },
+   {
+    "code": "02",
+    "name": "Alcoholic beverages, tobacco and narcotics",
+    "value": 1.5
+   },
+   {
+    "code": "03",
+    "name": "Clothing and footwear",
+    "value": -0.5
+   },
+   {
+    "code": "04",
+    "name": "Housing, water, electricity, gas and other fuels",
+    "value": 1.0
+   },
+   {
+    "code": "05",
+    "name": "Furnishings, household equipment and routine household maintenance",
+    "value": -1.4
+   },
+   {
+    "code": "06",
+    "name": "Health",
+    "value": 0.4
+   },
+   {
+    "code": "07",
+    "name": "Transport",
+    "value": -1.8
+   },
+   {
+    "code": "08",
+    "name": "Information and communication",
+    "value": 0.2
+   },
+   {
+    "code": "09",
+    "name": "Recreation, sport and culture",
+    "value": 2.0
+   },
+   {
+    "code": "10",
+    "name": "Education services",
+    "value": 0.0
+   },
+   {
+    "code": "11",
+    "name": "Restaurants and accommodation services",
+    "value": 1.2
+   },
+   {
+    "code": "12",
+    "name": "Insurance and financial services",
+    "value": 0.6
+   },
+   {
+    "code": "13",
+    "name": "Personal care, social protection and miscellaneous goods and services",
+    "value": -0.0
+   },
+   {
+    "code": "H",
+    "name": "Foods",
+    "value": 0.4
+   },
+   {
+    "code": "N",
+    "name": "Non-foods",
+    "value": -0.6
+   },
+   {
+    "code": "O",
+    "name": "Catering",
+    "value": 1.0
+   },
+   {
+    "code": "U",
+    "name": "Services",
+    "value": 1.1
+   },
+   {
+    "code": "01.1",
+    "name": "Food",
+    "value": 0.3
+   },
+   {
+    "code": "01.1.1",
+    "name": "Cereals and cereal products",
+    "value": -0.1
+   },
+   {
+    "code": "01.1.1.1",
+    "name": "Cereals",
+    "value": -0.9
+   },
+   {
+    "code": "01.1.1.2",
+    "name": "Flour of cereals",
+    "value": 1.0
+   },
+   {
+    "code": "01.1.1.3",
+    "name": "Bread and bakery products",
+    "value": 0.1
+   },
+   {
+    "code": "01.1.1.4",
+    "name": "Breakfast cereals",
+    "value": -2.1
+   },
+   {
+    "code": "01.1.1.5",
+    "name": "Macaroni, noodles, couscous and similar pasta products",
+    "value": -1.3
+   },
+   {
+    "code": "01.1.1.9",
+    "name": "Other milled cereal and grain products",
+    "value": -0.5
+   },
+   {
+    "code": "01.1.2",
+    "name": "Live animals, and meat and other parts of slaughtered land animals",
+    "value": 0.0
+   },
+   {
+    "code": "01.1.2.2",
+    "name": "Meat, fresh, chilled or frozen",
+    "value": -0.9
+   },
+   {
+    "code": "01.1.2.3",
+    "name": "Meat, dried, salted, in brine or smoked",
+    "value": -1.3
+   },
+   {
+    "code": "01.1.2.4",
+    "name": "Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",
+    "value": 3.1
+   },
+   {
+    "code": "01.1.2.5",
+    "name": "Preparations of meat, offal, blood and other parts of slaughtered animals",
+    "value": 0.9
+   },
+   {
+    "code": "01.1.3",
+    "name": "Fish and other seafood",
+    "value": 2.1
+   },
+   {
+    "code": "01.1.3.1",
+    "name": "Fish, live, fresh, chilled or frozen",
+    "value": 2.4
+   },
+   {
+    "code": "01.1.3.3",
+    "name": "Fish preparations",
+    "value": -0.4
+   },
+   {
+    "code": "01.1.4",
+    "name": "Milk, other dairy products and eggs",
+    "value": -0.8
+   },
+   {
+    "code": "01.1.4.1",
+    "name": "Raw and whole milk",
+    "value": -2.1
+   },
+   {
+    "code": "01.1.4.2",
+    "name": "Skimmed milk",
+    "value": -1.6
+   },
+   {
+    "code": "01.1.4.3",
+    "name": "Other milk and cream",
+    "value": 2.0
+   },
+   {
+    "code": "01.1.4.5",
+    "name": "Cheese",
+    "value": -0.8
+   },
+   {
+    "code": "01.1.4.6",
+    "name": "Yoghurt and similar products",
+    "value": -0.4
+   },
+   {
+    "code": "01.1.4.8",
+    "name": "Eggs",
+    "value": -0.7
+   },
+   {
+    "code": "01.1.5",
+    "name": "Oils and fats",
+    "value": -1.4
+   },
+   {
+    "code": "01.1.5.1",
+    "name": "Vegetable oils",
+    "value": 0.1
+   },
+   {
+    "code": "01.1.5.2",
+    "name": "Butter and other oils and fats derived from milk",
+    "value": -4.2
+   },
+   {
+    "code": "01.1.5.3",
+    "name": "Margarine and similar preparations",
+    "value": -1.8
+   },
+   {
+    "code": "01.1.6",
+    "name": "Fruits and nuts",
+    "value": 0.1
+   },
+   {
+    "code": "01.1.6.1",
+    "name": "Dates, figs and tropical fruits, fresh",
+    "value": 2.7
+   },
+   {
+    "code": "01.1.6.2",
+    "name": "Citrus fruits, fresh",
+    "value": 0.5
+   },
+   {
+    "code": "01.1.6.3",
+    "name": "Stone fruits and pome fruits, fresh",
+    "value": -6.7
+   },
+   {
+    "code": "01.1.6.4",
+    "name": "Berries, fresh",
+    "value": -2.0
+   },
+   {
+    "code": "01.1.6.5",
+    "name": "Other fruits, fresh",
+    "value": 9.2
+   },
+   {
+    "code": "01.1.6.8",
+    "name": "Nuts, in shell or shelled",
+    "value": -0.7
+   },
+   {
+    "code": "01.1.6.9",
+    "name": "Fruits and nuts, ground, and in other preparations",
+    "value": 1.0
+   },
+   {
+    "code": "01.1.7",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses",
+    "value": 3.1
+   },
+   {
+    "code": "01.1.7.1",
+    "name": "Leafy or stem vegetables, fresh or chilled",
+    "value": -10.7
+   },
+   {
+    "code": "01.1.7.2",
+    "name": "Fruit-bearing vegetables, fresh or chilled",
+    "value": 9.8
+   },
+   {
+    "code": "01.1.7.3",
+    "name": "Green leguminous vegetables, fresh or chilled",
+    "value": -0.2
+   },
+   {
+    "code": "01.1.7.4",
+    "name": "Other vegetables, fresh or chilled",
+    "value": 2.2
+   },
+   {
+    "code": "01.1.7.5",
+    "name": "Tubers, plantains and cooking bananas, fresh or chilled",
+    "value": -1.5
+   },
+   {
+    "code": "01.1.7.6",
+    "name": "Pulses",
+    "value": -0.1
+   },
+   {
+    "code": "01.1.7.8",
+    "name": "Vegetables, tubers, plantains and cooking bananas, frozen",
+    "value": 2.3
+   },
+   {
+    "code": "01.1.7.9",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations",
+    "value": 0.5
+   },
+   {
+    "code": "01.1.8",
+    "name": "Sugar, confectionery and desserts",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.8.1",
+    "name": "Cane sugar and beet sugar",
+    "value": 1.0
+   },
+   {
+    "code": "01.1.8.3",
+    "name": "Jams, marmalades, fruit jellies, purées and pastes, and honey",
+    "value": 0.9
+   },
+   {
+    "code": "01.1.8.5",
+    "name": "Chocolate, cocoa and cocoa-based food products",
+    "value": 2.3
+   },
+   {
+    "code": "01.1.8.6",
+    "name": "Ice, ice cream and sorbets",
+    "value": -0.6
+   },
+   {
+    "code": "01.1.8.9",
+    "name": "Other sugar confectionery and desserts n.e.c.",
+    "value": -1.0
+   },
+   {
+    "code": "01.1.9",
+    "name": "Ready-made food and other food products",
+    "value": -0.7
+   },
+   {
+    "code": "01.1.9.1",
+    "name": "Ready-made food",
+    "value": -0.9
+   },
+   {
+    "code": "01.1.9.2",
+    "name": "Baby food",
+    "value": -1.5
+   },
+   {
+    "code": "01.1.9.3",
+    "name": "Salt, condiments and sauces",
+    "value": 0.2
+   },
+   {
+    "code": "01.1.9.4",
+    "name": "Spices, culinary herbs and seeds",
+    "value": 0.6
+   },
+   {
+    "code": "01.1.9.9",
+    "name": "Other food products n.e.c.",
+    "value": 0.4
+   },
+   {
+    "code": "01.2",
+    "name": "Non-alcoholic beverages",
+    "value": 0.5
+   },
+   {
+    "code": "01.2.1",
+    "name": "Fruit and vegetable juices",
+    "value": 0.3
+   },
+   {
+    "code": "01.2.1.0",
+    "name": "Fruit and vegetable juices",
+    "value": 0.3
+   },
+   {
+    "code": "01.2.2",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.9
+   },
+   {
+    "code": "01.2.2.0",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.9
+   },
+   {
+    "code": "01.2.3",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 2.3
+   },
+   {
+    "code": "01.2.3.0",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 2.3
+   },
+   {
+    "code": "01.2.4",
+    "name": "Cocoa drinks",
+    "value": -1.6
+   },
+   {
+    "code": "01.2.4.0",
+    "name": "Cocoa drinks",
+    "value": -1.6
+   },
+   {
+    "code": "01.2.5",
+    "name": "Water",
+    "value": 1.7
+   },
+   {
+    "code": "01.2.5.0",
+    "name": "Water",
+    "value": 1.7
+   },
+   {
+    "code": "01.2.6",
+    "name": "Soft drinks",
+    "value": 1.9
+   },
+   {
+    "code": "01.2.6.0",
+    "name": "Soft drinks",
+    "value": 1.9
+   },
+   {
+    "code": "01.2.9",
+    "name": "Other non-alcoholic beverages",
+    "value": -0.1
+   },
+   {
+    "code": "01.2.9.0",
+    "name": "Other non-alcoholic beverages",
+    "value": -0.1
+   },
+   {
+    "code": "02.1",
+    "name": "Alcoholic beverages",
+    "value": 1.0
+   },
+   {
+    "code": "02.1.1",
+    "name": "Spirits and liquors",
+    "value": 1.2
+   },
+   {
+    "code": "02.1.1.0",
+    "name": "Spirits and liquors",
+    "value": 1.2
+   },
+   {
+    "code": "02.1.2",
+    "name": "Wine",
+    "value": 0.4
+   },
+   {
+    "code": "02.1.2.1",
+    "name": "Wine from grapes",
+    "value": 0.4
+   },
+   {
+    "code": "02.1.3",
+    "name": "Beer",
+    "value": 1.1
+   },
+   {
+    "code": "02.1.3.0",
+    "name": "Beer",
+    "value": 1.1
+   },
+   {
+    "code": "02.2",
+    "name": "Alcohol production services",
+    "value": 0.0
+   },
+   {
+    "code": "02.2.0",
+    "name": "Alcohol production services",
+    "value": 0.0
+   },
+   {
+    "code": "02.2.0.0",
+    "name": "Alcohol production services",
+    "value": 0.0
+   },
+   {
+    "code": "02.3",
+    "name": "Tobacco",
+    "value": 1.7
+   },
+   {
+    "code": "02.3.0",
+    "name": "Tobacco",
+    "value": 1.7
+   },
+   {
+    "code": "02.3.0.1",
+    "name": "Cigarettes",
+    "value": 1.7
+   },
+   {
+    "code": "03.1",
+    "name": "Clothing",
+    "value": -0.4
+   },
+   {
+    "code": "03.1.1",
+    "name": "Clothing materials",
+    "value": 0.1
+   },
+   {
+    "code": "03.1.1.0",
+    "name": "Clothing materials",
+    "value": 0.1
+   },
+   {
+    "code": "03.1.2",
+    "name": "Garments",
+    "value": -0.5
+   },
+   {
+    "code": "03.1.2.1",
+    "name": "Garments for men or boys",
+    "value": -0.8
+   },
+   {
+    "code": "03.1.2.2",
+    "name": "Garments for women or girls",
+    "value": -0.1
+   },
+   {
+    "code": "03.1.2.3",
+    "name": "Garments for infants (under 2 years of age)",
+    "value": -4.4
+   },
+   {
+    "code": "03.1.3",
+    "name": "Other articles of clothing and clothing accessories",
+    "value": 0.2
+   },
+   {
+    "code": "03.1.3.1",
+    "name": "Other articles of clothing",
+    "value": 0.1
+   },
+   {
+    "code": "03.1.3.2",
+    "name": "Clothing accessories",
+    "value": 0.6
+   },
+   {
+    "code": "03.1.4",
+    "name": "Cleaning, repair, tailoring and hire of clothing",
+    "value": 1.4
+   },
+   {
+    "code": "03.1.4.1",
+    "name": "Cleaning of clothing",
+    "value": 0.4
+   },
+   {
+    "code": "03.1.4.2",
+    "name": "Repair, tailoring and hire of clothing",
+    "value": 2.5
+   },
+   {
+    "code": "03.2",
+    "name": "Footwear",
+    "value": -0.6
+   },
+   {
+    "code": "03.2.1",
+    "name": "Shoes and other footwear",
+    "value": -0.6
+   },
+   {
+    "code": "03.2.1.1",
+    "name": "Footwear for men",
+    "value": -1.9
+   },
+   {
+    "code": "03.2.1.2",
+    "name": "Footwear for women",
+    "value": 0.4
+   },
+   {
+    "code": "03.2.1.3",
+    "name": "Footwear for infants and children",
+    "value": -0.0
+   },
+   {
+    "code": "03.2.2",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 1.4
+   },
+   {
+    "code": "03.2.2.0",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 1.4
+   },
+   {
+    "code": "04.1",
+    "name": "Actual rental payments made for housing",
+    "value": 0.1
+   },
+   {
+    "code": "04.1.1",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 0.0
+   },
+   {
+    "code": "04.1.1.0",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 0.0
+   },
+   {
+    "code": "04.1.2",
+    "name": "Other actual rental payments",
+    "value": 0.8
+   },
+   {
+    "code": "04.1.2.2",
+    "name": "Garage rental payments and other rental payments made by tenants",
+    "value": 0.8
+   },
+   {
+    "code": "04.3",
+    "name": "Maintenance, repair and security of the dwelling",
+    "value": 1.5
+   },
+   {
+    "code": "04.3.1",
+    "name": "Security equipment and materials for dwelling maintenance and repair",
+    "value": 0.2
+   },
+   {
+    "code": "04.3.1.1",
+    "name": "Materials for the maintenance and repair of the dwelling",
+    "value": 0.2
+   },
+   {
+    "code": "04.3.2",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 3.1
+   },
+   {
+    "code": "04.3.2.0",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 3.1
+   },
+   {
+    "code": "04.4",
+    "name": "Water supply and miscellaneous services relating to the dwelling",
+    "value": 0.2
+   },
+   {
+    "code": "04.4.1",
+    "name": "Water supply",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.1.1",
+    "name": "Water supply delivered through network systems",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.2",
+    "name": "Refuse collection",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.2.0",
+    "name": "Refuse collection",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.3",
+    "name": "Sewage collection",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.3.1",
+    "name": "Sewage collection through sewer systems",
+    "value": 0.0
+   },
+   {
+    "code": "04.4.4",
+    "name": "Other services related to the dwelling",
+    "value": 1.5
+   },
+   {
+    "code": "04.4.4.1",
+    "name": "Charges for maintenance of multi-occupied buildings",
+    "value": 1.5
+   },
+   {
+    "code": "04.5",
+    "name": "Electricity, gas and other fuels",
+    "value": 1.2
+   },
+   {
+    "code": "04.5.1",
+    "name": "Electricity",
+    "value": 0.0
+   },
+   {
+    "code": "04.5.1.0",
+    "name": "Electricity",
+    "value": 0.0
+   },
+   {
+    "code": "04.5.2",
+    "name": "Gas",
+    "value": 18.6
+   },
+   {
+    "code": "04.5.2.1",
+    "name": "Natural gas through networks",
+    "value": 22.0
+   },
+   {
+    "code": "04.5.2.2",
+    "name": "Liquefied hydrocarbons",
+    "value": 4.4
+   },
+   {
+    "code": "04.5.4",
+    "name": "Solid fuels",
+    "value": 2.4
+   },
+   {
+    "code": "04.5.4.1",
+    "name": "Coal, coal briquettes, peat and peat briquettes",
+    "value": 5.9
+   },
+   {
+    "code": "04.5.4.2",
+    "name": "Wood fuel, including pellets and briquettes",
+    "value": 2.3
+   },
+   {
+    "code": "04.5.4.3",
+    "name": "Charcoal",
+    "value": 0.3
+   },
+   {
+    "code": "04.5.5",
+    "name": "Other energy for heating and cooling",
+    "value": 0.0
+   },
+   {
+    "code": "04.5.5.0",
+    "name": "Other energy for heating and cooling",
+    "value": 0.0
+   },
+   {
+    "code": "05.1",
+    "name": "Furniture, furnishings, and loose carpets",
+    "value": -0.3
+   },
+   {
+    "code": "05.1.1",
+    "name": "Furniture, furnishings and loose carpets",
+    "value": -0.3
+   },
+   {
+    "code": "05.1.1.1",
+    "name": "Household furniture",
+    "value": 0.2
+   },
+   {
+    "code": "05.1.1.3",
+    "name": "Lighting equipment",
+    "value": -1.2
+   },
+   {
+    "code": "05.1.1.4",
+    "name": "Furnishings, loose carpets and rugs",
+    "value": -3.0
+   },
+   {
+    "code": "05.2",
+    "name": "Household textiles",
+    "value": -1.6
+   },
+   {
+    "code": "05.2.1",
+    "name": "Household textiles",
+    "value": -1.6
+   },
+   {
+    "code": "05.2.1.1",
+    "name": "Furnishing fabrics and curtains",
+    "value": -2.3
+   },
+   {
+    "code": "05.2.1.2",
+    "name": "Bed linen and bedding",
+    "value": -2.9
+   },
+   {
+    "code": "05.2.1.3",
+    "name": "Table linen and bathroom linen",
+    "value": 0.9
+   },
+   {
+    "code": "05.3",
+    "name": "Household appliances",
+    "value": -2.9
+   },
+   {
+    "code": "05.3.1",
+    "name": "Major electric and other household appliances",
+    "value": -3.0
+   },
+   {
+    "code": "05.3.1.1",
+    "name": "Major kitchen appliances",
+    "value": -2.5
+   },
+   {
+    "code": "05.3.1.2",
+    "name": "Major laundry appliances",
+    "value": -2.5
+   },
+   {
+    "code": "05.3.1.3",
+    "name": "Heaters and air conditioners",
+    "value": -2.3
+   },
+   {
+    "code": "05.3.1.4",
+    "name": "Cleaning equipment",
+    "value": -9.9
+   },
+   {
+    "code": "05.3.2",
+    "name": "Small household appliances",
+    "value": -3.3
+   },
+   {
+    "code": "05.3.2.1",
+    "name": "Small appliances for the cooking and processing of food",
+    "value": -1.0
+   },
+   {
+    "code": "05.3.2.2",
+    "name": "Small appliances for the preparation of beverages",
+    "value": -4.8
+   },
+   {
+    "code": "05.3.2.9",
+    "name": "Other small household appliances",
+    "value": -9.0
+   },
+   {
+    "code": "05.3.3",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 0.4
+   },
+   {
+    "code": "05.3.3.0",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 0.4
+   },
+   {
+    "code": "05.4",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.6
+   },
+   {
+    "code": "05.4.0",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.6
+   },
+   {
+    "code": "05.4.0.1",
+    "name": "Glassware, crystal ware, ceramic ware and china ware",
+    "value": -0.1
+   },
+   {
+    "code": "05.4.0.2",
+    "name": "Cutlery, flatware and silverware",
+    "value": -3.9
+   },
+   {
+    "code": "05.4.0.3",
+    "name": "Kitchen utensils and articles",
+    "value": -0.4
+   },
+   {
+    "code": "05.5",
+    "name": "Tools and equipment for house and garden",
+    "value": -1.4
+   },
+   {
+    "code": "05.5.1",
+    "name": "Motorized tools and equipment",
+    "value": -2.0
+   },
+   {
+    "code": "05.5.1.0",
+    "name": "Motorized tools and equipment",
+    "value": -2.0
+   },
+   {
+    "code": "05.5.2",
+    "name": "Non-motorized tools and miscellaneous accessories",
+    "value": -1.1
+   },
+   {
+    "code": "05.5.2.1",
+    "name": "Non-motorized tools",
+    "value": -0.5
+   },
+   {
+    "code": "05.5.2.2",
+    "name": "Miscellaneous accessories",
+    "value": -1.4
+   },
+   {
+    "code": "05.5.3",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 0.5
+   },
+   {
+    "code": "05.5.3.0",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 0.5
+   },
+   {
+    "code": "05.6",
+    "name": "Goods and services for routine household maintenance",
+    "value": -0.7
+   },
+   {
+    "code": "05.6.1",
+    "name": "Non-durable household goods",
+    "value": -0.7
+   },
+   {
+    "code": "05.6.1.1",
+    "name": "Household cleaning and maintenance products",
+    "value": -0.8
+   },
+   {
+    "code": "05.6.1.9",
+    "name": "Other non-durable household goods",
+    "value": -0.5
+   },
+   {
+    "code": "05.6.2",
+    "name": "Domestic services and household services",
+    "value": 0.0
+   },
+   {
+    "code": "05.6.2.9",
+    "name": "Other household services",
+    "value": 0.0
+   },
+   {
+    "code": "06.1",
+    "name": "Medicines and health products",
+    "value": 0.2
+   },
+   {
+    "code": "06.1.1",
+    "name": "Medicines",
+    "value": 0.2
+   },
+   {
+    "code": "06.1.1.1",
+    "name": "Medicines, vaccines and other pharmaceutical preparations",
+    "value": 0.1
+   },
+   {
+    "code": "06.1.1.2",
+    "name": "Herbal medicines and homeopathic products",
+    "value": 2.2
+   },
+   {
+    "code": "06.1.2",
+    "name": "Medical products",
+    "value": -0.5
+   },
+   {
+    "code": "06.1.2.1",
+    "name": "Medical diagnostic products",
+    "value": -0.1
+   },
+   {
+    "code": "06.1.2.2",
+    "name": "Preventive and protective devices",
+    "value": 0.8
+   },
+   {
+    "code": "06.1.2.3",
+    "name": "Treatment devices for personal use",
+    "value": -2.4
+   },
+   {
+    "code": "06.1.3",
+    "name": "Assistive products",
+    "value": 0.5
+   },
+   {
+    "code": "06.1.3.1",
+    "name": "Assistive products for vision",
+    "value": 0.5
+   },
+   {
+    "code": "06.1.4",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 0.3
+   },
+   {
+    "code": "06.1.4.0",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 0.3
+   },
+   {
+    "code": "06.2",
+    "name": "Outpatient care services",
+    "value": 1.3
+   },
+   {
+    "code": "06.2.2",
+    "name": "Outpatient dental services",
+    "value": 1.4
+   },
+   {
+    "code": "06.2.2.9",
+    "name": "Other outpatient dental services",
+    "value": 1.4
+   },
+   {
+    "code": "06.2.3",
+    "name": "Other outpatient care services",
+    "value": 1.1
+   },
+   {
+    "code": "06.2.3.1",
+    "name": "Outpatient curative and rehabilitative services",
+    "value": 1.1
+   },
+   {
+    "code": "06.3",
+    "name": "Inpatient care services",
+    "value": 0.0
+   },
+   {
+    "code": "06.3.1",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": 0.0
+   },
+   {
+    "code": "06.3.1.0",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": 0.0
+   },
+   {
+    "code": "06.4",
+    "name": "Other health services",
+    "value": 0.4
+   },
+   {
+    "code": "06.4.1",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 0.4
+   },
+   {
+    "code": "06.4.1.0",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 0.4
+   },
+   {
+    "code": "07.1",
+    "name": "Purchase of vehicles",
+    "value": -0.2
+   },
+   {
+    "code": "07.1.1",
+    "name": "Motor cars",
+    "value": -0.2
+   },
+   {
+    "code": "07.1.1.1",
+    "name": "New motor cars",
+    "value": 0.0
+   },
+   {
+    "code": "07.1.1.2",
+    "name": "Second-hand motor cars",
+    "value": -0.2
+   },
+   {
+    "code": "07.1.3",
+    "name": "Bicycles",
+    "value": -0.8
+   },
+   {
+    "code": "07.1.3.0",
+    "name": "Bicycles",
+    "value": -0.8
+   },
+   {
+    "code": "07.2",
+    "name": "Operation of personal transport equipment",
+    "value": -2.1
+   },
+   {
+    "code": "07.2.1",
+    "name": "Parts and accessories for personal transport equipment",
+    "value": 0.3
+   },
+   {
+    "code": "07.2.1.1",
+    "name": "Tyres",
+    "value": 0.1
+   },
+   {
+    "code": "07.2.1.2",
+    "name": "Parts for personal transport equipment",
+    "value": 0.5
+   },
+   {
+    "code": "07.2.1.3",
+    "name": "Accessories for personal transport equipment",
+    "value": 0.7
+   },
+   {
+    "code": "07.2.2",
+    "name": "Fuels and lubricants for personal transport equipment",
+    "value": -3.3
+   },
+   {
+    "code": "07.2.2.1",
+    "name": "Diesel",
+    "value": -1.9
+   },
+   {
+    "code": "07.2.2.2",
+    "name": "Petrol",
+    "value": -6.9
+   },
+   {
+    "code": "07.2.2.3",
+    "name": "Other fuels for personal transport equipment",
+    "value": 18.8
+   },
+   {
+    "code": "07.2.2.4",
+    "name": "Lubricants",
+    "value": 0.6
+   },
+   {
+    "code": "07.2.3",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 2.3
+   },
+   {
+    "code": "07.2.3.0",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 2.3
+   },
+   {
+    "code": "07.2.4",
+    "name": "Other services related to personal transport equipment",
+    "value": 0.4
+   },
+   {
+    "code": "07.2.4.1",
+    "name": "Parking services",
+    "value": 1.1
+   },
+   {
+    "code": "07.2.4.2",
+    "name": "Toll facilities",
+    "value": 0.0
+   },
+   {
+    "code": "07.2.4.3",
+    "name": "Driving lessons, tests, licences and roadworthiness tests",
+    "value": 0.1
+   },
+   {
+    "code": "07.3",
+    "name": "Passenger transport services",
+    "value": -1.0
+   },
+   {
+    "code": "07.3.1",
+    "name": "Passenger transport by railway",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.1.1",
+    "name": "Passenger transport by train",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.1.2",
+    "name": "Passenger transport by rapid transit and tram",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.2",
+    "name": "Passenger transport by road",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.2.1",
+    "name": "Passenger transport by bus and coach",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.2.2",
+    "name": "Passenger transport by taxi and hired vehicle with driver",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.3",
+    "name": "Passenger transport by air",
+    "value": -6.4
+   },
+   {
+    "code": "07.3.3.1",
+    "name": "Passenger transport by air, domestic",
+    "value": -0.7
+   },
+   {
+    "code": "07.3.3.2",
+    "name": "Passenger transport by air, international",
+    "value": -6.6
+   },
+   {
+    "code": "07.4",
+    "name": "Transport services for goods",
+    "value": 0.0
+   },
+   {
+    "code": "07.4.1",
+    "name": "Postal and courier services",
+    "value": 0.0
+   },
+   {
+    "code": "07.4.1.1",
+    "name": "Letter handling services",
+    "value": 0.0
+   },
+   {
+    "code": "07.4.1.2",
+    "name": "Courier and parcel delivery services",
+    "value": 0.0
+   },
+   {
+    "code": "08.1",
+    "name": "Information and communication equipment",
+    "value": 0.9
+   },
+   {
+    "code": "08.1.2",
+    "name": "Mobile telephone equipment",
+    "value": 4.2
+   },
+   {
+    "code": "08.1.2.0",
+    "name": "Mobile telephone equipment",
+    "value": 4.2
+   },
+   {
+    "code": "08.1.3",
+    "name": "Information processing equipment",
+    "value": -0.7
+   },
+   {
+    "code": "08.1.3.1",
+    "name": "Computers, laptops and tablets",
+    "value": 0.6
+   },
+   {
+    "code": "08.1.3.2",
+    "name": "Peripheral equipment and its consumable components",
+    "value": -7.7
+   },
+   {
+    "code": "08.1.4",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -4.7
+   },
+   {
+    "code": "08.1.4.0",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -4.7
+   },
+   {
+    "code": "08.1.5",
+    "name": "Unrecorded recording media",
+    "value": -0.1
+   },
+   {
+    "code": "08.1.5.0",
+    "name": "Unrecorded recording media",
+    "value": -0.1
+   },
+   {
+    "code": "08.1.9",
+    "name": "Other information and communication equipment and accessories",
+    "value": -2.1
+   },
+   {
+    "code": "08.1.9.1",
+    "name": "Other information and communication equipment",
+    "value": -2.5
+   },
+   {
+    "code": "08.1.9.2",
+    "name": "Other information and communication accessories",
+    "value": -1.8
+   },
+   {
+    "code": "08.3",
+    "name": "Information and communication services",
+    "value": 0.2
+   },
+   {
+    "code": "08.3.1",
+    "name": "Fixed communication services",
+    "value": -0.0
+   },
+   {
+    "code": "08.3.1.0",
+    "name": "Fixed communication services",
+    "value": -0.0
+   },
+   {
+    "code": "08.3.2",
+    "name": "Mobile communication services",
+    "value": 0.3
+   },
+   {
+    "code": "08.3.2.0",
+    "name": "Mobile communication services",
+    "value": 0.3
+   },
+   {
+    "code": "08.3.3",
+    "name": "Internet access provision services and online storage services",
+    "value": 0.2
+   },
+   {
+    "code": "08.3.3.0",
+    "name": "Internet access provision services and online storage services",
+    "value": 0.2
+   },
+   {
+    "code": "08.3.4",
+    "name": "Bundled telecommunication services",
+    "value": -0.4
+   },
+   {
+    "code": "08.3.4.0",
+    "name": "Bundled telecommunication services",
+    "value": -0.4
+   },
+   {
+    "code": "08.3.5",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 1.6
+   },
+   {
+    "code": "08.3.5.0",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 1.6
+   },
+   {
+    "code": "08.3.9",
+    "name": "Other information and communication services",
+    "value": -0.1
+   },
+   {
+    "code": "08.3.9.2",
+    "name": "Subscriptions to audiovisual streaming services and rental of audiovisual content",
+    "value": -0.1
+   },
+   {
+    "code": "09.1",
+    "name": "Recreational durables",
+    "value": -5.6
+   },
+   {
+    "code": "09.1.1",
+    "name": "Photographic and cinematographic equipment and optical instruments",
+    "value": -5.6
+   },
+   {
+    "code": "09.1.1.1",
+    "name": "Cameras",
+    "value": -5.6
+   },
+   {
+    "code": "09.2",
+    "name": "Other recreational goods",
+    "value": -0.5
+   },
+   {
+    "code": "09.2.1",
+    "name": "Games, toys and hobby-related articles",
+    "value": -0.5
+   },
+   {
+    "code": "09.2.1.1",
+    "name": "Video game computers, consoles, game applications and software",
+    "value": -10.4
+   },
+   {
+    "code": "09.2.1.2",
+    "name": "Other games, toys and hobby-related articles",
+    "value": -0.2
+   },
+   {
+    "code": "09.2.2",
+    "name": "Sporting, camping and open-air recreation equipment",
+    "value": -0.4
+   },
+   {
+    "code": "09.2.2.1",
+    "name": "Sporting equipment",
+    "value": -0.4
+   },
+   {
+    "code": "09.3",
+    "name": "Garden products and pets",
+    "value": 0.1
+   },
+   {
+    "code": "09.3.1",
+    "name": "Garden products, plants and flowers",
+    "value": 1.4
+   },
+   {
+    "code": "09.3.1.1",
+    "name": "Garden products",
+    "value": 0.5
+   },
+   {
+    "code": "09.3.1.2",
+    "name": "Plants, seeds and flowers",
+    "value": 1.7
+   },
+   {
+    "code": "09.3.2",
+    "name": "Pets and pet products",
+    "value": -0.5
+   },
+   {
+    "code": "09.3.2.2",
+    "name": "Products for pets and other household animals",
+    "value": -0.5
+   },
+   {
+    "code": "09.4",
+    "name": "Recreational services",
+    "value": 2.8
+   },
+   {
+    "code": "09.4.5",
+    "name": "Veterinary and other services for pets",
+    "value": 0.0
+   },
+   {
+    "code": "09.4.5.0",
+    "name": "Veterinary and other services for pets",
+    "value": 0.0
+   },
+   {
+    "code": "09.4.6",
+    "name": "Recreational and sporting services",
+    "value": 0.7
+   },
+   {
+    "code": "09.4.6.1",
+    "name": "Recreational and leisure services",
+    "value": 0.6
+   },
+   {
+    "code": "09.4.6.2",
+    "name": "Services associated with the practice of sports",
+    "value": 0.7
+   },
+   {
+    "code": "09.4.7",
+    "name": "Games of chance",
+    "value": 5.3
+   },
+   {
+    "code": "09.4.7.0",
+    "name": "Games of chance",
+    "value": 5.3
+   },
+   {
+    "code": "09.5",
+    "name": "Cultural goods",
+    "value": -3.5
+   },
+   {
+    "code": "09.5.1",
+    "name": "Musical instruments",
+    "value": -3.5
+   },
+   {
+    "code": "09.5.1.0",
+    "name": "Musical instruments",
+    "value": -3.5
+   },
+   {
+    "code": "09.6",
+    "name": "Cultural services",
+    "value": -2.2
+   },
+   {
+    "code": "09.6.1",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": -2.4
+   },
+   {
+    "code": "09.6.1.0",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": -2.4
+   },
+   {
+    "code": "09.6.3",
+    "name": "Photographic services",
+    "value": 0.9
+   },
+   {
+    "code": "09.6.3.0",
+    "name": "Photographic services",
+    "value": 0.9
+   },
+   {
+    "code": "09.7",
+    "name": "Newspapers, books and stationery",
+    "value": 0.8
+   },
+   {
+    "code": "09.7.1",
+    "name": "Books",
+    "value": 1.7
+   },
+   {
+    "code": "09.7.1.1",
+    "name": "Educational books and textbooks",
+    "value": 0.0
+   },
+   {
+    "code": "09.7.1.9",
+    "name": "Other books",
+    "value": 2.1
+   },
+   {
+    "code": "09.7.2",
+    "name": "Newspapers and periodicals",
+    "value": -0.1
+   },
+   {
+    "code": "09.7.2.1",
+    "name": "Newspapers",
+    "value": -0.1
+   },
+   {
+    "code": "09.7.2.2",
+    "name": "Magazines and periodicals",
+    "value": 0.0
+   },
+   {
+    "code": "09.7.4",
+    "name": "Stationery and drawing materials",
+    "value": 0.1
+   },
+   {
+    "code": "09.7.4.0",
+    "name": "Stationery and drawing materials",
+    "value": 0.1
+   },
+   {
+    "code": "09.8",
+    "name": "Package holidays",
+    "value": 2.6
+   },
+   {
+    "code": "09.8.0",
+    "name": "Package holidays",
+    "value": 2.6
+   },
+   {
+    "code": "09.8.0.0",
+    "name": "Package holidays",
+    "value": 2.6
+   },
+   {
+    "code": "10.2",
+    "name": "Secondary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.2.0",
+    "name": "Secondary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.2.0.0",
+    "name": "Secondary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.4",
+    "name": "Tertiary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.4.0",
+    "name": "Tertiary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.4.0.0",
+    "name": "Tertiary education",
+    "value": 0.0
+   },
+   {
+    "code": "10.5",
+    "name": "Education not defined by level",
+    "value": 0.0
+   },
+   {
+    "code": "10.5.0",
+    "name": "Education not defined by level",
+    "value": 0.0
+   },
+   {
+    "code": "10.5.0.9",
+    "name": "Other education not defined by level",
+    "value": 0.0
+   },
+   {
+    "code": "11.1",
+    "name": "Food and beverage serving services",
+    "value": 1.0
+   },
+   {
+    "code": "11.1.1",
+    "name": "Restaurants, cafés and the like",
+    "value": 1.0
+   },
+   {
+    "code": "11.1.1.1",
+    "name": "Restaurants, cafés and the like – with full service",
+    "value": 1.2
+   },
+   {
+    "code": "11.1.1.2",
+    "name": "Restaurants, cafés and the like – with limited service",
+    "value": 0.6
+   },
+   {
+    "code": "11.1.2",
+    "name": "Canteens, cafeterias and refectories",
+    "value": 0.4
+   },
+   {
+    "code": "11.1.2.1",
+    "name": "Canteens and cafeterias of universities, schools and kindergartens",
+    "value": 0.3
+   },
+   {
+    "code": "11.1.2.9",
+    "name": "Other canteens, cafeterias and refectories",
+    "value": 0.4
+   },
+   {
+    "code": "11.2",
+    "name": "Accommodation services",
+    "value": 2.2
+   },
+   {
+    "code": "11.2.0",
+    "name": "Accommodation services",
+    "value": 2.2
+   },
+   {
+    "code": "11.2.0.1",
+    "name": "Hotels, motels, inns and similar accommodation services",
+    "value": 0.8
+   },
+   {
+    "code": "11.2.0.2",
+    "name": "Holiday centres, camping sites, youth hostels and similar accommodation services",
+    "value": 3.7
+   },
+   {
+    "code": "12.1",
+    "name": "Insurance",
+    "value": 0.7
+   },
+   {
+    "code": "12.1.3",
+    "name": "Insurance connected with dwellings",
+    "value": -0.5
+   },
+   {
+    "code": "12.1.3.0",
+    "name": "Insurance connected with dwellings",
+    "value": -0.5
+   },
+   {
+    "code": "12.1.4",
+    "name": "Insurance connected with transport",
+    "value": 1.0
+   },
+   {
+    "code": "12.1.4.1",
+    "name": "Personal transport insurance",
+    "value": 1.0
+   },
+   {
+    "code": "12.2",
+    "name": "Financial services",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2.0",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "13.1",
+    "name": "Personal care",
+    "value": -0.1
+   },
+   {
+    "code": "13.1.1",
+    "name": "Electric appliances for personal care",
+    "value": -4.4
+   },
+   {
+    "code": "13.1.1.1",
+    "name": "Purchase of electric appliances for personal care",
+    "value": -4.4
+   },
+   {
+    "code": "13.1.2",
+    "name": "Other appliances, articles and products for personal care",
+    "value": -0.6
+   },
+   {
+    "code": "13.1.2.0",
+    "name": "Other appliances, articles and products for personal care",
+    "value": -0.6
+   },
+   {
+    "code": "13.1.3",
+    "name": "Hairdressing salons and personal grooming establishments",
+    "value": 1.3
+   },
+   {
+    "code": "13.1.3.1",
+    "name": "Hairdressing",
+    "value": 1.3
+   },
+   {
+    "code": "13.1.3.2",
+    "name": "Personal grooming treatments",
+    "value": 1.2
+   },
+   {
+    "code": "13.2",
+    "name": "Other personal effects",
+    "value": -0.0
+   },
+   {
+    "code": "13.2.1",
+    "name": "Jewellery and watches",
+    "value": -0.2
+   },
+   {
+    "code": "13.2.1.1",
+    "name": "Purchase of jewellery and watches",
+    "value": -0.2
+   },
+   {
+    "code": "13.2.1.2",
+    "name": "Repair and hire of jewellery, clocks and watches",
+    "value": 2.2
+   },
+   {
+    "code": "13.2.9",
+    "name": "Other personal effects n.e.c.",
+    "value": 0.1
+   },
+   {
+    "code": "13.2.9.1",
+    "name": "Travel goods, baby articles and other personal effects n.e.c.",
+    "value": 0.1
+   },
+   {
+    "code": "13.3",
+    "name": "Social protection",
+    "value": 1.6
+   },
+   {
+    "code": "13.3.0",
+    "name": "Social protection",
+    "value": 1.6
+   },
+   {
+    "code": "13.3.0.3",
+    "name": "Home care services for elderly and disabled",
+    "value": 1.6
+   },
+   {
+    "code": "13.9",
+    "name": "Other services",
+    "value": 0.3
+   },
+   {
+    "code": "13.9.0",
+    "name": "Other services",
+    "value": 0.3
+   },
+   {
+    "code": "13.9.0.2",
+    "name": "Religious services",
+    "value": 0.0
+   },
+   {
+    "code": "13.9.0.9",
+    "name": "Other services n.e.c.",
+    "value": 0.3
+   }
+  ]
+ },
+ "hicp_annual": {
+  "period": "2026-11",
+  "rows": [
+   {
+    "code": "TOTAL",
+    "name": "Total HICP",
+    "value": 6.0
+   },
+   {
+    "code": "01",
+    "name": "Food and non-alcoholic beverages",
+    "value": 1.9
+   },
+   {
+    "code": "02",
+    "name": "Alcoholic beverages, tobacco and narcotics",
+    "value": 8.4
+   },
+   {
+    "code": "03",
+    "name": "Clothing and footwear",
+    "value": 0.5
+   },
+   {
+    "code": "04",
+    "name": "Housing, water, electricity, gas and other fuels",
+    "value": 6.3
+   },
+   {
+    "code": "05",
+    "name": "Furnishings, household equipment and routine household maintenance",
+    "value": -0.4
+   },
+   {
+    "code": "06",
+    "name": "Health",
+    "value": 3.3
+   },
+   {
+    "code": "07",
+    "name": "Transport",
+    "value": 14.4
+   },
+   {
+    "code": "08",
+    "name": "Information and communication",
+    "value": 1.9
+   },
+   {
+    "code": "09",
+    "name": "Recreation, sport and culture",
+    "value": 7.6
+   },
+   {
+    "code": "10",
+    "name": "Education services",
+    "value": 9.2
+   },
+   {
+    "code": "11",
+    "name": "Restaurants and accommodation services",
+    "value": 11.3
+   },
+   {
+    "code": "12",
+    "name": "Insurance and financial services",
+    "value": 1.0
+   },
+   {
+    "code": "13",
+    "name": "Personal care, social protection and miscellaneous goods and services",
+    "value": 9.0
+   },
+   {
+    "code": "01.1",
+    "name": "Food",
+    "value": 1.9
+   },
+   {
+    "code": "01.1.1",
+    "name": "Cereals and cereal products",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.1.1",
+    "name": "Cereals",
+    "value": -0.5
+   },
+   {
+    "code": "01.1.1.2",
+    "name": "Flour of cereals",
+    "value": -0.4
+   },
+   {
+    "code": "01.1.1.3",
+    "name": "Bread and bakery products",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.1.3.1",
+    "name": "Bread",
+    "value": 1.6
+   },
+   {
+    "code": "01.1.1.3.9",
+    "name": "Other bakery products",
+    "value": 0.8
+   },
+   {
+    "code": "01.1.1.4",
+    "name": "Breakfast cereals",
+    "value": -2.5
+   },
+   {
+    "code": "01.1.1.5",
+    "name": "Macaroni, noodles, couscous and similar pasta products",
+    "value": -1.1
+   },
+   {
+    "code": "01.1.1.9",
+    "name": "Other milled cereal and grain products",
+    "value": 4.0
+   },
+   {
+    "code": "01.1.2",
+    "name": "Live animals, and meat and other parts of slaughtered land animals",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.2.2",
+    "name": "Meat, fresh, chilled or frozen",
+    "value": 0.8
+   },
+   {
+    "code": "01.1.2.2.1",
+    "name": "Meat of cattle",
+    "value": 5.4
+   },
+   {
+    "code": "01.1.2.2.2",
+    "name": "Meat of pigs",
+    "value": -0.8
+   },
+   {
+    "code": "01.1.2.2.3",
+    "name": "Meat of lambs",
+    "value": 14.6
+   },
+   {
+    "code": "01.1.2.2.4",
+    "name": "Meat of poultry",
+    "value": -1.5
+   },
+   {
+    "code": "01.1.2.3",
+    "name": "Meat, dried, salted, in brine or smoked",
+    "value": -1.1
+   },
+   {
+    "code": "01.1.2.4",
+    "name": "Offal, blood and other parts of slaughtered animals, fresh, chilled or frozen, dried, salted, in brine or smoked",
+    "value": -1.6
+   },
+   {
+    "code": "01.1.2.5",
+    "name": "Preparations of meat, offal, blood and other parts of slaughtered animals",
+    "value": 2.0
+   },
+   {
+    "code": "01.1.3",
+    "name": "Fish and other seafood",
+    "value": 8.9
+   },
+   {
+    "code": "01.1.3.1",
+    "name": "Fish, live, fresh, chilled or frozen",
+    "value": 9.6
+   },
+   {
+    "code": "01.1.3.3",
+    "name": "Fish preparations",
+    "value": 2.4
+   },
+   {
+    "code": "01.1.4",
+    "name": "Milk, other dairy products and eggs",
+    "value": 0.0
+   },
+   {
+    "code": "01.1.4.1",
+    "name": "Raw and whole milk",
+    "value": -3.5
+   },
+   {
+    "code": "01.1.4.2",
+    "name": "Skimmed milk",
+    "value": -2.1
+   },
+   {
+    "code": "01.1.4.3",
+    "name": "Other milk and cream",
+    "value": 2.8
+   },
+   {
+    "code": "01.1.4.5",
+    "name": "Cheese",
+    "value": 0.2
+   },
+   {
+    "code": "01.1.4.6",
+    "name": "Yoghurt and similar products",
+    "value": 0.7
+   },
+   {
+    "code": "01.1.4.8",
+    "name": "Eggs",
+    "value": 1.4
+   },
+   {
+    "code": "01.1.5",
+    "name": "Oils and fats",
+    "value": -5.4
+   },
+   {
+    "code": "01.1.5.1",
+    "name": "Vegetable oils",
+    "value": 0.3
+   },
+   {
+    "code": "01.1.5.1.3",
+    "name": "Olive oil",
+    "value": -3.0
+   },
+   {
+    "code": "01.1.5.2",
+    "name": "Butter and other oils and fats derived from milk",
+    "value": -15.8
+   },
+   {
+    "code": "01.1.5.3",
+    "name": "Margarine and similar preparations",
+    "value": -0.1
+   },
+   {
+    "code": "01.1.6",
+    "name": "Fruits and nuts",
+    "value": 2.2
+   },
+   {
+    "code": "01.1.6.1",
+    "name": "Dates, figs and tropical fruits, fresh",
+    "value": 2.2
+   },
+   {
+    "code": "01.1.6.2",
+    "name": "Citrus fruits, fresh",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.6.3",
+    "name": "Stone fruits and pome fruits, fresh",
+    "value": -6.6
+   },
+   {
+    "code": "01.1.6.4",
+    "name": "Berries, fresh",
+    "value": 5.7
+   },
+   {
+    "code": "01.1.6.5",
+    "name": "Other fruits, fresh",
+    "value": 16.5
+   },
+   {
+    "code": "01.1.6.8",
+    "name": "Nuts, in shell or shelled",
+    "value": 3.5
+   },
+   {
+    "code": "01.1.6.9",
+    "name": "Fruits and nuts, ground, and in other preparations",
+    "value": 3.5
+   },
+   {
+    "code": "01.1.7",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses",
+    "value": 10.4
+   },
+   {
+    "code": "01.1.7.1",
+    "name": "Leafy or stem vegetables, fresh or chilled",
+    "value": 18.1
+   },
+   {
+    "code": "01.1.7.2",
+    "name": "Fruit-bearing vegetables, fresh or chilled",
+    "value": 16.2
+   },
+   {
+    "code": "01.1.7.3",
+    "name": "Green leguminous vegetables, fresh or chilled",
+    "value": 8.3
+   },
+   {
+    "code": "01.1.7.4",
+    "name": "Other vegetables, fresh or chilled",
+    "value": 6.4
+   },
+   {
+    "code": "01.1.7.5",
+    "name": "Tubers, plantains and cooking bananas, fresh or chilled",
+    "value": 19.2
+   },
+   {
+    "code": "01.1.7.5.1",
+    "name": "Potatoes",
+    "value": 19.2
+   },
+   {
+    "code": "01.1.7.6",
+    "name": "Pulses",
+    "value": -3.5
+   },
+   {
+    "code": "01.1.7.8",
+    "name": "Vegetables, tubers, plantains and cooking bananas, frozen",
+    "value": 2.6
+   },
+   {
+    "code": "01.1.7.9",
+    "name": "Vegetables, tubers, plantains, cooking bananas and pulses, ground, and in other preparations",
+    "value": -1.0
+   },
+   {
+    "code": "01.1.8",
+    "name": "Sugar, confectionery and desserts",
+    "value": -0.7
+   },
+   {
+    "code": "01.1.8.1",
+    "name": "Cane sugar and beet sugar",
+    "value": -1.4
+   },
+   {
+    "code": "01.1.8.3",
+    "name": "Jams, marmalades, fruit jellies, purées and pastes, and honey",
+    "value": 3.0
+   },
+   {
+    "code": "01.1.8.5",
+    "name": "Chocolate, cocoa and cocoa-based food products",
+    "value": 0.6
+   },
+   {
+    "code": "01.1.8.6",
+    "name": "Ice, ice cream and sorbets",
+    "value": -10.2
+   },
+   {
+    "code": "01.1.8.9",
+    "name": "Other sugar confectionery and desserts n.e.c.",
+    "value": 2.3
+   },
+   {
+    "code": "01.1.9",
+    "name": "Ready-made food and other food products",
+    "value": 1.1
+   },
+   {
+    "code": "01.1.9.1",
+    "name": "Ready-made food",
+    "value": 0.6
+   },
+   {
+    "code": "01.1.9.2",
+    "name": "Baby food",
+    "value": 1.5
+   },
+   {
+    "code": "01.1.9.3",
+    "name": "Salt, condiments and sauces",
+    "value": 1.2
+   },
+   {
+    "code": "01.1.9.4",
+    "name": "Spices, culinary herbs and seeds",
+    "value": 7.4
+   },
+   {
+    "code": "01.1.9.9",
+    "name": "Other food products n.e.c.",
+    "value": 0.9
+   },
+   {
+    "code": "01.2",
+    "name": "Non-alcoholic beverages",
+    "value": 1.7
+   },
+   {
+    "code": "01.2.1",
+    "name": "Fruit and vegetable juices",
+    "value": 1.1
+   },
+   {
+    "code": "01.2.1.0",
+    "name": "Fruit and vegetable juices",
+    "value": 1.1
+   },
+   {
+    "code": "01.2.2",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.2.0",
+    "name": "Coffee and coffee substitutes",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.3",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 1.8
+   },
+   {
+    "code": "01.2.3.0",
+    "name": "Tea, maté and other plant-derived products for infusion",
+    "value": 1.8
+   },
+   {
+    "code": "01.2.4",
+    "name": "Cocoa drinks",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.4.0",
+    "name": "Cocoa drinks",
+    "value": -0.8
+   },
+   {
+    "code": "01.2.5",
+    "name": "Water",
+    "value": 2.8
+   },
+   {
+    "code": "01.2.5.0",
+    "name": "Water",
+    "value": 2.8
+   },
+   {
+    "code": "01.2.6",
+    "name": "Soft drinks",
+    "value": 6.2
+   },
+   {
+    "code": "01.2.6.0",
+    "name": "Soft drinks",
+    "value": 6.2
+   },
+   {
+    "code": "01.2.9",
+    "name": "Other non-alcoholic beverages",
+    "value": 0.6
+   },
+   {
+    "code": "01.2.9.0",
+    "name": "Other non-alcoholic beverages",
+    "value": 0.6
+   },
+   {
+    "code": "02.1",
+    "name": "Alcoholic beverages",
+    "value": 3.7
+   },
+   {
+    "code": "02.1.1",
+    "name": "Spirits and liquors",
+    "value": 3.2
+   },
+   {
+    "code": "02.1.1.0",
+    "name": "Spirits and liquors",
+    "value": 3.2
+   },
+   {
+    "code": "02.1.2",
+    "name": "Wine",
+    "value": 4.7
+   },
+   {
+    "code": "02.1.2.1",
+    "name": "Wine from grapes",
+    "value": 4.7
+   },
+   {
+    "code": "02.1.3",
+    "name": "Beer",
+    "value": 3.6
+   },
+   {
+    "code": "02.1.3.0",
+    "name": "Beer",
+    "value": 3.6
+   },
+   {
+    "code": "02.2",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.2.0",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.2.0.0",
+    "name": "Alcohol production services",
+    "value": 19.9
+   },
+   {
+    "code": "02.3",
+    "name": "Tobacco",
+    "value": 10.8
+   },
+   {
+    "code": "02.3.0",
+    "name": "Tobacco",
+    "value": 10.8
+   },
+   {
+    "code": "02.3.0.1",
+    "name": "Cigarettes",
+    "value": 10.8
+   },
+   {
+    "code": "03.1",
+    "name": "Clothing",
+    "value": 1.4
+   },
+   {
+    "code": "03.1.1",
+    "name": "Clothing materials",
+    "value": 3.8
+   },
+   {
+    "code": "03.1.1.0",
+    "name": "Clothing materials",
+    "value": 3.8
+   },
+   {
+    "code": "03.1.2",
+    "name": "Garments",
+    "value": 0.9
+   },
+   {
+    "code": "03.1.2.1",
+    "name": "Garments for men or boys",
+    "value": -0.6
+   },
+   {
+    "code": "03.1.2.2",
+    "name": "Garments for women or girls",
+    "value": 1.8
+   },
+   {
+    "code": "03.1.2.3",
+    "name": "Garments for infants (under 2 years of age)",
+    "value": 5.4
+   },
+   {
+    "code": "03.1.3",
+    "name": "Other articles of clothing and clothing accessories",
+    "value": 3.0
+   },
+   {
+    "code": "03.1.3.1",
+    "name": "Other articles of clothing",
+    "value": 1.6
+   },
+   {
+    "code": "03.1.3.2",
+    "name": "Clothing accessories",
+    "value": 7.6
+   },
+   {
+    "code": "03.1.4",
+    "name": "Cleaning, repair, tailoring and hire of clothing",
+    "value": 16.6
+   },
+   {
+    "code": "03.1.4.1",
+    "name": "Cleaning of clothing",
+    "value": 7.5
+   },
+   {
+    "code": "03.1.4.2",
+    "name": "Repair, tailoring and hire of clothing",
+    "value": 28.8
+   },
+   {
+    "code": "03.2",
+    "name": "Footwear",
+    "value": -2.6
+   },
+   {
+    "code": "03.2.1",
+    "name": "Shoes and other footwear",
+    "value": -2.7
+   },
+   {
+    "code": "03.2.1.1",
+    "name": "Footwear for men",
+    "value": -3.8
+   },
+   {
+    "code": "03.2.1.2",
+    "name": "Footwear for women",
+    "value": -0.8
+   },
+   {
+    "code": "03.2.1.3",
+    "name": "Footwear for infants and children",
+    "value": -6.4
+   },
+   {
+    "code": "03.2.2",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 14.7
+   },
+   {
+    "code": "03.2.2.0",
+    "name": "Cleaning, repair and hire of footwear",
+    "value": 14.7
+   },
+   {
+    "code": "04.1",
+    "name": "Actual rental payments made for housing",
+    "value": 6.6
+   },
+   {
+    "code": "04.1.1",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 6.5
+   },
+   {
+    "code": "04.1.1.0",
+    "name": "Actual rental payments made by tenants for main residence",
+    "value": 6.5
+   },
+   {
+    "code": "04.1.2",
+    "name": "Other actual rental payments",
+    "value": 11.8
+   },
+   {
+    "code": "04.1.2.2",
+    "name": "Garage rental payments and other rental payments made by tenants",
+    "value": 11.8
+   },
+   {
+    "code": "04.3",
+    "name": "Maintenance, repair and security of the dwelling",
+    "value": 7.6
+   },
+   {
+    "code": "04.3.1",
+    "name": "Security equipment and materials for dwelling maintenance and repair",
+    "value": 5.7
+   },
+   {
+    "code": "04.3.1.1",
+    "name": "Materials for the maintenance and repair of the dwelling",
+    "value": 5.7
+   },
+   {
+    "code": "04.3.2",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 16.6
+   },
+   {
+    "code": "04.3.2.0",
+    "name": "Services for the maintenance, repair and security of the dwelling",
+    "value": 16.6
+   },
+   {
+    "code": "04.4",
+    "name": "Water supply and miscellaneous services relating to the dwelling",
+    "value": 4.2
+   },
+   {
+    "code": "04.4.1",
+    "name": "Water supply",
+    "value": 5.5
+   },
+   {
+    "code": "04.4.1.1",
+    "name": "Water supply delivered through network systems",
+    "value": 5.5
+   },
+   {
+    "code": "04.4.2",
+    "name": "Refuse collection",
+    "value": -0.3
+   },
+   {
+    "code": "04.4.2.0",
+    "name": "Refuse collection",
+    "value": -0.3
+   },
+   {
+    "code": "04.4.3",
+    "name": "Sewage collection",
+    "value": 5.2
+   },
+   {
+    "code": "04.4.3.1",
+    "name": "Sewage collection through sewer systems",
+    "value": 5.2
+   },
+   {
+    "code": "04.4.4",
+    "name": "Other services related to the dwelling",
+    "value": 10.0
+   },
+   {
+    "code": "04.4.4.1",
+    "name": "Charges for maintenance of multi-occupied buildings",
+    "value": 10.0
+   },
+   {
+    "code": "04.5",
+    "name": "Electricity, gas and other fuels",
+    "value": 6.6
+   },
+   {
+    "code": "04.5.1",
+    "name": "Electricity",
+    "value": 3.0
+   },
+   {
+    "code": "04.5.1.0",
+    "name": "Electricity",
+    "value": 3.0
+   },
+   {
+    "code": "04.5.2",
+    "name": "Gas",
+    "value": 38.7
+   },
+   {
+    "code": "04.5.2.1",
+    "name": "Natural gas through networks",
+    "value": 45.3
+   },
+   {
+    "code": "04.5.2.2",
+    "name": "Liquefied hydrocarbons",
+    "value": 23.1
+   },
+   {
+    "code": "04.5.4",
+    "name": "Solid fuels",
+    "value": 11.4
+   },
+   {
+    "code": "04.5.4.1",
+    "name": "Coal, coal briquettes, peat and peat briquettes",
+    "value": 19.7
+   },
+   {
+    "code": "04.5.4.2",
+    "name": "Wood fuel, including pellets and briquettes",
+    "value": 11.4
+   },
+   {
+    "code": "04.5.4.3",
+    "name": "Charcoal",
+    "value": 4.8
+   },
+   {
+    "code": "04.5.5",
+    "name": "Other energy for heating and cooling",
+    "value": 5.3
+   },
+   {
+    "code": "04.5.5.0",
+    "name": "Other energy for heating and cooling",
+    "value": 5.3
+   },
+   {
+    "code": "05.1",
+    "name": "Furniture, furnishings, and loose carpets",
+    "value": -0.2
+   },
+   {
+    "code": "05.1.1",
+    "name": "Furniture, furnishings and loose carpets",
+    "value": -0.2
+   },
+   {
+    "code": "05.1.1.1",
+    "name": "Household furniture",
+    "value": 1.0
+   },
+   {
+    "code": "05.1.1.3",
+    "name": "Lighting equipment",
+    "value": -3.4
+   },
+   {
+    "code": "05.1.1.4",
+    "name": "Furnishings, loose carpets and rugs",
+    "value": -4.7
+   },
+   {
+    "code": "05.2",
+    "name": "Household textiles",
+    "value": -2.5
+   },
+   {
+    "code": "05.2.1",
+    "name": "Household textiles",
+    "value": -2.5
+   },
+   {
+    "code": "05.2.1.1",
+    "name": "Furnishing fabrics and curtains",
+    "value": -2.0
+   },
+   {
+    "code": "05.2.1.2",
+    "name": "Bed linen and bedding",
+    "value": -4.7
+   },
+   {
+    "code": "05.2.1.3",
+    "name": "Table linen and bathroom linen",
+    "value": 1.1
+   },
+   {
+    "code": "05.3",
+    "name": "Household appliances",
+    "value": -4.3
+   },
+   {
+    "code": "05.3.1",
+    "name": "Major electric and other household appliances",
+    "value": -4.7
+   },
+   {
+    "code": "05.3.1.1",
+    "name": "Major kitchen appliances",
+    "value": -2.1
+   },
+   {
+    "code": "05.3.1.2",
+    "name": "Major laundry appliances",
+    "value": -5.0
+   },
+   {
+    "code": "05.3.1.3",
+    "name": "Heaters and air conditioners",
+    "value": -5.9
+   },
+   {
+    "code": "05.3.1.4",
+    "name": "Cleaning equipment",
+    "value": -11.1
+   },
+   {
+    "code": "05.3.2",
+    "name": "Small household appliances",
+    "value": -6.1
+   },
+   {
+    "code": "05.3.2.1",
+    "name": "Small appliances for the cooking and processing of food",
+    "value": -5.0
+   },
+   {
+    "code": "05.3.2.2",
+    "name": "Small appliances for the preparation of beverages",
+    "value": -9.6
+   },
+   {
+    "code": "05.3.2.9",
+    "name": "Other small household appliances",
+    "value": -7.1
+   },
+   {
+    "code": "05.3.3",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 16.2
+   },
+   {
+    "code": "05.3.3.0",
+    "name": "Repair, installation and hire of household appliances",
+    "value": 16.2
+   },
+   {
+    "code": "05.4",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.2
+   },
+   {
+    "code": "05.4.0",
+    "name": "Glassware, tableware and household utensils",
+    "value": -0.2
+   },
+   {
+    "code": "05.4.0.1",
+    "name": "Glassware, crystal ware, ceramic ware and china ware",
+    "value": 1.2
+   },
+   {
+    "code": "05.4.0.2",
+    "name": "Cutlery, flatware and silverware",
+    "value": -1.2
+   },
+   {
+    "code": "05.4.0.3",
+    "name": "Kitchen utensils and articles",
+    "value": -0.4
+   },
+   {
+    "code": "05.5",
+    "name": "Tools and equipment for house and garden",
+    "value": 0.6
+   },
+   {
+    "code": "05.5.1",
+    "name": "Motorized tools and equipment",
+    "value": 0.4
+   },
+   {
+    "code": "05.5.1.0",
+    "name": "Motorized tools and equipment",
+    "value": 0.4
+   },
+   {
+    "code": "05.5.2",
+    "name": "Non-motorized tools and miscellaneous accessories",
+    "value": 0.2
+   },
+   {
+    "code": "05.5.2.1",
+    "name": "Non-motorized tools",
+    "value": 4.0
+   },
+   {
+    "code": "05.5.2.2",
+    "name": "Miscellaneous accessories",
+    "value": -1.3
+   },
+   {
+    "code": "05.5.3",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 13.0
+   },
+   {
+    "code": "05.5.3.0",
+    "name": "Repair and hire of motorized and non-motorized tools and equipment",
+    "value": 13.0
+   },
+   {
+    "code": "05.6",
+    "name": "Goods and services for routine household maintenance",
+    "value": 2.9
+   },
+   {
+    "code": "05.6.1",
+    "name": "Non-durable household goods",
+    "value": 0.0
+   },
+   {
+    "code": "05.6.1.1",
+    "name": "Household cleaning and maintenance products",
+    "value": 0.0
+   },
+   {
+    "code": "05.6.1.9",
+    "name": "Other non-durable household goods",
+    "value": 0.5
+   },
+   {
+    "code": "05.6.2",
+    "name": "Domestic services and household services",
+    "value": 21.2
+   },
+   {
+    "code": "05.6.2.9",
+    "name": "Other household services",
+    "value": 21.2
+   },
+   {
+    "code": "06.1",
+    "name": "Medicines and health products",
+    "value": 0.5
+   },
+   {
+    "code": "06.1.1",
+    "name": "Medicines",
+    "value": 0.5
+   },
+   {
+    "code": "06.1.1.1",
+    "name": "Medicines, vaccines and other pharmaceutical preparations",
+    "value": 0.3
+   },
+   {
+    "code": "06.1.1.2",
+    "name": "Herbal medicines and homeopathic products",
+    "value": 4.9
+   },
+   {
+    "code": "06.1.2",
+    "name": "Medical products",
+    "value": 1.8
+   },
+   {
+    "code": "06.1.2.1",
+    "name": "Medical diagnostic products",
+    "value": 1.7
+   },
+   {
+    "code": "06.1.2.2",
+    "name": "Preventive and protective devices",
+    "value": 4.5
+   },
+   {
+    "code": "06.1.2.3",
+    "name": "Treatment devices for personal use",
+    "value": 1.7
+   },
+   {
+    "code": "06.1.3",
+    "name": "Assistive products",
+    "value": 2.6
+   },
+   {
+    "code": "06.1.3.1",
+    "name": "Assistive products for vision",
+    "value": 2.6
+   },
+   {
+    "code": "06.1.4",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 11.3
+   },
+   {
+    "code": "06.1.4.0",
+    "name": "Repair, rental and maintenance of medical and assistive products",
+    "value": 11.3
+   },
+   {
+    "code": "06.2",
+    "name": "Outpatient care services",
+    "value": 18.0
+   },
+   {
+    "code": "06.2.2",
+    "name": "Outpatient dental services",
+    "value": 14.9
+   },
+   {
+    "code": "06.2.2.9",
+    "name": "Other outpatient dental services",
+    "value": 14.9
+   },
+   {
+    "code": "06.2.3",
+    "name": "Other outpatient care services",
+    "value": 19.9
+   },
+   {
+    "code": "06.2.3.1",
+    "name": "Outpatient curative and rehabilitative services",
+    "value": 19.9
+   },
+   {
+    "code": "06.3",
+    "name": "Inpatient care services",
+    "value": 0.0
+   },
+   {
+    "code": "06.3.1",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": 0.0
+   },
+   {
+    "code": "06.3.1.0",
+    "name": "Inpatient curative and rehabilitative services",
+    "value": 0.0
+   },
+   {
+    "code": "06.4",
+    "name": "Other health services",
+    "value": 12.7
+   },
+   {
+    "code": "06.4.1",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 12.7
+   },
+   {
+    "code": "06.4.1.0",
+    "name": "Diagnostic imaging services and medical laboratory services",
+    "value": 12.7
+   },
+   {
+    "code": "07.1",
+    "name": "Purchase of vehicles",
+    "value": -0.9
+   },
+   {
+    "code": "07.1.1",
+    "name": "Motor cars",
+    "value": -1.2
+   },
+   {
+    "code": "07.1.1.1",
+    "name": "New motor cars",
+    "value": 1.2
+   },
+   {
+    "code": "07.1.1.2",
+    "name": "Second-hand motor cars",
+    "value": -2.2
+   },
+   {
+    "code": "07.1.3",
+    "name": "Bicycles",
+    "value": 2.7
+   },
+   {
+    "code": "07.1.3.0",
+    "name": "Bicycles",
+    "value": 2.7
+   },
+   {
+    "code": "07.2",
+    "name": "Operation of personal transport equipment",
+    "value": 23.4
+   },
+   {
+    "code": "07.2.1",
+    "name": "Parts and accessories for personal transport equipment",
+    "value": 1.4
+   },
+   {
+    "code": "07.2.1.1",
+    "name": "Tyres",
+    "value": 0.0
+   },
+   {
+    "code": "07.2.1.2",
+    "name": "Parts for personal transport equipment",
+    "value": 3.4
+   },
+   {
+    "code": "07.2.1.3",
+    "name": "Accessories for personal transport equipment",
+    "value": 5.9
+   },
+   {
+    "code": "07.2.2",
+    "name": "Fuels and lubricants for personal transport equipment",
+    "value": 34.7
+   },
+   {
+    "code": "07.2.2.1",
+    "name": "Diesel",
+    "value": 47.5
+   },
+   {
+    "code": "07.2.2.2",
+    "name": "Petrol",
+    "value": 24.7
+   },
+   {
+    "code": "07.2.2.3",
+    "name": "Other fuels for personal transport equipment",
+    "value": 29.8
+   },
+   {
+    "code": "07.2.2.4",
+    "name": "Lubricants",
+    "value": 10.1
+   },
+   {
+    "code": "07.2.3",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 15.2
+   },
+   {
+    "code": "07.2.3.0",
+    "name": "Maintenance and repair of personal transport equipment",
+    "value": 15.2
+   },
+   {
+    "code": "07.2.4",
+    "name": "Other services related to personal transport equipment",
+    "value": 16.1
+   },
+   {
+    "code": "07.2.4.1",
+    "name": "Parking services",
+    "value": 10.3
+   },
+   {
+    "code": "07.2.4.2",
+    "name": "Toll facilities",
+    "value": 19.3
+   },
+   {
+    "code": "07.2.4.3",
+    "name": "Driving lessons, tests, licences and roadworthiness tests",
+    "value": 11.9
+   },
+   {
+    "code": "07.3",
+    "name": "Passenger transport services",
+    "value": 0.2
+   },
+   {
+    "code": "07.3.1",
+    "name": "Passenger transport by railway",
+    "value": -0.9
+   },
+   {
+    "code": "07.3.1.1",
+    "name": "Passenger transport by train",
+    "value": 0.0
+   },
+   {
+    "code": "07.3.1.2",
+    "name": "Passenger transport by rapid transit and tram",
+    "value": -1.7
+   },
+   {
+    "code": "07.3.2",
+    "name": "Passenger transport by road",
+    "value": 3.7
+   },
+   {
+    "code": "07.3.2.1",
+    "name": "Passenger transport by bus and coach",
+    "value": 2.3
+   },
+   {
+    "code": "07.3.2.2",
+    "name": "Passenger transport by taxi and hired vehicle with driver",
+    "value": 16.7
+   },
+   {
+    "code": "07.3.3",
+    "name": "Passenger transport by air",
+    "value": -6.3
+   },
+   {
+    "code": "07.3.3.1",
+    "name": "Passenger transport by air, domestic",
+    "value": -2.4
+   },
+   {
+    "code": "07.3.3.2",
+    "name": "Passenger transport by air, international",
+    "value": -5.4
+   },
+   {
+    "code": "07.4",
+    "name": "Transport services for goods",
+    "value": 8.9
+   },
+   {
+    "code": "07.4.1",
+    "name": "Postal and courier services",
+    "value": 8.9
+   },
+   {
+    "code": "07.4.1.1",
+    "name": "Letter handling services",
+    "value": 1.3
+   },
+   {
+    "code": "07.4.1.2",
+    "name": "Courier and parcel delivery services",
+    "value": 9.4
+   },
+   {
+    "code": "08.1",
+    "name": "Information and communication equipment",
+    "value": -2.6
+   },
+   {
+    "code": "08.1.2",
+    "name": "Mobile telephone equipment",
+    "value": 4.0
+   },
+   {
+    "code": "08.1.2.0",
+    "name": "Mobile telephone equipment",
+    "value": 4.0
+   },
+   {
+    "code": "08.1.3",
+    "name": "Information processing equipment",
+    "value": -0.2
+   },
+   {
+    "code": "08.1.3.1",
+    "name": "Computers, laptops and tablets",
+    "value": 3.1
+   },
+   {
+    "code": "08.1.3.2",
+    "name": "Peripheral equipment and its consumable components",
+    "value": -16.2
+   },
+   {
+    "code": "08.1.4",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -20.3
+   },
+   {
+    "code": "08.1.4.0",
+    "name": "Equipment for the reception, recording and reproduction of sound and vision",
+    "value": -20.3
+   },
+   {
+    "code": "08.1.5",
+    "name": "Unrecorded recording media",
+    "value": 22.8
+   },
+   {
+    "code": "08.1.5.0",
+    "name": "Unrecorded recording media",
+    "value": 22.8
+   },
+   {
+    "code": "08.1.9",
+    "name": "Other information and communication equipment and accessories",
+    "value": -5.1
+   },
+   {
+    "code": "08.1.9.1",
+    "name": "Other information and communication equipment",
+    "value": -0.9
+   },
+   {
+    "code": "08.1.9.2",
+    "name": "Other information and communication accessories",
+    "value": -5.5
+   },
+   {
+    "code": "08.3",
+    "name": "Information and communication services",
+    "value": 4.0
+   },
+   {
+    "code": "08.3.1",
+    "name": "Fixed communication services",
+    "value": -0.1
+   },
+   {
+    "code": "08.3.1.0",
+    "name": "Fixed communication services",
+    "value": -0.1
+   },
+   {
+    "code": "08.3.2",
+    "name": "Mobile communication services",
+    "value": 4.0
+   },
+   {
+    "code": "08.3.2.0",
+    "name": "Mobile communication services",
+    "value": 4.0
+   },
+   {
+    "code": "08.3.3",
+    "name": "Internet access provision services and online storage services",
+    "value": 6.5
+   },
+   {
+    "code": "08.3.3.0",
+    "name": "Internet access provision services and online storage services",
+    "value": 6.5
+   },
+   {
+    "code": "08.3.4",
+    "name": "Bundled telecommunication services",
+    "value": -0.8
+   },
+   {
+    "code": "08.3.4.0",
+    "name": "Bundled telecommunication services",
+    "value": -0.8
+   },
+   {
+    "code": "08.3.5",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 19.9
+   },
+   {
+    "code": "08.3.5.0",
+    "name": "Repair and rental of information and communication equipment",
+    "value": 19.9
+   },
+   {
+    "code": "08.3.9",
+    "name": "Other information and communication services",
+    "value": 0.4
+   },
+   {
+    "code": "08.3.9.2",
+    "name": "Subscriptions to audiovisual streaming services and rental of audiovisual content",
+    "value": 0.4
+   },
+   {
+    "code": "09.1",
+    "name": "Recreational durables",
+    "value": -4.4
+   },
+   {
+    "code": "09.1.1",
+    "name": "Photographic and cinematographic equipment and optical instruments",
+    "value": -4.4
+   },
+   {
+    "code": "09.1.1.1",
+    "name": "Cameras",
+    "value": -4.4
+   },
+   {
+    "code": "09.2",
+    "name": "Other recreational goods",
+    "value": -2.8
+   },
+   {
+    "code": "09.2.1",
+    "name": "Games, toys and hobby-related articles",
+    "value": -2.5
+   },
+   {
+    "code": "09.2.1.1",
+    "name": "Video game computers, consoles, game applications and software",
+    "value": -7.8
+   },
+   {
+    "code": "09.2.1.2",
+    "name": "Other games, toys and hobby-related articles",
+    "value": 2.0
+   },
+   {
+    "code": "09.2.2",
+    "name": "Sporting, camping and open-air recreation equipment",
+    "value": -5.2
+   },
+   {
+    "code": "09.2.2.1",
+    "name": "Sporting equipment",
+    "value": -5.2
+   },
+   {
+    "code": "09.3",
+    "name": "Garden products and pets",
+    "value": 4.8
+   },
+   {
+    "code": "09.3.1",
+    "name": "Garden products, plants and flowers",
+    "value": 14.3
+   },
+   {
+    "code": "09.3.1.1",
+    "name": "Garden products",
+    "value": 5.0
+   },
+   {
+    "code": "09.3.1.2",
+    "name": "Plants, seeds and flowers",
+    "value": 17.0
+   },
+   {
+    "code": "09.3.2",
+    "name": "Pets and pet products",
+    "value": 0.9
+   },
+   {
+    "code": "09.3.2.2",
+    "name": "Products for pets and other household animals",
+    "value": 0.9
+   },
+   {
+    "code": "09.4",
+    "name": "Recreational services",
+    "value": 12.2
+   },
+   {
+    "code": "09.4.5",
+    "name": "Veterinary and other services for pets",
+    "value": 22.3
+   },
+   {
+    "code": "09.4.5.0",
+    "name": "Veterinary and other services for pets",
+    "value": 22.3
+   },
+   {
+    "code": "09.4.6",
+    "name": "Recreational and sporting services",
+    "value": 10.6
+   },
+   {
+    "code": "09.4.6.1",
+    "name": "Recreational and leisure services",
+    "value": 17.1
+   },
+   {
+    "code": "09.4.6.2",
+    "name": "Services associated with the practice of sports",
+    "value": 10.0
+   },
+   {
+    "code": "09.5",
+    "name": "Cultural goods",
+    "value": -5.9
+   },
+   {
+    "code": "09.5.1",
+    "name": "Musical instruments",
+    "value": -5.9
+   },
+   {
+    "code": "09.5.1.0",
+    "name": "Musical instruments",
+    "value": -5.9
+   },
+   {
+    "code": "09.6",
+    "name": "Cultural services",
+    "value": 3.0
+   },
+   {
+    "code": "09.6.1",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": 2.3
+   },
+   {
+    "code": "09.6.1.0",
+    "name": "Services provided by cinemas, theatres and concert venues",
+    "value": 2.3
+   },
+   {
+    "code": "09.6.3",
+    "name": "Photographic services",
+    "value": 10.2
+   },
+   {
+    "code": "09.6.3.0",
+    "name": "Photographic services",
+    "value": 10.2
+   },
+   {
+    "code": "09.7",
+    "name": "Newspapers, books and stationery",
+    "value": 5.4
+   },
+   {
+    "code": "09.7.1",
+    "name": "Books",
+    "value": 2.9
+   },
+   {
+    "code": "09.7.1.1",
+    "name": "Educational books and textbooks",
+    "value": 1.6
+   },
+   {
+    "code": "09.7.1.9",
+    "name": "Other books",
+    "value": 3.2
+   },
+   {
+    "code": "09.7.2",
+    "name": "Newspapers and periodicals",
+    "value": 13.8
+   },
+   {
+    "code": "09.7.2.1",
+    "name": "Newspapers",
+    "value": 13.0
+   },
+   {
+    "code": "09.7.2.2",
+    "name": "Magazines and periodicals",
+    "value": 16.8
+   },
+   {
+    "code": "09.7.4",
+    "name": "Stationery and drawing materials",
+    "value": 3.4
+   },
+   {
+    "code": "09.7.4.0",
+    "name": "Stationery and drawing materials",
+    "value": 3.4
+   },
+   {
+    "code": "09.8",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "09.8.0",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "09.8.0.0",
+    "name": "Package holidays",
+    "value": 6.8
+   },
+   {
+    "code": "10.2",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.2.0",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.2.0.0",
+    "name": "Secondary education",
+    "value": 9.0
+   },
+   {
+    "code": "10.4",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.4.0",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.4.0.0",
+    "name": "Tertiary education",
+    "value": 7.7
+   },
+   {
+    "code": "10.5",
+    "name": "Education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "10.5.0",
+    "name": "Education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "10.5.0.9",
+    "name": "Other education not defined by level",
+    "value": 11.6
+   },
+   {
+    "code": "11.1",
+    "name": "Food and beverage serving services",
+    "value": 10.1
+   },
+   {
+    "code": "11.1.1",
+    "name": "Restaurants, cafés and the like",
+    "value": 10.1
+   },
+   {
+    "code": "11.1.1.1",
+    "name": "Restaurants, cafés and the like – with full service",
+    "value": 9.5
+   },
+   {
+    "code": "11.1.1.2",
+    "name": "Restaurants, cafés and the like – with limited service",
+    "value": 10.7
+   },
+   {
+    "code": "11.1.2",
+    "name": "Canteens, cafeterias and refectories",
+    "value": 9.6
+   },
+   {
+    "code": "11.1.2.1",
+    "name": "Canteens and cafeterias of universities, schools and kindergartens",
+    "value": 14.4
+   },
+   {
+    "code": "11.1.2.9",
+    "name": "Other canteens, cafeterias and refectories",
+    "value": 7.4
+   },
+   {
+    "code": "11.2",
+    "name": "Accommodation services",
+    "value": 13.3
+   },
+   {
+    "code": "11.2.0",
+    "name": "Accommodation services",
+    "value": 13.3
+   },
+   {
+    "code": "11.2.0.1",
+    "name": "Hotels, motels, inns and similar accommodation services",
+    "value": 11.1
+   },
+   {
+    "code": "11.2.0.2",
+    "name": "Holiday centres, camping sites, youth hostels and similar accommodation services",
+    "value": 16.0
+   },
+   {
+    "code": "12.1",
+    "name": "Insurance",
+    "value": 2.1
+   },
+   {
+    "code": "12.1.3",
+    "name": "Insurance connected with dwellings",
+    "value": 2.9
+   },
+   {
+    "code": "12.1.3.0",
+    "name": "Insurance connected with dwellings",
+    "value": 2.9
+   },
+   {
+    "code": "12.1.4",
+    "name": "Insurance connected with transport",
+    "value": 2.0
+   },
+   {
+    "code": "12.1.4.1",
+    "name": "Personal transport insurance",
+    "value": 2.0
+   },
+   {
+    "code": "12.2",
+    "name": "Financial services",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "12.2.2.0",
+    "name": "Explicit charges by deposit-taking corporations",
+    "value": 0.4
+   },
+   {
+    "code": "13.1",
+    "name": "Personal care",
+    "value": 3.1
+   },
+   {
+    "code": "13.1.1",
+    "name": "Electric appliances for personal care",
+    "value": -3.0
+   },
+   {
+    "code": "13.1.1.1",
+    "name": "Purchase of electric appliances for personal care",
+    "value": -3.0
+   },
+   {
+    "code": "13.1.2",
+    "name": "Other appliances, articles and products for personal care",
+    "value": 0.4
+   },
+   {
+    "code": "13.1.2.0",
+    "name": "Other appliances, articles and products for personal care",
+    "value": 0.4
+   },
+   {
+    "code": "13.1.3",
+    "name": "Hairdressing salons and personal grooming establishments",
+    "value": 15.4
+   },
+   {
+    "code": "13.1.3.1",
+    "name": "Hairdressing",
+    "value": 16.2
+   },
+   {
+    "code": "13.1.3.2",
+    "name": "Personal grooming treatments",
+    "value": 14.2
+   },
+   {
+    "code": "13.2",
+    "name": "Other personal effects",
+    "value": 6.6
+   },
+   {
+    "code": "13.2.1",
+    "name": "Jewellery and watches",
+    "value": 15.7
+   },
+   {
+    "code": "13.2.1.1",
+    "name": "Purchase of jewellery and watches",
+    "value": 15.6
+   },
+   {
+    "code": "13.2.1.2",
+    "name": "Repair and hire of jewellery, clocks and watches",
+    "value": 19.6
+   },
+   {
+    "code": "13.2.9",
+    "name": "Other personal effects n.e.c.",
+    "value": 2.7
+   },
+   {
+    "code": "13.2.9.1",
+    "name": "Travel goods, baby articles and other personal effects n.e.c.",
+    "value": 2.7
+   },
+   {
+    "code": "13.3",
+    "name": "Social protection",
+    "value": 7.4
+   },
+   {
+    "code": "13.3.0",
+    "name": "Social protection",
+    "value": 7.4
+   },
+   {
+    "code": "13.3.0.3",
+    "name": "Home care services for elderly and disabled",
+    "value": 7.4
+   },
+   {
+    "code": "13.9",
+    "name": "Other services",
+    "value": 18.3
+   },
+   {
+    "code": "13.9.0",
+    "name": "Other services",
+    "value": 18.3
+   },
+   {
+    "code": "13.9.0.2",
+    "name": "Religious services",
+    "value": 21.2
+   },
+   {
+    "code": "13.9.0.9",
+    "name": "Other services n.e.c.",
+    "value": 18.2
+   }
+  ]
+ },
+ "pisb_monthly": {
+  "period": "2026-11",
+  "rows": [
+   {
+    "code": "TOTAL",
+    "name": "Total PISB",
+    "value": 0.5
+   },
+   {
+    "code": "01",
+    "name": "Food and non-alcoholic beverages",
+    "value": 1.0
+   },
+   {
+    "code": "03",
+    "name": "Clothing and footwear",
+    "value": -1.1
+   },
+   {
+    "code": "04",
+    "name": "Housing, water, electricity, gas and other fuels",
+    "value": 0.3
+   },
+   {
+    "code": "05",
+    "name": "Furnishings, household equipment and routine household maintenance",
+    "value": -1.7
+   },
+   {
+    "code": "06",
+    "name": "Health",
+    "value": 0.3
+   },
+   {
+    "code": "07",
+    "name": "Transport",
+    "value": 0.0
+   },
+   {
+    "code": "08",
+    "name": "Information and communication",
+    "value": -0.0
+   },
+   {
+    "code": "09",
+    "name": "Recreation, sport and culture",
+    "value": -0.1
+   },
+   {
+    "code": "13",
+    "name": "Personal care, social protection and miscellaneous goods and services",
+    "value": -0.7
+   },
+   {
+    "code": "H",
+    "name": "Foods",
+    "value": 1.0
+   },
+   {
+    "code": "N",
+    "name": "Non-foods",
+    "value": -0.1
+   },
+   {
+    "code": "U",
+    "name": "Services",
+    "value": 0.1
+   }
+  ]
+ },
+ "pisb_annual": {
+  "period": "2026-11",
+  "rows": [
+   {
+    "code": "TOTAL",
+    "name": "Total PISB",
+    "value": 2.7
+   },
+   {
+    "code": "01",
+    "name": "Food and non-alcoholic beverages",
+    "value": 2.6
+   },
+   {
+    "code": "03",
+    "name": "Clothing and footwear",
+    "value": -1.9
+   },
+   {
+    "code": "04",
+    "name": "Housing, water, electricity, gas and other fuels",
+    "value": 4.8
+   },
+   {
+    "code": "05",
+    "name": "Furnishings, household equipment and routine household maintenance",
+    "value": 0.4
+   },
+   {
+    "code": "06",
+    "name": "Health",
+    "value": 1.0
+   },
+   {
+    "code": "07",
+    "name": "Transport",
+    "value": 1.3
+   },
+   {
+    "code": "08",
+    "name": "Information and communication",
+    "value": -0.0
+   },
+   {
+    "code": "09",
+    "name": "Recreation, sport and culture",
+    "value": 2.5
+   },
+   {
+    "code": "13",
+    "name": "Personal care, social protection and miscellaneous goods and services",
+    "value": 2.7
+   },
+   {
+    "code": "H",
+    "name": "Foods",
+    "value": 2.6
+   },
+   {
+    "code": "N",
+    "name": "Non-foods",
+    "value": 1.6
+   },
+   {
+    "code": "U",
+    "name": "Services",
+    "value": 4.4
+   }
+  ]
+ },
+ "cumulative": {
+  "3y": 13.7,
+  "5y": 40.0
+ },
+ "sources": {
+  "cpi_monthly": {
+   "file": "CPI_1.2_EN.xlsx",
+   "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/CPI_1.2_EN.xlsx",
+   "page_url": "https://www.nsi.bg/en/statistical-data/117/384",
+   "file_last_modified": "Mon, 14 Dec 2026 11:18:23 GMT"
+  },
+  "hicp_annual": {
+   "file": "HICP_2.4_EN.xlsx",
+   "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/HICP_2.4_EN.xlsx",
+   "page_url": "https://www.nsi.bg/en/statistical-data/116/376",
+   "file_last_modified": "Mon, 14 Dec 2026 11:18:23 GMT"
+  },
+  "pisb_monthly": {
+   "file": "MK_CPI_3.1_EN.xlsx",
+   "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/MK_CPI_3.1_EN.xlsx",
+   "page_url": "https://www.nsi.bg/en/statistical-data/115/374",
+   "file_last_modified": "Mon, 14 Dec 2026 11:18:23 GMT"
+  },
+  "pisb_annual": {
+   "file": "MK_CPI_3.2_EN.xlsx",
+   "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/MK_CPI_3.2_EN.xlsx",
+   "page_url": "https://www.nsi.bg/en/statistical-data/115/373",
+   "file_last_modified": "Mon, 14 Dec 2026 11:18:23 GMT"
+  }
+ }
+}

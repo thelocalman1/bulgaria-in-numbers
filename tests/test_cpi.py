@@ -63,5 +63,17 @@ class ParseTest(unittest.TestCase):
         self.assertIn("flash estimate", s)
 
 
+
+class ReleaseTest(unittest.TestCase):
+    def test_table_and_chain(self):
+        s = sheet([10.0] * 23, flash_last=False)
+        s["annual rates"][6][1] = "Total CPI"
+        t = fc.parse_table(read_workbook(make_xlsx(s)), "total cpi")
+        self.assertEqual([r["code"] for r in t["rows"]], ["TOTAL", "01"])
+        self.assertEqual(fc.chained(t["rows"][0], "2026-11", 1), 10.0)
+        self.assertEqual(fc.chained(t["rows"][0], "2026-11", 2), 21.0)   # 1.1 * 1.1
+        self.assertIsNone(fc.chained(t["rows"][0], "2026-11", 3))        # no 2024 data
+
+
 if __name__ == "__main__":
     unittest.main()
