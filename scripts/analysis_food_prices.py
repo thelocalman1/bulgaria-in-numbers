@@ -30,7 +30,7 @@ PLI_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/defa
 
 # Novinite's article on the same survey. Fill in the address once it is published; the
 # sentence that links it appears only when this is set. (One Novinite link in the text.)
-NOVINITE_URL = ""
+NOVINITE_URL = "https://www.novinite.com/articles/242072/Bulgaria%27s+Essential+Goods+Basket+Rises+8.3+in+a+Year"
 
 # News reports and the union's own release.
 CITUB_RELEASE = "https://knsb-bg.org/index.php/2026/12/14/pkf-2/"
