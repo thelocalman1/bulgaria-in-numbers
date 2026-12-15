@@ -124,8 +124,9 @@ def hicp_final_note(eurostat_cur: dict) -> str:
     if not rel or eurostat_cur["status"] != "e" or rel["hicp_annual"]["period"] != eurostat_cur["period"]:
         return ""
     v = rel["hicp_annual"]["rows"][0]["value"]
-    return (f'<p class="badge">NSI has since published its final figure for '
-            f'{month_name(eurostat_cur["period"])}: {fmt_pct(v)}.</p>')
+    return (f'<p class="badge">Eurostat still shows a flash estimate. NSI has since published '
+            f'the final figure by the same EU method (HICP): {fmt_pct(v)}. NSI\'s national CPI, '
+            f'a different measure, is shown further down.</p>')
 
 
 FUEL_CODES = ["07.2.2.2", "07.2.2.1", "07.2.2.3", "04.5.2.1", "04.5.1.0", "04.5.4.2", "04.5.4.1"]
