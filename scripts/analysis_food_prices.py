@@ -37,11 +37,7 @@ CITUB_RELEASE = "https://knsb-bg.org/index.php/2026/12/14/pkf-2/"
 # CITUB's presentation of its November 2026 survey (Google Slides); the source of every CITUB
 # figure in citub_claims.csv, citub_regional.csv and citub_markups.csv.
 CITUB_SLIDES = "https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit"
-BTA_BASKET = ("https://www.bta.bg/en/news/economy/1266833-small-consumer-basket-reaches-eur-62-45-in-"
-              "november-confederation-of-independen")
-NEWSBG = "https://news.bg/society/62-45-evro-dostiga-stoynostta-na-malkata-potrebitelska-koshnitsa-prez-noemvri.html"
 BURGASMEDIA = "https://burgasmedia.com/news/hlyabat-poskapna-s-7-8-za-godina-gazat-vdigna-cenata-mu-s-blizo-32-2?lang=en"
-SOFIAGLOBE_GAS = "https://sofiaglobe.com/2026/11/02/bulgaria-utilities-regulator-raises-gas-prices-by-32-5-for-november-2026/"
 
 # CITUB's figures used in the text (as reported on December 14, 2026).
 CITUB_BASKET_EUR = 62.45
@@ -248,11 +244,10 @@ def build(page) -> tuple[str, dict]:
     mzh_gap = 100 * (MZH_CHICKEN_RETAIL / MZH_CHICKEN_WHOLESALE - 1)
 
     # ---- Text. Every number below comes from the data above.
-    novinite = (f' <a href="{e(NOVINITE_URL)}">Novinite</a> also covered the survey.' if NOVINITE_URL else "")
     hook = (f'The Confederation of Independent Trade Unions in Bulgaria (CITUB) <a href="{CITUB_RELEASE}">said on '
             f'December 14</a>, in a <a href="{CITUB_SLIDES}">presentation</a> of its monthly survey, that its "small consumer basket" of 20 foods and a liter of petrol cost '
             f'{_eur(CITUB_BASKET_EUR)} in November, up from {_eur(CITUB_BASKET_OCT_EUR)} in October and '
-            f'8.3% more than a year earlier, <a href="{BTA_BASKET}">BTA reported</a>.{novinite} The union also '
+            f'8.3% more than a year earlier, <a href="{e(NOVINITE_URL)}">Novinite reported</a>. The union also '
             f'said retail prices of some staples were more than 50% above wholesale prices and that the same '
             f'goods cost far more in some towns than in others.')
     lead = (f"Eurostat's harmonized index, which follows all the food people buy, rose {food_bg:.1f}% in the "
@@ -263,8 +258,8 @@ def build(page) -> tuple[str, dict]:
     why_diff = (f"The union prices a fixed list of goods in {CITUB_SHOPS}, once a month, and its basket "
                 f"includes petrol. The official index weights hundreds of products by how much households "
                 f"spend on them, so a jump in tomatoes counts for less than a small change in bread or meat. "
-                f"The periods also differ: the union compares November with November, while Eurostat's "
-                f"latest detailed figures compare {hmonth} with {prev_year}. Eurostat publishes the November "
+                f"The two figures also cover different months: CITUB compares November 2026 with November "
+                f"2025, while the latest Eurostat data compares {hmonth} with {prev_year}. Eurostat publishes the November "
                 f"breakdown later in December.")
     agree = (f"The two sources are close on potatoes ({_pct(by_item['potatoes']['a'])} for the union, "
              f"{_pct(by_item['potatoes']['b'])} officially) and both show vegetables rising fastest: the official "
@@ -341,8 +336,8 @@ def build(page) -> tuple[str, dict]:
 
     costs_txt = (f"The union pointed to energy as a cost that will feed into food prices. The regulated natural "
                  f'gas price rose from €{GAS_OCT:.2f} to €{GAS_NOV:.2f} per megawatt-hour in November, an increase of '
-                 f'{gas_ch:.1f}%, according to <a href="{GAS_URL}">Bulgargaz</a> (also reported by '
-                 f'<a href="{SOFIAGLOBE_GAS}">The Sofia Globe</a>). The union said this puts pressure on bread in '
+                 f'{gas_ch:.1f}%, according to <a href="{GAS_URL}">Bulgargaz</a>. The union'
+                 f' said this puts pressure on bread in '
                  f'particular, <a href="{BURGASMEDIA}">BurgasMedia reported</a>. In the EC Weekly Oil Bulletin for '
                  f"{fuel_week}, the start of the union's survey week, average pump prices in Bulgaria were up "
                  f"{_pct(fy['petrol'][0], False)} for petrol, {_pct(fy['diesel'][0], False)} for diesel and {_pct(fy['lpg'][0], False)} "
@@ -506,7 +501,7 @@ def build(page) -> tuple[str, dict]:
       <dt>Shop prices</dt><dd>Commission for Consumer Protection (KZP), <a href="{e(kz['listing_url'])}">Kolko struva open data</a>, daily archives {e(period_txt)}.</dd>
       <dt>Places</dt><dd>National Statistical Institute, <a href="{e(meta['ekatte']['page'])}">EKATTE settlement register</a>, 2025 archive.</dd>
       <dt>Other official data</dt><dd>Regulated gas prices: <a href="{GAS_URL}">Bulgargaz</a>, EWRC decisions C-18/01.10.2026 and C-19/02.11.2026. Chicken prices: <a href="{MZH_CHICKEN_URL}">Ministry of Agriculture and Food</a>, SAPI data. Pump prices: European Commission, Weekly Oil Bulletin. Basket of Care: <a href="{BASKET_OF_CARE}">Ministry of Agriculture and Food</a>, June 8, 2026.</dd>
-      <dt>CITUB figures</dt><dd>CITUB, Institute for Social and Trade Union Research and Training, <a href="{CITUB_SLIDES}">presentation of the November 2026 survey</a> and <a href="{CITUB_RELEASE}">press release</a>, December 14, 2026. Also reported by <a href="{BTA_BASKET}">BTA</a>, <a href="{NEWSBG}">News.bg</a> and <a href="{BURGASMEDIA}">BurgasMedia</a>.</dd>
+      <dt>CITUB figures</dt><dd>CITUB, Institute for Social and Trade Union Research and Training, <a href="{CITUB_SLIDES}">presentation of the November 2026 survey</a> and <a href="{CITUB_RELEASE}">press release</a>, December 14, 2026. Also reported by <a href="{e(NOVINITE_URL)}">Novinite</a>.</dd>
     </dl>
     <p>Medians, gaps between provinces and the changes in gas and fuel prices are our calculations
     from the official figures. The union's figures are its own and were not recalculated.</p>
