@@ -258,8 +258,8 @@ def build(page) -> tuple[str, dict]:
     why_diff = (f"The union prices a fixed list of goods in {CITUB_SHOPS}, once a month, and its basket "
                 f"includes petrol. The official index weights hundreds of products by how much households "
                 f"spend on them, so a jump in tomatoes counts for less than a small change in bread or meat. "
-                f"The periods also differ: the union compares November with November, while Eurostat's "
-                f"latest detailed figures compare {hmonth} with {prev_year}. Eurostat publishes the November "
+                f"The two figures also cover different months: CITUB compares November 2026 with November "
+                f"2025, while the latest Eurostat data compares {hmonth} with {prev_year}. Eurostat publishes the November "
                 f"breakdown later in December.")
     agree = (f"The two sources are close on potatoes ({_pct(by_item['potatoes']['a'])} for the union, "
              f"{_pct(by_item['potatoes']['b'])} officially) and both show vegetables rising fastest: the official "
