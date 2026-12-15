@@ -1,14 +1,24 @@
 [
   {
-    "id": "plant-explosions-headline-2026-12-14",
-    "date": "2026-12-14",
+    "id": "inflation-november-2026-12-15",
+    "date": "2026-12-15",
     "platforms": ["x"],
-    "title": "Explosions at Bulgarian plants: fewer deaths than a decade ago, still far above the EU rate",
-    "text": "Between 2014 and 2024, 127 people died at work in Bulgaria in explosions, fires and electrical faults. In 2024 the death rate was 0.27 per 100,000 workers, about 4 times the EU rate of 0.07.",
-    "hashtags": ["#WorkplaceSafety", "#Explosions", "#EU"],
-    "source": "Eurostat, accidents at work (hsw_ph3_06); incident list from Novinite.com reports",
-    "image": "https://bulgariainnumbers.eu/charts/analysis-explosion-fire-rate.png",
-    "alt": "Chart: deaths at work from explosions, fires and electrical faults per 100,000 workers, Bulgaria compared with the EU average, 2014 to 2024.",
-    "link": "https://bulgariainnumbers.eu/analysis/plant-explosions-bulgaria/"
+    "title": "Inflation in Bulgaria was 6.0% in November, against 3.7% in the euro area",
+    "text": "Inflation in Bulgaria was 6.0% in November 2026 by the EU method, against 3.7% in the euro area.",
+    "hashtags": ["#Inflation", "#Euro"],
+    "image": "https://bulgariainnumbers.eu/charts/inflation.png",
+    "alt": "Chart: annual inflation in Bulgaria compared with the euro area and the EU, by month, up to November 2026.",
+    "link": "https://bulgariainnumbers.eu/inflation/"
+  },
+  {
+    "id": "ai-use-2026-12-15",
+    "date": "2026-12-15",
+    "platforms": ["x"],
+    "title": "AI use in Bulgarian companies doubled in a year to 17.2%, but the EU average is 32.5%",
+    "text": "In 2026, 17.2% of Bulgarian companies with 10 or more employees used AI, against 32.5% across the EU.",
+    "hashtags": ["#AI", "#Innovation", "#EU"],
+    "image": "https://bulgariainnumbers.eu/charts/ai-use.png",
+    "alt": "Chart: share of companies with 10 or more employees using artificial intelligence, Bulgaria and the EU average, 2021 to 2026.",
+    "link": "https://bulgariainnumbers.eu/innovation-and-ai/"
   }
 ]
