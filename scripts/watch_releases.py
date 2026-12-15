@@ -49,7 +49,7 @@ LINK_PAGES = [
     ("Employment Agency monthly bulletins (BG)", "https://www.az.government.bg/stats/2/",
      r"/bg/stats/view/2/\d+/", "Monthly bulletin: "),
     ("KEVR energy regulator news (BG)", "https://www.dker.bg/novini",
-     r"/news/\d+/\d+/[^\"']+news-detail\.html", ""),
+     r"/news/\d+/\d+/[^\"'#?]+\.html", ""),
 ]
 BG_WORDS = re.compile(r"Bulgari|България|българ", re.I)
 LINK_CAP = 10
@@ -78,7 +78,7 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 OLD_TLS_HOSTS = {"www.az.government.bg"}
 
 
-def fetch(url, tries=3):
+def fetch(url, tries=4):
     ctx = None
     if urllib.parse.urlparse(url).hostname in OLD_TLS_HOSTS:
         ctx = ssl.create_default_context()
@@ -91,8 +91,12 @@ def fetch(url, tries=3):
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
                 raise
-            print(f"retry {url}: {e}")
-            time.sleep(5 * (i + 1))
+            wait = 5 * (i + 1)
+            if getattr(e, "code", None) == 429:  # Eurostat rate limit: back off properly
+                wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
+                wait = max(wait, 30 * (i + 1))
+            print(f"retry in {wait}s {url}: {e}")
+            time.sleep(wait)
 
 
 def parse_atom(text):
@@ -188,11 +192,17 @@ def page_links(page_html, base, pattern):
 def eurostat_source(url, seen, since, getter, pause):
     keys, found = [], []
     for it in sorted(parse_atom(getter(url)), key=lambda i: i["date"]):
-        keys.append(it["link"])
         if it["date"] < since or it["link"] in seen:
+            keys.append(it["link"])
             continue
         time.sleep(pause)  # Eurostat slows down fast callers
-        sentences, in_table, datasets = page_facts(getter(it["link"]))
+        try:
+            page = getter(it["link"])
+        except Exception as e:  # noqa: BLE001
+            print(f"skipped for now, will retry next run: {it['link']}: {e}")
+            continue  # not added to keys, so the next run tries it again
+        keys.append(it["link"])
+        sentences, in_table, datasets = page_facts(page)
         if not sentences and not in_table:
             continue
         extra = " · data: " + ", ".join(f"`{d}`" for d in datasets) if datasets else ""
@@ -218,6 +228,8 @@ def rss_source(url, seen, since, getter, filter_bg, nsi=False):
 
 def link_source(url, pattern, prefix, seen, first_time, getter):
     links = page_links(getter(url), url, pattern)
+    if not links:
+        raise ValueError("no links found; the page layout may have changed")
     keys = [link for link, _ in links]
     if first_time:  # first look at this page: remember what is there, report nothing
         return keys, []
@@ -225,7 +237,7 @@ def link_source(url, pattern, prefix, seen, first_time, getter):
     return keys, found[:LINK_CAP]
 
 
-def collect(state, now=None, getter=fetch, pause=2.0):
+def collect(state, now=None, getter=fetch, pause=4.0):
     """Returns (markdown lines, new state). state maps source name -> list of keys seen."""
     now = now or datetime.now(timezone.utc)
     since = now - timedelta(days=DAYS_BACK)
@@ -234,7 +246,7 @@ def collect(state, now=None, getter=fetch, pause=2.0):
     jobs.append(("NSI", lambda s: rss_source(NSI_FEED, s, since, getter, False, nsi=True)))
     jobs += [(name, lambda s, u=url, f=flt: rss_source(u, s, since, getter, f))
              for name, url, flt in OTHER_FEEDS]
-    jobs += [(name, lambda s, u=url, p=pat, x=pre, n=name: link_source(u, p, x, s, n not in state, getter))
+    jobs += [(name, lambda s, u=url, p=pat, x=pre, n=name: link_source(u, p, x, s, not state.get(n), getter))
              for name, url, pat, pre in LINK_PAGES]
     lines, failed, new_state = [], [], {}
     for name, job in jobs:
