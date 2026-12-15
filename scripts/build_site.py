@@ -26,6 +26,7 @@ import page_gdp  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
+import page_nsi  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
 import nav
@@ -289,6 +290,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
 
     flash_note = ('<p class="badge">Flash estimate. Eurostat publishes the final figure '
                   'around the middle of the following month.</p>') if flash else ""
+    flash_note += page_nsi.hicp_final_note(cur)
     e = html.escape
     body = f"""
 <article class="indicator">
@@ -335,7 +337,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     </div>
   </section>
 
-  <section class="block">
+{page_nsi.inflation_section(fmt_date)}  <section class="block">
     <h2>Month by month for the last two years</h2>
     <div class="table-wrap">
     <table>

@@ -8,6 +8,12 @@ Source
   one header row and years in the row below. A column headed "Flash estimate
   for ..." is stored with status "p" (preliminary).
 
+The same run reads four more NSI workbooks with the same layout and stores the latest month
+of each in data/inflation/nsi_release.json: CPI_1.2_EN.xlsx (CPI, previous month = 100) and
+the annual file for every category, HICP_2.4_EN.xlsx (NSI's HICP, annual) and the price index
+of the small basket MK_CPI_3.1_EN.xlsx / MK_CPI_3.2_EN.xlsx (monthly / annual). The 3- and
+5-year totals are chained from the unrounded annual rates of the same month.
+
 Exit codes: 0 = data OK, 1 = fetch failed, 2 = validation or parse failed.
 On any non-zero exit nothing is written, so nothing gets published.
 """
@@ -29,6 +35,14 @@ CSV_PATH = DATA_DIR / "nsi_cpi_annual_rate.csv"
 META = DATA_DIR / "nsi_cpi_meta.json"
 NSI_URL = "https://www.nsi.bg/sites/default/files/files/data/timeseries/CPI_1.4_EN.xlsx"
 NSI_PAGE = "https://www.nsi.bg/en/statistical-data/117"
+RELEASE = DATA_DIR / "nsi_release.json"
+NSI_FILES = "https://www.nsi.bg/sites/default/files/files/data/timeseries/"
+EXTRA = {  # key -> (file, total row label, NSI page)
+    "cpi_monthly": ("CPI_1.2_EN.xlsx", "total cpi", "https://www.nsi.bg/en/statistical-data/117/384"),
+    "hicp_annual": ("HICP_2.4_EN.xlsx", "total hicp", "https://www.nsi.bg/en/statistical-data/116/376"),
+    "pisb_monthly": ("MK_CPI_3.1_EN.xlsx", "total pisb", "https://www.nsi.bg/en/statistical-data/115/374"),
+    "pisb_annual": ("MK_CPI_3.2_EN.xlsx", "total pisb", "https://www.nsi.bg/en/statistical-data/115/373"),
+}
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
@@ -87,6 +101,74 @@ def parse(sheets: dict[str, list[list]]) -> list[dict]:
     return out
 
 
+def parse_table(sheets: dict[str, list[list]], total_label: str) -> dict:
+    """Every row of an NSI price index sheet -> {"months": [(col, period, status)],
+    "rows": [{code, name, values: {period: raw float}}]}. The total row gets code TOTAL.
+    A code that appears twice (NSI repeats the divisions) is kept once."""
+    rows = next(iter(sheets.values()))
+    hdr = next((i for i, r in enumerate(rows[:20])
+                if sum(month_of(text(r, j)) is not None for j in range(len(r))) >= 12), None)
+    if hdr is None:
+        raise ValidationError("No header row with month names.")
+    months = []
+    for j in range(2, len(rows[hdr])):
+        m, y = month_of(text(rows[hdr], j)), year_of(rows[hdr + 1][j] if j < len(rows[hdr + 1]) else None)
+        if m and y:
+            months.append((j, f"{y}-{m:02d}", "p" if "flash" in text(rows[hdr], j).lower() else ""))
+    out, seen = [], set()
+    for r in rows[hdr + 2:]:
+        name = text(r, 1)
+        code = "TOTAL" if name.lower() == total_label else text(r, 0)
+        if not name or not code or code in seen or len(code) > 12:
+            continue
+        seen.add(code)
+        vals = {p: float(r[j]) for j, p, _s in months if j < len(r) and isinstance(r[j], (int, float))}
+        if vals:
+            out.append({"code": code, "name": name.strip(), "values": vals})
+    if not out or out[0]["code"] != "TOTAL":
+        raise ValidationError(f"No '{total_label}' row before the categories.")
+    return {"months": months, "rows": out}
+
+
+def latest(table: dict, period: str) -> list[dict]:
+    """[{code, name, value}] for one month, one decimal as NSI publishes, skipping blanks."""
+    return [{"code": r["code"], "name": r["name"], "value": round(r["values"][period], 1)}
+            for r in table["rows"] if period in r["values"]]
+
+
+def chained(total: dict, period: str, years: int) -> float | None:
+    """Cumulative % change over `years` years, from the annual rates of the same month."""
+    y, m = map(int, period.split("-"))
+    f = 1.0
+    for k in range(years):
+        v = total["values"].get(f"{y - k}-{m:02d}")
+        if v is None:
+            return None
+        f *= 1 + v / 100
+    return round((f - 1) * 100, 1)
+
+
+def build_release(annual: dict, extra: dict[str, dict], period: str, status: str) -> dict:
+    """The latest month across all NSI tables, checked for range and matching months."""
+    rel = {"period": period, "status": status}
+    for key, table in [("cpi_annual", annual)] + list(extra.items()):
+        if key.startswith("hicp"):
+            # NSI's HICP can lag or lead the CPI by a release; store its own latest month.
+            p = max(p for _j, p, _s in table["months"] if p in table["rows"][0]["values"])
+        else:
+            p = period
+            if p not in table["rows"][0]["values"]:
+                raise ValidationError(f"{key}: no total for {period}.")
+        rows = latest(table, p)
+        for r in rows:
+            if not -60 <= r["value"] <= 200:
+                raise ValidationError(f"{key}: implausible {r} for {p}.")
+        rel[key] = {"period": p, "rows": rows}
+    total = annual["rows"][0]
+    rel["cumulative"] = {"3y": chained(total, period, 3), "5y": chained(total, period, 5)}
+    return rel
+
+
 def validate(rows: list[dict], old: list[dict], today: date) -> list[str]:
     periods = [r["period"] for r in rows]
     if len(set(periods)) != len(periods):
@@ -137,6 +219,14 @@ def run(xlsx: bytes, now: datetime, modified: str = "") -> list[str]:
                 print(i, r[:6], r[-4:], file=sys.stderr)
         raise
     notes = validate(rows, load_csv(), now.date())
+    extra_tables, sources = {}, {}
+    for key, (fname, label, page) in EXTRA.items():
+        x = run.fetch(NSI_FILES + fname)
+        extra_tables[key] = parse_table(read_workbook(x["data"]), label)
+        sources[key] = {"file": fname, "file_url": NSI_FILES + fname, "page_url": page,
+                        "file_last_modified": x["modified"]}
+    release = build_release(parse_table(sheets, "total cpi"), extra_tables, rows[-1]["period"], rows[-1]["status"])
+    release["sources"] = sources
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with CSV_PATH.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["period", "value", "status"])
@@ -153,10 +243,24 @@ def run(xlsx: bytes, now: datetime, modified: str = "") -> list[str]:
         "file_last_modified": modified,
         "retrieved": now.strftime("%Y-%m-%d"),
     }, indent=2) + "\n")
+    RELEASE.write_text(json.dumps(release, indent=1, ensure_ascii=False) + "\n")
     last = rows[-1]
     notes.append(f"NSI CPI: {rows[0]['period']} to {last['period']}, latest {last['value']} "
                  f"(status '{last['status']}').")
+    notes.append(f"NSI release {release['period']}: m/m {release['cpi_monthly']['rows'][0]['value']}, "
+                 f"cumulative {release['cumulative']}, HICP {release['hicp_annual']['period']} "
+                 f"{release['hicp_annual']['rows'][0]['value']}, small basket "
+                 f"{release['pisb_annual']['rows'][0]['value']} / {release['pisb_monthly']['rows'][0]['value']}.")
     return notes
+
+
+def _download(url: str) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return {"data": r.read(), "modified": r.headers.get("Last-Modified", "")}
+
+
+run.fetch = _download  # tests replace this
 
 
 def main() -> int:
@@ -169,6 +273,9 @@ def main() -> int:
         return 1
     try:
         notes = run(xlsx, datetime.now(timezone.utc), modified)
+    except OSError as e:
+        print(f"FETCH FAILED: {e}", file=sys.stderr)
+        return 1
     except (ValidationError, KeyError, ValueError) as e:
         print(f"VALIDATION FAILED: {e}", file=sys.stderr)
         return 2

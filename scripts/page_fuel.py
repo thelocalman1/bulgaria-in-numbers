@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from common import ROOT
 from chart import line_chart
 import embed
+import page_nsi
 from eurostat import COUNTRY, EU_MEMBERS
 import text_fuel as tf
 
@@ -226,7 +227,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Euro-super 95, euros per liter including taxes.{missing_note}</p>
   </section>
 
-  <section class="block source">
+{page_nsi.fuel_section(fmt_date)}  <section class="block source">
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>European Commission, Directorate-General for Energy, from prices reported by each EU member state</dd>
