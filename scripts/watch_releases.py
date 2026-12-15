@@ -14,7 +14,9 @@ are published from here; this only alerts.
 """
 import json
 import html
+import os
 import re
+import ssl
 import sys
 import time
 import urllib.parse
@@ -71,11 +73,20 @@ NSI_PAGES = [
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
+# The Employment Agency's server still uses an old, small key exchange that Python
+# refuses by default. For that host only, accept it (the certificate is still checked).
+OLD_TLS_HOSTS = {"www.az.government.bg"}
+
+
 def fetch(url, tries=3):
+    ctx = None
+    if urllib.parse.urlparse(url).hostname in OLD_TLS_HOSTS:
+        ctx = ssl.create_default_context()
+        ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
@@ -252,6 +263,7 @@ def main():
     except FileNotFoundError:
         state = {}
     lines, new_state = collect(state)
+    os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)
     if not lines:
