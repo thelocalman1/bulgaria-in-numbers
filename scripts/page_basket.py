@@ -57,6 +57,61 @@ def load():
     return days, daily, meta, by, fmeta
 
 
+ORDINAL = {1: "highest", 2: "second highest", 3: "third highest", 4: "fourth highest", 5: "fifth highest"}
+
+
+def spending_block(fmt_date) -> tuple[str, str]:
+    """Household food spending per person and as a share of the budget (Eurostat nama_10_cp18).
+    Returns (block html, source <dt>/<dd> html); empty strings if the data is missing."""
+    path, mpath = DATA_DIR / "food_spending.csv", DATA_DIR / "food_spending_meta.json"
+    if not (path.exists() and mpath.exists()):
+        return "", ""
+    with path.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    meta = json.loads(mpath.read_text())
+    bg = [r for r in rows if r["geo"] == "BG"]
+    eu = {r["period"]: r for r in rows if r["geo"] == "EU27_2020"}
+    if not bg or bg[-1]["period"] not in eu:
+        return "", ""
+    b = bg[-1]
+    y = b["period"]
+    u = eu[y]
+    shares = sorted((float(r["share"]) for r in rows
+                     if r["period"] == y and r["geo"] != "EU27_2020" and r["share"]), reverse=True)
+    eur = lambda v: f"&euro;{float(v):,.0f}"  # noqa: E731
+    month = lambda v: f"&euro;{float(v) / 12:,.0f}"  # noqa: E731
+    share_txt = f"{float(b['share']):.1f}%"
+    rank = ""
+    if b["share"] and shares:
+        n = 1 + sum(1 for v in shares if v > float(b["share"]))
+        if n in ORDINAL:
+            rank = f", the {ORDINAL[n]} share in the EU,"
+    later = max(eu)
+    later_txt = ""
+    if later > y:
+        later_txt = (f" For {later}, Eurostat puts the EU average at {eur(eu[later]['eur_person'])} a person, "
+                     f"or {month(eu[later]['eur_person'])} a month. Bulgaria's figure for {later} is not "
+                     f"published yet.")
+    gap = float(u["eur_person"]) - float(b["eur_person"])
+    block = f"""  <section class="block food-spending">
+    <h2>How much of the budget goes on food</h2>
+    <p>In {y}, the latest year with figures for Bulgaria, households spent {eur(b['eur_person'])} per
+    person on food and non-alcoholic drinks, about {month(b['eur_person'])} a month. The EU average was
+    {eur(u['eur_person'])}, about {month(u['eur_person'])} a month, so Bulgarians spent about
+    {month(gap)} a month less. Yet food took {share_txt} of all household spending in Bulgaria{rank}
+    against {float(u['share']):.1f}% across the EU.{later_txt}</p>
+    <p class="note">Monthly figures are the annual figures divided by 12. Amounts in euros do not
+    allow for lower prices in Bulgaria. Source: Eurostat, household final consumption expenditure
+    (national accounts), dataset {meta['dataset']}.</p>
+  </section>
+"""
+    src = (f"<dt>Food spending</dt><dd><a href=\"https://ec.europa.eu/eurostat/databrowser/view/"
+           f"{meta['dataset']}/default/table?lang=en\">Household final consumption expenditure by purpose "
+           f"(COICOP 2018)</a>, Eurostat, code {meta['dataset']}, category CP01. The share is CP01 "
+           f"divided by total spending, both at current prices. Retrieved {fmt_date(meta['retrieved'])}.</dd>")
+    return block, src
+
+
 def items_on(daily: list[dict], d: str) -> dict:
     return {r["item"]: r for r in daily if r["date"] == d}
 
@@ -74,6 +129,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     wk = week_before(d)
     before = items_on(daily, wk) if any(r["date"] == wk for r in days) else {}
 
+    spend_block, spend_source = spending_block(fmt_date)
     bg_f, ea_f, eu_f = food.get("BG", []), food.get("EA", []), food.get("EU27_2020", [])
     fcur = bg_f[-1] if bg_f else None
     at = lambda s: next((r for r in s if fcur and r["period"] == fcur["period"]), None)  # noqa: E731
@@ -231,7 +287,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     (<a href="https://docs.google.com/presentation/d/1bdMX6_kh_sdTyUTlFmkJzLgb6vrm2OV5/edit">presentation</a>).
     We do not update it.</p>
   </aside>
-{food_block}
+{spend_block}{food_block}
   <section class="block">
 {food_table}
   </section>
@@ -239,7 +295,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 {page_nsi.basket_section(fmt_date)}  <section class="block source">
     <h2>Source and method</h2>
     <dl>
-      <dt>Shop prices</dt><dd>Commission for Consumer Protection (KZP), <a href="{e(meta['listing_url'])}">Kolko struva open data</a>, daily archive dated {tb.day(d)} (<a href="{e(meta.get('latest_archive_url') or meta['listing_url'])}">ZIP file</a>). Retrieved {fmt_date(meta['retrieved'])}.</dd>{food_source}
+      <dt>Shop prices</dt><dd>Commission for Consumer Protection (KZP), <a href="{e(meta['listing_url'])}">Kolko struva open data</a>, daily archive dated {tb.day(d)} (<a href="{e(meta.get('latest_archive_url') or meta['listing_url'])}">ZIP file</a>). Retrieved {fmt_date(meta['retrieved'])}.</dd>{food_source}{spend_source}
     </dl>
     <p>For each item we take every price tag that retailers filed under the matching KZP product
     group, leave out online shops and count each product in each shop once. Some products are
