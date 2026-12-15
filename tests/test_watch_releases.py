@@ -16,7 +16,8 @@ ATOM = """<?xml version="1.0" encoding="UTF-8"?>
 <entry><title>Old news</title><link rel="alternate" href="https://ex/old"/>
 <published>2026-11-01T10:00:00Z</published></entry>
 </feed>"""
-PAGE_A = """<p>In 2026, 10.0% did X. Lowest in Romania (1.0%) and Bulgaria (2.0%).</p>
+PAGE_A = """<p>The euro area includes Belgium, Bulgaria, Germany, Estonia, Ireland, Greece, Spain, France, Croatia and Italy.</p>
+<p>In 2026, 10.0% did X. Lowest in Romania (1.0%) and Bulgaria (2.0%).</p>
 <p>Source dataset: <a href="x">une_rt_m</a></p><p>Other text.</p>"""
 PAGE_B = """<p>No country named here.</p><table><tr><td>Bulgaria</td><td>1.0</td></tr></table>"""
 RSS = """<?xml version="1.0"?><rss><channel>
@@ -35,11 +36,13 @@ class WatchTest(unittest.TestCase):
     def test_collect(self):
         now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
         text = "\n".join(w.collect({"https://nsi/seen"}, now=now, getter=self.getter, pause=0))
-        self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · fits /unemployment/", text)
+        self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · **on the site:** /unemployment/", text)
         self.assertIn("> Lowest in Romania (1.0%) and Bulgaria (2.0%).", text)
         self.assertIn("only in the release's tables", text)
         self.assertNotIn("Old news", text)
-        self.assertIn("· fits /inflation/", text)
+        self.assertNotIn("Estonia", text)
+        self.assertIn("**on the site:** /inflation/", text)
+        self.assertIn("**not on the site yet**", text)
         self.assertNotIn("Seen before", text)
 
     def test_nothing_new(self):

@@ -4,7 +4,7 @@ name: Release watch
 # issue with them, so GitHub emails the list. Nothing on the site changes here.
 on:
   schedule:
-    - cron: "45 10 * * 1-5"   # 12:45 Sofia, after NSI (11:00) and Eurostat (11:00 CET)
+    - cron: "45 10 * * *"     # 12:45 Sofia, after NSI (11:00) and Eurostat (11:00 CET)
   workflow_dispatch:
   push:
     branches: ["claude/**"]

@@ -115,3 +115,12 @@ HTML tag; it is not needed if the domain was verified with a DNS record.
 
 `site_static/google3ae8fc2304a2c6dd.html` is the Search Console ownership file for
 https://bulgariainnumbers.eu/. Keep it: Google checks it again from time to time.
+
+## Release watch
+
+`.github/workflows/releases.yml` runs once a day (12:45 Sofia). `scripts/watch_releases.py`
+reads Eurostat's news and euro indicator feeds and NSI's press release feed, keeps new
+items that name Bulgaria, and opens a GitHub issue titled "Releases about Bulgaria, <date>"
+with the list, so GitHub sends it by email. Each item says whether the site already picks
+that data up by itself or is not on the site yet. Earlier lists are closed, and a release
+is never listed twice. Nothing on the site changes from this workflow.

@@ -94,7 +94,8 @@ def page_facts(page_html):
     sentences = []
     for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", body):
         s = s.strip()
-        if "Bulgaria" in s and len(s) < 600 and s not in sentences:
+        # Skip boilerplate such as "The euro area includes Belgium, Bulgaria, Germany, ..."
+        if "Bulgaria" in s and len(s) < 600 and s.count(",") < 8 and s not in sentences:
             sentences.append(s)
     return sentences, in_table, datasets
 
@@ -114,11 +115,17 @@ def nsi_fits(title):
     return [p for k, p in NSI_PAGES if k in t][:1]
 
 
+def status(pages):
+    if pages:
+        return " · **on the site:** " + ", ".join(pages) + " (updates automatically)"
+    return " · **not on the site yet**"
+
+
 def fmt_date(d):
     return d.astimezone(timezone(timedelta(hours=2))).strftime("%d %b")
 
 
-def collect(seen, now=None, getter=fetch, pause=1.0):
+def collect(seen, now=None, getter=fetch, pause=2.0):
     now = now or datetime.now(timezone.utc)
     since = now - timedelta(days=DAYS_BACK)
     lines = []
@@ -133,9 +140,7 @@ def collect(seen, now=None, getter=fetch, pause=1.0):
             line = f"- {fmt_date(it['date'])}: [{it['title']}]({it['link']})"
             if datasets:
                 line += " · data: " + ", ".join(f"`{d}`" for d in datasets)
-            pages = fits(datasets)
-            if pages:
-                line += " · fits " + ", ".join(pages)
+            line += status(fits(datasets))
             if sentences:
                 for s in sentences[:2]:
                     line += f"\n  > {s}"
@@ -149,9 +154,7 @@ def collect(seen, now=None, getter=fetch, pause=1.0):
         if it["date"] < since or it["link"] in seen:
             continue
         line = f"- {fmt_date(it['date'])}: [{it['title']}]({it['link']})"
-        pages = nsi_fits(it["title"])
-        if pages:
-            line += " · fits " + pages[0]
+        line += status(nsi_fits(it["title"]))
         if it["summary"]:
             line += f"\n  > {it['summary']}"
         found.append(line)
@@ -168,8 +171,10 @@ def main():
     if not lines:
         print("Nothing new about Bulgaria.")
         return
-    body = ["New official releases that mention Bulgaria. Links fit an existing page where "
-            "a dataset or title matches one; the rest could be a new page or an article.", ""]
+    body = ["New official releases that mention Bulgaria. \"On the site\" means the daily "
+            "pipeline already picks this data up by itself. \"Not on the site yet\" means it "
+            "could become a new page, a line on an existing page or an article. Nothing here "
+            "is published automatically.", ""]
     body += lines
     text = "\n".join(body)
     open(out, "w", encoding="utf-8").write(text)
