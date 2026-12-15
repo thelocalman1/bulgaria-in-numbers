@@ -65,3 +65,20 @@ def comparison_sentence(cur: dict, ea: dict | None, eu: dict | None) -> str:
         parts.append(f"The latest figure for the whole EU, for {month_name(eu['period'])}, "
                      f"was {fmt_pct(eu['value'])}.")
     return " ".join(parts)
+
+
+def cpi_sentence(cpi: dict, hicp_same_month: dict | None) -> str:
+    """NSI's national CPI for its latest month, set against the HICP for that month."""
+    flash = " (a flash estimate)" if cpi["status"] == "p" else ""
+    s = (f"By Bulgaria's own consumer price index, published by the National Statistical "
+         f"Institute, prices were {fmt_pct(abs(cpi['value']))} "
+         f"{higher_lower(cpi['value'])} in {month_name(cpi['period'])}{flash} than a year earlier.")
+    if hicp_same_month:
+        gap = round(cpi["value"] - hicp_same_month["value"], 1)
+        if gap == 0:
+            s += " That matches the harmonized rate for the same month."
+        else:
+            pts = f"{abs(gap):.1f} percentage point{'' if abs(gap) == 1 else 's'}"
+            s += (f" That is {pts} {'above' if gap > 0 else 'below'} the harmonized rate "
+                  f"of {fmt_pct(hicp_same_month['value'])} for the same month.")
+    return s
