@@ -1,0 +1,45 @@
+name: Release watch
+
+# Once a day, list new Eurostat and NSI releases that mention Bulgaria and open an
+# issue with them, so GitHub emails the list. Nothing on the site changes here.
+on:
+  schedule:
+    - cron: "45 10 * * 1-5"   # 12:45 Sofia, after NSI (11:00) and Eurostat (11:00 CET)
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/watch_releases.py", ".github/workflows/releases.yml"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read earlier alerts so each release is reported once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state all --search "Releases about Bulgaria in:title" --limit 30 \
+            --json body --jq '.[].body' > seen.txt
+
+      - name: Look for new releases
+        run: python scripts/watch_releases.py alert.md seen.txt
+
+      - name: Open an issue with the list
+        if: github.event_name != 'push' && hashFiles('alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --state open --search "Releases about Bulgaria in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Superseded by a newer list."
+          done
+          gh issue create --title "Releases about Bulgaria, $(date -u '+%-d %b %Y')" --body-file alert.md
