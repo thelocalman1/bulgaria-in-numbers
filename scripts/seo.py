@@ -87,6 +87,16 @@ DATASETS = {
         "csv": ["gdp-aic-pps-index.csv", "gdp-per-person.csv"],
         "chart": "gdp-per-person",
     },
+    "/innovation-and-ai/": {
+        "name": "AI use and innovation in Bulgarian companies compared with the EU",
+        "description": "Share of companies in Bulgaria and the EU using artificial intelligence, from "
+                       "the Eurostat ICT usage survey, and innovation-active companies from the "
+                       "Community Innovation Survey.",
+        "keywords": ["artificial intelligence", "AI adoption", "innovation", "enterprises", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "isoc_e_aits"), (EUROSTAT, "inn_cis14_bas")],
+        "csv": ["ai-use-enterprises.csv", "innovation-active-enterprises.csv"],
+        "chart": "ai-use",
+    },
     "/fuel-prices/": {
         "name": "Petrol and diesel prices in Bulgaria and the EU",
         "description": "Weekly retail prices of Euro-super 95 petrol and diesel in Bulgaria and the EU, "

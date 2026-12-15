@@ -316,6 +316,31 @@ def card_gdp() -> dict:
     }
 
 
+def card_ai() -> dict | None:
+    import page_innovation as pi
+    if not pi.available():
+        return None
+    by, meta = pi.load()
+    cur = by[("ai", "BG")][-1]
+    y = cur["period"]
+    lead, rest = pi.ai_sentences(by)
+    bars = [{"name": COUNTRY_NAMES[g], "value": r["value"], "accent": g == "BG"}
+            for g in ("BG", "RO", "HR", "EL", "EU27_2020")
+            for r in by.get(("ai", g), []) if r["period"] == y]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "ai-use", "path": pi.PATH, "kicker": "Economy",
+        "question": "How many Bulgarian companies use AI?",
+        "figure": pi.pct(cur["value"]),
+        "label": f"Companies with 10 or more employees using AI, {y}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pi.pct),
+        "caption": f"Companies with 10 or more employees using AI, {y}",
+        "source": f"Eurostat, ICT usage in enterprises ({meta['ai']['dataset']})",
+        "post": [lead] + rest[:1],
+    }
+
+
 def card_fuel() -> dict | None:
     import page_fuel as pf
     import text_fuel as tf
@@ -407,7 +432,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_population,
-         card_gdp, card_fuel, card_basket, card_euro]
+         card_gdp, card_ai, card_fuel, card_basket, card_euro]
 
 
 # ---------------------------------------------------------------------------
