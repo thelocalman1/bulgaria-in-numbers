@@ -52,7 +52,7 @@ TILES = {
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search")],
     "people": [("population", "Population", "population")],
-    "economy": [("gdp", "GDP per person", "factory")],
+    "economy": [("gdp", "GDP per person", "factory"), ("ai", "Innovation and AI", "lightbulb")],
 }
 
 
@@ -125,6 +125,9 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return (idx(s["value"]),
                 f"GDP per person as a share of the EU average, adjusted for prices, {s['period']}",
                 "/gdp-per-person/")
+    if key == "ai":
+        return (f"{s['value']:.1f}%", f"Companies with 10 or more employees using AI, {s['period']}",
+                "/innovation-and-ai/")
     if key == "petrol":
         from text_fuel import day, eur
         return eur(s["value"]), f"Average price of a liter of petrol, week of {day(s['period'])}", "/fuel-prices/"
