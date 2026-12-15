@@ -1,0 +1,283 @@
+"""List new official releases that concern Bulgaria.
+
+Sources: Eurostat (news articles and euro indicators, each page opened to find the
+sentences that name Bulgaria and the source datasets), NSI press releases, BNB
+statistics, the ECB and the European Commission (kept only when the title or
+summary names Bulgaria), and the news or bulletin pages of the Employment Agency
+and the energy regulator KEVR (pages without a feed: new links are reported).
+
+Usage: watch_releases.py OUT.md STATE.json
+Writes a Markdown list to OUT.md (nothing when there is nothing new) and the keys
+of every item seen to STATE.json, so a release is reported once. A source that
+fails is named at the end of the list and does not stop the others. No figures
+are published from here; this only alerts.
+"""
+import json
+import html
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+
+UA = {"User-Agent": "bulgaria-in-numbers/1.0 (+https://bulgariainnumbers.eu)"}
+DAYS_BACK = 4
+
+_ES = ("https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_estatsearchportlet"
+       "&p_p_lifecycle=2&p_p_state=maximized&p_p_mode=view&p_p_resource_id=atom"
+       "&_estatsearchportlet_WAR_estatsearchportlet_collection=")
+EUROSTAT_FEEDS = [("Eurostat news", _ES + "CAT_EURNEW"),
+                  ("Euro indicators", _ES + "CAT_PREREL")]
+NSI_FEED = "https://www.nsi.bg/en/pressreleases.xml"
+
+# (name, feed URL, keep only items whose title or summary names Bulgaria)
+OTHER_FEEDS = [
+    ("BNB statistics", "https://www.bnb.bg/AboutUs/PressOffice/PORSS/index.htm"
+     "?getRSS=1&lang=EN&dRubric=Statistics&cat=2", False),
+    ("ECB press", "https://www.ecb.europa.eu/rss/press.html", True),
+    ("ECB statistical releases", "https://www.ecb.europa.eu/rss/statpress.html", True),
+    ("European Commission press corner",
+     "https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100", True),
+]
+# Pages without a feed: (name, page URL, regex for item links, label prefix)
+LINK_PAGES = [
+    ("Employment Agency monthly bulletins (BG)", "https://www.az.government.bg/stats/2/",
+     r"/bg/stats/view/2/\d+/", "Monthly bulletin: "),
+    ("KEVR energy regulator news (BG)", "https://www.dker.bg/novini",
+     r"/news/\d+/\d+/[^\"']+news-detail\.html", ""),
+]
+BG_WORDS = re.compile(r"Bulgari|България|българ", re.I)
+LINK_CAP = 10
+
+# Dataset code prefixes that feed an existing page, so the alert can say where it fits.
+PAGES = [
+    ("prc_hicp", "/inflation/"), ("teicp", "/inflation/"),
+    ("une_", "/unemployment/"), ("ei_lmhr", "/unemployment/"),
+    ("earn_mw", "/wages/"), ("nama_10_fte", "/wages/"), ("earn_", "/wages/"),
+    ("demo_", "/population/"), ("tps000", "/population/"),
+    ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
+    ("hsw_", "/analysis/plant-explosions-bulgaria/"),
+]
+NSI_PAGES = [
+    ("inflation and consumer price", "/inflation/"),
+    ("wages", "/wages/"), ("unemploy", "/unemployment/"),
+    ("labour force", "/unemployment/"),
+    ("population", "/population/"),
+]
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+# The Employment Agency's server still uses an old, small key exchange that Python
+# refuses by default. For that host only, accept it (the certificate is still checked).
+OLD_TLS_HOSTS = {"www.az.government.bg"}
+
+
+def fetch(url, tries=3):
+    ctx = None
+    if urllib.parse.urlparse(url).hostname in OLD_TLS_HOSTS:
+        ctx = ssl.create_default_context()
+        ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print(f"retry {url}: {e}")
+            time.sleep(5 * (i + 1))
+
+
+def parse_atom(text):
+    out = []
+    for e in ET.fromstring(text).iter(ATOM + "entry"):
+        link = e.find(ATOM + "link").get("href")
+        out.append({"title": (e.findtext(ATOM + "title") or "").strip(), "link": link,
+                    "date": datetime.fromisoformat(e.findtext(ATOM + "published").replace("Z", "+00:00"))})
+    return out
+
+
+def parse_rss(text):
+    out = []
+    for it in ET.fromstring(text.strip()).iter("item"):
+        summary = html.unescape(re.sub(r"<[^>]+>", " ", it.findtext("description") or ""))
+        out.append({"title": re.sub(r"\s+", " ", it.findtext("title") or "").strip(),
+                    "link": (it.findtext("link") or "").strip(),
+                    "summary": re.sub(r"\s+", " ", summary).strip(),
+                    "date": parsedate_to_datetime(it.findtext("pubDate"))})
+    return out
+
+
+def page_facts(page_html):
+    """Sentences naming Bulgaria (outside tables), whether BG is in a table, dataset codes."""
+    datasets = []
+    for code in re.findall(r"Source dataset:\s*(?:<[^>]+>\s*)*([a-z][a-z0-9_]+)", page_html):
+        if code not in datasets:
+            datasets.append(code)
+    in_table = any("Bulgaria" in t for t in re.findall(r"<table.*?</table>", page_html, re.S | re.I))
+    body = re.sub(r"<table.*?</table>", " ", page_html, flags=re.S | re.I)
+    body = re.sub(r"<(script|style).*?</\1>", " ", body, flags=re.S | re.I)
+    body = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    body = re.sub(r"\s+", " ", body)
+    sentences = []
+    for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", body):
+        s = s.strip()
+        # Skip boilerplate such as "The euro area includes Belgium, Bulgaria, Germany, ..."
+        if "Bulgaria" in s and len(s) < 600 and s.count(",") < 8 and s not in sentences:
+            sentences.append(s)
+    return sentences, in_table, datasets
+
+
+def fits(datasets):
+    pages = []
+    for code in datasets:
+        for prefix, page in PAGES:
+            if code.startswith(prefix) and page not in pages:
+                pages.append(page)
+                break
+    return pages
+
+
+def nsi_fits(title):
+    t = title.lower()
+    return [p for k, p in NSI_PAGES if k in t][:1]
+
+
+def status(pages):
+    if pages:
+        return " · **on the site:** " + ", ".join(pages) + " (updates automatically)"
+    return " · **not on the site yet**"
+
+
+def fmt_date(d):
+    return d.astimezone(timezone(timedelta(hours=2))).strftime("%d %b")
+
+
+def item_line(date, title, link, pages=None, quotes=(), extra=""):
+    line = f"- {fmt_date(date)}: " if date else "- "
+    line += f"[{title}]({link}){extra}"
+    if pages is not None:
+        line += status(pages)
+    for q in quotes:
+        line += f"\n  > {q}"
+    return line
+
+
+def page_links(page_html, base, pattern):
+    """New-style link list from a page without a feed: [(link, title)], page order."""
+    found = {}
+    for href, inner in re.findall(r'<a[^>]+href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', page_html, re.S | re.I):
+        if not re.search(pattern, href):
+            continue
+        link = urllib.parse.urljoin(base, html.unescape(href))
+        title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", inner))).strip()
+        if len(title) > len(found.get(link, "")):
+            found[link] = title
+        else:
+            found.setdefault(link, "")
+    return [(link, t or link) for link, t in found.items()]
+
+
+def eurostat_source(url, seen, since, getter, pause):
+    keys, found = [], []
+    for it in sorted(parse_atom(getter(url)), key=lambda i: i["date"]):
+        keys.append(it["link"])
+        if it["date"] < since or it["link"] in seen:
+            continue
+        time.sleep(pause)  # Eurostat slows down fast callers
+        sentences, in_table, datasets = page_facts(getter(it["link"]))
+        if not sentences and not in_table:
+            continue
+        extra = " · data: " + ", ".join(f"`{d}`" for d in datasets) if datasets else ""
+        quotes = sentences[:2] or ["Bulgaria appears only in the release's tables."]
+        found.append(item_line(it["date"], it["title"], it["link"], fits(datasets), quotes, extra))
+    return keys, found
+
+
+def rss_source(url, seen, since, getter, filter_bg, nsi=False):
+    keys, found = [], []
+    for it in sorted(parse_rss(getter(url)), key=lambda i: i["date"]):
+        key = it["title"] + " " + it["link"]
+        keys.append(key)
+        if it["date"] < since or key in seen:
+            continue
+        if filter_bg and not BG_WORDS.search(it["title"] + " " + it["summary"]):
+            continue
+        quotes = [it["summary"][:300]] if it["summary"] and it["title"] not in it["summary"] else []
+        found.append(item_line(it["date"], it["title"], it["link"],
+                               nsi_fits(it["title"]) if nsi else None, quotes))
+    return keys, found
+
+
+def link_source(url, pattern, prefix, seen, first_time, getter):
+    links = page_links(getter(url), url, pattern)
+    keys = [link for link, _ in links]
+    if first_time:  # first look at this page: remember what is there, report nothing
+        return keys, []
+    found = [item_line(None, prefix + t, link) for link, t in links if link not in seen]
+    return keys, found[:LINK_CAP]
+
+
+def collect(state, now=None, getter=fetch, pause=2.0):
+    """Returns (markdown lines, new state). state maps source name -> list of keys seen."""
+    now = now or datetime.now(timezone.utc)
+    since = now - timedelta(days=DAYS_BACK)
+    jobs = [(name, lambda s, u=url: eurostat_source(u, s, since, getter, pause))
+            for name, url in EUROSTAT_FEEDS]
+    jobs.append(("NSI", lambda s: rss_source(NSI_FEED, s, since, getter, False, nsi=True)))
+    jobs += [(name, lambda s, u=url, f=flt: rss_source(u, s, since, getter, f))
+             for name, url, flt in OTHER_FEEDS]
+    jobs += [(name, lambda s, u=url, p=pat, x=pre, n=name: link_source(u, p, x, s, n not in state, getter))
+             for name, url, pat, pre in LINK_PAGES]
+    lines, failed, new_state = [], [], {}
+    for name, job in jobs:
+        seen = set(state.get(name, []))
+        try:
+            keys, found = job(seen)
+        except Exception as e:  # noqa: BLE001
+            print(f"{name} failed: {e}")
+            failed.append(name)
+            new_state[name] = state.get(name, [])
+            continue
+        # keep everything seen before plus what the source lists now, newest last, capped
+        merged = [k for k in state.get(name, []) if k not in set(keys)] + keys
+        new_state[name] = merged[-400:]
+        if found:
+            lines += [f"### {name}", ""] + found + [""]
+    if failed and lines:
+        lines += [f"_Could not read today: {', '.join(failed)}. They will be checked again tomorrow._", ""]
+    return lines, new_state
+
+
+def main():
+    out, state_path = sys.argv[1], sys.argv[2]
+    try:
+        state = json.load(open(state_path, encoding="utf-8"))
+    except FileNotFoundError:
+        state = {}
+    lines, new_state = collect(state)
+    os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(new_state, f, ensure_ascii=False, indent=1)
+    if not lines:
+        print("Nothing new about Bulgaria.")
+        return
+    body = ["New official releases that mention Bulgaria. \"On the site\" means the daily "
+            "pipeline already picks this data up by itself. \"Not on the site yet\" means it "
+            "could become a new page, a line on an existing page or an article. Nothing here "
+            "is published automatically.", ""]
+    body += lines
+    text = "\n".join(body)
+    open(out, "w", encoding="utf-8").write(text)
+    print(text)
+
+
+if __name__ == "__main__":
+    main()

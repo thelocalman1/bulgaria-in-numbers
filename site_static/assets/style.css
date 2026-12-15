@@ -777,3 +777,12 @@ table.claims th:last-child { text-align: left; }
 /* National CPI figure in the HICP vs CPI box on /inflation/ */
 .cpi-figure { margin: 20px 0 8px; }
 .cpi-figure .num { font-size: clamp(44px, 10vw, 56px); }
+
+/* NSI national CPI on the inflation chart */
+:root { --series-cpi: #1E8A5A; }
+:root[data-theme="dark"] { --series-cpi: #5CC48A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --series-cpi: #5CC48A; } }
+.chart .s-cpi { stroke: var(--series-cpi); }
+.chart .end.s-cpi { color: var(--series-cpi); }
+.key.s-cpi { background: var(--series-cpi); }
+.chart .focus.s-cpi { fill: var(--series-cpi); }

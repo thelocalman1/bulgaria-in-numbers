@@ -103,6 +103,11 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_food_inflation.py
 
+      - name: Fetch household food spending per person (Eurostat nama_10_cp18 CP01)
+        id: foodspend
+        continue-on-error: true
+        run: python scripts/fetch_food_spending.py
+
       - name: Fetch and validate shop prices (KZP Kolko struva open data)
         id: basket
         continue-on-error: true
@@ -295,7 +300,7 @@ jobs:
           fi
 
       - name: Fail the run if a secondary update failed
-        if: steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
+        if: steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.foodspend.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
         run: |
           echo "national CPI: ${{ steps.cpi.outcome }}, NSI items PDF: ${{ steps.cpiitems.outcome }}, wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, AI and innovation: ${{ steps.innovation.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}, social posts: ${{ steps.social.outcome }}"
           echo "The site kept the last good data for anything that failed."
