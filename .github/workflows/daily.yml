@@ -98,7 +98,7 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_food_inflation.py
 
-      - name: Fetch household food spending per person (Eurostat nama_10_co3_p3 CP01)
+      - name: Fetch household food spending per person (Eurostat nama_10_cp18 CP01)
         id: foodspend
         continue-on-error: true
         run: python scripts/fetch_food_spending.py

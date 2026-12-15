@@ -1,6 +1,6 @@
 """Fetch how much households spend on food, per person, from Eurostat.
 
-Source: Eurostat dataset nama_10_co3_p3, final consumption expenditure of households by
+Source: Eurostat dataset nama_10_cp18 (COICOP 2018), final consumption expenditure of households by
 consumption purpose, category CP01 "Food and non-alcoholic beverages", annual data. We keep
 euros per person, PPS per person and the share of all household spending (CP01 / TOTAL,
 both in current prices). Monthly figures on the page are the annual figure divided by 12.
@@ -21,7 +21,7 @@ import eurostat as es  # noqa: E402
 DATA_DIR = ROOT / "data" / "basket"
 CSV_PATH = DATA_DIR / "food_spending.csv"
 META_PATH = DATA_DIR / "food_spending_meta.json"
-DATASET = "nama_10_co3_p3"
+DATASET = "nama_10_cp18"
 GEOS = es.EU_MEMBERS + ["EU27_2020"]
 UNITS = {"CP_EUR_HAB": "eur", "CP_PPS_EU27_2020_HAB": "pps", "CP_MEUR": "meur"}
 FIELDS = ["geo", "period", "eur_person", "pps_person", "share"]
@@ -116,15 +116,6 @@ def run(doc: dict, query: str, now: datetime) -> list[str]:
 
 
 def main() -> int:
-    import urllib.request
-    try:  # TEMP: find the COICOP 2018 dataset
-        t = urllib.request.urlopen("https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en", timeout=90).read().decode("utf-8", "replace")
-        for line in t.splitlines():
-            l = line.lower()
-            if ("consumption expenditure" in l and ("purpose" in l or "coicop" in l)) or "nama_10_co" in l:
-                print("TOC:", line[:300])
-    except Exception as e:  # noqa: BLE001
-        print("TOC failed", e)
     doc, query, err = None, "", None
     for dim in ("coicop18", "coicop"):
         query = es.url(DATASET, params(dim))
@@ -136,7 +127,7 @@ def main() -> int:
     if doc is None:
         print(f"FETCH FAILED: {err}\nURL: {query}", file=sys.stderr)
         return 1
-    print("Dimensions:", doc.get("id"), {d: list(doc["dimension"][d]["category"]["index"])[:12]
+    print("Dimensions:", doc.get("id"), {d: list(doc["dimension"][d]["category"]["index"])
                                           for d in doc.get("id", []) if d not in ("geo", "time")})
     try:
         notes = run(doc, query, datetime.now(timezone.utc))
