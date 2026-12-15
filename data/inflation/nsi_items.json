@@ -1,0 +1,592 @@
+{
+ "period": "2026-11",
+ "release_url": "https://www.nsi.bg/press-release/inflaciya-i-indeksi-na-potrebitelskite-ceni-noemvri-2026-godina-9252",
+ "pdf_url": "https://www.nsi.bg/file/39800/inflaciya_i_indeksi_na_potrebitelskite_ceni.pdf",
+ "retrieved": "2026-12-15",
+ "food_up": [
+  {
+   "bg": "домати",
+   "value": 11.2,
+   "en": "Tomatoes",
+   "tag": ""
+  },
+  {
+   "bg": "краставици",
+   "value": 11.1,
+   "en": "Cucumbers",
+   "tag": ""
+  },
+  {
+   "bg": "грозде",
+   "value": 9.2,
+   "en": "Grapes",
+   "tag": ""
+  },
+  {
+   "bg": "зрял лук",
+   "value": 5.1,
+   "en": "Dry onions",
+   "tag": ""
+  },
+  {
+   "bg": "пипер",
+   "value": 3.2,
+   "en": "Peppers",
+   "tag": ""
+  },
+  {
+   "bg": "маслини",
+   "value": 2.8,
+   "en": "Olives",
+   "tag": ""
+  },
+  {
+   "bg": "банани",
+   "value": 2.7,
+   "en": "Bananas",
+   "tag": ""
+  },
+  {
+   "bg": "замразена риба",
+   "value": 2.5,
+   "en": "Frozen fish",
+   "tag": ""
+  },
+  {
+   "bg": "кайма",
+   "value": 2.4,
+   "en": "Minced meat",
+   "tag": ""
+  },
+  {
+   "bg": "шоколад и шоколадови изделия",
+   "value": 2.4,
+   "en": "Chocolate and chocolate products",
+   "tag": ""
+  },
+  {
+   "bg": "прясна и охладена риба",
+   "value": 2.3,
+   "en": "Fresh and chilled fish",
+   "tag": ""
+  },
+  {
+   "bg": "чай",
+   "value": 2.3,
+   "en": "Tea",
+   "tag": ""
+  },
+  {
+   "bg": "газирани напитки",
+   "value": 1.9,
+   "en": "Soft drinks",
+   "tag": ""
+  },
+  {
+   "bg": "минерална вода",
+   "value": 1.7,
+   "en": "Mineral water",
+   "tag": ""
+  },
+  {
+   "bg": "бял хляб",
+   "value": 1.2,
+   "en": "White bread",
+   "tag": ""
+  },
+  {
+   "bg": "кореноплодни зеленчуци (моркови и червено цвекло)",
+   "value": 1.1,
+   "en": "Root vegetables (carrots and beetroot)",
+   "tag": ""
+  },
+  {
+   "bg": "бира",
+   "value": 1.1,
+   "en": "Beer",
+   "tag": ""
+  },
+  {
+   "bg": "брашно",
+   "value": 1.0,
+   "en": "Flour",
+   "tag": ""
+  },
+  {
+   "bg": "захар",
+   "value": 1.0,
+   "en": "Sugar",
+   "tag": ""
+  },
+  {
+   "bg": "трайни колбаси",
+   "value": 0.9,
+   "en": "Dry sausages",
+   "tag": ""
+  },
+  {
+   "bg": "олио",
+   "value": 0.9,
+   "en": "Cooking oil",
+   "tag": ""
+  },
+  {
+   "bg": "хляб „Добруджа“",
+   "value": 0.8,
+   "en": "Dobrudzha bread",
+   "tag": ""
+  },
+  {
+   "bg": "малотрайни колбаси",
+   "value": 0.8,
+   "en": "Fresh sausages",
+   "tag": ""
+  },
+  {
+   "bg": "извара",
+   "value": 0.8,
+   "en": "Cottage cheese",
+   "tag": ""
+  },
+  {
+   "bg": "гъби",
+   "value": 0.6,
+   "en": "Mushrooms",
+   "tag": ""
+  },
+  {
+   "bg": "какао",
+   "value": 0.6,
+   "en": "Cocoa",
+   "tag": ""
+  },
+  {
+   "bg": "цитрусови плодове",
+   "value": 0.5,
+   "en": "Citrus fruit",
+   "tag": ""
+  },
+  {
+   "bg": "зелен лук и праз",
+   "value": 0.4,
+   "en": "Spring onions and leeks",
+   "tag": ""
+  },
+  {
+   "bg": "оцет",
+   "value": 0.4,
+   "en": "Vinegar",
+   "tag": ""
+  },
+  {
+   "bg": "вина",
+   "value": 0.4,
+   "en": "Wine",
+   "tag": ""
+  },
+  {
+   "bg": "зрял чесън",
+   "value": 0.3,
+   "en": "Dry garlic",
+   "tag": ""
+  },
+  {
+   "bg": "плодови сокове",
+   "value": 0.3,
+   "en": "Fruit juices",
+   "tag": ""
+  },
+  {
+   "bg": "леща",
+   "value": 0.2,
+   "en": "Lentils",
+   "tag": ""
+  },
+  {
+   "bg": "сол",
+   "value": 0.2,
+   "en": "Salt",
+   "tag": ""
+  }
+ ],
+ "food_down": [
+  {
+   "bg": "зеле",
+   "value": -17.0,
+   "en": "Cabbage",
+   "tag": ""
+  },
+  {
+   "bg": "ябълки",
+   "value": -6.7,
+   "en": "Apples",
+   "tag": ""
+  },
+  {
+   "bg": "млечни масла",
+   "value": -4.2,
+   "en": "Butter",
+   "tag": ""
+  },
+  {
+   "bg": "зърнени закуски",
+   "value": -2.1,
+   "en": "Breakfast cereals",
+   "tag": ""
+  },
+  {
+   "bg": "пълномаслено прясно мляко",
+   "value": -2.1,
+   "en": "Whole fresh milk",
+   "tag": ""
+  },
+  {
+   "bg": "месо от домашни птици",
+   "value": -2.0,
+   "en": "Poultry",
+   "tag": ""
+  },
+  {
+   "bg": "маргарин",
+   "value": -1.8,
+   "en": "Margarine",
+   "tag": ""
+  },
+  {
+   "bg": "нискомаслено прясно мляко",
+   "value": -1.6,
+   "en": "Low-fat fresh milk",
+   "tag": ""
+  },
+  {
+   "bg": "картофи",
+   "value": -1.5,
+   "en": "Potatoes",
+   "tag": ""
+  },
+  {
+   "bg": "бебешки храни",
+   "value": -1.5,
+   "en": "Baby food",
+   "tag": ""
+  },
+  {
+   "bg": "макаронени изделия",
+   "value": -1.3,
+   "en": "Pasta",
+   "tag": ""
+  },
+  {
+   "bg": "месо от едър рогат добитък",
+   "value": -1.3,
+   "en": "Beef",
+   "tag": ""
+  },
+  {
+   "bg": "чипс",
+   "value": -1.2,
+   "en": "Crisps",
+   "tag": ""
+  },
+  {
+   "bg": "кафе",
+   "value": -0.9,
+   "en": "Coffee",
+   "tag": ""
+  },
+  {
+   "bg": "яйца",
+   "value": -0.7,
+   "en": "Eggs",
+   "tag": ""
+  },
+  {
+   "bg": "ориз",
+   "value": -0.5,
+   "en": "Rice",
+   "tag": ""
+  },
+  {
+   "bg": "сирене",
+   "value": -0.5,
+   "en": "White cheese (sirene)",
+   "tag": ""
+  },
+  {
+   "bg": "зрял боб",
+   "value": -0.3,
+   "en": "Dry beans",
+   "tag": ""
+  },
+  {
+   "bg": "свинско месо",
+   "value": -0.2,
+   "en": "Pork",
+   "tag": ""
+  },
+  {
+   "bg": "кисели млека",
+   "value": -0.2,
+   "en": "Yogurt",
+   "tag": ""
+  },
+  {
+   "bg": "ракии",
+   "value": -0.2,
+   "en": "Rakia",
+   "tag": ""
+  },
+  {
+   "bg": "кашкавал",
+   "value": -0.1,
+   "en": "Yellow cheese (kashkaval)",
+   "tag": ""
+  }
+ ],
+ "other_up": [
+  {
+   "bg": "централно газоснабдяване",
+   "value": 22.0,
+   "en": "Natural gas from the network",
+   "tag": "fuel"
+  },
+  {
+   "bg": "газ пропан-бутан за ЛТС",
+   "value": 19.0,
+   "en": "LPG (propane-butane) for cars",
+   "tag": "fuel"
+  },
+  {
+   "bg": "метан за ЛТС",
+   "value": 12.9,
+   "en": "Methane (CNG) for cars",
+   "tag": "fuel"
+  },
+  {
+   "bg": "въглища",
+   "value": 5.9,
+   "en": "Coal",
+   "tag": "fuel"
+  },
+  {
+   "bg": "пелети",
+   "value": 4.9,
+   "en": "Pellets",
+   "tag": "fuel"
+  },
+  {
+   "bg": "пакетни услуги за почивка и туристически пътувания в страната",
+   "value": 2.6,
+   "en": "Domestic package holidays",
+   "tag": ""
+  },
+  {
+   "bg": "поддържане и ремонт на ЛТС",
+   "value": 2.3,
+   "en": "Car maintenance and repair",
+   "tag": ""
+  },
+  {
+   "bg": "услуги по настаняване",
+   "value": 2.2,
+   "en": "Accommodation",
+   "tag": ""
+  },
+  {
+   "bg": "настолни персонални компютри",
+   "value": 1.9,
+   "en": "Desktop computers",
+   "tag": ""
+  },
+  {
+   "bg": "цигари",
+   "value": 1.7,
+   "en": "Cigarettes",
+   "tag": ""
+  },
+  {
+   "bg": "дърва за отопление",
+   "value": 1.7,
+   "en": "Firewood",
+   "tag": "fuel"
+  },
+  {
+   "bg": "съдомиялни машини",
+   "value": 1.3,
+   "en": "Dishwashers",
+   "tag": ""
+  },
+  {
+   "bg": "бръснаро-фризьорски услуги и услуги за поддържане на добър външен вид",
+   "value": 1.3,
+   "en": "Hairdressing and beauty services",
+   "tag": ""
+  },
+  {
+   "bg": "услуги на ресторанти",
+   "value": 1.0,
+   "en": "Restaurants",
+   "tag": ""
+  },
+  {
+   "bg": "принадлежности за ЛТС",
+   "value": 0.7,
+   "en": "Car accessories",
+   "tag": ""
+  },
+  {
+   "bg": "резервни части за ЛТС",
+   "value": 0.5,
+   "en": "Car spare parts",
+   "tag": ""
+  }
+ ],
+ "other_down": [
+  {
+   "bg": "прахосмукачки",
+   "value": -9.9,
+   "en": "Vacuum cleaners",
+   "tag": ""
+  },
+  {
+   "bg": "бензин А95Н",
+   "value": -7.0,
+   "en": "A95 petrol",
+   "tag": "fuel"
+  },
+  {
+   "bg": "международни полети",
+   "value": -6.6,
+   "en": "International flights",
+   "tag": ""
+  },
+  {
+   "bg": "бензин А100Н",
+   "value": -6.4,
+   "en": "A100 petrol",
+   "tag": "fuel"
+  },
+  {
+   "bg": "телевизори",
+   "value": -4.5,
+   "en": "TVs",
+   "tag": ""
+  },
+  {
+   "bg": "хладилници",
+   "value": -3.3,
+   "en": "Refrigerators",
+   "tag": ""
+  },
+  {
+   "bg": "климатици",
+   "value": -2.6,
+   "en": "Air conditioners",
+   "tag": ""
+  },
+  {
+   "bg": "големи готварски уреди",
+   "value": -2.5,
+   "en": "Cookers and ovens",
+   "tag": ""
+  },
+  {
+   "bg": "перални и сушилни машини",
+   "value": -2.5,
+   "en": "Washing machines and dryers",
+   "tag": ""
+  },
+  {
+   "bg": "дизелово гориво",
+   "value": -1.9,
+   "en": "Diesel",
+   "tag": "fuel"
+  },
+  {
+   "bg": "препарати за почистване на съдове",
+   "value": -1.6,
+   "en": "Dishwashing products",
+   "tag": ""
+  },
+  {
+   "bg": "бойлери",
+   "value": -1.3,
+   "en": "Water heaters",
+   "tag": ""
+  },
+  {
+   "bg": "отоплителни уреди",
+   "value": -1.1,
+   "en": "Heaters",
+   "tag": ""
+  },
+  {
+   "bg": "таблети",
+   "value": -1.0,
+   "en": "Tablets",
+   "tag": ""
+  },
+  {
+   "bg": "продукти за лична хигиена",
+   "value": -0.8,
+   "en": "Personal hygiene products",
+   "tag": ""
+  },
+  {
+   "bg": "прахове за пране",
+   "value": -0.7,
+   "en": "Laundry detergent",
+   "tag": ""
+  },
+  {
+   "bg": "козметични продукти",
+   "value": -0.7,
+   "en": "Cosmetics",
+   "tag": ""
+  },
+  {
+   "bg": "почистващи и дезинфекционни препарати",
+   "value": -0.6,
+   "en": "Cleaning and disinfecting products",
+   "tag": ""
+  },
+  {
+   "bg": "обувки",
+   "value": -0.6,
+   "en": "Shoes",
+   "tag": ""
+  },
+  {
+   "bg": "облекло",
+   "value": -0.4,
+   "en": "Clothing",
+   "tag": ""
+  }
+ ],
+ "health_up": [
+  {
+   "bg": "стоматологичните услуги",
+   "value": 1.4,
+   "en": "Dental services",
+   "tag": ""
+  },
+  {
+   "bg": "лекарските услуги",
+   "value": 1.1,
+   "en": "Doctors' services",
+   "tag": ""
+  },
+  {
+   "bg": "услугите на медицинските лаборатории",
+   "value": 0.4,
+   "en": "Medical laboratory services",
+   "tag": ""
+  },
+  {
+   "bg": "лекарствените продукти",
+   "value": 0.2,
+   "en": "Medicines",
+   "tag": ""
+  }
+ ]
+}

@@ -12,12 +12,34 @@ from common import DATA_DIR, month_name
 from text_templates import fmt_pct
 
 RELEASE = DATA_DIR / "nsi_release.json"
+ITEMS = DATA_DIR / "nsi_items.json"
 SOURCE_SPLIT = "  <section class=\"block source\">"
 e = html.escape
 
 
 def load() -> dict | None:
     return json.loads(RELEASE.read_text()) if RELEASE.exists() else None
+
+
+def load_items(period: str) -> dict | None:
+    """Item changes read from NSI's press release PDF, only when they are for `period`."""
+    if not ITEMS.exists():
+        return None
+    d = json.loads(ITEMS.read_text())
+    return d if d.get("period") == period else None
+
+
+def _items_table(rows: list[dict], first: str) -> str:
+    body = "\n".join(f'<tr><th scope="row">{e(r["en"])}</th><td>{_pp(r["value"])}</td></tr>' for r in rows)
+    return (f'<div class="table-wrap"><table><thead><tr><th scope="col">{first}</th>'
+            f'<th scope="col">Over the month</th></tr></thead><tbody>\n{body}\n</tbody></table></div>')
+
+
+def _items_source(it: dict, fmt_date) -> str:
+    return (f'<p class="note">Source: NSI, <a href="{e(it["release_url"])}">press release on consumer '
+            f'prices</a> (<a href="{e(it["pdf_url"])}">PDF</a>, in Bulgarian), read by code on '
+            f'{fmt_date(it["retrieved"])}. NSI lists these items only in the text of the release, '
+            f'with no annual change.</p>')
 
 
 def _by_code(rel: dict, key: str) -> dict:
@@ -124,9 +146,21 @@ def fuel_section(fmt_date) -> str:
     tracks what households pay for fuel and home energy each month, including gas from the
     network, electricity and firewood.</p>
     {_table(rows, "Item")}
-    {_source(rel, ["cpi_monthly"], fmt_date)}
+    {_source(rel, ["cpi_monthly"], fmt_date)}{_fuel_items(rel, fmt_date)}
   </section>
 """
+
+
+def _fuel_items(rel: dict, fmt_date) -> str:
+    it = load_items(rel["period"])
+    rows = [r for k in ("other_up", "other_down") for r in (it or {}).get(k, []) if r.get("tag") == "fuel"]
+    if not rows:
+        return ""
+    rows.sort(key=lambda r: -r["value"])
+    return f"""
+    <h3>Single fuels named in NSI's release</h3>
+    {_items_table(rows, "Fuel")}
+    {_items_source(it, fmt_date)}"""
 
 
 def basket_section(fmt_date) -> str:
@@ -151,10 +185,21 @@ def basket_section(fmt_date) -> str:
   <section class="block">
     <h2>Official food price indexes for {_label(rel)}</h2>
     <p>{e(s)}</p>
-    <p>The table shows the food groups with the largest rises and falls over the month. NSI's
-    data files stop at groups such as vegetables or fruit, so single items like tomatoes are
-    not shown.</p>
+    <p>The table shows the food groups with the largest rises and falls over the month.</p>
     {_table(pick, "Food group")}
-    {_source(rel, ["cpi_monthly", "pisb_monthly", "pisb_annual"], fmt_date)}
+    {_source(rel, ["cpi_monthly", "pisb_monthly", "pisb_annual"], fmt_date)}{_food_items(rel, fmt_date)}
   </section>
 """
+
+
+def _food_items(rel: dict, fmt_date) -> str:
+    it = load_items(rel["period"])
+    if not it:
+        return ""
+    up, down = it.get("food_up", [])[:8], it.get("food_down", [])[:8]
+    if not (up or down):
+        return ""
+    return f"""
+    <h3>Single foods with the largest price changes in {month_name(rel['period'])}</h3>
+    {_items_table(up + down, "Food")}
+    {_items_source(it, fmt_date)}"""
