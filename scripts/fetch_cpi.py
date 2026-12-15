@@ -20,8 +20,10 @@ On any non-zero exit nothing is written, so nothing gets published.
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import sys
+import time
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -254,10 +256,17 @@ def run(xlsx: bytes, now: datetime, modified: str = "") -> list[str]:
     return notes
 
 
-def _download(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return {"data": r.read(), "modified": r.headers.get("Last-Modified", "")}
+def _download(url: str, tries: int = 4) -> dict:
+    """Download with retries: nsi.bg sometimes cuts a response short (IncompleteRead)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return {"data": r.read(), "modified": r.headers.get("Last-Modified", "")}
+        except (OSError, http.client.HTTPException) as e:
+            if i == tries - 1:
+                raise OSError(f"{url}: {e!r}") from e
+            time.sleep(5 * (i + 1))
 
 
 run.fetch = _download  # tests replace this
@@ -265,9 +274,8 @@ run.fetch = _download  # tests replace this
 
 def main() -> int:
     try:
-        req = urllib.request.Request(NSI_URL, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
-        with urllib.request.urlopen(req, timeout=90) as r:
-            xlsx, modified = r.read(), r.headers.get("Last-Modified", "")
+        got = _download(NSI_URL)
+        xlsx, modified = got["data"], got["modified"]
     except Exception as e:  # noqa: BLE001
         print(f"FETCH FAILED: {e}", file=sys.stderr)
         return 1

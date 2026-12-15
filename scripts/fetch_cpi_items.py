@@ -15,11 +15,13 @@ pipeline alert, so a person gets told.
 from __future__ import annotations
 
 import csv
+import http.client
 import json
 import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,10 +54,17 @@ class ParseError(Exception):
     pass
 
 
-def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return r.read()
+def get(url: str, tries: int = 4) -> bytes:
+    """Download with retries: nsi.bg sometimes cuts a response short (IncompleteRead)."""
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read()
+        except (OSError, http.client.HTTPException) as e:
+            if i == tries - 1:
+                raise OSError(f"{url}: {e!r}") from e
+            time.sleep(5 * (i + 1))
 
 
 def latest_release(html: str) -> tuple[str, str]:
