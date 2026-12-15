@@ -773,3 +773,7 @@ table.claims th:last-child { text-align: left; }
   .support-pop { left: 0; right: 0; bottom: 0; width: auto; max-width: none; grid-template-columns: 52px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .support-pop { transition: none; transform: none; } }
+
+/* National CPI figure in the HICP vs CPI box on /inflation/ */
+.cpi-figure { margin: 20px 0 8px; }
+.cpi-figure .num { font-size: clamp(44px, 10vw, 56px); }

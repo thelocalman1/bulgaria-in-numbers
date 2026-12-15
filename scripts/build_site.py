@@ -74,6 +74,17 @@ def load():
     return by_geo, meta
 
 
+def load_cpi():
+    """NSI national CPI rows and meta, or (None, None) before the first fetch."""
+    path, meta_path = DATA_DIR / "nsi_cpi_annual_rate.csv", DATA_DIR / "nsi_cpi_meta.json"
+    if not (path.exists() and meta_path.exists()):
+        return None, None
+    with path.open(newline="") as f:
+        rows = [{"period": r["period"], "value": float(r["value"]), "status": r["status"]}
+                for r in csv.DictReader(f)]
+    return sorted(rows, key=lambda r: r["period"]), json.loads(meta_path.read_text())
+
+
 def year_before(period: str) -> str:
     y, m = period.split("-")
     return f"{int(y) - 1}-{m}"
@@ -230,7 +241,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 """
 
 
-def inflation_page(by_geo, meta) -> tuple[str, dict]:
+def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     bg, ea, eu = by_geo["BG"], by_geo.get("EA", []), by_geo.get("EU27_2020", [])
     cur = bg[-1]
     ya = year_before(cur["period"])
@@ -255,6 +266,11 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
              + line_chart(chart_series, chart_title, 360, 300, "narrow"))
 
     idx = {g: {r["period"]: r for r in s} for g, s in by_geo.items()}
+    if cpi:
+        # NSI marks its flash month "p"; the table shows it with the same star as a Eurostat flash.
+        idx["CPI"] = {r["period"]: {**r, "status": "e" if r["status"] == "p" else ""} for r in cpi}
+    cpi_cur = cpi[-1] if cpi else None
+    cpi_text = tt.cpi_sentence(cpi_cur, idx["BG"].get(cpi_cur["period"])) if cpi_cur else ""
 
     def cell(g, p):
         r = idx.get(g, {}).get(p)
@@ -265,9 +281,11 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
 
     trows = "\n".join(
         f"<tr><th scope=\"row\">{month_short(r['period'])}</th>{cell('BG', r['period'])}"
+        f"{cell('CPI', r['period']) if cpi else ''}"
         f"{cell('EA', r['period'])}{cell('EU27_2020', r['period'])}</tr>"
         for r in reversed(bg[-TABLE_MONTHS:]))
-    any_flash = any(r["status"] == "e" for s in by_geo.values() for r in s[-TABLE_MONTHS:])
+    any_flash = (any(r["status"] == "e" for s in by_geo.values() for r in s[-TABLE_MONTHS:])
+                 or any(r["status"] == "p" for r in (cpi or [])[-TABLE_MONTHS:]))
 
     flash_note = ('<p class="badge">Flash estimate. Eurostat publishes the final figure '
                   'around the middle of the following month.</p>') if flash else ""
@@ -304,7 +322,10 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
       Institute also publishes a national consumer price index (CPI). The CPI weights goods and
       services by what Bulgarian households spend, while the HICP counts all consumer spending
       inside the country, including by foreign tourists. Because of this the two rates often
-      differ, and news reports in Bulgaria usually quote the CPI.</p>
+      differ, and news reports in Bulgaria usually quote the CPI.</p>{f"""
+      <p class="cpi-figure"><span class="num">{tt.fmt_pct(cpi_cur['value'])}</span>
+      <span class="num-label">National CPI (NSI), {month_name(cpi_cur['period'])}{', flash estimate' if cpi_cur['status'] == 'p' else ''}</span></p>
+      <p>{e(cpi_text)}</p>""" if cpi_cur else ""}
     </div>
     <div>
       <h2>What the inflation rate measures</h2>
@@ -318,14 +339,14 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     <h2>Month by month for the last two years</h2>
     <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Month</th><th scope="col">Bulgaria</th><th scope="col">Euro area</th><th scope="col">EU</th></tr></thead>
+      <thead><tr><th scope="col">Month</th><th scope="col">Bulgaria{' (HICP)</th><th scope="col">Bulgaria (national CPI)' if cpi else ''}</th><th scope="col">Euro area</th><th scope="col">EU</th></tr></thead>
       <tbody>
 {trows}
       </tbody>
     </table>
     </div>
     {'<p class="note"><span class="flag">*</span> Flash estimate, subject to revision.</p>' if any_flash else ''}
-    <p class="download"><a href="/data/inflation-hicp-annual-rate.csv" download>Download the full series as CSV</a> (from {month_name(bg[0]['period'])})</p>
+    <p class="download"><a href="/data/inflation-hicp-annual-rate.csv" download>Download the full series as CSV</a> (from {month_name(bg[0]['period'])}){f""". National CPI from NSI: <a href="/data/inflation-nsi-cpi-annual-rate.csv" download>CSV</a> (from {month_name(cpi[0]['period'])})""" if cpi else ""}</p>
   </section>
 
   <section class="block source">
@@ -338,7 +359,15 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
       <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}, <a href="{e(meta['query_url'])}">API query</a></dd>
     </dl>
-    <p>Text is generated from the data by code. Figures are rounded to one decimal place, as Eurostat publishes them.</p>
+{f"""    <h3>National CPI</h3>
+    <dl>
+      <dt>Institution</dt><dd>{e(cpi_meta['institution'])}</dd>
+      <dt>Table</dt><dd><a href="{e(cpi_meta['page_url'])}">Consumer price indices</a>, corresponding month of the previous year = 100, row "Total CPI", from the time series file <a href="{e(cpi_meta['file_url'])}">{e(cpi_meta['file'])}</a></dd>
+      <dt>Latest period</dt><dd>{month_name(cpi_cur['period'])}{' (flash estimate)' if cpi_cur['status'] == 'p' else ''}</dd>
+      <dt>File updated by NSI</dt><dd>{fmt_date(page_wages._http_date(cpi_meta.get('file_last_modified', '')))}</dd>
+      <dt>Retrieved</dt><dd>{fmt_date(cpi_meta['retrieved'])}</dd>
+    </dl>
+""" if cpi_cur else ""}    <p>Text is generated from the data by code. Figures are rounded to one decimal place, as Eurostat and NSI publish them.</p>
   </section>
 
   <section class="block reuse">
@@ -347,7 +376,7 @@ def inflation_page(by_geo, meta) -> tuple[str, dict]:
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
     Bulgaria in Numbers with a link to this page. The underlying data is
     &copy; European Union, published by Eurostat and reused under its
-    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
+    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.{" National CPI figures come from the National Statistical Institute of Bulgaria." if cpi else ""}</p>
   </section>
 </article>
 """
@@ -502,7 +531,8 @@ def main() -> int:
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
     shutil.copytree(STATIC_DIR, SITE_DIR)
-    inf_html, summary = inflation_page(by_geo, meta)
+    cpi, cpi_meta = load_cpi()
+    inf_html, summary = inflation_page(by_geo, meta, cpi, cpi_meta)
     wages_html, wage_summary, minw_summary = page_pay.build(page, fmt_date, by_geo["BG"])
     unemp_html, unemp_summary = page_unemployment.build(page, fmt_date)
     pop_html, pop_summary = page_population.build(page, fmt_date)
@@ -545,6 +575,8 @@ def main() -> int:
         out.write_text(content)
     (SITE_DIR / "data").mkdir(exist_ok=True)
     shutil.copy(DATA_DIR / "hicp_annual_rate.csv", SITE_DIR / "data" / "inflation-hicp-annual-rate.csv")
+    if cpi:
+        shutil.copy(DATA_DIR / "nsi_cpi_annual_rate.csv", SITE_DIR / "data" / "inflation-nsi-cpi-annual-rate.csv")
     shutil.copy(page_wages.DATA_DIR / "average_wage_quarterly.csv", SITE_DIR / "data" / "average-wage-quarterly.csv")
     shutil.copy(page_wages.DATA_DIR / "eu_salary_fte.csv", SITE_DIR / "data" / "eu-salary-full-time.csv")
     shutil.copy(page_unemployment.DATA_DIR / "unemployment_rate.csv", SITE_DIR / "data" / "unemployment-rate.csv")
