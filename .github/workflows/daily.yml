@@ -2,7 +2,12 @@ name: Daily data update
 
 on:
   schedule:
-    - cron: "30 10 * * *"   # 10:30 UTC, after Eurostat's 11:00 CET releases
+    # GitHub often starts scheduled runs late, so the pipeline runs several times a day.
+    # Every run is safe to repeat: data, Latest and the upload change only when a source has.
+    - cron: "20 9 * * *"    # 11:20 Sofia, after NSI's 11:00 releases
+    - cron: "30 10 * * *"   # 12:30 Sofia, after Eurostat's 11:00 CET releases
+    - cron: "0 13 * * *"    # 15:00 Sofia, catch-up
+    - cron: "0 18 * * *"    # 20:00 Sofia, catch-up
   workflow_dispatch:
     inputs:
       social_post:

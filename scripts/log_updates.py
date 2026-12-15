@@ -6,6 +6,10 @@ that period is not in the log yet. A row is never changed afterwards, so the fee
 figures as they were first published. Revisions to an old period do not add a row; a flash
 estimate that becomes final does not either.
 
+NSI's national CPI is read straight from its data file. Its flash estimate and its final figure
+each get a row, because NSI publishes them as two separate releases. These rows are dated
+by the day the fetch first saw the figure.
+
 Each row is dated by when the source published the figure: Eurostat's update stamp, the NSI file
 date, the State Gazette date of the decree, the Oil Bulletin week or the KZP archive day.
 The shopping basket changes every day, so it gets at most one row a week.
@@ -66,6 +70,27 @@ RELEASED = {
 
 
 
+def cpi_row() -> dict | None:
+    """Row for the newest NSI national CPI figure, flash and final logged separately."""
+    import build_site
+    from common import month_name
+    import text_templates as tt
+    cpi, meta = build_site.load_cpi()
+    if not cpi:
+        return None
+    cur = cpi[-1]
+    by_geo, _m = build_site.load()
+    hicp = next((r for r in by_geo["BG"] if r["period"] == cur["period"]), None)
+    label = f"National consumer price index (NSI), annual rate, {month_name(cur['period'])}"
+    label += ", flash estimate" if cur["status"] == "p" else ", final"
+    # Dated by the day our fetch first saw it: on Dec 15, 2026 NSI's file stamp read Dec 14
+    # although the same URL still served the November flash that morning.
+    return {"date": meta["retrieved"],
+            "slug": "inflation-nsi-cpi", "period": label, "page": "Inflation", "path": "/inflation/",
+            "figure": tt.fmt_pct(cur["value"]), "label": label, "text": tt.cpi_sentence(cur, hicp),
+            "source": f"National Statistical Institute (NSI), {meta['file']}"}
+
+
 def period_key(label: str) -> str:
     """The label without status notes, so a flash estimate turning final is the same period."""
     return re.sub(r", (flash estimate|provisional)$", "", label)
@@ -102,6 +127,13 @@ def new_rows(log: list[dict]) -> list[dict]:
                     "figure": c["figure"] + (" " + c["unit"] if c.get("unit") else ""),
                     "label": c["label"], "text": next((p for p in c["post"] if p), c["sentence"]),
                     "source": c["source"]})
+    try:
+        c = cpi_row()
+    except Exception as exc:  # noqa: BLE001
+        print(f"skip NSI CPI: {exc}")
+        c = None
+    if c and (c["slug"], c["period"]) not in seen:
+        out.append(c)
     return out
 
 
