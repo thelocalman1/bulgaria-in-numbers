@@ -1,0 +1,9 @@
+{
+  "institution": "Eurostat",
+  "dataset": "nama_10_co3_p3",
+  "dataset_label": "Household final consumption expenditure by purpose (COICOP 1999)",
+  "series": "CP01 Food and non-alcoholic beverages; euros and PPS per person; share = CP01 / TOTAL at current prices",
+  "eurostat_updated": "2026-12-09T23:00:00+0100",
+  "retrieved": "2026-12-15",
+  "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_co3_p3?sinceTimePeriod=2015&lang=EN&coicop=CP01&coicop=TOTAL&unit=CP_EUR_HAB&unit=CP_PPS_EU27_2020_HAB&unit=CP_MEUR&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020"
+}
