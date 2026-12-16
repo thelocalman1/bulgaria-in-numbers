@@ -2,12 +2,69 @@
   {
     "id": "industrial-production-2026-12-16",
     "date": "2026-12-16",
-    "platforms": ["x"],
+    "platforms": [
+      "x"
+    ],
     "title": "Industrial output in Bulgaria jumped 4.9% in October, the second biggest rise in the EU, but is still 8.7% below 2021",
     "text": "Industrial production in Bulgaria rose 4.9% in October 2026 from September, second in the EU behind Ireland.",
-    "hashtags": ["#Industry", "#Economy", "#EU"],
+    "hashtags": [
+      "#Industry",
+      "#Economy",
+      "#EU"
+    ],
     "image": "https://bulgariainnumbers.eu/charts/industrial-production.png",
     "alt": "Chart: industrial production in Bulgaria compared with the euro area and the EU, monthly index, 2021 = 100.",
     "link": "https://bulgariainnumbers.eu/industrial-production/"
+  },
+  {
+    "id": "job-vacancies-2026-12-16",
+    "date": "2026-12-16",
+    "platforms": [
+      "x"
+    ],
+    "title": "Bulgaria had the second lowest job vacancy rate in the EU in the third quarter of 2026, 0.7%, and the lowest in the euro area",
+    "text": "Job vacancy rate in Bulgaria, Q3 2026: 0.7%, against 1.9% in the EU.",
+    "hashtags": [
+      "#Jobs",
+      "#LabourMarket",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/job-vacancies.png",
+    "alt": "Chart: job vacancy rate in Bulgaria and the EU, quarterly, 2010 to 2026.",
+    "link": "https://bulgariainnumbers.eu/job-vacancies/"
+  },
+  {
+    "id": "rail-safety-2026-12-16",
+    "date": "2026-12-16",
+    "platforms": [
+      "x"
+    ],
+    "title": "Bulgaria's railways had the highest accident rate in the EU in 2025: 1.33 significant accidents per million train-km, against 0.39 for the EU",
+    "text": "Rail accidents per million train-km, 2025: Bulgaria 1.33, EU 0.39.",
+    "hashtags": [
+      "#Rail",
+      "#Safety",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/rail-safety.png",
+    "alt": "Chart: significant rail accidents per million train-kilometers in Bulgaria, 2010 to 2025.",
+    "link": "https://bulgariainnumbers.eu/rail-safety/"
+  },
+  {
+    "id": "farm-productivity-2026-12-16",
+    "date": "2026-12-16",
+    "platforms": [
+      "x"
+    ],
+    "title": "Real farm income per worker in Bulgaria rose 17.1% in 2026, the biggest rise in the EU, while the EU figure fell 14.8%",
+    "text": "Eurostat first estimate for 2026: Bulgaria +17.1%, EU -14.8%.",
+    "hashtags": [
+      "#Agriculture",
+      "#Farming",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/farm-productivity.png",
+    "alt": "Chart: real farm income per full-time worker in Bulgaria and the EU, index 2015 = 100, 2005 to 2026.",
+    "link": "https://bulgariainnumbers.eu/farm-productivity/"
   }
 ]
