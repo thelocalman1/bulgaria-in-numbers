@@ -46,8 +46,9 @@ ACC_PARAMS = ([("unit", "NR"), ("sinceTimePeriod", SINCE)] + [("geo", g) for g i
               + [("lang", "EN")])
 VIC_PARAMS = ([("unit", "NR"), ("accident", "TOTAL"), ("victim", "KIL"), ("victim", "INJ_SRL"),
                ("sinceTimePeriod", SINCE)] + [("geo", g) for g in GEOS] + [("lang", "EN")])
-TKM_PARAMS = ([("unit", "THS_TRKM"), ("train", "TOTAL"), ("sinceTimePeriod", SINCE)]
-              + [("geo", g) for g in GEOS] + [("lang", "EN")])
+# No geo filter: the API answers 500 when a requested country is missing from the table
+# (Cyprus and Malta have no railways). The table is small; _rows keeps EU countries only.
+TKM_PARAMS = [("unit", "THS_TRKM"), ("train", "TOTAL"), ("sinceTimePeriod", SINCE), ("lang", "EN")]
 NSI_BASE = "https://www.nsi.bg/sites/default/files/files/data/timeseries/"
 NSI_ACC = "Transport_2.1.2.6_en.xlsx"
 NSI_TKM = "Transport_2.1.2.5_en.xlsx"
