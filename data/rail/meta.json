@@ -1,0 +1,40 @@
+{
+  "institution": "Eurostat",
+  "accidents": {
+    "dataset": "tran_sf_railac",
+    "dataset_label": "Rail accidents by type of accident",
+    "eurostat_updated": "2026-12-16T11:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_railac?unit=NR&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "victims": {
+    "dataset": "tran_sf_railvi",
+    "dataset_label": "Rail accidents victims by type of accident and category of persons involved",
+    "eurostat_updated": "2026-12-16T11:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_railvi?unit=NR&accident=TOTAL&victim=KIL&victim=INJ_SRL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "train_km": {
+    "dataset": "rail_tf_trainmv",
+    "dataset_label": "Goods and passenger train traffic performance",
+    "eurostat_updated": "2026-12-01T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_tf_trainmv?unit=THS_TRKM&train=TOTAL&sinceTimePeriod=2010&lang=EN"
+  },
+  "eurostat_updated": "2026-12-16T11:00:00+0100",
+  "retrieved": "2026-12-16",
+  "nsi": {
+    "institution": "National Statistical Institute (NSI)",
+    "files": [
+      "Transport_2.1.2.6_en.xlsx",
+      "Transport_2.1.2.5_en.xlsx"
+    ],
+    "urls": [
+      "https://www.nsi.bg/sites/default/files/files/data/timeseries/Transport_2.1.2.6_en.xlsx",
+      "https://www.nsi.bg/sites/default/files/files/data/timeseries/Transport_2.1.2.5_en.xlsx"
+    ],
+    "pages": [
+      "https://www.nsi.bg/en/statistical-data/367/1043",
+      "https://www.nsi.bg/en/statistical-data/367/1044"
+    ],
+    "file_last_modified": "Wed, 27 May 2026 07:12:12 GMT",
+    "retrieved": "2026-12-16"
+  }
+}
