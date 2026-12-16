@@ -118,7 +118,7 @@ https://bulgariainnumbers.eu/. Keep it: Google checks it again from time to time
 
 ## Release watch
 
-`.github/workflows/releases.yml` runs once a day (07:00 UTC, 09:00 Sofia in winter).
+`.github/workflows/releases.yml` runs once a day (scheduled early, since GitHub starts scheduled runs late, so the list lands around 09:00 Sofia; a later catch-up run follows).
 `scripts/watch_releases.py` checks Eurostat (news and euro indicators), NSI press releases,
 BNB statistics, the ECB, the European Commission press corner, the Employment Agency's
 monthly bulletins and the energy regulator KEVR's news. It keeps new items that concern
