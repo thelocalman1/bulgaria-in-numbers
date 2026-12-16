@@ -1,24 +1,13 @@
 [
   {
-    "id": "inflation-november-2026-12-15",
-    "date": "2026-12-15",
+    "id": "industrial-production-2026-12-16",
+    "date": "2026-12-16",
     "platforms": ["x"],
-    "title": "Inflation in Bulgaria was 6.0% in November, against 3.7% in the euro area",
-    "text": "Inflation in Bulgaria was 6.0% in November 2026 by the EU method, against 3.7% in the euro area.",
-    "hashtags": ["#Inflation", "#Euro"],
-    "image": "https://bulgariainnumbers.eu/charts/inflation.png",
-    "alt": "Chart: annual inflation in Bulgaria compared with the euro area and the EU, by month, up to November 2026.",
-    "link": "https://bulgariainnumbers.eu/inflation/"
-  },
-  {
-    "id": "ai-use-2026-12-15",
-    "date": "2026-12-15",
-    "platforms": ["x"],
-    "title": "AI use in Bulgarian companies doubled in a year to 17.2%, but the EU average is 32.5%",
-    "text": "In 2026, 17.2% of Bulgarian companies with 10 or more employees used AI, against 32.5% across the EU.",
-    "hashtags": ["#AI", "#Innovation", "#EU"],
-    "image": "https://bulgariainnumbers.eu/charts/ai-use.png",
-    "alt": "Chart: share of companies with 10 or more employees using artificial intelligence, Bulgaria and the EU average, 2021 to 2026.",
-    "link": "https://bulgariainnumbers.eu/innovation-and-ai/"
+    "title": "Industrial output in Bulgaria jumped 4.9% in October, the second biggest rise in the EU, but is still 8.7% below 2021",
+    "text": "Industrial production in Bulgaria rose 4.9% in October 2026 from September, second in the EU behind Ireland.",
+    "hashtags": ["#Industry", "#Economy", "#EU"],
+    "image": "https://bulgariainnumbers.eu/charts/industrial-production.png",
+    "alt": "Chart: industrial production in Bulgaria compared with the euro area and the EU, monthly index, 2021 = 100.",
+    "link": "https://bulgariainnumbers.eu/industrial-production/"
   }
 ]
