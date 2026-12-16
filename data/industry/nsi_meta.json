@@ -1,0 +1,32 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "file": "IND_IndProd_Index_SA_EN.xlsx",
+  "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_IndProd_Index_SA_EN.xlsx",
+  "page": "https://www.nsi.bg/en/statistical-data/341/990",
+  "series": "Industrial production index, 2021 = 100, seasonally adjusted; change on previous month, %, seasonally adjusted. Industry (B_TO_E36), mining (B), manufacturing (C), electricity, gas, steam and air conditioning (D)",
+  "file_last_modified": "Fri, 04 Dec 2026 08:27:58 GMT",
+  "retrieved": "2026-12-16",
+  "first_seen": {
+    "2026-10p": "2026-12-16"
+  },
+  "extra": {
+    "IND_IndProd_Index_WDA_EN.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_IndProd_Index_WDA_EN.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/341/989",
+      "measure": "pch_sm",
+      "file_last_modified": "Fri, 04 Dec 2026 08:27:58 GMT"
+    },
+    "IND_T_Turnover_EN.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_T_Turnover_EN.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/337/979",
+      "measure": "turnover",
+      "file_last_modified": "Fri, 04 Dec 2026 08:27:24 GMT"
+    },
+    "IND_T_PPI_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_T_PPI_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/331/961",
+      "measure": "ppi",
+      "file_last_modified": "Mon, 16 Nov 2026 09:02:38 GMT"
+    }
+  }
+}

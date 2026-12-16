@@ -52,7 +52,8 @@ TILES = {
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search")],
     "people": [("population", "Population", "population")],
-    "economy": [("gdp", "GDP per person", "factory"), ("ai", "Innovation and AI", "lightbulb")],
+    "economy": [("gdp", "GDP per person", "factory"),
+                ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb")],
 }
 
 
@@ -125,6 +126,11 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return (idx(s["value"]),
                 f"GDP per person as a share of the EU average, adjusted for prices, {s['period']}",
                 "/gdp-per-person/")
+    if key == "industry":
+        from text_euro import signed
+        return (signed(s["value"]),
+                f"Change in industrial output on the previous month, {month_name(s['period'])}",
+                "/industrial-production/")
     if key == "ai":
         return (f"{s['value']:.1f}%", f"Companies with 10 or more employees using AI, {s['period']}",
                 "/innovation-and-ai/")

@@ -87,6 +87,16 @@ DATASETS = {
         "csv": ["gdp-aic-pps-index.csv", "gdp-per-person.csv"],
         "chart": "gdp-per-person",
     },
+    "/industrial-production/": {
+        "name": "Industrial production in Bulgaria compared with the euro area and the EU",
+        "description": "Monthly index of industrial production volume for Bulgaria, the euro area and "
+                       "EU countries, with changes on the previous month and the previous year, from "
+                       "Eurostat and the National Statistical Institute.",
+        "keywords": ["industrial production", "industry", "manufacturing", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "sts_inpr_m")],
+        "csv": ["industrial-production.csv"],
+        "chart": "industrial-production",
+    },
     "/innovation-and-ai/": {
         "name": "AI use and innovation in Bulgarian companies compared with the EU",
         "description": "Share of companies in Bulgaria and the EU using artificial intelligence, from "
