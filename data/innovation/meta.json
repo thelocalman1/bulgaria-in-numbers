@@ -9,6 +9,13 @@
   },
   "innovation": [
     {
+      "dataset": "inn_cis14_bas",
+      "dataset_label": "Enterprises, employed persons and turnover by innovation status, NACE Rev. 2 activity and size class (CIS2024)",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/inn_cis14_bas?enterpr=INN&indic_inn=ENT&unit=PC&sizeclas=TOTAL&nace_r2=B-M73_INN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN",
+      "eurostat_updated": "2026-12-14T23:00:00+0100",
+      "period": "2024"
+    },
+    {
       "dataset": "inn_cis13_bas",
       "dataset_label": "Enterprises, employed persons and turnover by innovation status, NACE Rev. 2 activity and size class (CIS2022)",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/inn_cis13_bas?enterpr=INN&indic_inn=ENT&unit=PC&sizeclas=TOTAL&nace_r2=B-M73_INN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN",
