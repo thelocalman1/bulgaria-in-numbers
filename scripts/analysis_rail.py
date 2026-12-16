@@ -38,7 +38,7 @@ N_SLIVEN = ("https://www.novinite.com/articles/236140/Sofia-Burgas+Train+Hits+Ho
             "and+Toddler+Die%2C+Others+Survive")
 BTA_TRYAVNA = "https://www.bta.bg/en/news/1099523-train-derails-in-central-bulgaria-due-to-rockslide-four-injured"
 
-TITLE = "Rail accidents in Bulgaria: the EU's highest rate, and most of the dead were not on a train"
+TITLE = "Bulgaria's railways in 2025: 36 accidents, 19 deaths and a rate 3.4 times the EU's"
 DEK = "Eurostat's figures for 2025 put Bulgaria first of the countries with data."
 TOPIC = "Transport"
 
@@ -114,6 +114,11 @@ def build(page) -> tuple[str, dict]:
             places[p] = [g for g, _v in rk].index("BG") + 1
     worst_place = max(places.values())
     firsts = [p for p, k in places.items() if k == 1]
+
+    # The headline is typed, so check its figures against the data.
+    want = f"{bg['acc']:.0f} accidents, {bg['killed']:.0f} deaths and a rate {bg['rate'] / eu['rate']:.1f} times"
+    if want not in TITLE:
+        raise ValueError(f"analysis_rail: headline does not match the data ({want})")
 
     # Text. Every number below is computed from the data above.
     hook = (f"Eurostat published its railway safety figures for {y} on {_date(meta['accidents']['eurostat_updated'][:10])}. "
