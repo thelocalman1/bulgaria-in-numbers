@@ -45,9 +45,8 @@ def build_url() -> str:
 
 
 def download(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    import eurostat  # retries server errors
+    return eurostat.download(url)
 
 
 def parse_jsonstat(doc: dict) -> list[dict]:
