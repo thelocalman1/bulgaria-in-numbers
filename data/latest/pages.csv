@@ -1,0 +1,11 @@
+date,id,path,page,text
+,inflation,/inflation/,Inflation,
+,euro,/prices-since-euro/,Prices since the euro,
+,fuel,/fuel-prices/,Fuel prices,
+,basket,/shopping-basket/,Shopping basket,
+,wages,/wages/,Wages,
+,unemployment,/unemployment/,Unemployment,
+,population,/population/,Population,
+,gdp,/gdp-per-person/,GDP per person,
+,innovation,/innovation-and-ai/,Innovation and AI,
+2026-12-16,industry,/industrial-production/,Industrial production,"Monthly index of industrial production volume for Bulgaria, the euro area and EU countries, with changes on the previous month and the previous year, from Eurostat and the National Statistical Institute."
