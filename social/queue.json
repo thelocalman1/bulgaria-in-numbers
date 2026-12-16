@@ -66,5 +66,22 @@
     "image": "https://bulgariainnumbers.eu/charts/farm-productivity.png",
     "alt": "Chart: real farm income per full-time worker in Bulgaria and the EU, index 2015 = 100, 2005 to 2026.",
     "link": "https://bulgariainnumbers.eu/farm-productivity/"
+  },
+  {
+    "id": "rail-accidents-article-2026-12-16",
+    "date": "2026-12-16",
+    "platforms": [
+      "x"
+    ],
+    "title": "Bulgaria's railways in 2025: 36 accidents, 19 deaths and a rate 3.4 times the EU's",
+    "text": "Bulgaria had the highest rail accident rate in the EU in 2025: 1.33 significant accidents per million train-km, against 0.39 across the EU.",
+    "hashtags": [
+      "#Railways",
+      "#RailSafety",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/analysis-rail-accident-rate-eu.png",
+    "alt": "Chart: significant rail accidents per million train-km in EU countries in 2025, with Bulgaria highest at 1.33.",
+    "link": "https://bulgariainnumbers.eu/analysis/rail-accidents-bulgaria/"
   }
 ]
