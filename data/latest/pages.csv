@@ -9,3 +9,6 @@ date,id,path,page,text
 ,gdp,/gdp-per-person/,GDP per person,
 ,innovation,/innovation-and-ai/,Innovation and AI,
 2026-12-16,industry,/industrial-production/,Industrial production,"Monthly index of industrial production volume for Bulgaria, the euro area and EU countries, with changes on the previous month and the previous year, from Eurostat and the National Statistical Institute."
+2026-12-16,farm,/farm-productivity/,Farm productivity,"Real income from farming per full-time worker in Bulgaria and the EU since 2005, the yearly change in every EU country, and the value of Bulgarian farm output, from Eurostat's economic accounts for agriculture."
+2026-12-16,rail,/rail-safety/,Rail safety,"Significant railway accidents, deaths and serious injuries in Bulgaria, and accidents per million train-kilometers compared with other EU countries, from Eurostat and the National Statistical Institute."
+2026-12-16,vacancies,/job-vacancies/,Job vacancies,"Quarterly job vacancy rate for Bulgaria, the EU and the euro area, a ranking of EU countries and rates by kind of work, from Eurostat, with vacancy counts from the National Statistical Institute."
