@@ -359,7 +359,7 @@ def card_industry() -> dict | None:
         "question": "Is Bulgarian industry producing more?",
         "figure": signed(cur["value"]),
         "label": f"Change in industrial output on the previous month, {month_name(cur['period'])}",
-        "sentence": paras[-1] if paras else lead,
+        "sentence": (paras[-1].split(". ")[-1] if paras else lead),
         "visual": svg_lines(series, lambda p: p[:4] if p.endswith("-01") else None,
                             lambda v: f"{v:.1f}", lambda t: f"{t:g}", floor_zero=False),
         "caption": f"Industrial production index, 2021 = 100, seasonally and calendar adjusted, "
