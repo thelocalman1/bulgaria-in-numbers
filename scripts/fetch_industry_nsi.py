@@ -1,9 +1,12 @@
 """Fetch NSI's monthly industrial production index (seasonally adjusted), validate, store.
 
-Source: NSI (National Statistical Institute of Bulgaria), time series workbook
-IND_IndProd_Index_SA_EN.xlsx, listed at https://www.nsi.bg/en/statistical-data/341/990.
-Sheet "IPI_SA" holds the index (2021 = 100) and sheet "%change" the change on the previous
-month, both seasonally adjusted. Each sheet has a row of "Months of YYYY" headers and a row of
+Source: NSI (National Statistical Institute of Bulgaria), time series workbooks:
+- IND_IndProd_Index_SA_EN.xlsx (https://www.nsi.bg/en/statistical-data/341/990): sheet "IPI_SA",
+  production index (2021 = 100), and "%change", change on the previous month, seasonally adjusted;
+- IND_IndProd_Index_WDA_EN.xlsx (341/989): sheet "%change", change on the same month a year
+  earlier, working day adjusted;
+- IND_T_Turnover_EN.xlsx (337/979): total industrial turnover index (2021 = 100), first sheet;
+- IND_T_PPI_en.xlsx (331/961): total producer price index in industry (2021 = 100), first sheet. Each sheet has a row of "Months of YYYY" headers and a row of
 Roman month numerals below it; a numeral with "*" marks preliminary data (status "p").
 We keep the rows for total industry (B_TO_E36), mining (B), manufacturing (C) and energy (D).
 
@@ -29,9 +32,17 @@ from xlsx_read import read_workbook  # noqa: E402
 DATA_DIR = ROOT / "data" / "industry"
 CSV_PATH = DATA_DIR / "nsi_industrial_production.csv"
 META_PATH = DATA_DIR / "nsi_meta.json"
-URL = "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_IndProd_Index_SA_EN.xlsx"
+BASE = "https://www.nsi.bg/sites/default/files/files/data/timeseries/"
+URL = BASE + "IND_IndProd_Index_SA_EN.xlsx"
 PAGE = "https://www.nsi.bg/en/statistical-data/341/990"
 SHEETS = {"IPI_SA": "index", "%change": "pch_pre"}
+# Further workbooks: file -> (sheet, or None for the first one; measure; NSI page)
+EXTRA = {
+    "IND_IndProd_Index_WDA_EN.xlsx": ("%change", "pch_sm", "https://www.nsi.bg/en/statistical-data/341/989"),
+    "IND_T_Turnover_EN.xlsx": (None, "turnover", "https://www.nsi.bg/en/statistical-data/337/979"),
+    "IND_T_PPI_en.xlsx": (None, "ppi", "https://www.nsi.bg/en/statistical-data/331/961"),
+}
+MEASURES = ["index", "pch_pre", "pch_sm", "turnover", "ppi"]
 CODES = ["B_TO_E36", "B", "C", "D"]
 FIELDS = ["code", "measure", "period", "value", "status"]
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9,
@@ -39,7 +50,7 @@ ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 
 # NSI mixes Cyrillic letters into the numerals (І, Х); map them to Latin.
 CYR = str.maketrans({"І": "I", "Х": "X", "У": "V"})
 
-INDEX_RANGE = (10.0, 400.0)
+INDEX_RANGE = (5.0, 600.0)
 PCH_RANGE = (-60.0, 100.0)
 MAX_TOTAL_MONTHLY = 20.0   # total industry m/m change, %, new months only
 MAX_REVISION = 8.0         # change to a stored total index point
@@ -86,12 +97,18 @@ def parse_sheet(rows: list[list], measure: str) -> list[dict]:
     return out
 
 
-def parse(sheets: dict[str, list[list]]) -> list[dict]:
+def parse(sheets: dict[str, list[list]], extra: dict[str, dict] | None = None) -> list[dict]:
     out = []
     for name, measure in SHEETS.items():
         if name not in sheets:
             raise ValidationError(f"Sheet {name} missing; found {list(sheets)}.")
         out += parse_sheet(sheets[name], measure)
+    for f, wb in (extra or {}).items():
+        sheet, measure, _page = EXTRA[f]
+        name = sheet or next(iter(wb))
+        if name not in wb:
+            raise ValidationError(f"Sheet {name} missing in {f}; found {list(wb)}.")
+        out += parse_sheet(wb[name], measure)
     out.sort(key=lambda r: (r["code"], r["measure"], r["period"]))
     return out
 
@@ -102,11 +119,11 @@ def series(data: list[dict], code: str = "B_TO_E36", measure: str = "index") -> 
 
 def validate(data: list[dict], old: list[dict], today: date) -> list[str]:
     for c in CODES:
-        for m in SHEETS.values():
+        for m in sorted({r["measure"] for r in data} | set(SHEETS.values())):
             if not series(data, c, m):
                 raise ValidationError(f"No {m} data for {c}.")
     for r in data:
-        lo, hi = INDEX_RANGE if r["measure"] == "index" else PCH_RANGE
+        lo, hi = PCH_RANGE if r["measure"].startswith("pch") else INDEX_RANGE
         if not lo <= r["value"] <= hi:
             raise ValidationError(f"Implausible value {r}.")
     tot = series(data)
@@ -152,8 +169,9 @@ def _download(url: str, tries: int = 4) -> dict:
             time.sleep(5 * (i + 1))
 
 
-def run(got: dict, now: datetime) -> list[str]:
-    data = parse(read_workbook(got["data"]))
+def run(got: dict, now: datetime, extra: dict[str, dict] | None = None) -> list[str]:
+    extra = extra or {}
+    data = parse(read_workbook(got["data"]), {f: read_workbook(x["data"]) for f, x in extra.items()})
     notes = validate(data, load_csv(), now.date())
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     with CSV_PATH.open("w", newline="") as f:
@@ -175,6 +193,8 @@ def run(got: dict, now: datetime) -> list[str]:
         "file_last_modified": got.get("modified", ""),
         "retrieved": now.strftime("%Y-%m-%d"),
         "first_seen": dict(sorted(first_seen.items())[-6:]),
+        "extra": {f: {"url": BASE + f, "page": EXTRA[f][2], "measure": EXTRA[f][1],
+                      "file_last_modified": x.get("modified", "")} for f, x in extra.items()},
     }
     META_PATH.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     pch = series(data, "B_TO_E36", "pch_pre")[-1]
@@ -186,11 +206,12 @@ def run(got: dict, now: datetime) -> list[str]:
 def main() -> int:
     try:
         got = _download(URL)
+        extra = {f: _download(BASE + f) for f in EXTRA}
     except Exception as e:  # noqa: BLE001
         print(f"FETCH FAILED: {e}", file=sys.stderr)
         return 1
     try:
-        notes = run(got, datetime.now(timezone.utc))
+        notes = run(got, datetime.now(timezone.utc), extra)
     except (ValidationError, KeyError, ValueError, IndexError, StopIteration) as e:
         print(f"VALIDATION FAILED: {e!r}", file=sys.stderr)
         return 2

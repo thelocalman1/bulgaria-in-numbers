@@ -142,9 +142,10 @@ def nsi_block(nsi: dict, meta: dict | None, fmt_date) -> str:
     for code, name in NSI_BRANCHES:
         r = at(nsi.get((code, "pch_pre"), []), p)
         idx = at(nsi.get((code, "index"), []), p)
+        yy = at(nsi.get((code, "pch_sm"), []), p)
         if r and idx:
             rows.append(f'<tr><th scope="row">{name}</th><td>{signed(r["value"])}</td>'
-                        f'<td>{idx["value"]:.1f}</td></tr>')
+                        f'<td>{signed(yy["value"]) if yy else "n/a"}</td><td>{idx["value"]:.1f}</td></tr>')
     prelim = " NSI marks this month as preliminary, so it can still be revised." if cur["status"] == "p" else ""
     e = html.escape
     return f"""
@@ -155,15 +156,83 @@ def nsi_block(nsi: dict, meta: dict | None, fmt_date) -> str:
     a little from Eurostat's figure for industry.{prelim}</p>
     <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Branch</th><th scope="col">Change on previous month</th><th scope="col">Index, 2021 = 100</th></tr></thead>
+      <thead><tr><th scope="col">Branch</th><th scope="col">On previous month</th><th scope="col">On a year earlier</th><th scope="col">Index, 2021 = 100</th></tr></thead>
       <tbody>
 {chr(10).join(rows)}
       </tbody>
     </table>
     </div>
-    <p class="note">Seasonally adjusted. Source: National Statistical Institute,
-    <a href="{e(meta['page'])}">industrial production indices, seasonally adjusted</a>
-    ({e(meta['file'])}), retrieved {fmt_date(meta['retrieved'])}.</p>
+    <p class="note">Change on previous month and index seasonally adjusted; change on a year earlier
+    working day adjusted. Source: National Statistical Institute,
+    <a href="{e(meta['page'])}">industrial production indices</a>
+    ({e(meta['file'])}{extra_files(meta, "pch_sm")}), retrieved {fmt_date(meta['retrieved'])}.</p>
+  </section>{sales_prices_block(nsi, meta, fmt_date)}"""
+
+
+def extra_files(meta: dict, measure: str) -> str:
+    return "".join(f", {html.escape(f)}" for f, x in meta.get("extra", {}).items() if x["measure"] == measure)
+
+
+def extra_link(meta: dict, measure: str, label: str) -> str:
+    x = next(((f, v) for f, v in meta.get("extra", {}).items() if v["measure"] == measure), None)
+    return f'<a href="{html.escape(x[1]["page"])}">{label}</a> ({html.escape(x[0])})' if x else label
+
+
+def year_change(s: list[dict], period: str) -> float | None:
+    """Percent change on the same month a year earlier, from an index series."""
+    cur = at(s, period)
+    prev = at(s, f"{int(period[:4]) - 1}{period[4:]}")
+    return 100 * (cur["value"] / prev["value"] - 1) if cur and prev else None
+
+
+def month_change(s: list[dict], period: str) -> float | None:
+    i = next((k for k, r in enumerate(s) if r["period"] == period), None)
+    return 100 * (s[i]["value"] / s[i - 1]["value"] - 1) if i else None
+
+
+def sales_prices_block(nsi: dict, meta: dict, fmt_date) -> str:
+    turn, ppi = nsi.get(("B_TO_E36", "turnover"), []), nsi.get(("B_TO_E36", "ppi"), [])
+    if not turn or not ppi:
+        return ""
+    tp, pp = turn[-1]["period"], ppi[-1]["period"]
+    t_yy, p_yy, p_mm = year_change(turn, tp), year_change(ppi, pp), month_change(ppi, pp)
+    paras = []
+    if t_yy is not None:
+        paras.append(f"Sales of industrial companies in {month_name(tp)} were {abs(t_yy):.1f}% "
+                     f"{'higher' if t_yy >= 0 else 'lower'} than a year earlier. Turnover is counted "
+                     f"in current prices, so it rises with both output and prices."
+                     + (" NSI marks this month as preliminary." if turn[-1]["status"] == "p" else ""))
+    if p_yy is not None:
+        s = (f"Producer prices, what industrial companies charge for their goods when they leave the "
+             f"plant, were {abs(p_yy):.1f}% {'higher' if p_yy >= 0 else 'lower'} in {month_name(pp)} "
+             f"than a year earlier")
+        if p_mm is not None:
+            s += f" and changed by {signed(p_mm)} on the month before"
+        paras.append(s + ". Changes in these prices tend to reach shop prices with a delay.")
+    rows = []
+    for code, name in NSI_BRANCHES:
+        t = year_change(nsi.get((code, "turnover"), []), tp)
+        y = year_change(nsi.get((code, "ppi"), []), pp)
+        rows.append(f'<tr><th scope="row">{name}</th><td>{signed(t) if t is not None else "n/a"}</td>'
+                    f'<td>{signed(y) if y is not None else "n/a"}</td></tr>')
+    e = html.escape
+    return f"""
+
+  <section class="block">
+    <h2>Industrial sales and factory-gate prices</h2>
+    {''.join(f'<p>{e(x)}</p>' for x in paras)}
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Branch</th><th scope="col">Turnover, {month_short(tp)}, on a year earlier</th><th scope="col">Producer prices, {month_short(pp)}, on a year earlier</th></tr></thead>
+      <tbody>
+{chr(10).join(rows)}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Not seasonally adjusted, so each month is compared with the same month a year
+    earlier. Changes are calculated from NSI's indices (2021 = 100). Source: National Statistical
+    Institute, {extra_link(meta, "turnover", "industrial turnover indices")} and
+    {extra_link(meta, "ppi", "producer price indices in industry")}, retrieved {fmt_date(meta['retrieved'])}.</p>
   </section>"""
 
 
