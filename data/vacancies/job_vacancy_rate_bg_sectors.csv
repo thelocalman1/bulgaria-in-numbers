@@ -1,0 +1,34 @@
+code,label,period,value,status
+A,"Agriculture, forestry and fishing",2026-Q3,0.6,p
+A-T,All NACE activities (except extra-territorial organisations and bodies),2026-Q3,0.7,p
+B,Mining and quarrying,2026-Q3,0.8,p
+B-E,Industry (except construction),2026-Q3,0.5,p
+B-F,Industry and construction,2026-Q3,0.5,p
+B-O,Business economy,2026-Q3,0.7,p
+B-T,"Industry, construction and services (except activities of households as employers and extraterritorial organisations and bodies)",2026-Q3,0.7,p
+C,Manufacturing,2026-Q3,0.5,p
+D,"Electricity, gas, steam and air conditioning supply",2026-Q3,0.5,p
+E,"Water supply; sewerage, waste management and remediation activities",2026-Q3,1,p
+F,Construction,2026-Q3,0.5,p
+G,Wholesale and retail trade,2026-Q3,0.6,p
+G-I,"Wholesale and retail trade, transport, accommodation and food service activities",2026-Q3,0.8,p
+G-O,Services of the business economy,2026-Q3,0.7,p
+H,Transportation and storage,2026-Q3,1.5,p
+I,Accommodation and food service activities,2026-Q3,0.7,p
+J,"Publishing, broadcasting, and content production and distribution activities",2026-Q3,2,p
+K,"Telecommunication, computer programming, consulting, computing infrastructure and other information service activities",2026-Q3,0.4,p
+L,Financial and insurance activities,2026-Q3,0.5,p
+M,Real estate activities,2026-Q3,0.4,p
+N,"Professional, scientific and technical activities",2026-Q3,0.7,p
+N_O,"Professional, scientific and technical activities; administrative and support service activities",2026-Q3,0.7,p
+O,Administrative and support service activities,2026-Q3,0.7,p
+P,Public administration and defence; compulsory social security,2026-Q3,1.7,p
+P-R,Public administration and defence; compulsory social security; education; human health and social work activities,2026-Q3,1.1,p
+P-T,"Public administration, defence, education, human health and social work activities; arts, sports and recreation; other service activities",2026-Q3,1,p
+Q,Education,2026-Q3,0.4,p
+R,Human health and social work activities,2026-Q3,1.3,p
+R87,Residential care activities,2026-Q3,1.2,p
+R88,Social work activities without accommodation,2026-Q3,0.2,p
+S,"Arts, sports and recreation",2026-Q3,0.7,p
+S_T,"Arts, sports and recreation; other service activities",2026-Q3,0.4,p
+T,Other service activities,2026-Q3,0.3,p
