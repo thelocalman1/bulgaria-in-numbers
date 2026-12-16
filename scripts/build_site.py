@@ -28,6 +28,7 @@ import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
 import page_nsi  # noqa: E402
+import page_method  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
 import nav
@@ -56,7 +57,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/", "/method/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -232,7 +233,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
       </div>
       {nav.footer_topics(available_pages())}
     </div>
-    <p class="foot-links"><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
+    <p class="foot-links"><a href="/method/">How we get the numbers</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
   </div>
 </footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
@@ -432,13 +433,14 @@ def about_page() -> str:
   <p class="lead">Bulgaria in Numbers is an independent site. Every figure on it comes from a
   public source, which is named and linked beside the figure.</p>
   <h2>Where the numbers come from</h2>
-  <p>A program runs once a day. It downloads the latest data from Eurostat, the National
+  <p>A program runs four times a day. It downloads the latest data from Eurostat, the National
   Statistical Institute, the European Commission and the Commission for Consumer Protection,
   checks it, and rebuilds the pages, charts and downloads from it. If a download fails or a value
   moves in a way that looks implausible, the old figures stay up until the change has been checked
   by hand. Only two kinds of figure are entered by hand: the minimum wage amounts, copied from the
   decrees published in the State Gazette, and one estimate from the European Central Bank on the
-  prices since the euro page. Both are marked as such where they appear.</p>
+  prices since the euro page. Both are marked as such where they appear. Every source, dataset
+  code and check is listed on <a href="/method/">How we get the numbers</a>.</p>
   <h2>How we use AI</h2>
   <p>We use an AI assistant, Claude by Anthropic, to help write the code that runs the site and to
   draft the sentence templates that turn the data into plain English. The AI does not supply any
@@ -583,6 +585,7 @@ def main() -> int:
                               "euro": euro_summary}, latest_html=latest.home_block(page))),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
+                          *page_method.build(page, fmt_date).items(),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
