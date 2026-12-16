@@ -15,7 +15,9 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["main", "claude/**"]
+    # Only main. Work branches are not run on every push, to stay within the free Actions
+    # minutes of a private repository; start a branch run by hand (workflow_dispatch) when needed.
+    branches: ["main"]
 
 permissions:
   contents: write
