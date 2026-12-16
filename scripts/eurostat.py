@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import csv
 import json
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -22,10 +24,32 @@ def url(dataset: str, params: list[tuple[str, str]]) -> str:
     return API + dataset + "?" + urllib.parse.urlencode(params)
 
 
-def download(u: str) -> dict:
-    req = urllib.request.Request(u, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.load(r)
+RETRY_WAITS = (10, 30, 60)   # seconds before the 2nd, 3rd and 4th try
+
+
+def retryable(e: Exception) -> bool:
+    """Server errors (5xx), rate limiting (429), timeouts and dropped connections are worth
+    another try; other client errors (400 bad query, 404 unknown dataset) are not."""
+    code = getattr(e, "code", None)
+    if code is not None:
+        return code == 429 or code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
+
+
+def download(u: str, waits: tuple = RETRY_WAITS, sleep=time.sleep) -> dict:
+    """The Eurostat API sometimes answers 500 for a few minutes (Dec 16, 2026), so a failed
+    request is tried up to len(waits) more times before the fetch gives up."""
+    for attempt in range(len(waits) + 1):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r)
+        except Exception as e:  # noqa: BLE001
+            if attempt == len(waits) or not retryable(e):
+                raise
+            print(f"Eurostat request failed ({e}); trying again in {waits[attempt]} s.")
+            sleep(waits[attempt])
+    raise RuntimeError("unreachable")
 
 
 def rows(doc: dict) -> list[dict]:

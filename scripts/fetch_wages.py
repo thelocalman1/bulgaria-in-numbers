@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT  # noqa: E402
 from fetch_inflation import parse_jsonstat  # noqa: E402
+from eurostat import download as es_download  # noqa: E402
 from xlsx_read import read_workbook  # noqa: E402
 
 DATA_DIR = ROOT / "data" / "wages"
@@ -266,7 +267,7 @@ def main() -> int:
         req = urllib.request.Request(NSI_URL, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
         with urllib.request.urlopen(req, timeout=90) as r:
             xlsx, modified = r.read(), r.headers.get("Last-Modified", "")
-        eu_doc = json.loads(download(eu_url()))
+        eu_doc = es_download(eu_url())
     except Exception as e:  # noqa: BLE001
         print(f"FETCH FAILED: {e}", file=sys.stderr)
         return 1
