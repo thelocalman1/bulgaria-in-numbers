@@ -105,6 +105,12 @@ def sentences(by: dict) -> tuple[str, list[str]]:
             f"{prev_month or 'the month before'}, after adjusting for seasonal patterns and the number "
             f"of working days.")
     lead += since_phrase(mm) if round(cur["value"], 1) != 0 else ""
+    idx = at(by[("BG", "I21")], p)
+    if idx and abs(idx["value"] - 100) >= 0.5:
+        below = idx["value"] < 100
+        even = "Even so, output" if (cur["value"] > 0) == below else "Output"
+        lead += (f" {even} was {abs(idx['value'] - 100):.1f}% {'below' if below else 'above'} "
+                 f"the average month of 2021.")
     paras = []
     yy = at(by.get(("BG", "PCH_SM"), []), p)
     if yy:
@@ -114,10 +120,9 @@ def sentences(by: dict) -> tuple[str, list[str]]:
                      f"does not look weaker for that reason alone.")
     ea, eu = at(by.get(("EA", "PCH_PRE"), []), p), at(by.get(("EU27_2020", "PCH_PRE"), []), p)
     comp = []
-    if ea:
-        comp.append(f"{signed(ea['value'])} in the euro area")
-    if eu:
-        comp.append(f"{signed(eu['value'])} in the EU as a whole")
+    for r, where in ((ea, "in the euro area"), (eu, "in the EU as a whole")):
+        if r:
+            comp.append(f"no change {where}" if round(r["value"], 1) == 0 else f"{signed(r['value'])} {where}")
     s = f"The monthly change was {' and '.join(comp)}." if comp else ""
     ranked = ranking(by, p)
     pos = next((i for i, r in enumerate(ranked) if r["geo"] == "BG"), None)
