@@ -20,6 +20,7 @@ import nav
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 LOG = DATA / "latest" / "updates.csv"
+PAGES_LOG = DATA / "latest" / "pages.csv"
 
 def _date(iso: str) -> str:
     d = date.fromisoformat(iso)
@@ -31,6 +32,14 @@ def data_entries() -> list[dict]:
         return []
     with LOG.open(newline="") as f:
         return [{"kind": "data", **r} for r in csv.DictReader(f)]
+
+
+def page_entries() -> list[dict]:
+    """New topic pages, from data/latest/pages.csv (rows without a date predate the log)."""
+    if not PAGES_LOG.exists():
+        return []
+    with PAGES_LOG.open(newline="") as f:
+        return [{"kind": "page", **r} for r in csv.DictReader(f) if r["date"]]
 
 
 def article_entries(page) -> list[dict]:
@@ -54,6 +63,12 @@ def _item(x: dict) -> str:
       <h2><a href="{x['path']}">{e(x['title'])}</a></h2>
       <p class="l-dek">{e(x['dek'])}</p>
     </li>"""
+    if x["kind"] == "page":
+        return f"""<li class="l-item l-article">
+      <p class="l-meta">{when}<span class="l-tag">New page</span><span>{e(nav.PAGES[x['id']]['topic']['name']) if x['id'] in nav.PAGES else ''}</span></p>
+      <h2><a href="{x['path']}">{e(x['page'])}</a></h2>
+      <p class="l-dek">{e(x['text'])}</p>
+    </li>"""
     return f"""<li class="l-item l-data">
       <p class="l-meta">{when}<span class="l-tag data">New figures</span><span>{e(x['page'])}</span></p>
       <div class="l-row">
@@ -64,9 +79,9 @@ def _item(x: dict) -> str:
 
 
 def entries(page) -> list[dict]:
-    """Articles and figure entries, newest first; on the same day an article comes first."""
-    out = article_entries(page) + data_entries()
-    out.sort(key=lambda x: (x["date"], x["kind"] == "article"), reverse=True)
+    """Articles, new pages and figure entries, newest first; on the same day articles come first."""
+    out = article_entries(page) + page_entries() + data_entries()
+    out.sort(key=lambda x: (x["date"], {"article": 2, "page": 1}.get(x["kind"], 0)), reverse=True)
     return out
 
 

@@ -30,6 +30,10 @@ import social_cards as sc  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 LOG = DATA / "latest" / "updates.csv"
+# New topic pages, announced once on Latest on the day they first appear. Pages that were live
+# before this log existed are listed with an empty date and are not shown.
+PAGES_LOG = DATA / "latest" / "pages.csv"
+PAGE_FIELDS = ["date", "id", "path", "page", "text"]
 FIELDS = ["date", "slug", "period", "page", "path", "figure", "label", "text", "source"]
 BASKET_GAP_DAYS = 7
 
@@ -140,7 +144,41 @@ def new_rows(log: list[dict]) -> list[dict]:
     return out
 
 
+def new_pages(today: str) -> list[dict]:
+    """A row for each topic page that is built now but not in pages.csv yet."""
+    import build_site
+    import nav
+    import seo
+    known = set()
+    if PAGES_LOG.exists():
+        with PAGES_LOG.open(newline="") as f:
+            known = {r["id"] for r in csv.DictReader(f)}
+    out = []
+    for pid in sorted(build_site.available_pages() - known):
+        p = nav.PAGES.get(pid)
+        if not p:
+            continue
+        text = seo.DATASETS.get(p["path"], {}).get("description", "")
+        out.append({"date": today, "id": pid, "path": p["path"], "page": p["name"], "text": text})
+    return out
+
+
+def log_new_pages() -> None:
+    rows = new_pages(date.today().isoformat())
+    if not rows:
+        return
+    write_header = not PAGES_LOG.exists()
+    with PAGES_LOG.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=PAGE_FIELDS)
+        if write_header:
+            w.writeheader()
+        w.writerows(rows)
+    for r in rows:
+        print(f"Latest: new page {r['date']} {r['path']}")
+
+
 def main() -> int:
+    log_new_pages()
     log = read_log()
     rows = new_rows(log)
     if not rows:
