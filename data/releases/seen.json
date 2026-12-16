@@ -12,7 +12,19 @@
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-1"
  ],
- "Euro indicators": [],
+ "Euro indicators": [
+  "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
+  "https://ec.europa.eu/eurostat/product?code=4-16112026-ap",
+  "https://ec.europa.eu/eurostat/product?code=2-18112026-ap",
+  "https://ec.europa.eu/eurostat/product?code=4-19112026-ap",
+  "https://ec.europa.eu/eurostat/product?code=2-01122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=3-02122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=4-03122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=4-04122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=4-07122026-bp",
+  "https://ec.europa.eu/eurostat/product?code=2-07122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=4-15122026-ap"
+ ],
  "NSI": [
   "Fiscal Data by the \"Central Government\" and \"Social Security Funds\" Sub-sectors - October 2026 https://www.nsi.bg/en/announcement/fiscal-data-by-the-central-government-and-social-security-funds-sub-sectors-october-2026-9239",
   "Turnover indices in ‘Retail trade, except motor vehicles and motorcycles’ at constant prices - October 2026 https://www.nsi.bg/en/press-release/turnover-indices-in-retail-trade-except-motor-vehicles-and-motorcycles-at-constant-prices-october-2026-9243",
@@ -158,6 +170,7 @@
   "Daily News 11 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2814",
   "Commission will add two ship recycling facilities in India to the European List https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2815",
   "Remarks by Commissioner Hoekstra at the ENVI Council press conference https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2819",
+  "Speech by Commissioner Várhelyi at the EP plenary debate on an EU rare disease action plan https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2835",
   "2026 EU Industrial Research & Development Investment Scoreboard shows EU companies are stepping up investment in sectors driving competitiveness https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2816",
   "Joint read-out from President Ursula von der Leyen and President António Costa following their meeting with President Xi Jinping, Miami, 13 December 2026 https://ec.europa.eu/commission/presscorner/detail/en/read_26_2818",
   "Commission welcomes new sanctions regime to fight migrant smuggling, human trafficking, and organised crime https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2820",
@@ -166,7 +179,19 @@
   "Daily News 14 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2826",
   "Statement by President von der Leyen at the G20 Summit – Session I: Growth and Deregulation https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2830",
   "Joint press statement by President von der Leyen and Prime Minister Takaichi in the margins of the G20 https://ec.europa.eu/commission/presscorner/detail/en/read_26_2832",
-  "Speech by Commissioner Hoekstra in the European Parliament Plenary debate on the Automotive Package https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2834"
+  "Commission proposes Quality Jobs Act to strengthen workers' rights and give businesses clearer rules https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807",
+  "Joint Press remarks by Executive Vice-President Ribera, Executive Vice-President Séjourné and Commissioner Roswall on the Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2828",
+  "EU to issue €110 billion in EU-Bonds in the first half of 2027 https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2827",
+  "Circular Economy Act: from resource dependence to European independence https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2771",
+  "Questions and answers on the Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2773",
+  "Factsheet - Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2774",
+  "Questions and answers on the Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2808",
+  "Factsheet - Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2809",
+  "European Commission transfers in the interest of the service Paula Abreu Marques as Head of Representation in Lisbon https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+  "Speech by Commissioner Hoekstra in the European Parliament Plenary debate on the Automotive Package https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2834",
+  "Daily News 15 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+  "Remarks by Executive Vice-President Mînzatu on the Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2839",
+  "Opening Statement by Commissioner Kubilius at the ESA Intermediate Ministerial Meeting https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
@@ -396,5 +421,14 @@
   "https://www.az.government.bg/bg/stats/view/2/81/",
   "https://www.az.government.bg/bg/stats/view/2/82/"
  ],
- "KEVR energy regulator news (BG)": []
+ "KEVR energy regulator news (BG)": [
+  "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
+  "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html",
+  "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html",
+  "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html"
+ ]
 }
