@@ -5,7 +5,11 @@ name: Release watch
 # GitHub emails the list. Nothing on the site changes here.
 on:
   schedule:
-    - cron: "0 7 * * *"   # 09:00 Sofia in winter, 10:00 in summer (GitHub cron is UTC)
+    # GitHub starts scheduled runs late, often by 1 to 1.5 hours, so the first run is set
+    # early enough to land around 09:00 Sofia. The second is a catch-up in case GitHub
+    # drops the first; it only opens an issue if something new appeared. Times are UTC.
+    - cron: "31 5 * * *"
+    - cron: "43 8 * * *"
   workflow_dispatch:
   push:
     branches: ["claude/**"]
@@ -40,6 +44,9 @@ jobs:
           for n in $(gh issue list --state open --search "Releases about Bulgaria in:title" --json number --jq '.[].number'); do
             gh issue close "$n" --comment "Superseded by a newer list."
           done
+          # The @mention makes GitHub send the owner an email even if they only get
+          # emails for things they take part in.
+          printf '\n\n@%s' "${{ github.repository_owner }}" >> alert.md
           gh issue create --title "Releases about Bulgaria, $(date -u '+%-d %b %Y')" --body-file alert.md
 
       - name: Remember what was seen
