@@ -61,6 +61,8 @@ PAGES = [
     ("earn_mw", "/wages/"), ("nama_10_fte", "/wages/"), ("earn_", "/wages/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
+    ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"), ("rail_", "/rail-safety/"),
+    ("aact_", "/farm-productivity/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
 ]
@@ -70,6 +72,8 @@ NSI_PAGES = [
     ("labour force", "/unemployment/"),
     ("population", "/population/"),
     ("industrial production", "/industrial-production/"),
+    ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
+    ("agricultur", "/farm-productivity/"),
 ]
 
 ATOM = "{http://www.w3.org/2005/Atom}"

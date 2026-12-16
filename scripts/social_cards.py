@@ -369,6 +369,87 @@ def card_industry() -> dict | None:
     }
 
 
+def card_vacancies() -> dict | None:
+    import page_vacancies as pv
+    if not pv.available():
+        return None
+    by, _sectors, _nsi, meta = pv.load()
+    cur = by["BG"][-1]
+    p = cur["period"]
+    lead, rest = pv.sentences(by, meta)
+    ea = meta.get("euro_area_code", "EA21")
+    bars = [{"name": COUNTRY_NAMES.get(g, "Euro area" if g == ea else g), "value": r["value"],
+             "accent": g == "BG"}
+            for g in ("BG", "RO", "HR", "EL", ea, "EU27_2020")
+            for r in by.get(g, []) if r["period"] == p]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "job-vacancies", "path": pv.PATH, "kicker": "Work and pay",
+        "question": "How many jobs in Bulgaria are waiting to be filled?",
+        "figure": pv.pct(cur["value"]),
+        "label": f"Job vacancy rate, {pv.q_long(p)}" + (", provisional" if "p" in cur["status"] else ""),
+        "sentence": rest[1] if len(rest) > 1 else (rest[0] if rest else lead),
+        "visual": svg_bars(bars, pv.pct),
+        "caption": f"Vacant posts as a share of all posts, {pv.q_long(p)}",
+        "source": f"Eurostat, job vacancy statistics ({meta['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_rail() -> dict | None:
+    import page_rail as pr
+    if not pr.available():
+        return None
+    acc, vic, tkm, _nsi, meta = pr.load()
+    t = pr.totals(acc, vic, tkm)
+    y = pr.latest_year(t)
+    lead, rest = pr.sentences(t)
+    top = pr.ranked(t, y)[:4]
+    if "BG" not in {g for g, _v in top}:
+        top = top[:3] + [("BG", t["BG"][y]["rate"])]
+    bars = [{"name": COUNTRY_NAMES[g], "value": v, "accent": g == "BG"} for g, v in top]
+    if "rate" in t.get("EU27_2020", {}).get(y, {}):
+        bars.append({"name": "EU", "value": t["EU27_2020"][y]["rate"], "accent": False})
+    return {
+        "slug": "rail-safety", "path": pr.PATH, "kicker": "People",
+        "question": "How safe are Bulgaria's railways?",
+        "figure": pr.r2(t["BG"][y]["rate"]),
+        "label": f"Significant rail accidents per million train-kilometers, {y}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pr.r2),
+        "caption": f"Significant rail accidents per million train-km, highest in the EU and EU average, {y}",
+        "source": f"Eurostat ({meta['accidents']['dataset']}, {meta['train_km']['dataset']}), our calculation",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_farm() -> dict | None:
+    import page_farm as pf
+    if not pf.available():
+        return None
+    by, _vals, meta = pf.load()
+    cur = by[("BG", "I_N_1")][-1]
+    y = cur["period"]
+    lead, rest = pf.sentences(by)
+    bg15 = by[("BG", "I15")]
+    eu15 = by.get(("EU27_2020", "I15"), [])
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg15)},
+              {"name": "EU", "color": OTHER, "points": _pts([r for r in eu15 if r["period"] >= bg15[0]["period"]])}]
+    return {
+        "slug": "farm-productivity", "path": pf.PATH, "kicker": "Economy",
+        "question": "Are Bulgarian farms earning more per worker?",
+        "figure": pf.change(cur["value"]),
+        "label": f"Change in real farm income per full-time worker, {y}"
+                 + (", first estimate" if "e" in cur["status"] else ""),
+        "sentence": rest[1] if len(rest) > 1 else (rest[0] if rest else lead),
+        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None,
+                            lambda v: f"{v:.0f}", lambda t: f"{t:g}", floor_zero=False),
+        "caption": f"Real farm income per full-time worker, index 2015 = 100, {bg15[0]['period']} to {y}",
+        "source": f"Eurostat, economic accounts for agriculture ({meta['index']['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_fuel() -> dict | None:
     import page_fuel as pf
     import text_fuel as tf
@@ -459,8 +540,9 @@ def card_euro() -> dict | None:
 SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chicken",
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
-CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_population,
-         card_gdp, card_industry, card_ai, card_fuel, card_basket, card_euro]
+CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
+         card_population, card_rail, card_gdp, card_industry, card_ai, card_farm, card_fuel,
+         card_basket, card_euro]
 
 
 # ---------------------------------------------------------------------------

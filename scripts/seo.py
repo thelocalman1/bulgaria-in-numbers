@@ -97,6 +97,37 @@ DATASETS = {
         "csv": ["industrial-production.csv"],
         "chart": "industrial-production",
     },
+    "/job-vacancies/": {
+        "name": "Job vacancy rate in Bulgaria compared with the EU",
+        "description": "Quarterly job vacancy rate for Bulgaria, the EU and the euro area, a ranking of "
+                       "EU countries and rates by kind of work, from Eurostat, with vacancy counts "
+                       "from the National Statistical Institute.",
+        "keywords": ["job vacancies", "labor market", "hiring", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "jvs_q_r21"), (NSI, "https://www.nsi.bg/en/statistical-data/177/568")],
+        "csv": ["job-vacancy-rate.csv", "job-vacancies-nsi.csv"],
+        "chart": "job-vacancies",
+    },
+    "/rail-safety/": {
+        "name": "Rail accidents in Bulgaria compared with the EU",
+        "description": "Significant railway accidents, deaths and serious injuries in Bulgaria, and "
+                       "accidents per million train-kilometers compared with other EU countries, "
+                       "from Eurostat and the National Statistical Institute.",
+        "keywords": ["rail safety", "railway accidents", "trains", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "tran_sf_railac"), (EUROSTAT, "tran_sf_railvi"),
+                    (EUROSTAT, "rail_tf_trainmv"), (NSI, "https://www.nsi.bg/en/statistical-data/367/1043")],
+        "csv": ["rail-accidents.csv", "rail-victims.csv", "train-km.csv"],
+        "chart": "rail-safety",
+    },
+    "/farm-productivity/": {
+        "name": "Farm income per worker in Bulgaria compared with the EU",
+        "description": "Real income from farming per full-time worker in Bulgaria and the EU since "
+                       "2005, the yearly change in every EU country, and the value of Bulgarian farm "
+                       "output, from Eurostat's economic accounts for agriculture.",
+        "keywords": ["agriculture", "farm income", "labor productivity", "farming", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "aact_eaa06"), (EUROSTAT, "aact_eaa01")],
+        "csv": ["farm-income-per-worker.csv", "farm-output-values.csv"],
+        "chart": "farm-productivity",
+    },
     "/innovation-and-ai/": {
         "name": "AI use and innovation in Bulgarian companies compared with the EU",
         "description": "Share of companies in Bulgaria and the EU using artificial intelligence, from "

@@ -15,14 +15,19 @@ from common import ROOT
 import fetch_basket
 import fetch_cpi
 import fetch_euro_prices
+import fetch_farm
 import fetch_food_inflation
 import fetch_fuel
 import fetch_gdp
+import fetch_industry
+import fetch_industry_nsi
 import fetch_inflation
 import fetch_innovation
 import fetch_minimum_wage
 import fetch_population
+import fetch_rail
 import fetch_unemployment
+import fetch_vacancies
 import fetch_wages
 
 DATA = ROOT / "data"
@@ -102,6 +107,37 @@ def sources() -> list[dict]:
          "what": "GDP per person in euros",
          "code": gdp.get("money", {}).get("dataset", "nama_10_pc") if isinstance(gdp.get("money"), dict) else "nama_10_pc",
          "when": "Once a year.", "meta": gdp},
+        {"page": ("Job vacancies", "/job-vacancies/"), "inst": "Eurostat",
+         "what": "Job vacancy rate, industry, construction and services, not seasonally adjusted",
+         "code": _meta("vacancies/meta.json").get("dataset", fetch_vacancies.DATASET),
+         "when": "Quarterly, about 11 weeks after the quarter ends.", "meta": _meta("vacancies/meta.json")},
+        {"page": ("Job vacancies", "/job-vacancies/"), "inst": "National Statistical Institute (NSI)",
+         "what": "Job vacancies, occupied posts and job vacancy rate at the end of the quarter",
+         "code": fetch_vacancies.NSI_FILE, "when": "Quarterly.",
+         "meta": _meta("vacancies/meta.json").get("nsi", {})},
+        {"page": ("Rail safety", "/rail-safety/"), "inst": "Eurostat",
+         "what": "Significant rail accidents and their victims, and train-kilometers, for the "
+                 "accident rate per million train-km",
+         "code": f"{fetch_rail.ACC_DS}, {fetch_rail.VIC_DS}, {fetch_rail.TKM_DS}",
+         "when": "Once a year, in December for the previous year.", "meta": _meta("rail/meta.json")},
+        {"page": ("Rail safety", "/rail-safety/"), "inst": "National Statistical Institute (NSI)",
+         "what": "Railway accidents, persons killed and injured, and train-kilometres",
+         "code": f"{fetch_rail.NSI_ACC}, {fetch_rail.NSI_TKM}", "when": "Once a year.",
+         "meta": _meta("rail/meta.json").get("nsi", {})},
+        {"page": ("Industrial production", "/industrial-production/"), "inst": "Eurostat",
+         "what": "Industrial production volume index and monthly and yearly changes",
+         "code": _meta("industry/meta.json").get("dataset", "sts_inpr_m"),
+         "when": "Monthly, about six weeks after the month ends.", "meta": _meta("industry/meta.json")},
+        {"page": ("Industrial production", "/industrial-production/"), "inst": "National Statistical Institute (NSI)",
+         "what": "Industrial production, turnover and producer price indices",
+         "code": _meta("industry/nsi_meta.json").get("file", "IND_IndProd_Index_SA_EN.xlsx"),
+         "when": "Monthly.", "meta": _meta("industry/nsi_meta.json")},
+        {"page": ("Farm productivity", "/farm-productivity/"), "inst": "Eurostat",
+         "what": "Real farm income per full-time worker (indicator A), and the value of farm "
+                 "output and value added",
+         "code": f"{fetch_farm.IND_DS}, {fetch_farm.VAL_DS}",
+         "when": "First estimate in December, revised the next spring and autumn.",
+         "meta": _meta("farm/meta.json")},
         {"page": ("Innovation and AI", "/innovation-and-ai/"), "inst": "Eurostat",
          "what": "Share of companies with 10 or more staff that use AI",
          "code": inno.get("ai", {}).get("dataset", "isoc_e_aits"),
@@ -170,6 +206,26 @@ def checks() -> list[tuple[str, str]]:
         ("GDP per person",
          f"A move of more than {_num(g.MAX_JUMP)} index points in a year, or a revision of more than "
          f"{_num(g.MAX_REVISION)} points."),
+        ("Job vacancies",
+         f"A rate outside {_num(fetch_vacancies.RATE_RANGE[0])}% to {_num(fetch_vacancies.RATE_RANGE[1])}%, "
+         f"a move of more than {_num(fetch_vacancies.MAX_JUMP)} points in a new quarter, a revision of more "
+         f"than {_num(fetch_vacancies.MAX_REVISION)} point, or a newest quarter more than "
+         f"{fetch_vacancies.MAX_STALENESS_DAYS} days old."),
+        ("Rail safety",
+         f"Bulgarian accidents outside {fetch_rail.BG_ACC_RANGE[0]} to {fetch_rail.BG_ACC_RANGE[1]} a year, "
+         f"train-km outside {fetch_rail.BG_TKM_RANGE[0] / 1000:g} to {fetch_rail.BG_TKM_RANGE[1] / 1000:g} "
+         f"million, a revision of more than {_pct(fetch_rail.MAX_REVISION)}, or no figure for the last "
+         f"{fetch_rail.MAX_STALENESS_YEARS} years."),
+        ("Industrial production",
+         f"A Bulgarian monthly change of more than {_num(fetch_industry.MAX_BG_MONTHLY)}% in a new month, "
+         f"a revision of more than {_num(fetch_industry.MAX_REVISION)} index points, or a newest month "
+         f"more than {fetch_industry.MAX_STALENESS_DAYS} days old. The NSI workbooks get the same checks "
+         f"(limit {_num(fetch_industry_nsi.MAX_TOTAL_MONTHLY)}%)."),
+        ("Farm productivity",
+         f"An index outside {_num(fetch_farm.INDEX_RANGE[0])} to {_num(fetch_farm.INDEX_RANGE[1])} "
+         f"(2015 = 100), a yearly change outside {_num(fetch_farm.CHANGE_RANGE[0] - 100)}% to "
+         f"+{_num(fetch_farm.CHANGE_RANGE[1] - 100)}%, or a revision of more than "
+         f"{_num(fetch_farm.MAX_REVISION)} index points."),
         ("Innovation and AI",
          f"A revision of more than {_num(fetch_innovation.MAX_REVISION)} points to a published figure."),
         ("Fuel prices",

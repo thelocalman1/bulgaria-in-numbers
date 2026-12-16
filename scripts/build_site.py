@@ -25,6 +25,9 @@ import page_population  # noqa: E402
 import page_gdp  # noqa: E402
 import page_innovation  # noqa: E402
 import page_industry  # noqa: E402
+import page_vacancies  # noqa: E402
+import page_rail  # noqa: E402
+import page_farm  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
@@ -177,7 +180,23 @@ def available_pages() -> set[str]:
         out.add("innovation")
     if page_industry.available():
         out.add("industry")
+    for pid, mod in NEW_PAGES.items():
+        if mod.available():
+            out.add(pid)
     return out
+
+
+# Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
+NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm}
+# Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
+NEW_CSV = {
+    "vacancies": [("job_vacancy_rate.csv", "job-vacancy-rate.csv"),
+                  ("nsi_job_vacancies.csv", "job-vacancies-nsi.csv")],
+    "rail": [("rail_accidents.csv", "rail-accidents.csv"), ("rail_victims.csv", "rail-victims.csv"),
+             ("train_km.csv", "train-km.csv")],
+    "farm": [("farm_income_per_worker.csv", "farm-income-per-worker.csv"),
+             ("farm_accounts_values.csv", "farm-output-values.csv")],
+}
 
 
 def page(title: str, description: str, path: str, body: str) -> str:
@@ -564,6 +583,7 @@ def main() -> int:
                                else (None, None))
     ind_html, ind_summary = (page_industry.build(page, fmt_date) if page_industry.available()
                              else (None, None))
+    new_built = {pid: mod.build(page, fmt_date) for pid, mod in NEW_PAGES.items() if mod.available()}
     # The fuel page appears once its first fetch has stored data.
     has_fuel = (page_fuel.DATA_DIR / "meta.json").exists()
     fuel_html, fuel_summary = page_fuel.build(page, fmt_date) if has_fuel else ("", None)
@@ -580,6 +600,7 @@ def main() -> int:
                           ("gdp-per-person/index.html", gdp_html),
                           *([("industrial-production/index.html", ind_html)] if ind_html else []),
                           *([("innovation-and-ai/index.html", inno_html)] if inno_html else []),
+                          *[(NEW_PAGES[pid].PATH.strip("/") + "/index.html", h) for pid, (h, _s) in new_built.items()],
                           *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
                           *([("prices-since-euro/index.html", euro_html)] if euro_html else []),
@@ -588,6 +609,7 @@ def main() -> int:
                               "minimum-wage": minw_summary, "unemployment": unemp_summary,
                               "population": pop_summary, "gdp": gdp_summary, "industry": ind_summary,
                               "ai": inno_summary,
+                              **{pid: s for pid, (_h, s) in new_built.items()},
                               "petrol": fuel_summary, "basket": basket_summary,
                               "euro": euro_summary}, latest_html=latest.home_block(page))),
                           ("corrections/index.html", corrections_page()),
@@ -621,6 +643,10 @@ def main() -> int:
     if inno_html:
         shutil.copy(page_innovation.DATA_DIR / "ai_use.csv", SITE_DIR / "data" / "ai-use-enterprises.csv")
         shutil.copy(page_innovation.DATA_DIR / "innovation_active.csv", SITE_DIR / "data" / "innovation-active-enterprises.csv")
+    for pid in new_built:
+        for src, name in NEW_CSV[pid]:
+            if (NEW_PAGES[pid].DATA_DIR / src).exists():
+                shutil.copy(NEW_PAGES[pid].DATA_DIR / src, SITE_DIR / "data" / name)
     if has_fuel:
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_weekly.csv", SITE_DIR / "data" / "fuel-prices-weekly.csv")
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_latest_eu.csv", SITE_DIR / "data" / "fuel-prices-eu-latest.csv")

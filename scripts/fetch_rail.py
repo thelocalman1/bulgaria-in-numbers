@@ -184,7 +184,7 @@ def write(path: Path, rows: list[dict], fields: list[str]) -> None:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         for r in rows:
-            w.writerow({k: (f"{r[k]:g}" if isinstance(r.get(k), float) else r.get(k, "")) for k in fields})
+            w.writerow({k: (f"{r[k]:.10g}" if isinstance(r.get(k), float) else r.get(k, "")) for k in fields})
 
 
 def main() -> int:
