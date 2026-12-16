@@ -341,6 +341,34 @@ def card_ai() -> dict | None:
     }
 
 
+def card_industry() -> dict | None:
+    import page_industry as pi
+    from text_euro import signed
+    if not pi.available():
+        return None
+    by, meta = pi.load()
+    idx = by[("BG", "I21")]
+    ea = by.get(("EA", "I21"), [])
+    cur = by[("BG", "PCH_PRE")][-1]
+    lead, paras = pi.sentences(by)
+    start = idx[-36]["period"] if len(idx) >= 36 else idx[0]["period"]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts([r for r in idx if r["period"] >= start])},
+              {"name": "Euro area", "color": OTHER, "points": _pts([r for r in ea if r["period"] >= start])}]
+    return {
+        "slug": "industrial-production", "path": pi.PATH, "kicker": "Economy",
+        "question": "Is Bulgarian industry producing more?",
+        "figure": signed(cur["value"]),
+        "label": f"Change in industrial output on the previous month, {month_name(cur['period'])}",
+        "sentence": paras[-1] if paras else lead,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("-01") else None,
+                            lambda v: f"{v:.1f}", lambda t: f"{t:g}", floor_zero=False),
+        "caption": f"Industrial production index, 2021 = 100, seasonally and calendar adjusted, "
+                   f"{month_short(start)} to {month_short(idx[-1]['period'])}",
+        "source": f"Eurostat, production in industry, monthly ({meta['dataset']})",
+        "post": [lead] + paras[-1:],
+    }
+
+
 def card_fuel() -> dict | None:
     import page_fuel as pf
     import text_fuel as tf
@@ -432,7 +460,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_population,
-         card_gdp, card_ai, card_fuel, card_basket, card_euro]
+         card_gdp, card_industry, card_ai, card_fuel, card_basket, card_euro]
 
 
 # ---------------------------------------------------------------------------

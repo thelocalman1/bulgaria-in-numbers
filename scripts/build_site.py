@@ -24,6 +24,7 @@ import page_minwage  # noqa: E402
 import page_population  # noqa: E402
 import page_gdp  # noqa: E402
 import page_innovation  # noqa: E402
+import page_industry  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
@@ -173,6 +174,8 @@ def available_pages() -> set[str]:
         out.add("euro")
     if page_innovation.available():
         out.add("innovation")
+    if page_industry.available():
+        out.add("industry")
     return out
 
 
@@ -557,6 +560,8 @@ def main() -> int:
     gdp_html, gdp_summary = page_gdp.build(page, fmt_date)
     inno_html, inno_summary = (page_innovation.build(page, fmt_date) if page_innovation.available()
                                else (None, None))
+    ind_html, ind_summary = (page_industry.build(page, fmt_date) if page_industry.available()
+                             else (None, None))
     # The fuel page appears once its first fetch has stored data.
     has_fuel = (page_fuel.DATA_DIR / "meta.json").exists()
     fuel_html, fuel_summary = page_fuel.build(page, fmt_date) if has_fuel else ("", None)
@@ -571,6 +576,7 @@ def main() -> int:
                           ("unemployment/index.html", unemp_html),
                           ("population/index.html", pop_html),
                           ("gdp-per-person/index.html", gdp_html),
+                          *([("industrial-production/index.html", ind_html)] if ind_html else []),
                           *([("innovation-and-ai/index.html", inno_html)] if inno_html else []),
                           *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
@@ -578,7 +584,8 @@ def main() -> int:
                           ("index.html", home.build(page, fmt_date, {
                               "inflation": summary, "average-wage": wage_summary,
                               "minimum-wage": minw_summary, "unemployment": unemp_summary,
-                              "population": pop_summary, "gdp": gdp_summary, "ai": inno_summary,
+                              "population": pop_summary, "gdp": gdp_summary, "industry": ind_summary,
+                              "ai": inno_summary,
                               "petrol": fuel_summary, "basket": basket_summary,
                               "euro": euro_summary}, latest_html=latest.home_block(page))),
                           ("corrections/index.html", corrections_page()),
@@ -606,6 +613,8 @@ def main() -> int:
     shutil.copy(page_population.DATA_DIR / "population_change.csv", SITE_DIR / "data" / "population-change.csv")
     shutil.copy(page_gdp.DATA_DIR / "gdp_aic_pps_index.csv", SITE_DIR / "data" / "gdp-aic-pps-index.csv")
     shutil.copy(page_gdp.DATA_DIR / "gdp_per_person.csv", SITE_DIR / "data" / "gdp-per-person.csv")
+    if ind_html:
+        shutil.copy(page_industry.DATA_DIR / "industrial_production.csv", SITE_DIR / "data" / "industrial-production.csv")
     if inno_html:
         shutil.copy(page_innovation.DATA_DIR / "ai_use.csv", SITE_DIR / "data" / "ai-use-enterprises.csv")
         shutil.copy(page_innovation.DATA_DIR / "innovation_active.csv", SITE_DIR / "data" / "innovation-active-enterprises.csv")

@@ -63,6 +63,8 @@ RELEASED = {
     "minimum-wage": ("Wages", "hand-coins", _gazette_date),
     "population": ("Population", "population", lambda: _iso(_meta("population")["eurostat_updated"])),
     "gdp-per-person": ("GDP per person", "factory", lambda: _iso(_meta("gdp")["index"]["eurostat_updated"])),
+    "industrial-production": ("Industrial production", "cog",
+                              lambda: _iso(_meta("industry")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),
     "fuel-prices": ("Fuel prices", "fuel", lambda: _meta("fuel")["latest_bulletin"]),
     "shopping-basket": ("Shopping basket", "basket", lambda: _meta("basket")["latest_archive"]),

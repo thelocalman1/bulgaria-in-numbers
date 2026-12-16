@@ -1,0 +1,12 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "file": "IND_IndProd_Index_SA_EN.xlsx",
+  "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/IND_IndProd_Index_SA_EN.xlsx",
+  "page": "https://www.nsi.bg/en/statistical-data/341/990",
+  "series": "Industrial production index, 2021 = 100, seasonally adjusted; change on previous month, %, seasonally adjusted. Industry (B_TO_E36), mining (B), manufacturing (C), electricity, gas, steam and air conditioning (D)",
+  "file_last_modified": "Fri, 04 Dec 2026 08:27:58 GMT",
+  "retrieved": "2026-12-16",
+  "first_seen": {
+    "2026-10p": "2026-12-16"
+  }
+}
