@@ -27,6 +27,7 @@ import fetch_minimum_wage
 import fetch_population
 import fetch_rail
 import fetch_unemployment
+import fetch_migration
 import fetch_vacancies
 import fetch_wages
 
@@ -98,6 +99,10 @@ def sources() -> list[dict]:
          "what": "Population on January 1, births, deaths and net migration",
          "code": _meta("population/meta.json").get("dataset", "demo_gind"),
          "when": "Once a year.", "meta": _meta("population/meta.json")},
+        {"page": ("Migration", "/migration/"), "inst": "National Statistical Institute (NSI)",
+         "what": "International migration by age and sex, and by citizenship of migrants",
+         "code": f"{fetch_migration.AGE_FILE}, {fetch_migration.CIT_FILE}",
+         "when": "Once a year, by the end of April.", "meta": _meta("migration/meta.json")},
         {"page": ("GDP per person", "/gdp-per-person/"), "inst": "Eurostat",
          "what": "GDP and actual individual consumption per person in purchasing power "
                  "standards, EU = 100",
@@ -203,6 +208,11 @@ def checks() -> list[tuple[str, str]]:
          f"A population outside {p.BG_POP_RANGE[0] / 1e6:g} to {p.BG_POP_RANGE[1] / 1e6:g} million, "
          f"a change of more than {_pct(p.MAX_POP_CHANGE)} in a year, or a revision of more than "
          f"{_pct(p.MAX_REVISION)}."),
+        ("Migration",
+         f"Arrivals or departures outside {fetch_migration.FLOW_RANGE[0]:,} to "
+         f"{fetch_migration.FLOW_RANGE[1]:,} a year, net migration that is not arrivals minus "
+         f"departures, two NSI files that disagree, or a revision of more than "
+         f"{_pct(fetch_migration.MAX_REVISION)} to a published year."),
         ("GDP per person",
          f"A move of more than {_num(g.MAX_JUMP)} index points in a year, or a revision of more than "
          f"{_num(g.MAX_REVISION)} points."),

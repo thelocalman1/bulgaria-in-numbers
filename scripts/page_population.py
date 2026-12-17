@@ -160,7 +160,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
       of the population count to measure. Eurostat therefore works out the migration figure as the
       change in population minus births plus deaths. Any correction to the population count ends
       up in this figure as well, which is why Eurostat calls it net migration plus statistical
-      adjustment.</p>
+      adjustment. Arrivals and departures counted by the National Statistical Institute, with
+      citizenship and age, are on the <a href="/migration/">migration page</a>.</p>
     </div>
   </section>
 

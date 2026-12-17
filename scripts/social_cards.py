@@ -423,6 +423,31 @@ def card_rail() -> dict | None:
     }
 
 
+def card_migration() -> dict | None:
+    import page_migration as pm
+    if not pm.available():
+        return None
+    totals, _ages, cit, pop, meta, _pm = pm.load()
+    s = pm.years(totals)
+    y = s[-1]["year"]
+    lead, rest = pm.sentences(totals, cit, pop)
+    pts = lambda k: [(str(r["year"]), r[k]) for r in s]  # noqa: E731
+    series = [{"name": "Arrived", "color": ACCENT, "points": pts("immigrants")},
+              {"name": "Left", "color": OTHER, "points": pts("emigrants")}]
+    return {
+        "slug": "migration", "path": pm.PATH, "kicker": "People",
+        "question": "Do more people move to Bulgaria than leave it?",
+        "figure": pm.signed(s[-1]["net"]),
+        "label": f"Net migration, {y}: people who moved to Bulgaria minus people who moved abroad",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None,
+                            pm.num, lambda t: f"{t / 1000:g}k" if t else "0"),
+        "caption": f"People who moved to and from Bulgaria, {s[0]['year']} to {y}",
+        "source": f"National Statistical Institute (NSI), international migration ({meta['age']['file']})",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_farm() -> dict | None:
     import page_farm as pf
     if not pf.available():
@@ -541,7 +566,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_rail, card_gdp, card_industry, card_ai, card_farm, card_fuel,
+         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_fuel,
          card_basket, card_euro]
 
 

@@ -52,7 +52,8 @@ TILES = {
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
-    "people": [("population", "Population", "population"), ("rail", "Rail safety", "train-front")],
+    "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
+               ("rail", "Rail safety", "train-front")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat")],
@@ -139,6 +140,10 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "vacancies":
         from page_vacancies import q_long
         return f"{s['value']:.1f}%", f"Job vacancy rate, {q_long(s['period'])}", "/job-vacancies/"
+    if key == "migration":
+        from page_migration import signed
+        return (signed(s["value"]), f"Net migration: people who moved to Bulgaria minus people who left, {s['period']}",
+                "/migration/")
     if key == "rail":
         return (f"{s['value']:.2f}", f"Significant rail accidents per million train-kilometers, {s['period']}",
                 "/rail-safety/")
