@@ -1,6 +1,7 @@
 // Entrance motion for indicator pages, shared by every page.
 // - Headline figures (.num) count up from zero to the value already written in the HTML.
 // - Chart lines (.chart .line) draw from left to right, then end dots and labels fade in.
+// - Split bars (.diverging) grow out from their zero line.
 // Both start when the element scrolls into view, and each runs once.
 // The page boot script adds .motion-ok to <html> only when the reader has not asked for
 // reduced motion and the browser supports IntersectionObserver. Without JavaScript, or with
@@ -49,10 +50,11 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
-      if (e.target.tagName.toLowerCase() === "svg") draw(e.target); else countUp(e.target);
+      if (e.target.tagName.toLowerCase() === "svg" || e.target.classList.contains("diverging")) draw(e.target);
+      else countUp(e.target);
     });
   }, { threshold: 0.35 });
 
   document.querySelectorAll(".num").forEach(function (el) { io.observe(el); });
-  document.querySelectorAll("svg.chart").forEach(function (svg) { io.observe(svg); });
+  document.querySelectorAll("svg.chart, .diverging").forEach(function (el) { io.observe(el); });
 })();

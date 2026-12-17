@@ -9,6 +9,7 @@ from datetime import date
 from common import ROOT
 from chart import line_chart
 import embed
+import viz
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 from fetch_minimum_wage import load_decrees
 import text_minwage as tm
@@ -92,9 +93,21 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
         f'<span class="v">{tm.eur(r["value"], False)}</span></li>' for r in r_eur)
     est = any(r["status"] == "e" for r in r_pps)
 
+    _chips = []
+    _before = [d for d in decrees if d["effective_from"] < cur["effective_from"]]
+    if _before:
+        _d = viz.pct_change(cur["monthly_eur"], _before[-1]["monthly_eur"])
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)}% on the previous amount"))
+    if nxt:
+        _d = nxt["monthly_eur"] - cur["monthly_eur"]
+        _chips.append(viz.chip(_d, f"{tm.eur(nxt['monthly_eur'])} from {tm.long_date(nxt['effective_from'])}", 2))
+    _yearly = [r for r in bg if r["period"].endswith("S1")]
+    _trend = viz.trend(_chips, [r["value"] for r in _yearly],
+                       caption=f"Eurostat, each January, {_yearly[0]['period'][:4]} to {_yearly[-1]['period'][:4]}" if _yearly else "")
     figure = f"""<div class="figure">
       <span class="num">{tm.eur(cur['monthly_eur'])}</span>
       <span class="num-label">Minimum monthly wage before tax, from {tm.long_date(cur['effective_from'])}</span>
+      {_trend}
       <a class="fig-link" href="#minimum">Minimum wage figures</a>
     </div>"""
     sections = f"""

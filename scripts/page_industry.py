@@ -9,6 +9,7 @@ import html
 import json
 
 import nav
+import viz
 import embed
 from chart import line_chart
 from common import ROOT, month_name, month_short
@@ -250,7 +251,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = [{"name": "Bulgaria", "key": "bg", "points": [r for r in idx_bg if r["period"] >= start]},
               {"name": "Euro area", "key": "ea", "points": [r for r in idx_ea if r["period"] >= start]}]
     title = f"Industrial production index, Bulgaria and euro area, {month_name(start)} to {month_name(idx_bg[-1]['period'])}"
-    opts = dict(tick_fmt=lambda t: f"{t:g}", value_fmt=lambda v: f"{v:.1f}", floor_zero=False)
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda t: f"{t:g}", value_fmt=lambda v: f"{v:.1f}", floor_zero=False)
     chart = line_chart(series, title, 720, 360, "wide", **opts) + line_chart(series, title, 360, 300, "narrow", **opts)
 
     look = {k: {r["period"]: r for r in s} for k, s in by.items()}
@@ -276,6 +277,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (f" Eurostat has no figure for {month_name(p)} yet for " + ", ".join(missing) + "."
                     if missing else "")
 
+    _trend = viz.trend([], [r["value"] for r in mm[-24:]], mode="bars",
+                       caption=f"Monthly change, {month_short(mm[-24:][0]['period'])} to {month_short(p)}")
     body = f"""
 <article class="indicator">
   {nav.kicker("industry")}
@@ -284,6 +287,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{signed(cur['value'])}</span>
       <span class="num-label">Change in industrial output on the previous month, {month_name(p)}, seasonally and calendar adjusted</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in [lead] + paras)}
@@ -293,7 +297,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Five years of output compared with the euro area</h2>
     {embed.block("industrial-production", PATH, title,
-                 """<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area <span class="hint">Volume of industrial production, index 2021 = 100, seasonally and calendar adjusted.</span>""",
+                 """<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area """ + viz.GAP_KEYS + """<span class="hint">Volume of industrial production, index 2021 = 100, seasonally and calendar adjusted.</span>""",
                  chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  BROWSER)}
   </section>

@@ -10,6 +10,7 @@ import json
 
 import embed
 import nav
+import viz
 import ranks
 from chart import line_chart
 from common import ROOT
@@ -242,6 +243,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
                   f'adjustment (CNMIGRATRT). Updated by Eurostat {fmt_date(pop_meta.get("eurostat_updated", ""))}, '
                   f'retrieved {fmt_date(pop_meta.get("retrieved", ""))}.</dd>')
 
+    _trend = viz.trend([], [r["net"] for r in s], mode="bars",
+                       caption=f"Net migration, {s[0]['year']} to {y}: red more arrivals, green more departures")
     body = f"""
 <article class="indicator">
   {nav.kicker("migration")}
@@ -250,6 +253,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{signed(cur['net'])}</span>
       <span class="num-label">Net migration, {y}: people who moved to Bulgaria minus people who moved abroad</span>
+      {_trend}
     </div>
     <div class="explain">
       <p>{e(lead)}</p>

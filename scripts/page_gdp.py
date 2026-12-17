@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import nav
+import viz
 
 import html
 import json
@@ -58,7 +59,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = [{"name": "Bulgaria", "key": "bg", "points": gdp},
               {"name": "EU average", "key": "ea", "points": eu_line}]
     title = f"GDP per person in purchasing power standards, Bulgaria, EU = 100, {gdp[0]['period']} to {y}"
-    opts = dict(tick_fmt=lambda t: f"{t:g}", value_fmt=lambda v: f"{v:.0f}", hover_label=str)
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda t: f"{t:g}", value_fmt=lambda v: f"{v:.0f}", hover_label=str)
     chart = (line_chart(series, title, 720, 360, "wide",
                         x_label=lambda p: p if int(p) % 5 == 0 else None, **opts)
              + line_chart(series, title, 360, 300, "narrow",
@@ -93,6 +94,13 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (f" Eurostat has no figure for {y} yet for " + ", ".join(missing) + "." if missing else "")
     im, mm = meta["index"], meta["money"]
 
+    _chips = []
+    if len(gdp) > 1:
+        _d = cur["value"] - gdp[-2]["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d, 0)} pts on {gdp[-2]['period']}", 0))
+    _chips.append(viz.chip(cur["value"] - 100, f"{viz.signed(cur['value'] - 100, 0)} pts vs EU average", 0))
+    _trend = viz.trend(_chips, [r["value"] for r in gdp], note=viz.record_note(gdp, str),
+                       caption=f"EU average = 100, {gdp[0]['period']} to {y}")
     body = f"""
 <article class="indicator">
   {nav.kicker("gdp")}
@@ -101,6 +109,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{tg.idx(cur['value'])}</span>
       <span class="num-label">GDP per person as a share of the EU average, adjusted for prices, {y}{tg.prov(cur)}</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
@@ -110,7 +119,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>How far Bulgaria has closed the gap since {gdp[0]['period']}</h2>
     {embed.block("gdp-per-person", "/gdp-per-person/", title,
-                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average <span class="hint">GDP per person in purchasing power standards, EU average = 100.</span>""",
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average """ + viz.GAP_KEYS + f"""<span class="hint">GDP per person in purchasing power standards, EU average = 100.</span>""",
                  chart, f"Eurostat, dataset {meta['index']['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  INDEX_BROWSER)}
   </section>

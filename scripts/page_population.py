@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import nav
+import viz
 
 import html
 import json
@@ -113,6 +114,12 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (" Eurostat has no figure yet for " + ", ".join(missing) + "." if missing else "")
     start = str(int(y) - RANK_YEARS)
 
+    _chips = []
+    if prev:
+        _d = cur["value"] - prev["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d, 0)} people on {prev['period']}", 0))
+    _trend = viz.trend(_chips, [r["value"] for r in pop], note=viz.record_note(pop, str),
+                       caption=f"Residents on January 1, {pop[0]['period']} to {y}")
     body = f"""
 <article class="indicator">
   {nav.kicker("population")}
@@ -121,6 +128,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num num-long">{tp.num(cur["value"])}</span>
       <span class="num-label">Residents on January 1, {y}</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}

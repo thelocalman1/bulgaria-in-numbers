@@ -9,6 +9,7 @@ import json
 from common import ROOT
 from chart import line_chart
 import embed
+import viz
 import text_wages as tw
 
 DATA_DIR = ROOT / "data" / "wages"
@@ -87,9 +88,16 @@ def parts(fmt_date, hicp_bg: list[dict]) -> dict:
     missing_note = (f" Eurostat has no {year} figure yet for " + ", ".join(COUNTRY[g] for g in missing) + "."
                     if missing else "")
 
+    _chips = []
+    if prev:
+        _d = viz.pct_change(cur["value"], prev["value"])
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)}% on a year earlier"))
+    _trend = viz.trend(_chips, [r["value"] for r in q],
+                       caption=f"Quarterly, {tw.quarter_short(q[0]['period'])} to {tw.quarter_short(cur['period'])}")
     figure = f"""<div class="figure">
       <span class="num">{tw.eur(cur['value'])}</span>
       <span class="num-label">Average monthly wage before tax, {tw.quarter_months(cur['period'])}</span>
+      {_trend}
       <a class="fig-link" href="#average">Average wage figures</a>
     </div>"""
     sections = f"""

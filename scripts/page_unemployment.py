@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import nav
+import viz
 
 import html
 import json
@@ -63,8 +64,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = [{"name": "Bulgaria", "key": "bg", "points": [r for r in bg if r["period"] >= start]},
               {"name": "Euro area", "key": "ea", "points": [r for r in ea if r["period"] >= start]}]
     title = f"Unemployment rate, Bulgaria and euro area, {month_name(start)} to {month_name(p)}"
-    chart = (line_chart(series, title, 720, 360, "wide")
-             + line_chart(series, title, 360, 300, "narrow"))
+    chart = (line_chart(series, title, 720, 360, "wide", gap=("bg", "ea"))
+             + line_chart(series, title, 360, 300, "narrow", gap=("bg", "ea")))
 
     idx = {k: {r["period"]: r for r in s} for k, s in by.items()}
 
@@ -87,6 +88,16 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (f" Eurostat has no figure for {month_name(p)} yet for " + ", ".join(missing) + "."
                     if missing else "")
 
+    _prev = bg[-2] if len(bg) > 1 else None
+    _chips = []
+    if _prev:
+        _d = cur["value"] - _prev["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts on {month_short(_prev['period'])}"))
+    if at(ea):
+        _d = cur["value"] - at(ea)["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts vs euro area"))
+    _trend = viz.trend(_chips, [r["value"] for r in bg[-24:]], note=viz.record_note(bg, month_name),
+                       caption=f"Last two years, {month_short(bg[-24:][0]['period'])} to {month_short(p)}")
     body = f"""
 <article class="indicator">
   {nav.kicker("unemployment")}
@@ -95,6 +106,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{fmt_pct(cur['value'])}</span>
       <span class="num-label">Unemployment rate, {month_name(p)}, seasonally adjusted</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
@@ -104,7 +116,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Five years of unemployment compared with the euro area</h2>
     {embed.block("unemployment", "/unemployment/", title,
-                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area <span class="hint">Unemployed as a share of the labour force, ages 15 to 74, %, seasonally adjusted.</span>""",
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area """ + viz.GAP_KEYS + f"""<span class="hint">Unemployed as a share of the labour force, ages 15 to 74, %, seasonally adjusted.</span>""",
                  chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  BROWSER)}
   </section>

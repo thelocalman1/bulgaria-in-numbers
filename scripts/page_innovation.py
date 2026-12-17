@@ -7,6 +7,7 @@ import html
 import json
 
 import nav
+import viz
 from common import ROOT
 from chart import line_chart
 import embed
@@ -132,7 +133,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
               {"name": "EU average", "key": "ea", "points": ai_eu}]
     title = (f"Share of companies using artificial intelligence, Bulgaria and EU, "
              f"{ai_bg[0]['period']} to {y}")
-    opts = dict(tick_fmt=lambda t: f"{t:g}%", value_fmt=pct, hover_label=str, x_label=str)
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda t: f"{t:g}%", value_fmt=pct, hover_label=str, x_label=str)
     chart = (line_chart(series, title, 720, 360, "wide", **opts)
              + line_chart(series, title, 360, 300, "narrow", **opts))
 
@@ -177,6 +178,15 @@ def build(page, fmt_date) -> tuple[str, dict]:
     {int(inn_y) - 2} to {inn_y}, Community Innovation Survey.{missing(inn_ranked, inn_y)}</p>
   </section>"""
 
+    _chips = []
+    if len(ai_bg) > 1:
+        _d = cur["value"] - ai_bg[-2]["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts on {ai_bg[-2]['period']}"))
+    _eu = next((r for r in ai_eu if r["period"] == y), None)
+    if _eu:
+        _d = cur["value"] - _eu["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts vs EU average"))
+    _trend = viz.trend(_chips, [r["value"] for r in ai_bg], caption=f"Survey years {ai_bg[0]['period']} to {y}")
     body = f"""
 <article class="indicator">
   {nav.kicker("innovation")}
@@ -185,6 +195,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Companies with 10 or more employees using AI, {y}</span>
+      {_trend}
     </div>
     <div class="explain">
       <p>{e(lead)}</p>
@@ -195,7 +206,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>How AI use has grown since {ai_bg[0]['period']}</h2>
     {embed.block("ai-use", PATH, title,
-                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average '
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average ' + viz.GAP_KEYS +
                  '<span class="hint">Share of companies with 10 or more employees.</span>',
                  chart, f"Eurostat, dataset {am['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  AI_BROWSER)}

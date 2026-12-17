@@ -5,6 +5,8 @@ import nav
 
 import csv
 import html
+
+import viz
 import json
 from datetime import date
 
@@ -188,12 +190,12 @@ def build(page, fmt_date) -> tuple[str, dict]:
         fs = [{"name": "Bulgaria", "key": "bg", "points": [r for r in bg_f if r["period"] >= start]},
               {"name": "Euro area", "key": "ea", "points": [r for r in ea_f if r["period"] >= start]}]
         ftitle = f"Annual food price inflation, Bulgaria and euro area, {month_name(start)} to {month_name(fcur['period'])}"
-        fchart = line_chart(fs, ftitle, 720, 360, "wide") + line_chart(fs, ftitle, 360, 300, "narrow")
+        fchart = line_chart(fs, ftitle, 720, 360, "wide", gap=("bg", "ea")) + line_chart(fs, ftitle, 360, 300, "narrow", gap=("bg", "ea"))
         food_block = f"""
   <section class="block">
     <h2>Five years of food price inflation compared with the euro area</h2>
     {embed.block("food-inflation", "/shopping-basket/", ftitle,
-                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area <span class="hint">Food and non-alcoholic drinks, annual rate of change, %. A hollow dot marks a flash estimate.</span>""",
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Euro area """ + viz.GAP_KEYS + f"""<span class="hint">Food and non-alcoholic drinks, annual rate of change, %. A hollow dot marks a flash estimate.</span>""",
                  fchart, f"Eurostat, dataset {fmeta['dataset']} (CP01), retrieved {fmt_date(fmeta['retrieved'])}",
                  FOOD_BROWSER)}
   </section>"""
@@ -226,6 +228,13 @@ def build(page, fmt_date) -> tuple[str, dict]:
         f'<tr><th scope="row">{e(b["name"])}</th><td>{b["group"]}</td><td>{e(GROUP_LABEL[b["group"]])}</td>'
         f'<td>{HOW[b["kind"]]}</td></tr>' for b in BASKET)
 
+    _chips = []
+    _wk = next((r for r in days if r["date"] == wk), None)
+    if _wk:
+        _d = cur["total"] - _wk["total"]
+        _chips.append(viz.chip(_d, f"{viz.signed_eur(_d)} on a week earlier", 2))
+    _trend = viz.trend(_chips, [r["total"] for r in days[-60:]],
+                       caption=f"Daily, {tb.day(days[-60:][0]['date'])} to {tb.day(d)}")
     body = f"""
 <article class="indicator">
   {nav.kicker("basket")}
@@ -234,6 +243,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{tb.eur(cur['total'])}</span>
       <span class="num-label">Typical cost of {len(BASKET)} staple foods, shop prices filed on {tb.day(d)}</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}

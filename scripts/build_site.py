@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # noqa: E402
 from chart import line_chart  # noqa: E402
 import embed  # noqa: E402
+import viz  # noqa: E402
 import seo  # noqa: E402
 import text_templates as tt  # noqa: E402
 import page_pay  # noqa: E402
@@ -301,8 +302,9 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
             {**r, "status": "e" if r["status"] == "p" else ""} for r in cpi if r["period"] >= start]})
     chart_title = f"Annual inflation, Bulgaria and euro area, {month_name(start)} to {month_name(cur['period'])}"
     pad = 96 if cpi else 84
-    chart = (line_chart(chart_series, chart_title, 720, 360, "wide", pad_r=pad)
-             + line_chart(chart_series, chart_title, 360, 300, "narrow", pad_r=pad))
+    gap_opts = dict(gap=("bg", "ea"), notes=True)
+    chart = (line_chart(chart_series, chart_title, 720, 360, "wide", pad_r=pad, **gap_opts)
+             + line_chart(chart_series, chart_title, 360, 300, "narrow", pad_r=pad, **gap_opts))
 
     idx = {g: {r["period"]: r for r in s} for g, s in by_geo.items()}
     if cpi:
@@ -330,6 +332,19 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
                   'around the middle of the following month.</p>') if flash else ""
     flash_note = page_nsi.hicp_final_note(cur) or flash_note
     e = html.escape
+    chips = []
+    if len(bg) > 1:
+        d = cur["value"] - bg[-2]["value"]
+        chips.append(viz.chip(d, f"{viz.signed(d)} pts on {month_short(bg[-2]['period'])}"))
+    if ea_cur:
+        d = cur["value"] - ea_cur["value"]
+        chips.append(viz.chip(d, f"{viz.signed(d)} pts vs euro area"))
+    trend = viz.trend(chips, [r["value"] for r in bg[-24:]],
+                      caption=f"Last two years, {month_short(bg[-24:][0]['period'])} to {month_short(cur['period'])}",
+                      note=viz.record_note(bg, month_name))
+    heat_title = f"Annual inflation in Bulgaria by month, {month_name(bg[0]['period'])} to {month_name(cur['period'])}"
+    heat = viz.heatmap(bg, heat_title)
+    calc = price_calculator()
     body = f"""
 <article class="indicator">
   {nav.kicker("inflation")}
@@ -338,6 +353,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{tt.fmt_pct(cur['value'])}</span>
       <span class="num-label">Annual inflation, {month_name(cur['period'])}</span>
+      {trend}
       {flash_note}
     </div>
     <div class="explain">
@@ -351,6 +367,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
                  ('<span class="key s-bg"></span>Bulgaria, EU method (HICP, Eurostat) '
                   '<span class="key s-cpi"></span>Bulgaria, national method (CPI, NSI) '
                   if cpi else '<span class="key s-bg"></span>Bulgaria ') + '<span class="key s-ea"></span>Euro area, EU method '
+                 '<span class="key gap-up"></span>Bulgaria (EU method) higher <span class="key gap-down"></span>Bulgaria lower '
                  '<span class="hint">Annual rate of change, %. A hollow dot marks a flash estimate.'
                  + (' Bulgaria has two lines because it has two official measures: the EU method, used to '
                     'compare countries, and the national method of its statistics institute (NSI), which '
@@ -381,6 +398,14 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     </div>
   </section>
 
+  <section class="block">
+    <h2>Every month since {bg[0]['period'][:4]} at a glance</h2>
+    <p>Each square is one month's annual inflation rate. Green means prices were lower than a year
+    earlier, and the deeper the red, the faster they were rising.</p>
+    {heat}
+    <p class="note">Bulgaria, HICP, annual rate of change, %. Eurostat, dataset {e(meta['dataset'])}.{' <span class="flag">*</span> Flash estimate.' if flash else ''}</p>
+  </section>
+{calc}
 {page_nsi.inflation_section(fmt_date)}  <section class="block">
     <h2>Month by month for the last two years</h2>
     <div class="table-wrap">
@@ -431,6 +456,47 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
                           "retrieved": meta["retrieved"]}}
     title = f"Inflation in Bulgaria: {tt.fmt_pct(cur['value'])} in {month_name(cur['period'])}"
     return page(title, lead, "/inflation/", body), summary
+
+
+def price_calculator() -> str:
+    """'What does 100 euros of shopping from month X cost now?' from the HICP all-items index
+    (Eurostat prc_hicp_minr, 2025=100), the same file as the prices-since-the-euro page. The
+    page works without JavaScript: the default answer (a year earlier) is written here, and
+    assets/calc.js recomputes it when the reader picks another month."""
+    if not page_euro.available():
+        return ""
+    idx, meta, _studies = page_euro.load()
+    s = idx.get(("BG", "TOTAL"), {})
+    periods = sorted(s)
+    if len(periods) < 13:
+        return ""
+    now = periods[-1]
+    est = s[now]["status"] == "e"
+    # Default: December 2025, the last month before the euro; else a year before the latest.
+    default = "2025-12" if "2025-12" in s and now > "2025-12" else (year_before(now) if year_before(now) in s else periods[0])
+    data = {p: s[p]["value"] for p in periods}
+
+    def cost(p):
+        return 100 * s[now]["value"] / s[p]["value"]
+    opts = "".join(f'<option value="{p}"{" selected" if p == default else ""}>{month_name(p)}</option>'
+                   for p in reversed(periods[:-1]))
+    now_txt = month_name(now) + (" (flash estimate)" if est else "")
+    return f"""  <section class="block">
+    <h2>What 100 euros of shopping from an earlier month costs now</h2>
+    <div class="calc" data-index='{html.escape(json.dumps(data))}' data-now="{now}" data-now-label="{html.escape(now_txt)}">
+      <div>
+        <label for="calc-month">Shopping bought in</label>
+        <select id="calc-month">{opts}</select>
+      </div>
+      <div>
+        <div class="calc-out" id="calc-out">&euro;{cost(default):.2f}</div>
+        <p class="calc-text" id="calc-text">is what the same mix of goods and services costs in {now_txt}, if its
+        price moved with all consumer prices in Bulgaria since {month_name(default)}.</p>
+      </div>
+    </div>
+    <p class="note">Bulgaria, HICP all items, index 2025=100, {month_name(periods[0])} to {month_name(now)}. Eurostat, dataset {html.escape(meta.get('dataset', 'prc_hicp_minr'))}, retrieved {fmt_date(meta['retrieved'])}. Rounded to the cent. Your own shopping can differ from the average.</p>
+  </section>
+<script src="/assets/calc.js?v={ASSET_V}" defer></script>"""
 
 
 def corrections_page() -> str:

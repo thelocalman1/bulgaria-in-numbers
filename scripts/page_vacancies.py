@@ -9,6 +9,7 @@ import json
 
 import embed
 import nav
+import viz
 import ranks
 from chart import line_chart
 from common import ROOT
@@ -119,7 +120,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = [{"name": "Bulgaria", "key": "bg", "points": bg},
               {"name": "EU", "key": "ea", "points": [r for r in eu if r["period"] >= start]}]
     title = f"Job vacancy rate, Bulgaria and EU, {q_short(start)} to {q_short(p)}"
-    opts = dict(tick_fmt=lambda t: f"{t:g}%", value_fmt=pct, hover_label=q_short,
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda t: f"{t:g}%", value_fmt=pct, hover_label=q_short,
                 x_label=lambda q: q[:4] if q.endswith("Q1") and int(q[:4]) % 2 == 0 else "")
     chart = (line_chart(series, title, 720, 360, "wide", **opts)
              + line_chart(series, title, 360, 300, "narrow",
@@ -179,6 +180,17 @@ def build(page, fmt_date) -> tuple[str, dict]:
         f'<td>{nsi_count(r["period"])}</td></tr>'
         for r in reversed(bg[-20:]))
 
+    _chips = []
+    _ya = next((r for r in bg if r["period"] == f"{int(p[:4]) - 1}{p[4:]}"), None)
+    if _ya:
+        _d = cur["value"] - _ya["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts on a year earlier"))
+    _eu = next((r for r in eu if r["period"] == p), None)
+    if _eu:
+        _d = cur["value"] - _eu["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts vs EU"))
+    _trend = viz.trend(_chips, [r["value"] for r in bg[-20:]],
+                       caption=f"Last five years, {q_short(bg[-20:][0]['period'])} to {q_short(p)}")
     body = f"""
 <article class="indicator">
   {nav.kicker("vacancies")}
@@ -187,6 +199,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Job vacancy rate, {e(q_long(p))}</span>
+      {_trend}
     </div>
     <div class="explain">
       <p>{e(lead)}</p>
@@ -197,7 +210,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Open posts since {e(q_short(start)[3:])}, Bulgaria and the EU</h2>
     {embed.block("job-vacancies", PATH, title,
-                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU ' + viz.GAP_KEYS +
                  '<span class="hint">Vacant posts as a share of all posts, not seasonally adjusted.</span>',
                  chart, f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  BROWSER)}

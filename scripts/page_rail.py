@@ -10,6 +10,7 @@ import json
 
 import embed
 import nav
+import viz
 import ranks
 from chart import line_chart
 from common import ROOT
@@ -145,11 +146,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
              f"{years[0]} to {y}")
     eu_y = t.get("EU27_2020", {}).get(y, {})
     legend = ('<span class="key s-bg"></span>Bulgaria '
-              + ('<span class="key s-ea"></span>EU ' if with_eu else '')
+              + ('<span class="key s-ea"></span>EU ' + viz.GAP_KEYS if with_eu else '')
               + '<span class="hint">Significant accidents per million train-km.'
               + (f' EU average in {y}: {r2(eu_y["rate"])}.' if not with_eu and "rate" in eu_y else '')
               + '</span>')
-    opts = dict(tick_fmt=lambda v: f"{v:g}", value_fmt=r2, hover_label=str,
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda v: f"{v:g}", value_fmt=r2, hover_label=str,
                 x_label=lambda p: p if int(p) % 2 == 0 else "")
     chart = (line_chart(series, title, 720, 360, "wide", **opts)
              + line_chart(series, title, 360, 300, "narrow",
@@ -240,6 +241,15 @@ def build(page, fmt_date) -> tuple[str, dict]:
         for p in reversed(years))
     am, vm, km = meta["accidents"], meta["victims"], meta["train_km"]
 
+    _chips = []
+    if len(bg_pts) > 1:
+        _d = bg["rate"] - bg_pts[-2]["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d, 2)} on {bg_pts[-2]['period']}", 2))
+    _eu = t.get("EU27_2020", {}).get(y, {})
+    if "rate" in _eu:
+        _d = bg["rate"] - _eu["rate"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d, 2)} vs EU", 2))
+    _trend = viz.trend(_chips, [r["value"] for r in bg_pts], caption=f"{bg_pts[0]['period']} to {y}")
     body = f"""
 <article class="indicator">
   {nav.kicker("rail")}
@@ -248,6 +258,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{r2(bg['rate'])}</span>
       <span class="num-label">Significant rail accidents per million train-kilometers, {y}</span>
+      {_trend}
     </div>
     <div class="explain">
       <p>{e(lead)}</p>
