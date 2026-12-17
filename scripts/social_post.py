@@ -12,7 +12,8 @@ What gets posted, one post per run:
      new release (each card waits MIN_DAYS so weekly fuel or daily shop prices do not fill
      the feed), or
    - the source revised the headline figure of the same period (not for fuel or shop prices).
-   At most MAX_DATA_POSTS_PER_DAY data posts go out in a day.
+   At most MAX_DATA_POSTS_PER_DAY data posts go out in a day. On X they carry no link (the
+   card image shows the page address); queued posts do.
 
 Every word of a data post comes from site/social/cards.json, written by social_cards.py from
 the stored data. Nothing is typed here.
@@ -222,9 +223,10 @@ def texts(p: dict, x_links: bool) -> dict:
         "bluesky": text_short(p, 300, graphemes, link=True),
         "facebook": text_full(p),
         "instagram": text_instagram(p),
-        # Every post links to its page or article (Pesho's format since Dec 14, 2026); X_LINKS
-        # is kept for old settings.
-        "x": text_short(p, 280, x_len, link=True),
+        # On X a post with a link costs about 13 times as much (Dec 2026), so automatic data
+        # posts go without one; their card image shows the page address. Queued article posts
+        # keep their link. Repository variable X_LINKS=on puts links back on data posts.
+        "x": text_short(p, 280, x_len, link=x_links or p.get("kind") == "queue"),
     }
 
 
