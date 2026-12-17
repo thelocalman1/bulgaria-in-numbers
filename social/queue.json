@@ -100,5 +100,22 @@
     "image": "https://bulgariainnumbers.eu/charts/migration.png",
     "alt": "Chart: people who moved to Bulgaria and people who moved abroad each year, 2010 to 2025.",
     "link": "https://bulgariainnumbers.eu/migration/"
+  },
+  {
+    "id": "gdp-per-person-2026-12-17",
+    "date": "2026-12-17",
+    "platforms": [
+      "x"
+    ],
+    "title": "Eurostat revised Bulgaria's 2025 GDP per person up to 70% of the EU average, but it is still level with Latvia for the lowest in the EU",
+    "text": "GDP per person in Bulgaria, adjusted for prices, 2025: 70% of the EU average, revised from 68%.",
+    "hashtags": [
+      "#Economy",
+      "#GDP",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/gdp-per-person.png",
+    "alt": "Chart: GDP per person in Bulgaria as a share of the EU average, adjusted for prices, 2000 to 2025.",
+    "link": "https://bulgariainnumbers.eu/gdp-per-person/"
   }
 ]
