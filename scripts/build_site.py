@@ -509,7 +509,7 @@ def countries_section(bg: list[dict], ea: list[dict]) -> str:
         series = [{"name": "Bulgaria", "key": "bg", "points": bg_pts},
                   {"name": name, "key": "ea", "points": [{**r, "status": r["status"]} for r in pts]}]
         title = f"Annual inflation, Bulgaria and {name}, {month_name(start)} to {month_name(bg_pts[-1]['period'])}"
-        svg = line_chart(series, title, 400, 240, "", gap=("bg", "ea"), y_domain=dom,
+        svg = line_chart(series, title, 340, 230, "", gap=("bg", "ea"), y_domain=dom,
                          x_label=lambda q: q[:4] if q.endswith("-01") and int(q[:4]) % 2 == 0 else None)
         multiples.append(f'<figure class="multiple"><figcaption>Bulgaria and {e(name)}</figcaption>'
                          f'<div class="chart-wrap">{svg}</div></figure>')
