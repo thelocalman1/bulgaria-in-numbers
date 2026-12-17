@@ -1,0 +1,49 @@
+{
+  "retrieved": "2026-12-17",
+  "period": "2026-11",
+  "institution": "Eurostat",
+  "dataset": "prc_hicp_minr",
+  "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+  "unit": "RCH_A (annual rate of change, %)",
+  "countries": {
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=RCH_A&sinceTimePeriod=2025-01&untilTimePeriod=2026-11&lang=EN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EA&geo=EU27_2020&coicop18=TOTAL",
+    "updated": "2026-12-17T11:00:00+0100",
+    "labels": {
+      "TOTAL": "Total"
+    }
+  },
+  "groups": {
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=RCH_A&sinceTimePeriod=2025-01&untilTimePeriod=2026-11&lang=EN&geo=BG&geo=EA&coicop18=TOTAL&coicop18=CP01&coicop18=CP02&coicop18=CP03&coicop18=CP04&coicop18=CP05&coicop18=CP06&coicop18=CP07&coicop18=CP08&coicop18=CP09&coicop18=CP10&coicop18=CP11&coicop18=CP12&coicop18=CP13&coicop18=GD&coicop18=SERV&coicop18=NRG&coicop18=FOOD&coicop18=IGD&coicop18=CP0722&coicop18=CP07221&coicop18=CP07222&coicop18=CP045&coicop18=CP0451&coicop18=CP111&coicop18=CP112&coicop18=CP094&coicop18=CP062",
+    "updated": "2026-12-17T11:00:00+0100",
+    "labels": {
+      "CP01": "Food and non-alcoholic beverages",
+      "CP02": "Alcoholic beverages, tobacco and narcotics",
+      "CP03": "Clothing and footwear",
+      "CP04": "Housing, water, electricity, gas and other fuels",
+      "CP045": "Electricity, gas and other fuels",
+      "CP0451": "Electricity (ND)",
+      "CP05": "Furnishings, household equipment and routine household maintenance",
+      "CP06": "Health",
+      "CP062": "Outpatient care services",
+      "CP07": "Transport",
+      "CP0722": "Fuels and lubricants for personal transport equipment (ND)",
+      "CP07221": "Diesel (ND)",
+      "CP07222": "Petrol (ND)",
+      "CP08": "Information and communication",
+      "CP09": "Recreation, sport and culture",
+      "CP094": "Recreational services",
+      "CP10": "Education services",
+      "CP11": "Restaurants and accommodation services",
+      "CP111": "Food and beverage serving services",
+      "CP112": "Accommodation services",
+      "CP12": "Insurance and financial services",
+      "CP13": "Personal care, social protection and miscellaneous goods and services",
+      "FOOD": "Food including alcohol and tobacco",
+      "GD": "Goods (overall index excluding services)",
+      "IGD": "Industrial goods",
+      "NRG": "Energy",
+      "SERV": "Services (overall index excluding goods)",
+      "TOTAL": "Total"
+    }
+  }
+}

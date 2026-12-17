@@ -13,13 +13,14 @@ import re
 from datetime import date
 
 import analysis_explosions
+import analysis_inflation_nov
 import analysis_food_prices
 import analysis_rail
 import embed
 import seo
 import nav
 
-ARTICLES = [analysis_rail, analysis_food_prices, analysis_explosions]
+ARTICLES = [analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
 
 
 
