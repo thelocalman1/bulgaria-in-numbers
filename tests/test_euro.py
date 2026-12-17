@@ -64,12 +64,18 @@ class Fetch(unittest.TestCase):
         self.assertEqual({r["geo"] for r in data}, {"BG", "EA", "HR"})
         self.assertEqual({r["coicop"] for r in data}, {"TOTAL", "CP01", "CP04", "CP11"})
 
-    def test_validate_ok_jump_and_revision(self):
+    def test_select_drops_flash(self):
         data = fe.select(es.rows(doc()))
+        bg = [r["period"] for r in data if r["geo"] == "BG" and r["coicop"] == "TOTAL"]
+        self.assertEqual(bg[-1], PERIODS[-2])  # the flash month is not stored
+        self.assertNotIn("e", {r["status"] for r in data})
+
+    def test_validate_ok_jump_and_revision(self):
+        data = fe.select(es.rows(doc(flash=False)))
         fe.validate(data, [], date(2026, 12, 12))
         old = [r for r in data if r["period"] != PERIODS[-1]]
         with self.assertRaises(fe.ValidationError):
-            fe.validate(fe.select(es.rows(doc(last_bg=130.0))), old, date(2026, 12, 12))
+            fe.validate(fe.select(es.rows(doc(last_bg=130.0, flash=False))), old, date(2026, 12, 12))
         revised = [dict(r, value=r["value"] * 1.05) if r["geo"] == "BG" and r["period"] == "2026-03" else r
                    for r in old]
         with self.assertRaises(fe.ValidationError):
@@ -91,7 +97,7 @@ class Page(unittest.TestCase):
         self._csv, self._meta, self._dir = fe.CSV_PATH, fe.META_PATH, page_euro.DATA_DIR
         fe.CSV_PATH, fe.META_PATH = self.tmp / "hicp_index.csv", self.tmp / "meta.json"
         page_euro.DATA_DIR = self.tmp
-        fe.run(unit_doc(), doc(), ("I25", "Index, 2025=100"), "https://example.invalid/q",
+        fe.run(unit_doc(), doc(flash=False), ("I25", "Index, 2025=100"), "https://example.invalid/q",
                datetime(2026, 12, 12, tzinfo=timezone.utc))
 
     def tearDown(self):
@@ -102,7 +108,7 @@ class Page(unittest.TestCase):
         idx, meta, _ = self.pe.load()
         c = self.pe.compute(idx, meta)
         self.assertEqual((c["bg_base"], c["cur"], c["n"]), ("2025-12", "2026-11", 11))
-        self.assertTrue(c["flash"])
+        self.assertFalse(c["flash"])
         self.assertEqual(c["cat_cur"], "2026-10")
         self.assertEqual(c["hr_cur"], "2023-11")
         bg = idx[("BG", "TOTAL")]

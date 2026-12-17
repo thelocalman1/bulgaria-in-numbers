@@ -18,7 +18,7 @@ from datetime import datetime, timezone, date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA_DIR  # noqa: E402
+from common import DATA_DIR, drop_flash  # noqa: E402
 
 DATASET = "prc_hicp_minr"
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
@@ -151,7 +151,7 @@ def write(rows: list[dict], doc: dict, url: str, retrieved: str) -> None:
 
 
 def run(doc: dict, url: str, now: datetime) -> list[str]:
-    rows = parse_jsonstat(doc)
+    rows = drop_flash(parse_jsonstat(doc))
     old = load_existing()
     notes = validate(rows, old, now.date())
     if rows == old:

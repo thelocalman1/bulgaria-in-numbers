@@ -63,7 +63,7 @@ def sources() -> list[dict]:
         {"page": ("Inflation", "/inflation/"), "inst": "Eurostat",
          "what": "Harmonised index of consumer prices (HICP), annual rate, all items",
          "code": infl.get("dataset", "prc_hicp_minr"),
-         "when": "Monthly. A flash estimate at the start of the month, the final figure in the middle.",
+         "when": "Monthly, final figure around the middle of the following month. We do not show the earlier flash estimate.",
          "meta": infl},
         {"page": ("Inflation", "/inflation/"), "inst": "National Statistical Institute (NSI)",
          "what": "National consumer price index (CPI), annual rate",
@@ -337,8 +337,9 @@ def body(fmt_date) -> str:
   <section class="block">
     <h2>Revisions and corrections</h2>
     <p>Statistical offices revise their figures as better data comes in. When they do, our pages
-    follow the latest official numbers, and early estimates such as Eurostat's flash inflation
-    figure are marked as estimates. These revisions are not corrections.</p>
+    follow the latest official numbers. For inflation we wait for the final figure and leave out
+    the flash estimates that Eurostat and NSI publish a few weeks earlier. These revisions are
+    not corrections.</p>
     <p>When we make a mistake ourselves, in a figure, a chart or the text, we fix it and record
     the change with its date on the <a href="/corrections/">corrections page</a>. If you spot
     something that looks wrong, please <a href="/contact/">tell us</a>. How we use AI to build the

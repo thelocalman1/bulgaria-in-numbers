@@ -29,7 +29,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT  # noqa: E402
+from common import ROOT, drop_flash  # noqa: E402
 from xlsx_read import read_workbook  # noqa: E402
 
 DATA_DIR = ROOT / "data" / "inflation"
@@ -156,7 +156,8 @@ def build_release(annual: dict, extra: dict[str, dict], period: str, status: str
     for key, table in [("cpi_annual", annual)] + list(extra.items()):
         if key.startswith("hicp"):
             # NSI's HICP can lag or lead the CPI by a release; store its own latest month.
-            p = max(p for _j, p, _s in table["months"] if p in table["rows"][0]["values"])
+            # Flash months ("p") are skipped: the site shows final figures only.
+            p = max(p for _j, p, s in table["months"] if p in table["rows"][0]["values"] and s != "p")
         else:
             p = period
             if p not in table["rows"][0]["values"]:
@@ -213,7 +214,7 @@ def load_csv() -> list[dict]:
 def run(xlsx: bytes, now: datetime, modified: str = "") -> list[str]:
     sheets = read_workbook(xlsx)
     try:
-        rows = parse(sheets)
+        rows = drop_flash(parse(sheets), flag="p", keys=())
     except ValidationError:
         for name, data in sheets.items():
             print(f"--- {name!r}", file=sys.stderr)

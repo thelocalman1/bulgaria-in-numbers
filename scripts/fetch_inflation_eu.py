@@ -17,7 +17,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import DATA_DIR  # noqa: E402
+from common import DATA_DIR, drop_flash  # noqa: E402
 import eurostat as es  # noqa: E402
 
 DATASET = "prc_hicp_minr"
@@ -77,6 +77,7 @@ def run(doc: dict, query: str, now: datetime) -> list[str]:
     data = [{"geo": r["geo"], "period": r["period"], "value": r["value"], "status": r["status"]}
             for r in es.rows(doc)]
     data.sort(key=lambda r: (r["geo"], r["period"]))
+    data = drop_flash(data)
     notes = validate(data, es.load_csv(CSV_PATH), now.date())
     es.write_csv(CSV_PATH, data, FIELDS)
     META_PATH.write_text(json.dumps({
