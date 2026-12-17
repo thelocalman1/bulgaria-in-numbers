@@ -3,12 +3,16 @@
 Run after the site is deployed, because Instagram and Facebook fetch the card image
 from its public address on bulgariainnumbers.eu.
 
-What gets posted, at most once per day:
-1. Every editorial post in social/queue.json whose date has come (news hooks, launch posts).
-   These are written by people and agreed before they go in the queue.
-2. Otherwise one data card, when its figure is new: the card's label names the reference
-   period, so a new label means a new release. Each card also waits a minimum number of days
-   (MIN_DAYS) so the daily shop prices or weekly fuel prices do not fill the feed.
+What gets posted, one post per run:
+1. An editorial post from social/queue.json whose date has come (articles, news hooks).
+   These are written with Pesho and agreed before they go in the queue.
+2. Otherwise one data card, automatically, when
+   - its page is new (a card that has never been seen before),
+   - its figure is new: the card's label names the reference period, so a new label means a
+     new release (each card waits MIN_DAYS so weekly fuel or daily shop prices do not fill
+     the feed), or
+   - the source revised the headline figure of the same period (not for fuel or shop prices).
+   At most MAX_DATA_POSTS_PER_DAY data posts go out in a day.
 
 Every word of a data post comes from site/social/cards.json, written by social_cards.py from
 the stored data. Nothing is typed here.
@@ -50,6 +54,8 @@ PRIORITY = ["inflation", "prices-since-euro", "average-wage", "unemployment", "m
             "gdp-per-person", "population", "fuel-prices", "shopping-basket"]
 MIN_DAYS = {"fuel-prices": 14, "shopping-basket": 28}
 DEFAULT_MIN_DAYS = 20
+MAX_DATA_POSTS_PER_DAY = 3
+NO_REVISIONS = {"fuel-prices", "shopping-basket"}
 
 # Every post ends with hashtags: #Bulgaria, then the item's own ("hashtags" in the queue) or
 # the topic's. Posts carry no "Source:" line; the linked page names the source in full.
@@ -60,6 +66,9 @@ TOPIC_TAGS = {
     "unemployment": ["#Unemployment", "#Jobs"], "gdp-per-person": ["#GDP", "#EU"],
     "population": ["#Population", "#Demographics"], "fuel-prices": ["#FuelPrices", "#Petrol"],
     "shopping-basket": ["#FoodPrices", "#Prices"],
+    "industrial-production": ["#Industry", "#Economy"], "job-vacancies": ["#Jobs", "#LabourMarket"],
+    "rail-safety": ["#Rail", "#Safety"], "farm-productivity": ["#Farming", "#Agriculture"],
+    "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 
@@ -88,24 +97,38 @@ def pick(cards: list[dict], queue: list[dict], state: dict, today: str) -> list[
                  "source": q.get("source", ""), "image": q.get("image"),
                  "link": q.get("link", ""), "alt": q.get("alt", ""),
                  "platforms": q.get("platforms", PLATFORMS)} for q in due[:1]]
-    # Data cards go out at most once a day; queued posts only go out when Pesho asks for one.
-    if state.get("last_post_day") == today:
+    if state.get("data_posts", {}).get(today, 0) >= MAX_DATA_POSTS_PER_DAY:
         return []
     posted = state.get("cards", {})
     order = {s: i for i, s in enumerate(PRIORITY)}
     for c in sorted(cards, key=lambda c: order.get(c["slug"], 99)):
-        last = posted.get(c["slug"])
-        if last and last["label"] == label_key(c["label"]):
+        why = reason(c, posted.get(c["slug"]), today)
+        if not why:
             continue
-        if last:
-            gap = (datetime.fromisoformat(today) - datetime.fromisoformat(last["day"])).days
-            if gap < MIN_DAYS.get(c["slug"], DEFAULT_MIN_DAYS):
-                continue
-        return [{"id": c["slug"], "kind": "card", "label": label_key(c["label"]),
-                 "lead": c["post"][0], "more": " ".join(c["post"][1:]),
-                 "tags": TOPIC_TAGS.get(c["slug"], []), "source": c["source"], "image": c["image"], "link": SITE_URL + c["path"],
-                 "alt": c["alt"], "platforms": PLATFORMS}]
+        lead, more = c["post"][0], " ".join(c["post"][1:])
+        if why == "new page":
+            lead = "New page: " + lead
+        elif why == "revised":
+            src = re.split(r"[,(]", c.get("source", ""))[0].strip() or "The source"
+            lead = f"{src} revised this figure from {posted[c['slug']]['figure']} to {c['figure']}. {lead}"
+        return [{"id": c["slug"], "kind": "card", "why": why, "label": label_key(c["label"]),
+                 "figure": c.get("figure", ""), "lead": lead, "more": more,
+                 "tags": TOPIC_TAGS.get(c["slug"], []), "source": c["source"], "image": c["image"],
+                 "link": SITE_URL + c["path"], "alt": c["alt"], "platforms": PLATFORMS}]
     return []
+
+
+def reason(c: dict, last: dict | None, today: str) -> str:
+    """Why this card should be posted now ('new page', 'new figure', 'revised'), or ''."""
+    if last is None:
+        return "new page"
+    if last["label"] == label_key(c["label"]):
+        old, new = last.get("figure"), c.get("figure")
+        if old and new and old != new and c["slug"] not in NO_REVISIONS:
+            return "revised"
+        return ""
+    gap = (datetime.fromisoformat(today) - datetime.fromisoformat(last["day"])).days
+    return "new figure" if gap >= MIN_DAYS.get(c["slug"], DEFAULT_MIN_DAYS) else ""
 
 
 def record(state: dict, post: dict, today: str) -> None:
@@ -113,13 +136,26 @@ def record(state: dict, post: dict, today: str) -> None:
     if post["kind"] == "queue":
         state.setdefault("queue_done", []).append(post["id"])
     else:
-        state.setdefault("cards", {})[post["id"]] = {"label": post["label"], "day": today}
+        state.setdefault("cards", {})[post["id"]] = {"label": post["label"], "day": today,
+                                                     "figure": post.get("figure", "")}
+        days = state.setdefault("data_posts", {})
+        for d in [d for d in days if d != today]:
+            del days[d]
+        days[today] = days.get(today, 0) + 1
 
 
 def seed(state: dict, cards: list[dict], today: str) -> None:
-    """First run: mark today's cards as already posted, so the launch is not a flood of old news."""
+    """Mark cards as already posted without posting them, so switching posting on is not a
+    flood of old news. Run once (state "auto_since"): cards already known only get their
+    figure filled in; cards not known yet are marked as posted today."""
+    known = state.setdefault("cards", {})
     for c in cards:
-        state.setdefault("cards", {})[c["slug"]] = {"label": label_key(c["label"]), "day": today}
+        k = known.get(c["slug"])
+        if k is None:
+            known[c["slug"]] = {"label": label_key(c["label"]), "day": today, "figure": c.get("figure", "")}
+        elif not k.get("figure") and k["label"] == label_key(c["label"]):
+            k["figure"] = c.get("figure", "")
+    state["auto_since"] = today
 
 
 # ---------------------------------------------------------------------------
@@ -186,8 +222,9 @@ def texts(p: dict, x_links: bool) -> dict:
         "bluesky": text_short(p, 300, graphemes, link=True),
         "facebook": text_full(p),
         "instagram": text_instagram(p),
-        # Editorial posts point to an article, so they keep their link on X.
-        "x": text_short(p, 280, x_len, link=x_links or p.get("kind") == "queue"),
+        # Every post links to its page or article (Pesho's format since Dec 14, 2026); X_LINKS
+        # is kept for old settings.
+        "x": text_short(p, 280, x_len, link=True),
     }
 
 
@@ -463,9 +500,9 @@ def main() -> int:
     state = load_json(STATE, {})
     if not cards:
         print("No site/social/cards.json, so no data cards to post.")
-    if "cards" not in state and cards:
+    if "auto_since" not in state and cards:
         seed(state, cards, today)
-        print(f"First run: marked {len(cards)} current cards as already posted.")
+        print(f"First automatic run: marked {len(cards)} current cards as already posted.")
         if mode == "on":
             STATE.parent.mkdir(parents=True, exist_ok=True)
             STATE.write_text(json.dumps(state, indent=1) + "\n")

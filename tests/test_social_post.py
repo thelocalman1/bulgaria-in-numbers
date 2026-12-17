@@ -44,14 +44,46 @@ class PickTest(unittest.TestCase):
         self.assertEqual(sp.pick(cards, [], self.state, "2026-12-08"), [])
         self.assertEqual(len(sp.pick(cards, [], self.state, "2026-12-15")), 1)
 
-    def test_queue_first_and_one_post_a_day(self):
+    def test_queue_first_then_data_cards_up_to_the_daily_cap(self):
         cards = [dict(c, label=c["label"] + " new") for c in self.cards]
         queue = [{"id": "launch", "date": "2026-12-15", "text": "Hello.", "image": None}]
-        posts = sp.pick(cards, queue, self.state, "2026-12-15")
+        posts = sp.pick(cards, queue, self.state, "2026-12-30")
         self.assertEqual(posts[0]["id"], "launch")
-        sp.record(self.state, posts[0], "2026-12-15")
-        self.assertEqual(sp.pick(cards, queue, self.state, "2026-12-15"), [])
-        self.assertNotEqual(sp.pick(cards, queue, self.state, "2026-12-16")[0]["id"], "launch")
+        sp.record(self.state, posts[0], "2026-12-30")
+        sent = []
+        for _ in range(sp.MAX_DATA_POSTS_PER_DAY + 2):
+            posts = sp.pick(cards, queue, self.state, "2026-12-30")
+            if not posts:
+                break
+            self.assertNotEqual(posts[0]["id"], "launch")
+            sp.record(self.state, posts[0], "2026-12-30")
+            sent.append(posts[0]["id"])
+        self.assertEqual(len(sent), sp.MAX_DATA_POSTS_PER_DAY)
+        self.assertEqual(len(set(sent)), len(sent))
+        self.assertEqual(len(sp.pick(cards, queue, self.state, "2026-12-31")), 1)
+
+    def test_new_page_is_posted(self):
+        new = dict(self.cards[0], slug="new-topic", label="Something, 2026")
+        posts = sp.pick(self.cards + [new], [], self.state, "2026-12-02")
+        self.assertEqual(posts[0]["id"], "new-topic")
+        self.assertTrue(posts[0]["lead"].startswith("New page: "))
+
+    def test_revision_is_posted_once(self):
+        c = next(c for c in self.cards if c["slug"] not in sp.NO_REVISIONS)
+        cards = [dict(x) for x in self.cards]
+        i = cards.index(c)
+        cards[i]["figure"] = "999"
+        posts = sp.pick(cards, [], self.state, "2026-12-02")
+        self.assertEqual(posts[0]["why"], "revised")
+        self.assertIn(f"from {c['figure']} to 999", posts[0]["lead"])
+        sp.record(self.state, posts[0], "2026-12-02")
+        self.assertEqual(sp.pick(cards, [], self.state, "2026-12-03"), [])
+
+    def test_seed_fills_figures_of_known_cards_without_posting(self):
+        state = {"cards": {c["slug"]: {"label": sp.label_key(c["label"]), "day": "2026-12-01"}
+                           for c in self.cards}}
+        sp.seed(state, self.cards, "2026-12-17")
+        self.assertEqual(sp.pick(self.cards, [], state, "2026-12-17"), [])
 
     def test_future_queue_item_waits(self):
         queue = [{"id": "later", "date": "2027-01-01", "text": "Hi."}]
@@ -75,7 +107,7 @@ class TextTest(unittest.TestCase):
                         self.assertNotIn("—", text)
                     self.assertIn(p["link"], t["facebook"])
                     self.assertIn(p["link"], t["bluesky"])
-                    self.assertEqual(p["link"] in t["x"], links)
+                    self.assertIn(p["link"], t["x"])
                     self.assertNotIn("http", t["instagram"])
 
 

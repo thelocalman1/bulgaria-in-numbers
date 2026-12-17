@@ -3,7 +3,8 @@
 Two kinds of entry, newest first:
 - articles, taken from analysis.ARTICLES (same title, dek, photo and date as the Analysis list);
 - short figure entries, read from data/latest/updates.csv. scripts/log_updates.py appends a row
-  there in the daily run whenever a topic page gets a new period, so old entries stay with the
+  there in the daily run whenever a topic page gets a new period, a revised headline figure or
+  a final figure for an estimate, so old entries stay with the
   figures they had. Their words are the headline sentences the social cards use, so nothing here
   is new text about the data.
 """

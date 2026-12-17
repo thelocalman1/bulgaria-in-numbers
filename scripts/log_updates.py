@@ -36,6 +36,12 @@ PAGES_LOG = DATA / "latest" / "pages.csv"
 PAGE_FIELDS = ["date", "id", "path", "page", "text"]
 FIELDS = ["date", "slug", "period", "page", "path", "figure", "label", "text", "source"]
 BASKET_GAP_DAYS = 7
+# A figure already on Latest gets one more row when the source revises it (the headline figure
+# as shown changes) or when a flash, provisional or first estimate becomes final. Daily shop
+# prices and weekly fuel prices are left out: their newest figure is replaced too often.
+NO_REVISIONS = {"shopping-basket", "fuel-prices"}
+PRELIMINARY = (", flash estimate", ", provisional", ", first estimate")
+REVISED, FINAL = " (revised)", " (final)"
 
 MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July",
                                       "August", "September", "October", "November", "December"], 1)}
@@ -109,6 +115,34 @@ def period_key(label: str) -> str:
     return re.sub(r", (flash estimate|provisional)$", "", label)
 
 
+def base_period(period: str) -> str:
+    for mark in (REVISED, FINAL):
+        if period.endswith(mark):
+            return period[: -len(mark)]
+    return period
+
+
+def institution(source: str) -> str:
+    """'Eurostat, job vacancy statistics (jvs_q_r21)' -> 'Eurostat'."""
+    return re.split(r"[,(]", source)[0].strip()
+
+
+def follow_up(c: dict, last: dict, figure: str) -> dict | None:
+    """A revision or final-figure row for a period that is already on Latest, or None."""
+    key = period_key(c["label"])
+    lead = next((p for p in c["post"] if p), c["sentence"])
+    was_prelim = last["label"].endswith(PRELIMINARY)
+    now_final = not c["label"].endswith(PRELIMINARY)
+    who = institution(c["source"])
+    if figure != last["figure"] and c["slug"] not in NO_REVISIONS:
+        return {"period": key + REVISED, "label": f"{c['label']}, revised from {last['figure']}",
+                "text": f"{who} revised this figure from {last['figure']} to {figure}. {lead}"}
+    if was_prelim and now_final and figure == last["figure"]:
+        return {"period": key + FINAL, "label": f"{c['label']}, final",
+                "text": f"The final figure is {figure}, the same as the earlier estimate. {lead}"}
+    return None
+
+
 def read_log() -> list[dict]:
     if not LOG.exists():
         return []
@@ -118,6 +152,9 @@ def read_log() -> list[dict]:
 
 def new_rows(log: list[dict]) -> list[dict]:
     seen = {(r["slug"], r["period"]) for r in log}
+    by_key = {}
+    for r in log:  # rows are appended in time order, so the last one wins
+        by_key[(r["slug"], base_period(r["period"]))] = r
     out = []
     for fn in sc.CARDS:
         try:
@@ -129,6 +166,14 @@ def new_rows(log: list[dict]) -> list[dict]:
             continue
         name, _icon, when = RELEASED[c["slug"]]
         key = period_key(c["label"])
+        figure = c["figure"] + (" " + c["unit"] if c.get("unit") else "")
+        last = by_key.get((c["slug"], key))
+        if last:
+            extra = follow_up(c, last, figure)
+            if extra:  # compared with the newest row for this period, so it is added once
+                out.append({"date": when(), "slug": c["slug"], "page": name, "path": c["path"],
+                            "figure": figure, "source": c["source"], **extra})
+            continue
         if (c["slug"], key) in seen:
             continue
         d = when()
