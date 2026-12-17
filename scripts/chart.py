@@ -1,11 +1,12 @@
 """Render a line chart as inline SVG. Pure functions, no dependencies."""
 from __future__ import annotations
 
+import csv
 import html
 import json
 import math
 
-from common import month_short
+from common import ROOT, month_short, month_name
 
 PAD_L, PAD_R, PAD_T, PAD_B = 40, 84, 16, 36
 
@@ -33,11 +34,17 @@ def _year_start(period: str) -> str | None:
 
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
                tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
-               floor_zero: bool = True, pad_r: int = PAD_R) -> str:
+               floor_zero: bool = True, pad_r: int = PAD_R, gap: tuple[str, str] | None = None,
+               notes: bool = False, peak: bool = False) -> str:
     """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>.
 
     The defaults draw monthly percentages. Other charts pass their own formatters; when
-    value_fmt is given, the tooltip data carries the formatted text (svg data-raw)."""
+    value_fmt is given, the tooltip data carries the formatted text (svg data-raw).
+
+    gap=(a, b) shades the space between series a and b: red where a is higher, green where it
+    is lower (site color rule, see viz.py). notes=True writes the dated notes from
+    data/charts/notes.csv on the primary line; peak=True also marks the primary's highest point.
+    Notes are drawn on wide charts only, where there is room."""
     raw = value_fmt is not None
     value_fmt = value_fmt or (lambda v: f"{v:.1f}%")
     periods = sorted({p["period"] for s in series for p in s["points"]})
@@ -65,6 +72,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         lab = x_label(p)
         if lab:
             out.append(f'<text class="tick" x="{x(p):.1f}" y="{H - 12}" text-anchor="middle">{lab}</text>')
+    if gap:
+        out.extend(_gap_paths(series, gap, x, y))
     # Draw secondary series first so the primary sits on top.
     end_labels = []
     for s in reversed(series):
@@ -93,6 +102,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         for k, line in enumerate(lines):
             out.append(f'<text class="{cls}" x="{lx + 10:.1f}" y="{ly - 2 + 15 * k:.1f}">{html.escape(line)}</text>')
         out.append(f'<text class="endvalue" x="{lx + 10:.1f}" y="{ly - 2 + 15 * len(lines):.1f}">{html.escape(value_fmt(v))}</text>')
+    if (notes or peak) and W >= 600:
+        out.extend(_notes(series[0]["points"], periods, x, y, W - pad_r, value_fmt, notes, peak))
     # Invisible hover columns carrying data for the tooltip script (assets/chart.js). Each one
     # also holds a <title>, so without JavaScript a mouse pointer still shows the month and
     # values; the script removes the titles when it takes over.
@@ -121,3 +132,56 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
     out.append(f'<line class="crosshair" x1="0" x2="0" y1="{PAD_T}" y2="{PAD_T + ph}"/>')
     out.append("</svg>")
     return "\n".join(out)
+
+
+def _gap_paths(series, gap, x, y) -> list[str]:
+    """Filled shapes between two series, split where the lines cross."""
+    by = {s["key"]: {p["period"]: p["value"] for p in s["points"]} for s in series}
+    a, b = by.get(gap[0], {}), by.get(gap[1], {})
+    common = sorted(set(a) & set(b))
+    out = []
+
+    def poly(x1, a1, b1, x2, a2, b2, up):
+        out.append(f'<path class="gap {"up" if up else "down"}" d="M{x1:.1f},{y(a1):.1f}L{x2:.1f},{y(a2):.1f}'
+                   f'L{x2:.1f},{y(b2):.1f}L{x1:.1f},{y(b1):.1f}Z"/>')
+    for p, q in zip(common, common[1:]):
+        da, dq = a[p] - b[p], a[q] - b[q]
+        if da * dq >= 0:
+            if da or dq:
+                poly(x(p), a[p], b[p], x(q), a[q], b[q], da + dq > 0)
+        else:
+            f = da / (da - dq)
+            xm = x(p) + f * (x(q) - x(p))
+            vm = a[p] + f * (a[q] - a[p])
+            poly(x(p), a[p], b[p], xm, vm, vm, da > 0)
+            poly(xm, vm, vm, x(q), a[q], b[q], dq > 0)
+    return out
+
+
+def load_notes() -> dict[str, str]:
+    path = ROOT / "data" / "charts" / "notes.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return {r["period"]: r["label"] for r in csv.DictReader(f)}
+
+
+def _notes(points, periods, x, y, right, value_fmt, notes, peak) -> list[str]:
+    by = {p["period"]: p for p in points}
+    marks = []
+    if peak and points:
+        top = max(points, key=lambda p: p["value"])
+        if top is not points[-1]:
+            marks.append((top["period"], f"Peak {value_fmt(top['value'])}, {month_name(top['period'])}", 6))
+    if notes:
+        for p, label in load_notes().items():
+            if p in by and p != periods[0]:
+                marks.append((p, label, 90))
+    out = []
+    for p, label, rise in marks:
+        px, py = x(p), y(by[p]["value"])
+        end = px > right - 150
+        out.append(f'<line class="note-line" x1="{px:.1f}" x2="{px:.1f}" y1="{py - 6:.1f}" y2="{py - 6 - rise:.1f}"/>')
+        out.append(f'<text class="note" x="{px + (-6 if end else 6):.1f}" y="{py - rise - 2:.1f}" '
+                   f'text-anchor="{"end" if end else "start"}">{html.escape(label)}</text>')
+    return out

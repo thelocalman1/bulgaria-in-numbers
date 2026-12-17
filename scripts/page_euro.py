@@ -11,6 +11,8 @@ import nav
 
 import csv
 import html
+
+import viz
 import json
 
 from common import ROOT, month_name, month_short
@@ -137,9 +139,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = chart_series(idx, c)
     title = (f"Change in consumer prices since the month before the switch to the euro, "
              f"Bulgaria from {month_name(c['bg_base'])}, Croatia from {month_name(c['hr_base'])}")
-    opts = dict(x_label=x_label, hover_label=hover_label)
+    opts = dict(gap=("bg", "ea"), x_label=x_label, hover_label=hover_label)
     chart = line_chart(series, title, 720, 360, "wide", **opts) + line_chart(series, title, 360, 300, "narrow", **opts)
-    legend = "".join(f'<span class="key s-{s["key"]}"></span>{e(s["name"])}\n       ' for s in series)
+    legend = "".join(f'<span class="key s-{s["key"]}"></span>{e(s["name"])}\n       ' for s in series) + viz.GAP_KEYS.replace("higher", "higher than the euro area")
 
     # Category table.
     has_hr = any(r["hr"] is not None for r in c["cat_rows"])
@@ -160,6 +162,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Which prices rose most from {month_name(c['bg_base'])} to {month_name(c['cat_cur'])}</h2>
     <p>{e(te.category_sentence(cats, c['cat_cur']))}</p>
+    {viz.diverging([(r["name"], r["bg"]) for r in cats if r["bg"] is not None], total=("All items", tot["bg"]) if tot["bg"] is not None else None)}
+    <p class="note">Bulgaria. Red bars rose, green bars fell. The table below adds the euro area{" and Croatia" if has_hr else ""}.</p>
     <div class="table-wrap">
     <table class="euro-cats">
       <thead><tr><th scope="col">Spending category</th><th scope="col">Bulgaria</th><th scope="col">Euro area</th>{hr_head}</tr></thead>
@@ -194,6 +198,16 @@ def build(page, fmt_date) -> tuple[str, dict]:
     hr_src = (" Croatia (HR) is compared with December 2022, the month before it adopted the euro on "
               "January 1, 2023.") if c["hr_total"] is not None else ""
 
+    _chips = []
+    _prev = te.add_months(c["cur"], -1)
+    _m = since(bg, _prev, c["cur"])
+    if _m is not None:
+        _chips.append(viz.chip(_m, f"{viz.signed(_m)}% in {month_short(c['cur'])} alone"))
+    if c["ea_total"] is not None:
+        _d = c["total"] - c["ea_total"]
+        _chips.append(viz.chip(_d, f"{viz.signed(_d)} pts vs euro area"))
+    _trend = viz.trend(_chips, [bg[p]["value"] for p in sorted(bg) if p >= c["bg_base"]],
+                       caption=f"Price level, {month_short(c['bg_base'])} to {month_short(c['cur'])}")
     body = f"""
 <article class="indicator">
   {nav.kicker("euro")}
@@ -202,6 +216,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{e(te.signed(c['total']))}</span>
       <span class="num-label">Change in consumer prices from {month_name(c['bg_base'])} to {month_name(c['cur'])}</span>
+      {_trend}
       {flash_note}
     </div>
     <div class="explain">

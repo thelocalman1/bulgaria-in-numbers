@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import nav
+import viz
 
 import csv
 import html
@@ -98,7 +99,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     title = (f"Price of a liter of Euro-super 95 petrol, Bulgaria and EU average, "
              f"week of {tf.day(pts_bg[0]['period'])} to week of {tf.day(p)}")
     periods = sorted({r["period"] for s in series for r in s["points"]})
-    opts = dict(tick_fmt=lambda t: f"€{t:.2f}", value_fmt=tf.eur, hover_label=week_label,
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda t: f"€{t:.2f}", value_fmt=tf.eur, hover_label=week_label,
                 floor_zero=False)
     chart = (line_chart(series, title, 720, 360, "wide", x_label=first_week_of_year(periods), **opts)
              + line_chart(series, title, 360, 300, "narrow", x_label=first_week_of_year(periods, 2), **opts))
@@ -147,6 +148,15 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (" No petrol price for that week from " + ", ".join(missing) + "."
                     if missing else "")
 
+    _chips = []
+    if len(bg_p) > 1:
+        _d = cur["value"] - bg_p[-2]["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed_eur(_d)} on the week before", 2))
+    if at(eu_p):
+        _d = cur["value"] - at(eu_p)["value"]
+        _chips.append(viz.chip(_d, f"{viz.signed_eur(_d)} vs EU average", 2))
+    _trend = viz.trend(_chips, [r["value"] for r in bg_p[-52:]],
+                       caption=f"Last 52 weeks, from the week of {tf.day(bg_p[-52:][0]['period'])}")
     body = f"""
 <article class="indicator">
   {nav.kicker("fuel")}
@@ -155,6 +165,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{tf.eur(cur['value'])}</span>
       <span class="num-label">Average price of a liter of Euro-super 95 petrol, week of {tf.day(p)}</span>
+      {_trend}
     </div>
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
@@ -164,7 +175,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Five years of petrol prices against the EU average</h2>
     {embed.block("petrol-prices", "/fuel-prices/", title,
-                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average <span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span>""",
+                 f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average """ + viz.GAP_KEYS + f"""<span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span>""",
                  chart, f"European Commission, Weekly Oil Bulletin, retrieved {fmt_date(meta['retrieved'])}",
                  meta["page_url"])}
   </section>

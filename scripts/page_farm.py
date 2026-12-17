@@ -9,6 +9,7 @@ import json
 
 import embed
 import nav
+import viz
 import ranks
 from chart import line_chart
 from common import ROOT
@@ -117,7 +118,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     series = [{"name": "Bulgaria", "key": "bg", "points": bg15},
               {"name": "EU", "key": "ea", "points": [r for r in eu15 if r["period"] >= start]}]
     title = f"Real farm income per full-time worker, index 2015 = 100, Bulgaria and EU, {start} to {y}"
-    opts = dict(tick_fmt=lambda v: f"{v:g}", value_fmt=lambda v: f"{v:.1f}", hover_label=str,
+    opts = dict(gap=("bg", "ea"), tick_fmt=lambda v: f"{v:g}", value_fmt=lambda v: f"{v:.1f}", hover_label=str,
                 x_label=lambda p: p if int(p) % 5 == 0 else "")
     chart = (line_chart(series, title, 720, 360, "wide", **opts)
              + line_chart(series, title, 360, 300, "narrow",
@@ -168,6 +169,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
         for x in reversed(bg15))
     im, vm = meta["index"], meta["values"]
 
+    _trend = viz.trend([], [r["value"] - 100 for r in bg[-12:]], mode="bars",
+                       caption=f"Yearly change, {bg[-12:][0]['period']} to {y}: red up, green down")
     body = f"""
 <article class="indicator">
   {nav.kicker("farm")}
@@ -176,6 +179,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div class="figure">
       <span class="num">{change(cur['value'])}</span>
       <span class="num-label">Change in real farm income per full-time worker, {y}{est}</span>
+      {_trend}
     </div>
     <div class="explain">
       <p>{e(lead)}</p>
@@ -186,7 +190,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Farm income per worker since {start}, Bulgaria and the EU</h2>
     {embed.block("farm-productivity", PATH, title,
-                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU ' + viz.GAP_KEYS +
                  '<span class="hint">Index, 2015 = 100, after inflation.</span>',
                  chart, f"Eurostat, dataset {im['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  BROWSER.format(im["dataset"]))}
