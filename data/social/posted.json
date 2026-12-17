@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-16",
+ "last_post_day": "2026-12-17",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -9,7 +9,8 @@
   "job-vacancies-2026-12-16",
   "rail-safety-2026-12-16",
   "farm-productivity-2026-12-16",
-  "rail-accidents-article-2026-12-16"
+  "rail-accidents-article-2026-12-16",
+  "migration-2026-12-17"
  ],
  "note": "First X post 2026-12-14, tweet 2132474497274204512. Cards are seeded on the next live run.",
  "cards": {
