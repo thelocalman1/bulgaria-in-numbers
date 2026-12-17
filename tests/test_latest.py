@@ -31,6 +31,28 @@ class LatestLogTest(unittest.TestCase):
         old = dict(rows[0], period="older day", date=rows[0]["date"])
         self.assertFalse([r for r in lu.new_rows([old]) if r["slug"] == "shopping-basket"])
 
+    def test_revision_adds_one_row(self):
+        first = [r for r in lu.new_rows([]) if r["slug"] not in lu.NO_REVISIONS and r["slug"] != "inflation-nsi-cpi"]
+        if not first:
+            self.skipTest("no data")
+        old = dict(first[0], figure="999")
+        rows = [r for r in lu.new_rows([old]) if r["slug"] == old["slug"]]
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["period"].endswith(lu.REVISED))
+        self.assertIn("revised this figure from 999", rows[0]["text"])
+        self.assertEqual([r for r in lu.new_rows([old, rows[0]]) if r["slug"] == old["slug"]], [])
+
+    def test_estimate_turning_final_adds_one_row(self):
+        first = [r for r in lu.new_rows([]) if r["slug"] not in lu.NO_REVISIONS
+                 and r["slug"] != "inflation-nsi-cpi" and not r["label"].endswith(lu.PRELIMINARY)]
+        if not first:
+            self.skipTest("no final figures")
+        old = dict(first[0], label=first[0]["label"] + ", flash estimate")
+        rows = [r for r in lu.new_rows([old]) if r["slug"] == old["slug"]]
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["period"].endswith(lu.FINAL))
+        self.assertEqual([r for r in lu.new_rows([old, rows[0]]) if r["slug"] == old["slug"]], [])
+
 
 if __name__ == "__main__":
     unittest.main()

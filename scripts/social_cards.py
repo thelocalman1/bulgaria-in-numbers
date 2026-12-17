@@ -697,7 +697,8 @@ def manifest_entry(c: dict) -> dict:
     """What scripts/social_post.py needs to post a card: the same words as the caption file."""
     return {"slug": c["slug"], "path": c["path"], "label": c["label"], "alt": alt_text(c),
             "post": [p for p in c["post"] if p], "source": c["source"],
-            "image": f"/social/{c['slug']}.png", "text": post_text(c)}
+            "image": f"/social/{c['slug']}.png", "text": post_text(c),
+            "figure": c["figure"] + (" " + c["unit"] if c.get("unit") else "")}
 
 
 def index_html(cards: list[dict]) -> str:
