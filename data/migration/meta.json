@@ -1,0 +1,19 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "page": "https://www.nsi.bg/en/statistical-data/208",
+  "age": {
+    "file": "Pop_5.7_Migration_DR_EN.xlsx",
+    "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Pop_5.7_Migration_DR_EN.xlsx",
+    "page": "https://www.nsi.bg/en/statistical-data/208/657",
+    "title": "International migration by age and sex",
+    "file_last_modified": "Mon, 27 Apr 2026 13:53:49 GMT"
+  },
+  "citizenship": {
+    "file": "Pop_5.8_Migration_DR_EN.xlsx",
+    "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Pop_5.8_Migration_DR_EN.xlsx",
+    "page": "https://www.nsi.bg/en/statistical-data/208/656",
+    "title": "International migration by age and citizenship of migrants",
+    "file_last_modified": "Mon, 27 Apr 2026 13:53:49 GMT"
+  },
+  "retrieved": "2026-12-17"
+}

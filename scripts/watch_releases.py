@@ -70,6 +70,7 @@ NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),
     ("wages", "/wages/"), ("unemploy", "/unemployment/"),
     ("labour force", "/unemployment/"),
+    ("migration", "/migration/"),
     ("population", "/population/"),
     ("industrial production", "/industrial-production/"),
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),

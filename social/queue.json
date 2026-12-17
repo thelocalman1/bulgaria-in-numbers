@@ -83,5 +83,22 @@
     "image": "https://bulgariainnumbers.eu/charts/analysis-rail-accident-rate-eu.png",
     "alt": "Chart: significant rail accidents per million train-km in EU countries in 2025, with Bulgaria highest at 1.33.",
     "link": "https://bulgariainnumbers.eu/analysis/rail-accidents-bulgaria/"
+  },
+  {
+    "id": "migration-2026-12-17",
+    "date": "2026-12-17",
+    "platforms": [
+      "x"
+    ],
+    "title": "More people moved to Bulgaria than left it in 2025, 44,640 against 9,555, yet the population still shrank",
+    "text": "Net migration to Bulgaria in 2025: +35,085 people.",
+    "hashtags": [
+      "#Migration",
+      "#Population",
+      "#EU"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/migration.png",
+    "alt": "Chart: people who moved to Bulgaria and people who moved abroad each year, 2010 to 2025.",
+    "link": "https://bulgariainnumbers.eu/migration/"
   }
 ]

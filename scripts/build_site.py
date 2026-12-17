@@ -26,6 +26,7 @@ import page_gdp  # noqa: E402
 import page_innovation  # noqa: E402
 import page_industry  # noqa: E402
 import page_vacancies  # noqa: E402
+import page_migration  # noqa: E402
 import page_rail  # noqa: E402
 import page_farm  # noqa: E402
 import page_fuel  # noqa: E402
@@ -187,13 +188,17 @@ def available_pages() -> set[str]:
 
 
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
-NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm}
+NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
+             "migration": page_migration}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
     "vacancies": [("job_vacancy_rate.csv", "job-vacancy-rate.csv"),
                   ("nsi_job_vacancies.csv", "job-vacancies-nsi.csv")],
     "rail": [("rail_accidents.csv", "rail-accidents.csv"), ("rail_victims.csv", "rail-victims.csv"),
              ("train_km.csv", "train-km.csv")],
+    "migration": [("international_migration.csv", "migration-international.csv"),
+                  ("international_migration_by_citizenship.csv", "migration-by-citizenship.csv"),
+                  ("international_migration_by_age.csv", "migration-by-age.csv")],
     "farm": [("farm_income_per_worker.csv", "farm-income-per-worker.csv"),
              ("farm_accounts_values.csv", "farm-output-values.csv")],
 }

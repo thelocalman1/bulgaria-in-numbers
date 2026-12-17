@@ -78,6 +78,16 @@ DATASETS = {
         "csv": ["population-change.csv"],
         "chart": "population",
     },
+    "/migration/": {
+        "name": "International migration to and from Bulgaria",
+        "description": "People who moved to Bulgaria from abroad and people who moved away each year "
+                       "by citizenship and age, from the National Statistical Institute, "
+                       "with net migration per thousand residents in every EU country from Eurostat.",
+        "keywords": ["migration", "emigration", "immigration", "net migration", "Bulgaria", "EU"],
+        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/208"), (EUROSTAT, "demo_gind")],
+        "csv": ["migration-international.csv", "migration-by-citizenship.csv", "migration-by-age.csv"],
+        "chart": "migration",
+    },
     "/gdp-per-person/": {
         "name": "GDP per person in Bulgaria compared with the EU (PPS)",
         "description": "Gross domestic product per person in Bulgaria in purchasing power standards, "
