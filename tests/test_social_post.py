@@ -107,7 +107,8 @@ class TextTest(unittest.TestCase):
                         self.assertNotIn("—", text)
                     self.assertIn(p["link"], t["facebook"])
                     self.assertIn(p["link"], t["bluesky"])
-                    self.assertIn(p["link"], t["x"])
+                    self.assertEqual(p["link"] in t["x"], links)
+                    self.assertIn(p["link"], sp.texts(dict(p, kind="queue"), links)["x"])
                     self.assertNotIn("http", t["instagram"])
 
 
