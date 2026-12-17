@@ -77,3 +77,17 @@ class ReleaseTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DropFlash(unittest.TestCase):
+    def test_only_trailing_flash_months_go(self):
+        from common import drop_flash
+        rows = [{"geo": "BG", "period": "2026-10", "status": "e"},
+                {"geo": "BG", "period": "2026-11", "status": ""},
+                {"geo": "BG", "period": "2026-12", "status": "e"},
+                {"geo": "EA", "period": "2026-12", "status": ""}]
+        out = drop_flash(rows)
+        self.assertEqual([(r["geo"], r["period"]) for r in out],
+                         [("BG", "2026-10"), ("BG", "2026-11"), ("EA", "2026-12")])
+        nsi = [{"period": "2026-11", "status": ""}, {"period": "2026-12", "status": "p"}]
+        self.assertEqual(drop_flash(nsi, flag="p", keys=()), nsi[:1])

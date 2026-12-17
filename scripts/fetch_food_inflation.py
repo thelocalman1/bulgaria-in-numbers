@@ -15,7 +15,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT  # noqa: E402
+from common import ROOT, drop_flash  # noqa: E402
 import eurostat as es  # noqa: E402
 
 DATA_DIR = ROOT / "data" / "basket"
@@ -42,7 +42,7 @@ def select(raw: list[dict]) -> list[dict]:
     out = [{"geo": r["geo"], "period": r["period"], "value": r["value"], "status": r["status"]}
            for r in raw if r["geo"] in GEOS]
     out.sort(key=lambda r: (r["geo"], r["period"]))
-    return out
+    return drop_flash(out)
 
 
 def validate(data: list[dict], old: list[dict], today: date) -> list[str]:

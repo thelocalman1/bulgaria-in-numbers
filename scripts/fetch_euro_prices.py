@@ -25,7 +25,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT  # noqa: E402
+from common import ROOT, drop_flash  # noqa: E402
 import eurostat as es  # noqa: E402
 
 DATA_DIR = ROOT / "data" / "euro-prices"
@@ -68,6 +68,7 @@ def select(raw: list[dict]) -> list[dict]:
             "value": r["value"], "status": r["status"]}
            for r in raw if r["geo"] in GEOS and CATEGORY.match(r["coicop18"]) and r["period"] >= SINCE]
     out.sort(key=lambda r: (r["geo"], r["coicop"], r["period"]))
+    out = drop_flash(out, keys=("geo", "coicop"))
     return out
 
 
