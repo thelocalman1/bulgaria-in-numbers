@@ -117,5 +117,22 @@
     "image": "https://bulgariainnumbers.eu/charts/gdp-per-person.png",
     "alt": "Chart: GDP per person in Bulgaria as a share of the EU average, adjusted for prices, 2000 to 2025.",
     "link": "https://bulgariainnumbers.eu/gdp-per-person/"
+  },
+  {
+    "id": "inflation-nov-2026-article-2026-12-17",
+    "date": "2026-12-17",
+    "platforms": [
+      "x"
+    ],
+    "title": "Services at 8.9%: what keeps Bulgaria's inflation above the euro area's 3.7%",
+    "text": "Bulgaria's inflation in November was 6.0%, level with Lithuania for the highest in the euro area. Service prices rose 8.9%, against 3.1% across the euro area.",
+    "hashtags": [
+      "#Inflation",
+      "#Bulgaria",
+      "#Eurozone"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/analysis-inflation-nov-2026-euro-area-ranking.png",
+    "alt": "Chart: annual inflation in the 21 euro area countries in November 2026, with Bulgaria and Lithuania highest at 6.0%.",
+    "link": "https://bulgariainnumbers.eu/analysis/inflation-november-2026-euro-area/"
   }
 ]
