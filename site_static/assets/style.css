@@ -791,3 +791,11 @@ table.claims th:last-child { text-align: left; }
 .chart .endlabel.c-bg { fill: var(--series-bg); }
 .chart .endlabel.c-cpi { fill: var(--series-cpi); }
 .chart .endlabel.c-ea { fill: var(--series-ea); }
+
+/* Latest, Articles and New figures: one row of plain links to switch between the three lists. */
+.l-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; font: 600 15px/1.2 var(--sans); }
+.l-tabs a { padding: 9px 16px; background: var(--field); color: var(--ink); text-decoration: none; }
+.l-tabs a:hover { color: var(--accent); }
+.l-tabs a[aria-current="page"] { background: var(--accent); color: #fff; }
+.l-tabs + .l-list, .l-tabs + .a-list { margin-top: 20px; }
+.hl-head .more { display: flex; gap: 20px; margin: 0; }

@@ -47,6 +47,7 @@ def _share_row(entry: dict) -> str:
 
 def build(page) -> dict[str, str]:
     """Return {site path: html} for the index and every article that has its data."""
+    import latest  # latest imports this module, so not at the top
     e = html.escape
     out, entries = {}, []
     for mod in ARTICLES:
@@ -70,8 +71,8 @@ def build(page) -> dict[str, str]:
 
     body = f"""
 <article class="indicator analysis-index">
-  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Analysis</span></p>
-  <h1>Analysis</h1>
+  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/latest/">Latest</a><span class="sep" aria-hidden="true">/</span><span>Articles</span></p>
+  <h1>Articles</h1>
   <div class="a-intro">
     <p class="lead">Longer pieces that take one question about Bulgaria and answer it with official
     data, often from several sources at once.</p>
@@ -79,13 +80,14 @@ def build(page) -> dict[str, str]:
     follow the links in each piece to the topic pages, which update every day. If we correct an
     article, the change is noted at the end of it and on the <a href="/corrections/">corrections page</a>.</p>
   </div>
+  {latest.tabs("/analysis/")}
   <ol class="a-list">
 {items}
   </ol>
 </article>
 """
     out["analysis/index.html"] = page(
-        "Analysis | Bulgaria in Numbers",
+        "Articles | Bulgaria in Numbers",
         "Dated articles that answer one question about Bulgaria with official statistics, with charts "
         "and full sources.", "/analysis/", body)
     return out
