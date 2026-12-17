@@ -2,15 +2,19 @@
  "Eurostat news": [
   "https://ec.europa.eu/eurostat/product?code=wdn-20261210-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261210-1",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261211-4",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261211-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261211-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261211-1",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261211-4",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261211-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261214-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261214-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-2",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261215-1"
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261215-1",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-4",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-3",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-1"
  ],
  "Euro indicators": [
   "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
@@ -23,7 +27,9 @@
   "https://ec.europa.eu/eurostat/product?code=4-04122026-ap",
   "https://ec.europa.eu/eurostat/product?code=4-07122026-bp",
   "https://ec.europa.eu/eurostat/product?code=2-07122026-ap",
-  "https://ec.europa.eu/eurostat/product?code=4-15122026-ap"
+  "https://ec.europa.eu/eurostat/product?code=4-15122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=6-16122026-ap",
+  "https://ec.europa.eu/eurostat/product?code=3-16122026-bp"
  ],
  "NSI": [
   "Fiscal Data by the \"Central Government\" and \"Social Security Funds\" Sub-sectors - October 2026 https://www.nsi.bg/en/announcement/fiscal-data-by-the-central-government-and-social-security-funds-sub-sectors-october-2026-9239",
@@ -192,7 +198,31 @@
   "Daily News 15 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
   "Remarks by Executive Vice-President Mînzatu on the Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2839",
   "Opening Statement by Commissioner Kubilius at the ESA Intermediate Ministerial Meeting https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
-  "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2848"
+  "Commission decides to refer Portugal to the Court of Justice of the European Union for failing to transpose the Directive on reducing reporting requirements for businesses https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2691",
+  "EU and India sign landmark Free Trade Agreement https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838",
+  "Commission decides to refer Spain to the Court of Justice of the European Union for breach of the public procurement rules in relation to two motorway concessions https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2690",
+  "Commission proposes new rules for western Mediterranean to give fishers more stable planning conditions https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2847",
+  "Commission presents fairer and simpler VAT rules for travel agents and passenger transport* https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2846",
+  "December infringements package: key decisions https://ec.europa.eu/commission/presscorner/detail/en/inf_26_2491",
+  "Commission decides to refer Portugal to the Court of Justice of the European Union for failing to ensure adequate treatment of waste https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2626",
+  "Commission approves plans worth over €2.6 billion to help cut energy and transport costs in Croatia and the Netherlands https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2844",
+  "Commission adopts new Rescue and Restructuring State aid Guidelines https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2831",
+  "Commission adopts new State aid General Block Exemption Regulation https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2829",
+  "Questions and answers on Social Climate Plans of Croatia and the Netherlands https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2845",
+  "Commission decides to refer Spain to the Court of Justice of the European Union for failing to fully implement the Directive on administrative cooperation in the field of taxation of sales on digital platforms (DAC7) https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2842",
+  "Commission decides to refer Spain to the Court of Justice of the European Union over fixed-term work in the public sector https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2843",
+  "Commission decides to refer Greece, Croatia, Cyprus, Poland and Slovenia to the Court of Justice of the European Union for failing to transpose EU rules on the deployment of Intelligent Transport Systems https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2628",
+  "Questions and answers on the EU-India Free Trade Agreement * https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_185",
+  "Commission adopts first list of non-OECD countries that can receive certain non-hazardous waste from the EU under Waste Shipment Regulation https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2848",
+  "Commission publishes guidelines on trusted flaggers under Digital Services Act https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2849",
+  "Remarks by Commissioner Serafin during the European Parliament debate \"Preparation of the upcoming European Council meetings\" in Strasbourg https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2850",
+  "European Commission welcomes Switzerland's vote to rejoin Erasmus+ programme in 2027 https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2851",
+  "Daily News 16 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2853",
+  "President von der Leyen participates in the G20 Summit in Miami strengthening the EU's geopolitical position https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2856",
+  "Joint press release following the EU-India Leaders' Meeting https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859",
+  "Statement by President von der Leyen with President Costa and Indian Prime Minister Modi https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2861",
+  "EU priorities for 2027: competitiveness, resilience and affordability https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2864",
+  "Statement by President von der Leyen with President Costa and Taoiseach Martin following the European Council meeting of December 2026 https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2865"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
