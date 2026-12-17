@@ -856,3 +856,10 @@ table.claims th:last-child { text-align: left; }
 @media screen { .motion-ok .chart .gap, .motion-ok .chart .note, .motion-ok .chart .note-line {
     opacity: 0; transition: opacity .5s ease-out .7s; }
   .motion-ok .chart.drawn .gap, .motion-ok .chart.drawn .note, .motion-ok .chart.drawn .note-line { opacity: 1; } }
+/* Latest, Articles and New figures: one row of plain links to switch between the three lists. */
+.l-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; font: 600 15px/1.2 var(--sans); }
+.l-tabs a { padding: 9px 16px; background: var(--field); color: var(--ink); text-decoration: none; }
+.l-tabs a:hover { color: var(--accent); }
+.l-tabs a[aria-current="page"] { background: var(--accent); color: #fff; }
+.l-tabs + .l-list, .l-tabs + .a-list { margin-top: 20px; }
+.hl-head .more { display: flex; gap: 20px; margin: 0; }

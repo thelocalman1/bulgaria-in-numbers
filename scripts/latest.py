@@ -3,7 +3,8 @@
 Two kinds of entry, newest first:
 - articles, taken from analysis.ARTICLES (same title, dek, photo and date as the Analysis list);
 - short figure entries, read from data/latest/updates.csv. scripts/log_updates.py appends a row
-  there in the daily run whenever a topic page gets a new period, so old entries stay with the
+  there in the daily run whenever a topic page gets a new period, a revised headline figure or
+  a final figure for an estimate, so old entries stay with the
   figures they had. Their words are the headline sentences the social cards use, so nothing here
   is new text about the data.
 """
@@ -85,6 +86,17 @@ def entries(page) -> list[dict]:
     return out
 
 
+TABS = [("/latest/", "Everything"), ("/analysis/", "Articles"), ("/latest/figures/", "New figures")]
+
+
+def tabs(active: str) -> str:
+    """The switch between the full feed, articles only and figure updates only (plain links)."""
+    cur = ' aria-current="page"'
+    links = "".join(f'<a href="{path}"{cur if path == active else ""}>{label}</a>'
+                    for path, label in TABS)
+    return f'<nav class="l-tabs" aria-label="Show">{links}</nav>'
+
+
 def home_block(page, n: int = 3) -> str:
     """The newest articles for the homepage (the figures are already there), with a link to Latest."""
     e = html.escape
@@ -104,7 +116,7 @@ def home_block(page, n: int = 3) -> str:
 <section class="home-topic home-latest" id="latest">
   <div class="hl-head">
     <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest articles</h2>
-    <a class="more" href="/latest/">See everything new</a>
+    <p class="more"><a href="/analysis/">All articles</a><a href="/latest/">Everything new</a></p>
   </div>
   <ol class="hl-list n{len(cards)}">{''.join(cards)}
   </ol>
@@ -114,6 +126,7 @@ def home_block(page, n: int = 3) -> str:
 def build(page) -> dict[str, str]:
     entries_ = entries(page)
     items = "\n".join(_item(x) for x in entries_)
+    figures = "\n".join(_item(x) for x in entries_ if x["kind"] != "article")
     body = f"""
 <article class="indicator latest-index">
   <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Latest</span></p>
@@ -124,12 +137,33 @@ def build(page) -> dict[str, str]:
     <p>Articles are dated and keep the figures they were written with. Figure updates link to the
     topic page, which always shows the newest data and its source.</p>
   </div>
+  {tabs("/latest/")}
   <ol class="l-list">
 {items}
   </ol>
 </article>
 """
-    return {"latest/index.html": page(
-        "Latest | Bulgaria in Numbers",
-        "New articles and the newest official figures on Bulgaria's prices, pay, jobs and population.",
-        "/latest/", body)}
+    fig_body = f"""
+<article class="indicator latest-index">
+  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/latest/">Latest</a><span class="sep" aria-hidden="true">/</span><span>New figures</span></p>
+  <h1>New figures</h1>
+  <div class="a-intro">
+    <p class="lead">Every time a topic page gets fresh official figures, and every new topic page.</p>
+    <p>Each entry links to its page, which always shows the newest data and its source.</p>
+  </div>
+  {tabs("/latest/figures/")}
+  <ol class="l-list">
+{figures}
+  </ol>
+</article>
+"""
+    return {
+        "latest/index.html": page(
+            "Latest | Bulgaria in Numbers",
+            "New articles and the newest official figures on Bulgaria's prices, pay, jobs and population.",
+            "/latest/", body),
+        "latest/figures/index.html": page(
+            "New figures | Bulgaria in Numbers",
+            "Every new official figure on Bulgaria's prices, pay, jobs and population, newest first.",
+            "/latest/figures/", fig_body),
+    }

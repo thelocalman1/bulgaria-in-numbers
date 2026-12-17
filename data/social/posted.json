@@ -10,33 +10,40 @@
   "rail-safety-2026-12-16",
   "farm-productivity-2026-12-16",
   "rail-accidents-article-2026-12-16",
-  "migration-2026-12-17"
+  "migration-2026-12-17",
+  "gdp-per-person-2026-12-17"
  ],
  "note": "First X post 2026-12-14, tweet 2132474497274204512. Cards are seeded on the next live run.",
  "cards": {
   "inflation": {
    "label": "Annual inflation, November 2026",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "6.0%"
   },
   "average-wage": {
    "label": "Average monthly wage before tax, July to September 2026",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "\u20ac1,438"
   },
   "minimum-wage": {
    "label": "Monthly minimum wage before tax, since January 1, 2026",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "\u20ac620.20"
   },
   "unemployment": {
    "label": "Unemployment rate, October 2026, seasonally adjusted",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "3.4%"
   },
   "population": {
    "label": "Residents on January 1, 2026",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "6.42 million"
   },
   "gdp-per-person": {
    "label": "GDP per person as a share of the EU average, adjusted for prices, 2025",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "70%"
   },
   "fuel-prices": {
    "label": "Average price of a liter of Euro-super 95 petrol, week of December 7, 2026",
@@ -48,7 +55,39 @@
   },
   "prices-since-euro": {
    "label": "Change in consumer prices, December 2025 to November 2026",
-   "day": "2026-12-14"
+   "day": "2026-12-14",
+   "figure": "+5.9%"
+  },
+  "job-vacancies": {
+   "label": "Job vacancy rate, July to September 2026",
+   "day": "2026-12-17",
+   "figure": "0.7%"
+  },
+  "migration": {
+   "label": "Net migration, 2025: people who moved to Bulgaria minus people who moved abroad",
+   "day": "2026-12-17",
+   "figure": "+35,085"
+  },
+  "rail-safety": {
+   "label": "Significant rail accidents per million train-kilometers, 2025",
+   "day": "2026-12-17",
+   "figure": "1.33"
+  },
+  "industrial-production": {
+   "label": "Change in industrial output on the previous month, October 2026",
+   "day": "2026-12-17",
+   "figure": "+4.9%"
+  },
+  "ai-use": {
+   "label": "Companies with 10 or more employees using AI, 2026",
+   "day": "2026-12-17",
+   "figure": "17.2%"
+  },
+  "farm-productivity": {
+   "label": "Change in real farm income per full-time worker, 2026, first estimate",
+   "day": "2026-12-17",
+   "figure": "+17.1%"
   }
- }
+ },
+ "auto_since": "2026-12-17"
 }
