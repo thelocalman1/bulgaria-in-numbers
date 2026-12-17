@@ -35,7 +35,7 @@ def _year_start(period: str) -> str | None:
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
                tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
                floor_zero: bool = True, pad_r: int = PAD_R, gap: tuple[str, str] | None = None,
-               notes: bool = False, peak: bool = False) -> str:
+               notes: bool = False, peak: bool = False, y_domain: tuple[float, float] | None = None) -> str:
     """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>.
 
     The defaults draw monthly percentages. Other charts pass their own formatters; when
@@ -44,12 +44,15 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
     gap=(a, b) shades the space between series a and b: red where a is higher, green where it
     is lower (site color rule, see viz.py). notes=True writes the dated notes from
     data/charts/notes.csv on the primary line; peak=True also marks the primary's highest point.
-    Notes are drawn on wide charts only, where there is room."""
+    Notes are drawn on wide charts only, where there is room. y_domain=(lo, hi) widens the
+    scale to include that range, so small multiples can share one scale."""
     raw = value_fmt is not None
     value_fmt = value_fmt or (lambda v: f"{v:.1f}%")
     periods = sorted({p["period"] for s in series for p in s["points"]})
     xi = {p: i for i, p in enumerate(periods)}
     vals = [p["value"] for s in series for p in s["points"]]
+    if y_domain:  # shared scale for small multiples
+        vals = vals + list(y_domain)
     ticks = nice_ticks(min(0, min(vals)) if floor_zero else min(vals), max(vals), 5 if H >= 340 else 4)
     lo, hi = ticks[0], ticks[-1]
     pw, ph = W - PAD_L - pad_r, H - PAD_T - PAD_B

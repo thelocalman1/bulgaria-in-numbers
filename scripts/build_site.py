@@ -16,6 +16,8 @@ from common import DATA_DIR, SITE_DIR, STATIC_DIR, month_name, month_short  # no
 from chart import line_chart  # noqa: E402
 import embed  # noqa: E402
 import viz  # noqa: E402
+import ranks  # noqa: E402
+from eurostat import COUNTRY  # noqa: E402
 import seo  # noqa: E402
 import text_templates as tt  # noqa: E402
 import page_pay  # noqa: E402
@@ -398,6 +400,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     </div>
   </section>
 
+{countries_section(bg, ea)}
   <section class="block">
     <h2>Every month since {bg[0]['period'][:4]} at a glance</h2>
     <p>Each square is one month's annual inflation rate. Green means prices were lower than a year
@@ -458,6 +461,73 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     return page(title, lead, "/inflation/", body), summary
 
 
+EU_INFLATION_CSV = DATA_DIR / "hicp_eu_countries.csv"
+EU_INFLATION_META = DATA_DIR / "hicp_eu_meta.json"
+NEIGHBORS = [("RO", "Romania"), ("EL", "Greece"), ("HR", "Croatia")]
+
+
+def countries_section(bg: list[dict], ea: list[dict]) -> str:
+    """Bulgaria among the EU countries (fetch_inflation_eu.py): a ranking for the latest month
+    most countries have, and small charts of Bulgaria beside three neighbors on one scale.
+    Empty until the first fetch has run."""
+    if not (EU_INFLATION_CSV.exists() and EU_INFLATION_META.exists()):
+        return ""
+    with EU_INFLATION_CSV.open(newline="", encoding="utf-8") as f:
+        rows = [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+    meta = json.loads(EU_INFLATION_META.read_text())
+    by: dict[str, dict[str, dict]] = {}
+    for r in rows:
+        by.setdefault(r["geo"], {})[r["period"]] = r
+    count: dict[str, int] = {}
+    for r in rows:
+        count[r["period"]] = count.get(r["period"], 0) + 1
+    months = [p for p, n in count.items() if n >= 20]
+    if not months or "BG" not in by:
+        return ""
+    p = max(months)
+    vals = {g: s[p]["value"] for g, s in by.items() if p in s}
+    if "BG" not in vals:
+        return ""
+    ranked = ranks.order(vals, high_first=True)
+    place = ranks.phrase(ranked, "highest")
+    bars = ranks.bars(ranked, lambda v: f"{v:.1f}%".replace("-", "\u2212"))
+    star = any(by[g][p]["status"] == "e" for g in vals)
+    e = html.escape
+    lead = (f"In {month_name(p)}, Bulgaria's annual inflation rate of {vals['BG']:.1f}% was {place}." if place else "")
+
+    # Small multiples: Bulgaria (blue) and one neighbor (gray) per chart, shaded between.
+    start = bg[-CHART_MONTHS]["period"] if len(bg) >= CHART_MONTHS else bg[0]["period"]
+    bg_pts = [r for r in bg if r["period"] >= start]
+    nb = [(name, [by[g][q] for q in sorted(by.get(g, {})) if q >= start]) for g, name in NEIGHBORS]
+    nb = [(name, pts) for name, pts in nb if len(pts) > 12]
+    if not nb:
+        return ""
+    allv = [r["value"] for r in bg_pts] + [r["value"] for _n, pts in nb for r in pts]
+    dom = (min(allv), max(allv))
+    multiples = []
+    for name, pts in nb:
+        series = [{"name": "Bulgaria", "key": "bg", "points": bg_pts},
+                  {"name": name, "key": "ea", "points": [{**r, "status": r["status"]} for r in pts]}]
+        title = f"Annual inflation, Bulgaria and {name}, {month_name(start)} to {month_name(bg_pts[-1]['period'])}"
+        svg = line_chart(series, title, 400, 240, "", gap=("bg", "ea"), y_domain=dom,
+                         x_label=lambda q: q[:4] if q.endswith("-01") and int(q[:4]) % 2 == 0 else None)
+        multiples.append(f'<figure class="multiple"><figcaption>Bulgaria and {e(name)}</figcaption>'
+                         f'<div class="chart-wrap">{svg}</div></figure>')
+    return f"""  <section class="block">
+    <h2>How Bulgaria compares with other EU countries</h2>
+    <p>{e(lead)} The list runs from the highest rate to the lowest.</p>
+    <ol class="ranking">
+{bars}
+    </ol>
+    <p class="note">Annual rate of change, %, {month_name(p)}, HICP.{" Some figures are flash estimates." if star else ""}{e(ranks.missing(ranked, month_name(p)))} Eurostat, dataset {e(meta['dataset'])}, retrieved {fmt_date(meta['retrieved'])}.</p>
+    <h3 class="multiples-title">Bulgaria beside its neighbors</h3>
+    <p class="legend"><span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Neighbor {viz.GAP_KEYS}<span class="hint">Annual inflation, %, on one scale so the charts can be compared.</span></p>
+    <div class="multiples">{"".join(multiples)}</div>
+    <p class="download"><a href="/data/inflation-eu-countries.csv" download>Download all EU countries as CSV</a> (from {month_name(min(r['period'] for r in rows))})</p>
+  </section>
+"""
+
+
 def price_calculator() -> str:
     """'What does 100 euros of shopping from month X cost now?' from the HICP all-items index
     (Eurostat prc_hicp_minr, 2025=100), the same file as the prices-since-the-euro page. The
@@ -478,15 +548,17 @@ def price_calculator() -> str:
 
     def cost(p):
         return 100 * s[now]["value"] / s[p]["value"]
-    opts = "".join(f'<option value="{p}"{" selected" if p == default else ""}>{month_name(p)}</option>'
-                   for p in reversed(periods[:-1]))
+    picks = periods[:-1]
     now_txt = month_name(now) + (" (flash estimate)" if est else "")
     return f"""  <section class="block">
     <h2>What 100 euros of shopping from an earlier month costs now</h2>
     <div class="calc" data-index='{html.escape(json.dumps(data))}' data-now="{now}" data-now-label="{html.escape(now_txt)}">
       <div>
-        <label for="calc-month">Shopping bought in</label>
-        <select id="calc-month">{opts}</select>
+        <label for="calc-month">Slide to the month the shopping was bought</label>
+        <span class="calc-month" id="calc-when" aria-live="polite">{month_name(default)}</span>
+        <input type="range" id="calc-month" min="0" max="{len(picks) - 1}" step="1" value="{picks.index(default)}"
+               data-periods='{html.escape(json.dumps(picks))}' aria-valuetext="{month_name(default)}">
+        <span class="calc-ends"><span>{month_short(picks[0])}</span><span>{month_short(picks[-1])}</span></span>
       </div>
       <div>
         <div class="calc-out" id="calc-out">&euro;{cost(default):.2f}</div>
@@ -699,6 +771,8 @@ def main() -> int:
         out.write_text(content)
     (SITE_DIR / "data").mkdir(exist_ok=True)
     shutil.copy(DATA_DIR / "hicp_annual_rate.csv", SITE_DIR / "data" / "inflation-hicp-annual-rate.csv")
+    if EU_INFLATION_CSV.exists():
+        shutil.copy(EU_INFLATION_CSV, SITE_DIR / "data" / "inflation-eu-countries.csv")
     if cpi:
         shutil.copy(DATA_DIR / "nsi_cpi_annual_rate.csv", SITE_DIR / "data" / "inflation-nsi-cpi-annual-rate.csv")
     shutil.copy(page_wages.DATA_DIR / "average_wage_quarterly.csv", SITE_DIR / "data" / "average-wage-quarterly.csv")
