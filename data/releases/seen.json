@@ -14,7 +14,11 @@
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-4",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-2",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-1"
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-1",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261217-3",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261217-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261217-1",
+  "https://ec.europa.eu/eurostat/product?code=wdn-20261217-1"
  ],
  "Euro indicators": [
   "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
@@ -29,7 +33,9 @@
   "https://ec.europa.eu/eurostat/product?code=2-07122026-ap",
   "https://ec.europa.eu/eurostat/product?code=4-15122026-ap",
   "https://ec.europa.eu/eurostat/product?code=6-16122026-ap",
-  "https://ec.europa.eu/eurostat/product?code=3-16122026-bp"
+  "https://ec.europa.eu/eurostat/product?code=3-16122026-bp",
+  "https://ec.europa.eu/eurostat/product?code=3-17122026-bp",
+  "https://ec.europa.eu/eurostat/product?code=2-17122026-ap"
  ],
  "NSI": [
   "Fiscal Data by the \"Central Government\" and \"Social Security Funds\" Sub-sectors - October 2026 https://www.nsi.bg/en/announcement/fiscal-data-by-the-central-government-and-social-security-funds-sub-sectors-october-2026-9239",
@@ -65,7 +71,9 @@
   "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
   "Frank Elderson: Interview with Milano Finanza https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
   "ECB adopts opinions on appointment of its future President and two Executive Board members https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
-  "ECB selects design for new euro banknotes https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html"
+  "ECB selects design for new euro banknotes https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+  "Monetary policy decisions https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+  "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A) https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
  ],
  "ECB statistical releases": [
   "Euro area monthly balance of payments: July 2026 https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp260918~ef4843e4f5.en.html",
@@ -86,7 +94,6 @@
  ],
  "European Commission press corner": [
   "Remarks by Commissioner Šefčovič at the press conference following the first MERCOSUR-European Union Trade Council https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2694",
-  "Factsheet - EU solidarity with Ukraine https://ec.europa.eu/commission/presscorner/detail/en/fs_22_3862",
   "Commission makes €5.2 billion of EU Emissions Trading revenues available for clean transition investments https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2668",
   "EU and Mercosur hold meetings to boost sustainability and trade cooperation https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2687",
   "Almost €338 million released to Albania, Montenegro and North Macedonia under EU Growth Plan for Western Balkans https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2686",
@@ -178,6 +185,7 @@
   "Remarks by Commissioner Hoekstra at the ENVI Council press conference https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2819",
   "Speech by Commissioner Várhelyi at the EP plenary debate on an EU rare disease action plan https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2835",
   "2026 EU Industrial Research & Development Investment Scoreboard shows EU companies are stepping up investment in sectors driving competitiveness https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2816",
+  "Keynote Speech by Commissioner Šuica at the Demography Implementation Dialogue https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2874",
   "Joint read-out from President Ursula von der Leyen and President António Costa following their meeting with President Xi Jinping, Miami, 13 December 2026 https://ec.europa.eu/commission/presscorner/detail/en/read_26_2818",
   "Commission welcomes new sanctions regime to fight migrant smuggling, human trafficking, and organised crime https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2820",
   "Questions and answers on the new EU sanctions framework countering threats posed by organised crime https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2821",
@@ -188,9 +196,11 @@
   "Commission proposes Quality Jobs Act to strengthen workers' rights and give businesses clearer rules https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807",
   "Joint Press remarks by Executive Vice-President Ribera, Executive Vice-President Séjourné and Commissioner Roswall on the Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2828",
   "EU to issue €110 billion in EU-Bonds in the first half of 2027 https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2827",
+  "Keynote Speech by Commissioner Šuica at the European Parliament DMED Delegation Meeting https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2878",
   "Circular Economy Act: from resource dependence to European independence https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2771",
   "Questions and answers on the Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2773",
   "Factsheet - Circular Economy Act https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2774",
+  "Video-message by Commissioner Šuica at the Conference “Noi, il Mediterraneo” https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2875",
   "Questions and answers on the Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2808",
   "Factsheet - Quality Jobs Act https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2809",
   "European Commission transfers in the interest of the service Paula Abreu Marques as Head of Representation in Lisbon https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
@@ -222,7 +232,22 @@
   "Joint press release following the EU-India Leaders' Meeting https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859",
   "Statement by President von der Leyen with President Costa and Indian Prime Minister Modi https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2861",
   "EU priorities for 2027: competitiveness, resilience and affordability https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2864",
-  "Statement by President von der Leyen with President Costa and Taoiseach Martin following the European Council meeting of December 2026 https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2865"
+  "Statement by President von der Leyen with President Costa and Taoiseach Martin following the European Council meeting of December 2026 https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2865",
+  "Modernisation Fund disburses €2.7 billion to 10 EU Member States for clean energy investments https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2862",
+  "Factsheet - EU solidarity with Ukraine https://ec.europa.eu/commission/presscorner/detail/en/fs_22_3862",
+  "Commission disburses nearly €3 billion under Ukraine Facility and signs EU-Ukraine Defence Industrial Partnership https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2860",
+  "Commission fines TikTok €1.91 billion for breaching the Digital Services Act https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854",
+  "Eurobarometer shows that Europeans rely on EU for stability and solutions, whilst concerns about the cost of living remain https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2866",
+  "EU adopts 22nd package of sanctions against Russia https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2867",
+  "Questions and Answers on the 22nd package of sanctions against Russia https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
+  "Commission proposes amendments to support farmers facing energy crisis and water scarcity https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2869",
+  "Factsheet - Standard Eurobarometer Autumn 2026 'Public opinion in the European Union' https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2870",
+  "Factsheet - Standard Eurobarometer Autumn 2026 Infographic https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2871",
+  "Factsheet - Standard Eurobarometer Autumn 2026 'First Results' https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2872",
+  "Daily News 17 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+  "Statement by President von der Leyen with Serbian Acting President Aleksandar Čupić https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
+  "Commission announces tentative allocation of remaining €12.7 billion under SAFE https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
+  "Statement by Executive Vice-President Virkkunen and Commissioners Brunner and Šuica ahead of International Migrants Day https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
@@ -453,13 +478,14 @@
   "https://www.az.government.bg/bg/stats/view/2/82/"
  ],
  "KEVR energy regulator news (BG)": [
+  "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html",
+  "https://www.dker.bg/news/1411/65/kevr-opredeli-kompensatsii-za-mesets-noemvri-za-pokrivane-na-chast-ot-razhodite-na-bitovite-krajni-klienti-za-elektricheska-energiya.html",
   "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html",
-  "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html",
-  "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html"
+  "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html"
  ]
 }
