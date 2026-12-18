@@ -5,6 +5,6 @@
   "series": "Production volume (PRD), industry except construction (B-D); seasonally and calendar adjusted (SCA) index 2021=100 (I21) and change on previous month (PCH_PRE); calendar adjusted (CA) change on same month of previous year (PCH_SM)",
   "euro_area_code": "EA21",
   "eurostat_updated": "2026-12-17T11:00:00+0100",
-  "retrieved": "2026-12-17",
+  "retrieved": "2026-12-18",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?indic_bt=PRD&nace_r2=B-D&s_adj=SCA&s_adj=CA&unit=I21&unit=PCH_PRE&unit=PCH_SM&sinceTimePeriod=2015-01&lang=EN"
 }

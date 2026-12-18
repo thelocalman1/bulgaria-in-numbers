@@ -11,8 +11,8 @@
     "dataset": "nama_10_pc",
     "dataset_label": "Gross domestic product (GDP) and main components per capita - annual data",
     "series": "B1GQ, CP_EUR_HAB and CP_PPS_EU27_2020_HAB",
-    "eurostat_updated": "2026-12-17T11:00:00+0100",
+    "eurostat_updated": "2026-12-18T11:00:00+0100",
     "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_pc?na_item=B1GQ&unit=CP_EUR_HAB&unit=CP_PPS_EU27_2020_HAB&geo=BG&geo=EU27_2020&sinceTimePeriod=2000&lang=EN"
   },
-  "retrieved": "2026-12-17"
+  "retrieved": "2026-12-18"
 }
