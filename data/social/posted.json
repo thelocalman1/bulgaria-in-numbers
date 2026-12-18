@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-17",
+ "last_post_day": "2026-12-18",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -88,7 +88,15 @@
    "label": "Change in real farm income per full-time worker, 2026, first estimate",
    "day": "2026-12-17",
    "figure": "+17.1%"
+  },
+  "trade": {
+   "label": "Current account balance, 12 months to October 2026",
+   "day": "2026-12-18",
+   "figure": "\u2212\u20ac9.2bn"
   }
  },
- "auto_since": "2026-12-17"
+ "auto_since": "2026-12-17",
+ "data_posts": {
+  "2026-12-18": 1
+ }
 }
