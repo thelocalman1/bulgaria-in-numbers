@@ -1,16 +1,16 @@
 name: explore-tmp
-permissions:
-  contents: write
 on:
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/explore-tmp.yml", "explore_tmp.py"]
+    paths: [".github/workflows/explore-tmp.yml", "scripts/fetch_trade.py"]
+permissions:
+  contents: write
 jobs:
   x:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 explore_tmp.py
+      - run: rm -rf data/trade && python3 scripts/fetch_trade.py && python3 scripts/fetch_trade.py
       - run: |
-          git config user.name bot; git config user.email bot@x
-          git add tmpx && git commit -qm "temp files" && git push -q origin HEAD:${GITHUB_REF_NAME}
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trade && git commit -qm "Trade data from BNB (test fetch)" && git push -q origin HEAD:${GITHUB_REF_NAME}

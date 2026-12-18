@@ -27,6 +27,7 @@ DEFAULT_IMAGE_ALT = "Bulgaria in Numbers logo: three bars in white, green and re
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 
 EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}
+BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https://www.bnb.bg"}
 NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
 EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
 KZP = {"@type": "Organization", "name": "Commission for Consumer Protection (Bulgaria)", "url": "https://kolkostruva.bg"}
@@ -96,6 +97,18 @@ DATASETS = {
         "sources": [(EUROSTAT, "prc_ppp_ind_1"), (EUROSTAT, "nama_10_pc")],
         "csv": ["gdp-aic-pps-index.csv", "gdp-per-person.csv"],
         "chart": "gdp-per-person",
+    },
+    "/trade-and-investment/": {
+        "name": "Bulgaria's balance of payments, foreign direct investment and trade partners",
+        "description": "Bulgaria's current account, exports and imports of goods and services, foreign "
+                       "direct investment by month, year and investor country, and the main trading "
+                       "partners, from the Bulgarian National Bank.",
+        "keywords": ["balance of payments", "current account", "foreign direct investment", "FDI",
+                     "exports", "imports", "trade", "Bulgaria"],
+        "sources": [(BNB, "https://www.bnb.bg/Statistics/StExternalSector/index.htm")],
+        "csv": ["balance-of-payments.csv", "fdi-monthly.csv", "fdi-yearly.csv", "fdi-by-country.csv",
+                "trade-partners.csv"],
+        "chart": "trade-goods",
     },
     "/industrial-production/": {
         "name": "Industrial production in Bulgaria compared with the euro area and the EU",

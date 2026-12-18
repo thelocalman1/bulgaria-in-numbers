@@ -448,6 +448,31 @@ def card_migration() -> dict | None:
     }
 
 
+def card_trade() -> dict | None:
+    import page_trade as pt
+    if not pt.available():
+        return None
+    bop, fdi, _years, _countries, _trade, meta = pt.load()
+    cur = bop[-1]["period"]
+    lead, rest = pt.sentences(bop, fdi)
+    start = f"{int(cur[:4]) - 6}-01"
+    pts = lambda k: [(p["period"], p["value"]) for p in pt.rolling(bop, k, start)]  # noqa: E731
+    series = [{"name": "Exports", "color": ACCENT, "points": pts("goods_exports")},
+              {"name": "Imports", "color": OTHER, "points": pts("goods_imports")}]
+    return {
+        "slug": "trade", "path": pt.PATH, "kicker": "Economy",
+        "question": "Does Bulgaria earn more abroad than it spends?",
+        "figure": pt.bn_signed(pt.twelve(bop, cur, "current_account")),
+        "label": f"Current account balance, 12 months to {month_name(cur)}",
+        "sentence": (rest[1].split(". ")[0] + ".") if len(rest) > 1 else lead,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("-01") and int(p[:4]) % 2 == 0 else None,
+                            lambda v: f"€{v:,.1f}bn", lambda t: f"€{t:g}bn"),
+        "caption": f"Exports and imports of goods, 12-month totals, EUR billion, to {month_short(cur)}",
+        "source": f"Bulgarian National Bank (BNB), balance of payments ({meta['bop']['file']})",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_farm() -> dict | None:
     import page_farm as pf
     if not pf.available():
@@ -566,7 +591,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_fuel,
+         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_fuel,
          card_basket, card_euro]
 
 

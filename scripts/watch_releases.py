@@ -76,6 +76,10 @@ NSI_PAGES = [
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
     ("agricultur", "/farm-productivity/"),
 ]
+BNB_PAGES = [
+    ("balance of payments", "/trade-and-investment/"), ("direct investment", "/trade-and-investment/"),
+    ("foreign trade", "/trade-and-investment/"),
+]
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -156,9 +160,9 @@ def fits(datasets):
     return pages
 
 
-def nsi_fits(title):
+def nsi_fits(title, pages=None):
     t = title.lower()
-    return [p for k, p in NSI_PAGES if k in t][:1]
+    return [p for k, p in (pages or NSI_PAGES) if k in t][:1]
 
 
 def status(pages):
@@ -218,7 +222,7 @@ def eurostat_source(url, seen, since, getter, pause):
     return keys, found
 
 
-def rss_source(url, seen, since, getter, filter_bg, nsi=False):
+def rss_source(url, seen, since, getter, filter_bg, nsi=False, pages=None):
     keys, found = [], []
     for it in sorted(parse_rss(getter(url)), key=lambda i: i["date"]):
         key = it["title"] + " " + it["link"]
@@ -229,7 +233,7 @@ def rss_source(url, seen, since, getter, filter_bg, nsi=False):
             continue
         quotes = [it["summary"][:300]] if it["summary"] and it["title"] not in it["summary"] else []
         found.append(item_line(it["date"], it["title"], it["link"],
-                               nsi_fits(it["title"]) if nsi else None, quotes))
+                               nsi_fits(it["title"], pages) if nsi or pages else None, quotes))
     return keys, found
 
 
@@ -251,7 +255,8 @@ def collect(state, now=None, getter=fetch, pause=4.0):
     jobs = [(name, lambda s, u=url: eurostat_source(u, s, since, getter, pause))
             for name, url in EUROSTAT_FEEDS]
     jobs.append(("NSI", lambda s: rss_source(NSI_FEED, s, since, getter, False, nsi=True)))
-    jobs += [(name, lambda s, u=url, f=flt: rss_source(u, s, since, getter, f))
+    jobs += [(name, lambda s, u=url, f=flt, n=name: rss_source(
+                 u, s, since, getter, f, pages=BNB_PAGES if n.startswith("BNB") else None))
              for name, url, flt in OTHER_FEEDS]
     jobs += [(name, lambda s, u=url, p=pat, x=pre, n=name: link_source(u, p, x, s, not state.get(n), getter))
              for name, url, pat, pre in LINK_PAGES]
