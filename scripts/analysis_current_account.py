@@ -41,7 +41,7 @@ TITLES = [
     "Imports outpace exports: Bulgaria's gap with the rest of the world reaches €9.2 billion",
     "Bulgaria pays the world €9.2 billion more than it earns, and foreign profits are a big part of it",
 ]
-TITLE = TITLES[0]
+TITLE = TITLES[1]
 DEK = "Central bank figures out on December 18 show a gap wider than at any point before this year in data going back to 2010."
 TOPIC = "Economy"
 
