@@ -10,7 +10,7 @@ Usage: watch_releases.py OUT.md STATE.json
 Writes a Markdown list to OUT.md (nothing when there is nothing new) and the keys
 of every item seen to STATE.json, so a release is reported once. A source that
 fails is named at the end of the list and does not stop the others; it is tried again
-on the next run (four a day). If NSI's site is down, the NSI releases that the official
+on the next run (three a day). If NSI's site is down, the NSI releases that the official
 calendar listed as due are reported instead, marked as not confirmed. No figures
 are published from here; this only alerts.
 """
@@ -319,8 +319,8 @@ def collect(state, now=None, getter=fetch, pause=4.0):
     elif "NSI calendar" in state:
         new_state["NSI calendar"] = state["NSI calendar"]
     if failed and lines:
-        lines += [f"_Could not read on this run: {', '.join(failed)}. The check runs four times a day, "
-                  "so they will be tried again in about three hours._", ""]
+        lines += [f"_Could not read on this run: {', '.join(failed)}. The check runs three times a day, "
+                  "so they will be tried again on the next run._", ""]
     return lines, new_state
 
 
