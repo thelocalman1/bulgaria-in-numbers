@@ -1,0 +1,11 @@
+name: explore-tmp
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/explore-tmp.yml", "explore_tmp.py"]
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 explore_tmp.py

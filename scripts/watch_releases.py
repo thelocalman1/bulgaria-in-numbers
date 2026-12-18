@@ -271,7 +271,7 @@ def collect(state, now=None, getter=fetch, pause=4.0):
         if found:
             lines += [f"### {name}", ""] + found + [""]
     if failed and lines:
-        lines += [f"_Could not read today: {', '.join(failed)}. They will be checked again tomorrow._", ""]
+        lines += [f"_Could not read today: {', '.join(failed)}. The next check is in about two to three hours._", ""]
     return lines, new_state
 
 

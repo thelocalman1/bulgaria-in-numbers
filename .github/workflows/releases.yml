@@ -1,15 +1,19 @@
 name: Release watch
 
-# Once a day, list new official releases that mention Bulgaria (Eurostat, NSI, BNB,
+# Several times a day, list new official releases that mention Bulgaria (Eurostat, NSI, BNB,
 # ECB, European Commission, Employment Agency, KEVR) and open an issue with them, so
 # GitHub emails the list. Nothing on the site changes here.
 on:
   schedule:
     # GitHub starts scheduled runs late, often by 1 to 1.5 hours, so the first run is set
-    # early enough to land around 09:00 Sofia. The second is a catch-up in case GitHub
-    # drops the first; it only opens an issue if something new appeared. Times are UTC.
+    # early enough to land around 09:00 Sofia. The later runs catch releases published
+    # during the day and retry any source that was down (NSI's site sometimes is for
+    # hours). A later run only opens an issue if something new appeared. Times are UTC.
     - cron: "31 5 * * *"
     - cron: "43 8 * * *"
+    - cron: "13 11 * * *"
+    - cron: "17 13 * * *"
+    - cron: "7 16 * * *"
   workflow_dispatch:
   push:
     branches: ["claude/**"]
