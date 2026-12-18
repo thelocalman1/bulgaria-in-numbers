@@ -1,0 +1,532 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:o="urn:schemas-microsoft-com:office:office">
+<Styles>
+<Style ss:Name="Normal" ss:ID="Header">
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Center"/>
+<Font ss:Bold="1" x:Family="Swiss"/>
+</Style>
+<Style ss:Name="FormatedNumberBorderPatern" ss:ID="FormattedNumberBorderPatern">
+<Alignment ss:WrapText="1" ss:Vertical="Center"/>
+<NumberFormat ss:Format="Standard"/>
+<Borders>
+<Border ss:Weight="2" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Weight="2" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Weight="2" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Weight="2" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="1signs">
+<NumberFormat ss:Format="0.0"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="2signs">
+<NumberFormat ss:Format="0.00"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="3signs">
+<NumberFormat ss:Format="0.000"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="4signs">
+<NumberFormat ss:Format="0.0000"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="5signs">
+<NumberFormat ss:Format="0.00000"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="6signs">
+<NumberFormat ss:Format="0.000000"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="0signs">
+<NumberFormat ss:Format="0"/>
+<Alignment ss:Vertical="Bottom" ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+</Style>
+<Style ss:ID="s35">
+<Alignment ss:WrapText="1" ss:Vertical="Center" ss:Horizontal="Left"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+<Font ss:FontName="Arial Unicode MS"/>
+</Style>
+<Style ss:ID="s40">
+<Alignment ss:Vertical="Bottom"/>
+<Font ss:Bold="1" ss:Color="#7A2A29" ss:Size="12" x:Family="Swiss" x:CharSet="204"/>
+</Style>
+<Style ss:ID="s23">
+<Alignment ss:WrapText="1" ss:Vertical="Bottom"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+<Font ss:FontName="Arial Unicode MS"/>
+</Style>
+<Style ss:ID="s30">
+<Alignment ss:WrapText="1" ss:Vertical="Center" ss:Horizontal="Center"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+<Font ss:Bold="1" ss:FontName="Arial Unicode MS"/>
+</Style>
+<Style ss:ID="empty">
+<Alignment ss:Horizontal="Right"/>
+<Borders>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Bottom"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Left"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Right"/>
+<Border ss:Color="#000000" ss:Weight="1" ss:LineStyle="Continuous" ss:Position="Top"/>
+</Borders>
+<Font ss:Bold="1" ss:FontName="Arial Unicode MS"/>
+</Style>
+</Styles>
+<Worksheet ss:Name="Information">
+<Table x:FullRows="1" x:FullColumns="1" ss:ExpandedRowCount="21" ss:ExpandedColumnCount="18" border="1">
+<Column ss:Span="1" ss:Width="192"/>
+<Row ss:Height="31.5" ss:AutoFitHeight="0">
+<Cell ss:StyleID="s40">
+<Data ss:Type="String">Поток на преките чуждестранни инвестиции по вид инвестиция - годишни данни (млн. евро)</Data>
+</Cell>
+</Row>
+<Row/>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Периодичност</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Годишни данни</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Индикатор за тип на записа</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Нетни чуждестранни инвестиции в България</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Индикатор за Поток/Позиция</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Трансакции</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Насрещна страна</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Свят</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Мерна единица</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Евро</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Отрасъл на местното лице КИД 2008</Data>
+</Cell>
+<Cell ss:StyleID="s23">
+<Data ss:Type="String">Общо</Data>
+</Cell>
+</Row>
+<Row/>
+<Row/>
+<Row ss:StyleID="Header">
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">Наименование на серия</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">Код на серия</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2010</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2011</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2012</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2013</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2014</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2015</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2016</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2017</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2018</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2019</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2020</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2021</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2022</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2023</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2024</Data>
+</Cell>
+<Cell ss:StyleID="s30">
+<Data ss:Type="String">2025</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">Общо финансови активи/пасиви </Data>
+</Cell>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">FDI_BPM6.A.NI.T.F.W1.EUR.FDI_T</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1169.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1476.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1320.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1383.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">347.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1998.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">939.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1605.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">967.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1639.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2311.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1147.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">3759.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4231.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2298.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">3285.5</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">Дялов капитал  и акции и дялове на инвестиционни фондове </Data>
+</Cell>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">FDI_BPM6.A.NI.T.F5.W1.EUR.FDI_T</Data>
+</Cell>
+<Cell ss:StyleID="empty">
+<Data ss:Type="String"/>
+</Cell>
+<Cell ss:StyleID="empty">
+<Data ss:Type="String"/>
+</Cell>
+<Cell ss:StyleID="empty">
+<Data ss:Type="String"/>
+</Cell>
+<Cell ss:StyleID="empty">
+<Data ss:Type="String"/>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-1.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2524.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1346.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">836.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1604.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1002.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1449.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2083.2</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4086.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4965.2</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2401.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4100.4</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">Дялов капитал  и акции и дялове на инвестиционни фондове - различни от реинвестирана печалба </Data>
+</Cell>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">FDI_BPM6.A.NI.T.F5A.W1.EUR.FDI_T</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1688.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1127.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1087.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1228.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1034.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1586.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">255.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-25.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">390.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-156.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">484.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">145.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1441.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">499.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">529.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-52.6</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">Дялов капитал  и акции и дялове на инвестиционни фондове - реинвестирана печалба </Data>
+</Cell>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">FDI_BPM6.A.NI.T.F5B.W1.EUR.FDI_T</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-445.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-173.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-367.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">124.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-1036.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">938.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1091.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">861.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1214.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1158.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">965.9</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1938.2</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">2645.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4465.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">1872.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">4153.0</Data>
+</Cell>
+</Row>
+<Row>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">Дългови инструменти </Data>
+</Cell>
+<Cell ss:StyleID="s35">
+<Data ss:Type="String">FDI_BPM6.A.NI.T.FL.W1.EUR.FDI_T</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-73.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">522.4</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">601.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">30.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">348.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-526.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-406.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">769.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-636.8</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">637.3</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">862.0</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-935.7</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-326.5</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-733.6</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-103.1</Data>
+</Cell>
+<Cell ss:StyleID="1signs">
+<Data ss:Type="Number">-814.9</Data>
+</Cell>
+</Row>
+</Table>
+</Worksheet>
+</Workbook>
