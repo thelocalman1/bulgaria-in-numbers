@@ -1,0 +1,703 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Bulgaria in Numbers//Release calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Data releases (BG in Numbers)
+X-WR-TIMEZONE:Europe/Sofia
+BEGIN:VEVENT
+UID:bin-release-2026-12-15-0@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20261215T110000
+DTEND;TZID=Europe/Sofia:20261215T113000
+SUMMARY:NSI: Inflation\, November 2026\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2026-12-17-1@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20261217T120000
+DTEND;TZID=Europe/Sofia:20261217T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, November 2026
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2026-12-17-2@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20261217T120000
+DTEND;TZID=Europe/Sofia:20261217T123000
+SUMMARY:Eurostat: Price levels and PPS\, 2023-2025 revisions
+DESCRIPTION:Site page: /gdp-per-person/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2026-12-17-3@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20261217T160000
+DTEND;TZID=Europe/Sofia:20261217T163000
+SUMMARY:NSI: Consumption per person in PPS (AIC)\, 2025
+DESCRIPTION:Site page: /gdp-per-person/ (NSI context)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-05-4@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270105T110000
+DTEND;TZID=Europe/Sofia:20270105T113000
+SUMMARY:NSI: Inflation flash estimate\, December 2026
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-06-5@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270106T120000
+DTEND;TZID=Europe/Sofia:20270106T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, December 2026
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-07-6@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270107T120000
+DTEND;TZID=Europe/Sofia:20270107T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, November 2026
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-15-7@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270115T110000
+DTEND;TZID=Europe/Sofia:20270115T113000
+SUMMARY:NSI: Inflation\, December 2026\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-19-8@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270119T120000
+DTEND;TZID=Europe/Sofia:20270119T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, December 2026
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-01-29-9@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270129T120000
+DTEND;TZID=Europe/Sofia:20270129T123000
+SUMMARY:Eurostat: Minimum wages across the EU\, First semester 2027
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-01-10@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270201T120000
+DTEND;TZID=Europe/Sofia:20270201T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, December 2026
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-02-11@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270202T120000
+DTEND;TZID=Europe/Sofia:20270202T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, January 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-03-12@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270203T110000
+DTEND;TZID=Europe/Sofia:20270203T113000
+SUMMARY:NSI: Inflation flash estimate\, January 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-15-13@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270215T110000
+DTEND;TZID=Europe/Sofia:20270215T113000
+SUMMARY:NSI: Average wage\, Q4 2026
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-15-14@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270215T110000
+DTEND;TZID=Europe/Sofia:20270215T113000
+SUMMARY:NSI: Labour Force Survey\, Q4 2026
+DESCRIPTION:Site page: related to /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-16-15@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270216T110000
+DTEND;TZID=Europe/Sofia:20270216T113000
+SUMMARY:NSI: Inflation\, January 2027\, preliminary
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-24-16@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270224T120000
+DTEND;TZID=Europe/Sofia:20270224T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, January 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-02-26-17@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270226T110000
+DTEND;TZID=Europe/Sofia:20270226T113000
+SUMMARY:NSI: Average wage\, 2026 full year\, preliminary
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-01-18@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270301T110000
+DTEND;TZID=Europe/Sofia:20270301T113000
+SUMMARY:NSI: Inflation flash estimate\, February 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-02-19@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270302T120000
+DTEND;TZID=Europe/Sofia:20270302T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, February 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-04-20@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270304T120000
+DTEND;TZID=Europe/Sofia:20270304T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, January 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-15-21@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270315T110000
+DTEND;TZID=Europe/Sofia:20270315T113000
+SUMMARY:NSI: Labour Force Survey\, 2026 - Annual data
+DESCRIPTION:Site page: related to /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-17-22@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270317T110000
+DTEND;TZID=Europe/Sofia:20270317T113000
+SUMMARY:NSI: Inflation\, January 2027 final and February 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-17-23@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270317T120000
+DTEND;TZID=Europe/Sofia:20270317T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, February 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-25-24@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270325T110000
+DTEND;TZID=Europe/Sofia:20270325T113000
+SUMMARY:NSI: GDP per person in PPS\, 2026 (flash estimate)
+DESCRIPTION:Site page: /gdp-per-person/ (NSI context)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-30-25@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270330T110000
+DTEND;TZID=Europe/Sofia:20270330T113000
+SUMMARY:NSI: Inflation flash estimate\, March 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-03-31-26@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270331T110000
+DTEND;TZID=Europe/Sofia:20270331T113000
+SUMMARY:NSI: Electricity and gas prices\, second half of 2026
+DESCRIPTION:Site page: related (future page)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-01-27@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270401T120000
+DTEND;TZID=Europe/Sofia:20270401T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, March 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-02-28@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270402T120000
+DTEND;TZID=Europe/Sofia:20270402T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, February 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-14-29@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270414T110000
+DTEND;TZID=Europe/Sofia:20270414T113000
+SUMMARY:NSI: Inflation\, March 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-19-30@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270419T120000
+DTEND;TZID=Europe/Sofia:20270419T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, March 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-22-31@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270422T120000
+DTEND;TZID=Europe/Sofia:20270422T123000
+SUMMARY:Eurostat: Price levels and GDP per person in PPS\, 2026 (preliminary)
+DESCRIPTION:Site page: /gdp-per-person/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-29-32@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270429T110000
+DTEND;TZID=Europe/Sofia:20270429T113000
+SUMMARY:NSI: Inflation flash estimate\, April 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-29-33@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270429T110000
+DTEND;TZID=Europe/Sofia:20270429T113000
+SUMMARY:NSI: Population and demographic processes\, 2026 (births\, deaths\, migration)
+DESCRIPTION:Site page: /population/ (NSI context)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-04-30-34@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270430T120000
+DTEND;TZID=Europe/Sofia:20270430T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, March 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-05-03-35@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270503T120000
+DTEND;TZID=Europe/Sofia:20270503T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, April 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-05-17-36@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270517T110000
+DTEND;TZID=Europe/Sofia:20270517T113000
+SUMMARY:NSI: Average wage\, Q1 2027
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-05-18-37@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270518T110000
+DTEND;TZID=Europe/Sofia:20270518T113000
+SUMMARY:NSI: Inflation\, April 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-05-20-38@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270520T120000
+DTEND;TZID=Europe/Sofia:20270520T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, April 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-05-21-39@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270521T110000
+DTEND;TZID=Europe/Sofia:20270521T113000
+SUMMARY:NSI: Labour Force Survey\, Q1 2027
+DESCRIPTION:Site page: related to /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-01-40@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270601T110000
+DTEND;TZID=Europe/Sofia:20270601T113000
+SUMMARY:NSI: Inflation flash estimate\, May 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-01-41@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270601T120000
+DTEND;TZID=Europe/Sofia:20270601T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, May 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-01-42@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270601T120000
+DTEND;TZID=Europe/Sofia:20270601T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, April 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-15-43@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270615T110000
+DTEND;TZID=Europe/Sofia:20270615T113000
+SUMMARY:NSI: Inflation\, May 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-16-44@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270616T120000
+DTEND;TZID=Europe/Sofia:20270616T123000
+SUMMARY:Eurostat: Price levels and GDP per person in PPS\, 2026 (first estimate)
+DESCRIPTION:Site page: /gdp-per-person/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-17-45@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270617T120000
+DTEND;TZID=Europe/Sofia:20270617T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, May 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-18-46@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270618T110000
+DTEND;TZID=Europe/Sofia:20270618T113000
+SUMMARY:NSI: Price levels in the EU\, 2026 (how expensive Bulgaria is)
+DESCRIPTION:Site page: related
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-06-30-47@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270630T110000
+DTEND;TZID=Europe/Sofia:20270630T113000
+SUMMARY:NSI: Inflation flash estimate\, June 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-01-48@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270701T120000
+DTEND;TZID=Europe/Sofia:20270701T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, June 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-01-49@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270701T120000
+DTEND;TZID=Europe/Sofia:20270701T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, May 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-12-50@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270712T120000
+DTEND;TZID=Europe/Sofia:20270712T123000
+SUMMARY:Eurostat: Population on 1 January 2027 and change during 2026
+DESCRIPTION:Site page: /population/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-15-51@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270715T110000
+DTEND;TZID=Europe/Sofia:20270715T113000
+SUMMARY:NSI: Inflation\, June 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-19-52@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270719T120000
+DTEND;TZID=Europe/Sofia:20270719T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, June 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-22-53@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270722T120000
+DTEND;TZID=Europe/Sofia:20270722T123000
+SUMMARY:Eurostat: GDP per person in PPS\, 2026
+DESCRIPTION:Site page: /gdp-per-person/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-30-54@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270730T110000
+DTEND;TZID=Europe/Sofia:20270730T113000
+SUMMARY:NSI: Inflation flash estimate\, July 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-30-55@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270730T120000
+DTEND;TZID=Europe/Sofia:20270730T123000
+SUMMARY:Eurostat: Minimum wages across the EU\, Second semester 2027
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-07-30-56@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270730T120000
+DTEND;TZID=Europe/Sofia:20270730T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, June 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-03-57@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270803T120000
+DTEND;TZID=Europe/Sofia:20270803T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, July 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-12-58@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270812T110000
+DTEND;TZID=Europe/Sofia:20270812T113000
+SUMMARY:NSI: Average wage\, Q2 2027
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-13-59@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270813T110000
+DTEND;TZID=Europe/Sofia:20270813T113000
+SUMMARY:NSI: Labour Force Survey\, Q2 2027
+DESCRIPTION:Site page: related to /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-17-60@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270817T110000
+DTEND;TZID=Europe/Sofia:20270817T113000
+SUMMARY:NSI: Inflation\, July 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-18-61@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270818T120000
+DTEND;TZID=Europe/Sofia:20270818T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, July 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-08-31-62@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270831T110000
+DTEND;TZID=Europe/Sofia:20270831T113000
+SUMMARY:NSI: Inflation flash estimate\, August 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-01-63@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270901T120000
+DTEND;TZID=Europe/Sofia:20270901T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, August 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-01-64@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270901T120000
+DTEND;TZID=Europe/Sofia:20270901T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, July 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-15-65@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270915T110000
+DTEND;TZID=Europe/Sofia:20270915T113000
+SUMMARY:NSI: Inflation\, August 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-17-66@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270917T120000
+DTEND;TZID=Europe/Sofia:20270917T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, August 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-30-67@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270930T110000
+DTEND;TZID=Europe/Sofia:20270930T113000
+SUMMARY:NSI: Electricity and gas prices\, first half of 2027
+DESCRIPTION:Site page: related (future page)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-09-30-68@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20270930T120000
+DTEND;TZID=Europe/Sofia:20270930T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, August 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-10-01-69@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271001T110000
+DTEND;TZID=Europe/Sofia:20271001T113000
+SUMMARY:NSI: Inflation flash estimate\, September 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-10-01-70@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271001T120000
+DTEND;TZID=Europe/Sofia:20271001T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, September 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-10-14-71@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271014T110000
+DTEND;TZID=Europe/Sofia:20271014T113000
+SUMMARY:NSI: Inflation\, September 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-10-19-72@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271019T120000
+DTEND;TZID=Europe/Sofia:20271019T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, September 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-03-73@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271103T110000
+DTEND;TZID=Europe/Sofia:20271103T113000
+SUMMARY:NSI: Inflation flash estimate\, October 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-03-74@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271103T120000
+DTEND;TZID=Europe/Sofia:20271103T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, September 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-04-75@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271104T120000
+DTEND;TZID=Europe/Sofia:20271104T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, October 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-12-76@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271112T110000
+DTEND;TZID=Europe/Sofia:20271112T113000
+SUMMARY:NSI: Average wage\, Q3 2027
+DESCRIPTION:Site page: /wages/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-12-77@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271112T110000
+DTEND;TZID=Europe/Sofia:20271112T113000
+SUMMARY:NSI: Labour Force Survey\, Q3 2027
+DESCRIPTION:Site page: related to /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-16-78@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271116T110000
+DTEND;TZID=Europe/Sofia:20271116T113000
+SUMMARY:NSI: Inflation\, October 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-17-79@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271117T120000
+DTEND;TZID=Europe/Sofia:20271117T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, October 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-11-30-80@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271130T110000
+DTEND;TZID=Europe/Sofia:20271130T113000
+SUMMARY:NSI: Inflation flash estimate\, November 2027
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-01-81@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271201T120000
+DTEND;TZID=Europe/Sofia:20271201T123000
+SUMMARY:Eurostat: Euro area inflation flash (includes Bulgaria)\, November 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-02-82@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271202T120000
+DTEND;TZID=Europe/Sofia:20271202T123000
+SUMMARY:Eurostat: Unemployment\, all EU countries\, October 2027
+DESCRIPTION:Site page: /unemployment/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-15-83@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271215T110000
+DTEND;TZID=Europe/Sofia:20271215T113000
+SUMMARY:NSI: Inflation\, November 2027\, full release
+DESCRIPTION:Site page: news hook (site follows Eurostat)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-16-84@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271216T120000
+DTEND;TZID=Europe/Sofia:20271216T123000
+SUMMARY:Eurostat: Price levels and PPS\, 2024-2026 revisions
+DESCRIPTION:Site page: /gdp-per-person/
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-17-85@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271217T110000
+DTEND;TZID=Europe/Sofia:20271217T113000
+SUMMARY:NSI: Consumption per person in PPS (AIC)\, 2026
+DESCRIPTION:Site page: /gdp-per-person/ (NSI context)
+END:VEVENT
+BEGIN:VEVENT
+UID:bin-release-2027-12-17-86@bulgariainnumbers.eu
+DTSTAMP:20261214T170000Z
+DTSTART;TZID=Europe/Sofia:20271217T120000
+DTEND;TZID=Europe/Sofia:20271217T123000
+SUMMARY:Eurostat: HICP inflation\, all EU countries\, November 2027
+DESCRIPTION:Site page: /inflation/\, /prices-since-euro/\, basket food line
+END:VEVENT
+END:VCALENDAR

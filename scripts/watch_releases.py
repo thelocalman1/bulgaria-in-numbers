@@ -277,6 +277,39 @@ def nsi_calendar_source(seen, since, now, path=CALENDAR):
     return keys, found
 
 
+def calendar_events(path=CALENDAR):
+    """[(uid, start datetime, summary)] from the hand-checked release calendar."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return []
+    out = []
+    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        uid = re.search(r"^UID:(.+)$", block, re.M)
+        start = re.search(r"^DTSTART[^:]*:(\d{8}T\d{4})", block, re.M)
+        summary = re.search(r"^SUMMARY:(.+)$", block, re.M)
+        if not (uid and start and summary):
+            continue
+        # calendar times are Sofia time; winter offset is enough for a "was it due" check
+        when = datetime.strptime(start.group(1), "%Y%m%dT%H%M").replace(tzinfo=timezone(timedelta(hours=2)))
+        out.append((uid.group(1).strip(), when, summary.group(1).strip().replace("\\,", ",")))
+    return out
+
+
+def nsi_calendar_source(seen, since, now, path=CALENDAR):
+    """NSI releases the official calendar listed as due, for when NSI's site is down."""
+    keys, found = [], []
+    since = max(since, now - timedelta(hours=36))  # older ones were read from the feed in time
+    for uid, when, summary in calendar_events(path):
+        if not summary.startswith("NSI:") or not since <= when <= now:
+            continue
+        keys.append(uid)
+        if uid not in seen:
+            found.append(f"- {fmt_date(when)}: {summary[4:].strip()} · due per NSI's release calendar; "
+                         "NSI's site could not be reached, so the release itself is not confirmed yet")
+    return keys, found
+
+
 def link_source(url, pattern, prefix, seen, first_time, getter):
     links = page_links(getter(url), url, pattern)
     if not links:
