@@ -28,6 +28,7 @@ import fetch_population
 import fetch_rail
 import fetch_unemployment
 import fetch_migration
+import fetch_trade
 import fetch_vacancies
 import fetch_wages
 
@@ -116,6 +117,15 @@ def sources() -> list[dict]:
          "what": "GDP per person in euros",
          "code": gdp.get("money", {}).get("dataset", "nama_10_pc") if isinstance(gdp.get("money"), dict) else "nama_10_pc",
          "when": "Once a year.", "meta": gdp},
+        {"page": ("Trade and investment", "/trade-and-investment/"), "inst": "Bulgarian National Bank (BNB)",
+         "what": "Balance of payments, standard presentation, monthly",
+         "code": fetch_trade.BOP_FILE, "when": "Monthly, about seven weeks after the month ends.",
+         "meta": _meta("trade/meta.json")},
+        {"page": ("Trade and investment", "/trade-and-investment/"), "inst": "Bulgarian National Bank (BNB)",
+         "what": "Foreign direct investment in Bulgaria by kind and by investor country, and exports "
+                 "and imports of goods by main trading partner",
+         "code": "BNB statistical database (FDI_BPM6, FTRD)",
+         "when": "Monthly; investment by country once a year.", "meta": _meta("trade/meta.json")},
         {"page": ("Job vacancies", "/job-vacancies/"), "inst": "Eurostat",
          "what": "Job vacancy rate, industry, construction and services, not seasonally adjusted",
          "code": _meta("vacancies/meta.json").get("dataset", fetch_vacancies.DATASET),
@@ -217,6 +227,12 @@ def checks() -> list[tuple[str, str]]:
          f"{fetch_migration.FLOW_RANGE[1]:,} a year, net migration that is not arrivals minus "
          f"departures, two NSI files that disagree, or a revision of more than "
          f"{_pct(fetch_migration.MAX_REVISION)} to a published year."),
+        ("Trade and investment",
+         f"Monthly goods exports or imports outside EUR {fetch_trade.GOODS_RANGE[0]:,} to "
+         f"{fetch_trade.GOODS_RANGE[1]:,} million, investment parts that do not add up to the total, "
+         f"investment by country that does not match the total, trade and balance of payments goods "
+         f"figures more than 30% apart, a revision of more than {_pct(fetch_trade.MAX_REVISION)} to a "
+         f"month more than two years old, or a newest month more than {fetch_trade.MAX_STALENESS_DAYS} days old."),
         ("GDP per person",
          f"A move of more than {_num(g.MAX_JUMP)} index points in a year, or a revision of more than "
          f"{_num(g.MAX_REVISION)} points."),

@@ -81,6 +81,10 @@ NSI_PAGES = [
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
     ("agricultur", "/farm-productivity/"),
 ]
+BNB_PAGES = [
+    ("balance of payments", "/trade-and-investment/"), ("direct investment", "/trade-and-investment/"),
+    ("foreign trade", "/trade-and-investment/"),
+]
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -163,9 +167,9 @@ def fits(datasets):
     return pages
 
 
-def nsi_fits(title):
+def nsi_fits(title, pages=None):
     t = title.lower()
-    return [p for k, p in NSI_PAGES if k in t][:1]
+    return [p for k, p in (pages or NSI_PAGES) if k in t][:1]
 
 
 def status(pages):
@@ -225,7 +229,7 @@ def eurostat_source(url, seen, since, getter, pause):
     return keys, found
 
 
-def rss_source(url, seen, since, getter, filter_bg, nsi=False):
+def rss_source(url, seen, since, getter, filter_bg, nsi=False, pages=None):
     keys, found = [], []
     for it in sorted(parse_rss(getter(url)), key=lambda i: i["date"]):
         key = it["title"] + " " + it["link"]
@@ -236,7 +240,40 @@ def rss_source(url, seen, since, getter, filter_bg, nsi=False):
             continue
         quotes = [it["summary"][:300]] if it["summary"] and it["title"] not in it["summary"] else []
         found.append(item_line(it["date"], it["title"], it["link"],
-                               nsi_fits(it["title"]) if nsi else None, quotes))
+                               nsi_fits(it["title"], pages) if nsi or pages else None, quotes))
+    return keys, found
+
+
+def calendar_events(path=CALENDAR):
+    """[(uid, start datetime, summary)] from the hand-checked release calendar."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return []
+    out = []
+    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        uid = re.search(r"^UID:(.+)$", block, re.M)
+        start = re.search(r"^DTSTART[^:]*:(\d{8}T\d{4})", block, re.M)
+        summary = re.search(r"^SUMMARY:(.+)$", block, re.M)
+        if not (uid and start and summary):
+            continue
+        # calendar times are Sofia time; winter offset is enough for a "was it due" check
+        when = datetime.strptime(start.group(1), "%Y%m%dT%H%M").replace(tzinfo=timezone(timedelta(hours=2)))
+        out.append((uid.group(1).strip(), when, summary.group(1).strip().replace("\\,", ",")))
+    return out
+
+
+def nsi_calendar_source(seen, since, now, path=CALENDAR):
+    """NSI releases the official calendar listed as due, for when NSI's site is down."""
+    keys, found = [], []
+    since = max(since, now - timedelta(hours=36))  # older ones were read from the feed in time
+    for uid, when, summary in calendar_events(path):
+        if not summary.startswith("NSI:") or not since <= when <= now:
+            continue
+        keys.append(uid)
+        if uid not in seen:
+            found.append(f"- {fmt_date(when)}: {summary[4:].strip()} · due per NSI's release calendar; "
+                         "NSI's site could not be reached, so the release itself is not confirmed yet")
     return keys, found
 
 
@@ -291,7 +328,8 @@ def collect(state, now=None, getter=fetch, pause=4.0):
     jobs = [(name, lambda s, u=url: eurostat_source(u, s, since, getter, pause))
             for name, url in EUROSTAT_FEEDS]
     jobs.append(("NSI", lambda s: rss_source(NSI_FEED, s, since, getter, False, nsi=True)))
-    jobs += [(name, lambda s, u=url, f=flt: rss_source(u, s, since, getter, f))
+    jobs += [(name, lambda s, u=url, f=flt, n=name: rss_source(
+                 u, s, since, getter, f, pages=BNB_PAGES if n.startswith("BNB") else None))
              for name, url, flt in OTHER_FEEDS]
     jobs += [(name, lambda s, u=url, p=pat, x=pre, n=name: link_source(u, p, x, s, not state.get(n), getter))
              for name, url, pat, pre in LINK_PAGES]

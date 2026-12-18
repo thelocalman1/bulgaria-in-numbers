@@ -56,7 +56,7 @@ TILES = {
                ("rail", "Rail safety", "train-front")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
-                ("farm", "Farm productivity", "wheat")],
+                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
 }
 
 
@@ -147,6 +147,10 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "rail":
         return (f"{s['value']:.2f}", f"Significant rail accidents per million train-kilometers, {s['period']}",
                 "/rail-safety/")
+    if key == "trade":
+        from page_trade import bn_signed
+        return (bn_signed(s["value"]), f"Current account balance, 12 months to {month_name(s['period'])}",
+                "/trade-and-investment/")
     if key == "farm":
         from text_euro import signed
         return (signed(s["value"]), f"Change in real farm income per full-time worker, {s['period']}"

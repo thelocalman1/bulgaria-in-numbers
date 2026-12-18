@@ -79,6 +79,10 @@ RELEASED = {
                       lambda: _iso(_meta("vacancies")["eurostat_updated"])),
     "migration": ("Migration", "plane",
                   lambda: parsedate_to_datetime(_meta("migration")["age"]["file_last_modified"]).date().isoformat()),
+    # BNB's file stamp can be a day before the release, so the "data as of" date in its footnote wins.
+    "trade": ("Trade and investment", "ship",
+              lambda: (datetime.strptime(_meta("trade")["bop"]["as_of"], "%d %B %Y").date().isoformat()
+                       if _meta("trade")["bop"].get("as_of") else _meta("trade")["retrieved"])),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),

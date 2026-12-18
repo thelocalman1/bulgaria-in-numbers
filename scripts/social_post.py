@@ -70,6 +70,7 @@ TOPIC_TAGS = {
     "industrial-production": ["#Industry", "#Economy"], "job-vacancies": ["#Jobs", "#LabourMarket"],
     "rail-safety": ["#Rail", "#Safety"], "farm-productivity": ["#Farming", "#Agriculture"],
     "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
+    "trade": ["#Trade", "#Investment"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 
