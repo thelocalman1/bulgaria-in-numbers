@@ -171,6 +171,11 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_food_markups.py
 
+      - name: Freeze data for the current account article (BNB copy, Eurostat bop_gdp6_q; once)
+        id: caarticle
+        continue-on-error: true
+        run: python scripts/fetch_current_account_article.py
+
       - name: Fetch article photos and their credits (Wikimedia Commons)
         id: photos
         continue-on-error: true
