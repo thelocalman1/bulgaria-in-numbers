@@ -63,7 +63,8 @@ class WatchTest(unittest.TestCase):
         self.assertIn("**on the site:** /inflation/", text)
         self.assertIn("**not on the site yet**", text)
         self.assertNotIn("Seen before", text)
-        self.assertIn("Could not read today: KEVR", text)
+        self.assertIn("Could not read on this run: KEVR", text)
+        self.assertNotIn("NSI calendar", text)
         # first look at a page without a feed reports nothing, the second reports new links
         self.assertNotIn("Monthly bulletin", text)
         self.pages[w.LINK_PAGES[0][1]] = LINKS_NEW
@@ -75,6 +76,21 @@ class WatchTest(unittest.TestCase):
     def test_nothing_new(self):
         text, _ = self.run_once({}, now=datetime(2027, 3, 1, tzinfo=timezone.utc))
         self.assertEqual(text, "")
+
+    def test_nsi_down_uses_calendar(self):
+        def getter(url):
+            if url == w.NSI_FEED:
+                raise OSError("HTTP Error 522")
+            return self.getter(url)
+        now = datetime(2026, 12, 15, 12, tzinfo=timezone.utc)
+        lines, new = w.collect({"NSI": ["kept"]}, now=now, getter=getter, pause=0)
+        text = "\n".join(lines)
+        self.assertIn("### NSI calendar", text)
+        self.assertIn("Inflation, November 2026, full release · due per NSI's release calendar", text)
+        self.assertIn("Could not read on this run: NSI", text)
+        self.assertEqual(new["NSI"], ["kept"])  # NSI items are still reported once it is back
+        lines2, _ = w.collect(new, now=now, getter=getter, pause=0)
+        self.assertNotIn("due per NSI's release calendar", "\n".join(lines2))  # once only
 
 
 if __name__ == "__main__":

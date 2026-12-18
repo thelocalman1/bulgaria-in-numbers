@@ -9,7 +9,9 @@ and the energy regulator KEVR (pages without a feed: new links are reported).
 Usage: watch_releases.py OUT.md STATE.json
 Writes a Markdown list to OUT.md (nothing when there is nothing new) and the keys
 of every item seen to STATE.json, so a release is reported once. A source that
-fails is named at the end of the list and does not stop the others. No figures
+fails is named at the end of the list and does not stop the others; it is tried again
+on the next run (three a day). If NSI's site is down, the NSI releases that the official
+calendar listed as due are reported instead, marked as not confirmed. No figures
 are published from here; this only alerts.
 """
 import json
@@ -34,6 +36,9 @@ _ES = ("https://ec.europa.eu/eurostat/en/search?p_p_id=estatsearchportlet_WAR_es
 EUROSTAT_FEEDS = [("Eurostat news", _ES + "CAT_EURNEW"),
                   ("Euro indicators", _ES + "CAT_PREREL")]
 NSI_FEED = "https://www.nsi.bg/en/pressreleases.xml"
+# Official release dates (from the NSI and Eurostat calendars, Dec 2026 to Dec 2027).
+# Used only when NSI's site cannot be reached, to say which NSI releases were due.
+CALENDAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "releases", "calendar.ics")
 
 # (name, feed URL, keep only items whose title or summary names Bulgaria)
 OTHER_FEEDS = [
@@ -99,6 +104,8 @@ def fetch(url, tries=4):
             if i == tries - 1:
                 raise
             wait = 5 * (i + 1)
+            if (getattr(e, "code", None) or 0) >= 500:  # server down or timing out: give it longer
+                wait = 20 * (i + 1)
             if getattr(e, "code", None) == 429:  # Eurostat rate limit: back off properly
                 wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
                 wait = max(wait, 30 * (i + 1))
@@ -233,6 +240,39 @@ def rss_source(url, seen, since, getter, filter_bg, nsi=False):
     return keys, found
 
 
+def calendar_events(path=CALENDAR):
+    """[(uid, start datetime, summary)] from the hand-checked release calendar."""
+    try:
+        text = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return []
+    out = []
+    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        uid = re.search(r"^UID:(.+)$", block, re.M)
+        start = re.search(r"^DTSTART[^:]*:(\d{8}T\d{4})", block, re.M)
+        summary = re.search(r"^SUMMARY:(.+)$", block, re.M)
+        if not (uid and start and summary):
+            continue
+        # calendar times are Sofia time; winter offset is enough for a "was it due" check
+        when = datetime.strptime(start.group(1), "%Y%m%dT%H%M").replace(tzinfo=timezone(timedelta(hours=2)))
+        out.append((uid.group(1).strip(), when, summary.group(1).strip().replace("\\,", ",")))
+    return out
+
+
+def nsi_calendar_source(seen, since, now, path=CALENDAR):
+    """NSI releases the official calendar listed as due, for when NSI's site is down."""
+    keys, found = [], []
+    since = max(since, now - timedelta(hours=36))  # older ones were read from the feed in time
+    for uid, when, summary in calendar_events(path):
+        if not summary.startswith("NSI:") or not since <= when <= now:
+            continue
+        keys.append(uid)
+        if uid not in seen:
+            found.append(f"- {fmt_date(when)}: {summary[4:].strip()} · due per NSI's release calendar; "
+                         "NSI's site could not be reached, so the release itself is not confirmed yet")
+    return keys, found
+
+
 def link_source(url, pattern, prefix, seen, first_time, getter):
     links = page_links(getter(url), url, pattern)
     if not links:
@@ -270,8 +310,17 @@ def collect(state, now=None, getter=fetch, pause=4.0):
         new_state[name] = merged[-400:]
         if found:
             lines += [f"### {name}", ""] + found + [""]
+    if "NSI" in failed:
+        name = "NSI calendar"
+        keys, found = nsi_calendar_source(set(state.get(name, [])), since, now)
+        new_state[name] = (state.get(name, []) + [k for k in keys if k not in state.get(name, [])])[-400:]
+        if found:
+            lines += [f"### {name}", ""] + found + [""]
+    elif "NSI calendar" in state:
+        new_state["NSI calendar"] = state["NSI calendar"]
     if failed and lines:
-        lines += [f"_Could not read today: {', '.join(failed)}. They will be checked again tomorrow._", ""]
+        lines += [f"_Could not read on this run: {', '.join(failed)}. The check runs three times a day, "
+                  "so they will be tried again on the next run._", ""]
     return lines, new_state
 
 
