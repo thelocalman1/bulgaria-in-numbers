@@ -80,7 +80,8 @@
   "ECB selects design for new euro banknotes https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
   "Monetary policy decisions https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
   "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A) https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-  "ECB wage tracker at 2.7% in 2027 https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html"
+  "ECB wage tracker at 2.7% in 2027 https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
+  "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates) https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
  ],
  "ECB statistical releases": [
   "Euro area monthly balance of payments: July 2026 https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp260918~ef4843e4f5.en.html",
@@ -153,7 +154,6 @@
   "Commission services agree framework for cooperation with Mexico's National Antitrust Commission https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2746",
   "Questions and answers on the Diversify EU package https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2721",
   "Introductory remarks by Commissioner Kubilius during final inter-institutional negotiations (Trilogue) on Military Mobility Package https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2803",
-  "Solidarity with Ukraine https://ec.europa.eu/commission/presscorner/detail/en/fs_24_6565",
   "Commission appoints Laure Huberty as Head of Representation in Luxembourg https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2768",
   "Commission proposes higher standards on animal welfare with a ban on cages for poultry and on mass killing of day-old chicks https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2770",
   "Questions and answers on the Modernisation of Animal Welfare rules for Poultry https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2772",
@@ -258,9 +258,12 @@
   "Statement by President von der Leyen with Serbian Acting President Aleksandar Čupić https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
   "Commission announces tentative allocation of remaining €12.7 billion under SAFE https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
   "Statement by Executive Vice-President Virkkunen and Commissioners Brunner and Šuica ahead of International Migrants Day https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879",
+  "Commission approves Boston Scientific's acquisition of Penumbra, subject to conditions https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2863",
   "Commission updates EU steel tariff quota distribution https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2852",
+  "Solidarity with Ukraine https://ec.europa.eu/commission/presscorner/detail/en/fs_24_6565",
   "Daily News 18 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2882",
-  "EU leaders mark signature of historic EU-India free trade agreement and showcase Europe's full support to Ukraine https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2883"
+  "EU leaders mark signature of historic EU-India free trade agreement and showcase Europe's full support to Ukraine https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2883",
+  "EU and United Kingdom agree 2027 fishing opportunities worth more than €1.55 billion for EU fishers https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2885"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
@@ -492,14 +495,15 @@
  ],
  "KEVR energy regulator news (BG)": [
   "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html",
+  "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html",
+  "https://www.dker.bg/news/1412/65/spravka-na-kevr-pokazva-potreblenieto-na-elektroenergiya-v-domakinstvata-narastva-s-60-65-protsenta-prez-m-dekemvri-v-sravnenie-s-predhodniya-mesets.html",
   "https://www.dker.bg/news/1411/65/kevr-opredeli-kompensatsii-za-mesets-noemvri-za-pokrivane-na-chast-ot-razhodite-na-bitovite-krajni-klienti-za-elektricheska-energiya.html",
   "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
-  "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html",
-  "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html"
+  "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html"
  ],
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
