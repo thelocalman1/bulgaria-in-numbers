@@ -1,0 +1,16 @@
+# Ministry of Finance inbox
+
+minfin.bg blocks automatic downloads, so its monthly budget bulletin is dropped here by hand.
+
+1. On minfin.bg, open Статистика > Месечен бюлетин за изпълнението на бюджета and download the
+   newest month's PDF ("Информационен бюлетин. Изпълнение на държавния бюджет и основните
+   показатели по консолидираната фискална програма").
+2. On github.com, open this folder (inbox/minfin), click "Add file" > "Upload files", drop the
+   PDF and click "Commit changes". Any file name works.
+3. The site update starts on its own. It reads the figures, publishes them on
+   /government-debt-and-budget/, keeps the PDF as data/minfin/bulletins/BULETIN_<year>-<month>.pdf
+   and empties this folder. If the file stays here, it could not be read: the pipeline alert
+   issue says why.
+
+The bulletin for a month usually appears in the last working days of the following month
+(October 2026 was published on November 30, 2026).

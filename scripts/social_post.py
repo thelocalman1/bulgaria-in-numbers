@@ -71,6 +71,7 @@ TOPIC_TAGS = {
     "rail-safety": ["#Rail", "#Safety"], "farm-productivity": ["#Farming", "#Agriculture"],
     "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
+    "state-budget": ["#Budget", "#PublicFinance"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 

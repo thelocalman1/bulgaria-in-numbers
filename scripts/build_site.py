@@ -802,6 +802,10 @@ def main() -> int:
         for src, name in NEW_CSV[pid]:
             if (NEW_PAGES[pid].DATA_DIR / src).exists():
                 shutil.copy(NEW_PAGES[pid].DATA_DIR / src, SITE_DIR / "data" / name)
+    # Ministry of Finance bulletins dropped into inbox/minfin/: the figures and the archived PDFs.
+    if (page_public_finances.MINFIN_DIR / "budget_monthly.csv").exists():
+        shutil.copy(page_public_finances.MINFIN_DIR / "budget_monthly.csv", SITE_DIR / "data" / "minfin-budget-monthly.csv")
+        shutil.copytree(page_public_finances.MINFIN_DIR / "bulletins", SITE_DIR / "data" / "minfin", dirs_exist_ok=True)
     if has_fuel:
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_weekly.csv", SITE_DIR / "data" / "fuel-prices-weekly.csv")
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_latest_eu.csv", SITE_DIR / "data" / "fuel-prices-eu-latest.csv")

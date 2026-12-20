@@ -12,7 +12,7 @@ import nav
 import ranks
 import viz
 from chart import line_chart
-from common import ROOT
+from common import ROOT, month_name
 from eurostat import COUNTRY
 
 DATA_DIR = ROOT / "data" / "public-finances"
@@ -60,6 +60,51 @@ def _read(name: str) -> list[dict]:
         return []
     with p.open(newline="") as f:
         return [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+
+
+MINFIN_DIR = ROOT / "data" / "minfin"
+MINFIN_NAME = ("Monthly bulletin on the execution of the state budget and the main indicators of the "
+               "consolidated fiscal programme")
+
+
+def load_minfin() -> list[dict]:
+    """Year-to-date cash figures from the Ministry of Finance bulletins (read_minfin_inbox.py)."""
+    p = MINFIN_DIR / "budget_monthly.csv"
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return sorted(csv.DictReader(f), key=lambda r: r["period"])
+
+
+def bn(v: float) -> str:
+    return f"€{abs(v) / 1000:.1f} billion"
+
+
+def minfin_text(r: dict) -> list[str]:
+    """Sentences on the newest bulletin. Year to date, cash basis, EUR million in the file."""
+    m = month_name(r["period"])
+    rev, exp_, bal = float(r["revenue"]), float(r["expenditure"]), float(r["balance"])
+    months = "January" if r["period"].endswith("-01") else f"January to {m.split()[0]}"
+    out = [f"From {months} {r['period'][:4]}, the consolidated budget, which covers the state budget, "
+           f"municipalities and the social security funds, took in {bn(rev)} and spent {bn(exp_)}."]
+    gap = (f"The gap, a deficit of {bn(bal)}, equals {abs(float(r['balance_pct_gdp'])):.1f}% of the GDP "
+           f"the Ministry of Finance expects for the year." if bal < 0 else
+           f"That left a surplus of {bn(bal)}, equal to {float(r['balance_pct_gdp']):.1f}% of the GDP "
+           f"the Ministry of Finance expects for the year.")
+    out.append(gap)
+    out.append(f"Revenue reached {float(r['revenue_plan_pct']):.1f}% of the amount planned for the whole year, "
+               f"and spending {float(r['expenditure_plan_pct']):.1f}%.")
+    if r.get("expenditure_prev_year"):
+        d = exp_ - float(r["expenditure_prev_year"])
+        out.append(f"Spending was {bn(d)} {'higher' if d > 0 else 'lower'} than in the same months of "
+                   f"{int(r['period'][:4]) - 1}.")
+    if r.get("pensions_benefits"):
+        out.append(f"Pensions, benefits and allowances paid by the social security funds came to "
+                   f"{bn(float(r['pensions_benefits']))}.")
+    if r.get("fiscal_reserve") and r.get("fiscal_reserve_date"):
+        out.append(f"The fiscal reserve, the government's cash buffer, stood at {bn(float(r['fiscal_reserve']))} "
+                   f"at the end of {month_name(r['fiscal_reserve_date'][:7]).split()[0]}.")
+    return out
 
 
 def load():
@@ -136,6 +181,39 @@ def build(page, fmt_date) -> tuple[str, dict]:
     lead, rest = sentences(by, meta)
     mq, my, mm, mc = (meta["debt_quarterly"], meta["deficit_debt_yearly"], meta["revenue_spending"],
                       meta["spending_by_function"])
+
+    # Ministry of Finance bulletins, year to date
+    mf = load_minfin()
+    mf_block, mf_dd = "", ""
+    if mf:
+        r = mf[-1]
+        mrows = "\n".join(
+            f'<tr><th scope="row">January to {month_name(x["period"]).split()[0]} {x["period"][:4]}</th>'
+            f'<td>{float(x["revenue"]):,.1f}</td><td>{float(x["expenditure"]):,.1f}</td>'
+            f'<td>{float(x["balance"]):,.1f}</td><td>{signed(float(x["balance_pct_gdp"]))}</td></tr>'.replace("-", MINUS)
+            for x in reversed(mf[-12:]))
+        pub = f", published {fmt_date(r['published'])}" if r.get("published") else ""
+        mf_block = f"""
+  <section class="block" id="this-year">
+    <h2>This year's budget so far</h2>
+    <p>{e(" ".join(minfin_text(r)))}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Period</th><th scope="col">Revenue, € million</th><th scope="col">Spending, € million</th><th scope="col">Balance, € million</th><th scope="col">Balance, % of GDP</th></tr></thead>
+      <tbody>
+{mrows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Cash figures from the Ministry of Finance on the national method, added up from January.
+    They differ from Eurostat's deficit below, which counts income and spending when they are due
+    rather than when money moves.</p>
+    <p class="download"><a href="/data/minfin/{e(r['file'])}">Ministry of Finance bulletin for {e(month_name(r['period']))}</a> (PDF, archived copy) &middot; <a href="/data/minfin-budget-monthly.csv" download>Download the monthly figures as CSV</a></p>
+  </section>"""
+        mf_dd = (f'<dt>This year\'s budget</dt><dd>Ministry of Finance of Bulgaria, {e(MINFIN_NAME)} '
+                 f'(Информационен бюлетин „Изпълнение на държавния бюджет и основните показатели по '
+                 f'консолидираната фискална програма“), {e(month_name(r["period"]))}{e(pub)}. '
+                 f'<a href="/data/minfin/{e(r["file"])}">Archived copy</a>. Figures read from the text by code.</dd>')
 
     # Debt chart, quarterly
     start = bg[0]["period"]
@@ -300,6 +378,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </div>
   </section>
 
+{mf_block}
+
   <section class="block">
     <h2>Debt since {e(start[:4])}, Bulgaria and the EU</h2>
     {embed.block("government-debt", PATH, title,
@@ -379,13 +459,13 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Yearly deficit and debt</dt><dd><a href="{BROWSER.format(my['dataset'])}">{e(my.get('dataset_label') or 'Government deficit/surplus, debt and associated data')}</a>, code {e(my['dataset'])}, net lending (+) / net borrowing (−) (B9) and gross debt (GD), % of GDP. Updated by Eurostat {fmt_date(my.get('eurostat_updated', ''))}. <a href="{e(my['query_url'])}">API query</a></dd>
       <dt>Revenue and spending</dt><dd><a href="{BROWSER.format(mm['dataset'])}">{e(mm.get('dataset_label') or 'Government revenue, expenditure and main aggregates')}</a>, code {e(mm['dataset'])}, total revenue (TR) and total expenditure (TE), % of GDP. <a href="{e(mm['query_url'])}">API query</a></dd>
       <dt>Spending by function</dt><dd><a href="{BROWSER.format(mc['dataset'])}">{e(mc.get('dataset_label') or 'General government expenditure by function (COFOG)')}</a>, code {e(mc['dataset'])}, total expenditure, share of the total. <a href="{e(mc['query_url'])}">API query</a></dd>
+      {mf_dd}
       {imf_dd}
       <dt>Latest period</dt><dd>Debt: {e(q_short(p))}{prov}. Deficit: {e(y)}.</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Figures are those published by Eurostat and the
-    IMF; the rankings and the "of every €100" figure are our calculation. The Ministry of
-    Finance's monthly cash budget figures are not shown yet.</p>
+    IMF; the rankings and the "of every €100" figure are our calculation.</p>
   </section>
 
   <section class="block reuse">

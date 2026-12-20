@@ -37,6 +37,12 @@ DATA = ROOT / "data"
 e = html.escape
 
 
+def _minfin_meta() -> dict:
+    import page_public_finances
+    rows = page_public_finances.load_minfin()
+    return {"retrieved": rows[-1]["read"]} if rows else {}
+
+
 def _meta(rel: str) -> dict:
     p = DATA / rel
     try:
@@ -133,6 +139,13 @@ def sources() -> list[dict]:
          "code": f"{fpf.DEBT_Q[0]}, {fpf.EDP[0]}, {fpf.MAIN[0]}, {fpf.COFOG[0]}",
          "when": "Debt quarterly, about 16 weeks after the quarter ends; deficit in April and October.",
          "meta": _meta("public-finances/meta.json")},
+        {"page": ("Government debt and budget", "/government-debt-and-budget/"), "inst": "Ministry of Finance",
+         "what": "Monthly bulletin on budget execution and the consolidated fiscal programme (PDF). The "
+                 "ministry's website blocks automatic downloads, so we download each month's file by hand "
+                 "and code reads the figures from its text; the PDF is kept as an archived copy.",
+         "code": "Месечен бюлетин за изпълнението на бюджета",
+         "when": "Monthly, in the last working days of the following month.",
+         "meta": _minfin_meta()},
         {"page": ("Government debt and budget", "/government-debt-and-budget/"),
          "inst": "International Monetary Fund (IMF)",
          "what": "World Economic Outlook forecasts of government debt and budget balance",

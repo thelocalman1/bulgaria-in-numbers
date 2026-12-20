@@ -64,6 +64,12 @@ def _gazette_date() -> str:
     return date(int(m[3]), MONTHS[m[1]], int(m[2])).isoformat()
 
 
+def _minfin_published() -> str:
+    import page_public_finances as pf
+    r = pf.load_minfin()[-1]
+    return r.get("published") or r["read"]
+
+
 # slug of the social card -> (page name, icon, how to date it)
 RELEASED = {
     "inflation": ("Inflation", "chart", lambda: _iso(_meta("inflation")["eurostat_updated"])),
@@ -85,6 +91,7 @@ RELEASED = {
                        if _meta("trade")["bop"].get("as_of") else _meta("trade")["retrieved"])),
     "government-debt": ("Government debt and budget", "scale",
                         lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
+    "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),

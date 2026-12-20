@@ -423,6 +423,30 @@ def card_public_finances() -> dict | None:
     }
 
 
+def card_state_budget() -> dict | None:
+    import page_public_finances as pf
+    mf = pf.load_minfin()
+    if not mf:
+        return None
+    r = mf[-1]
+    text = pf.minfin_text(r)
+    bal = float(r["balance"])
+    months = "January" if r["period"].endswith("-01") else f"January to {month_name(r['period']).split()[0]}"
+    bars = [{"name": "Revenue", "value": float(r["revenue"]) / 1000, "accent": False},
+            {"name": "Spending", "value": float(r["expenditure"]) / 1000, "accent": True}]
+    return {
+        "slug": "state-budget", "path": pf.PATH + "#this-year", "kicker": "Public money",
+        "question": "Is the budget in surplus or deficit this year?",
+        "figure": ("−" if bal < 0 else "+") + f"€{abs(bal) / 1000:.1f}bn",
+        "label": f"Consolidated budget balance, {months} {r['period'][:4]}",
+        "sentence": text[1],
+        "visual": svg_bars(bars, lambda v: f"€{v:,.1f}bn"),
+        "caption": f"Revenue and spending, {months} {r['period'][:4]}, EUR billion",
+        "source": "Ministry of Finance, monthly budget execution bulletin",
+        "post": text[:3],
+    }
+
+
 def card_rail() -> dict | None:
     import page_rail as pr
     if not pr.available():
@@ -618,7 +642,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_fuel,
+         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_fuel,
          card_basket, card_euro]
 
 

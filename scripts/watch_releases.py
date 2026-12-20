@@ -14,6 +14,7 @@ on the next run (three a day). If NSI's site is down, the NSI releases that the 
 calendar listed as due are reported instead, marked as not confirmed. No figures
 are published from here; this only alerts.
 """
+import csv
 import json
 import html
 import os
@@ -363,6 +364,38 @@ def collect(state, now=None, getter=fetch, pause=4.0):
     return lines, new_state
 
 
+MINFIN_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "minfin", "budget_monthly.csv")
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+               "October", "November", "December"]
+
+
+def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
+    """minfin.bg cannot be read by the pipeline, so the email reminds Pesho to drop the monthly
+    budget bulletin into inbox/minfin/. The bulletin for a month comes out in the last working
+    days of the next month: one reminder from the 28th, one more on the 5th if still missing."""
+    now = now or datetime.now(timezone.utc)
+    if now.day >= 28:
+        y, m, step = now.year, now.month - 1, "1"
+    elif now.day >= 5:
+        y, m, step = now.year, now.month - 2, "2"
+    else:
+        return []
+    if m < 1:
+        y, m = y - 1, m + 12
+    period = f"{y}-{m:02d}"
+    try:
+        have = {r["period"] for r in csv.DictReader(open(csv_path, encoding="utf-8"))}
+    except FileNotFoundError:
+        have = set()
+    key = f"minfin-{period}-{step}"
+    if period in have or state.get("minfin_reminded") == key or (step == "2" and now.day > 7):
+        return []
+    state["minfin_reminded"] = key
+    return ["", f"**Ministry of Finance:** the budget bulletin for {MONTH_NAMES[m - 1]} {y} "
+                f"should be out on minfin.bg (Статистика > Месечен бюлетин за изпълнението на бюджета). "
+                f"Drop the PDF into inbox/minfin/ on github.com and the site updates itself."]
+
+
 def main():
     out, state_path = sys.argv[1], sys.argv[2]
     try:
@@ -370,6 +403,7 @@ def main():
     except FileNotFoundError:
         state = {}
     lines, new_state = collect(state)
+    lines += minfin_reminder(new_state)
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)
