@@ -1,0 +1,20 @@
+
+=== nrg_pc_204 updated=2026-10-19T23:00:00+0200 label=Electricity prices for household consumers - half-yearly data
+  freq: ['S'] ['Half-yearly, semesterly']
+  siec: ['E7000'] ['Electricity']
+  nrg_cons: ['TOT_KWH', 'KWH_LT1000', 'KWH1000-2499', 'KWH2500-4999', 'KWH5000-14999', 'KWH_GE15000', 'KWH600', 'KWH1200', 'KWH3500', 'KWH7500', 'KWH20000'] ['Consumption of kWh - all bands', 'Consumption less than 1 000 kWh - band DA', 'Consumption from 1 000 kWh to 2 499 kWh - band DB', 'Consumption from 2 500 kWh to 4 999 kWh - band DC', 'Consumption from 5 000 kWh to 14 999 kWh - band DD', 'Consumption for 15 000 kWh or over - band DE', 'Consumption - 600 kWh - band DA (pre-2007)', 'Consumption - 1 200 kWh - band DB (pre-2007)', 'Consumption - 3 500 kWh of which night 1 300 - band DC (pre-2007)', 'Consumption - 7 500 kWh of which night 2 500 - band DD (pre-2007)', 'Consumption - 20 000 kWh of which night 15 000 - band DE (pre-2007)']
+  unit: ['KWH'] ['Kilowatt-hour']
+  tax: ['X_TAX', 'X_VAT', 'I_TAX'] ['Excluding taxes and levies', 'Excluding VAT and other recoverable taxes and levies', 'All taxes and levies included']
+  currency: ['EUR', 'PPS', 'NAC'] ['Euro', 'Purchasing Power Standard', 'National currency']
+  geo: ['EU27_2020', 'BG'] ['European Union - 27 countries (from 2020)', 'Bulgaria']
+  time: ['2025-S2', '2026-S1'] ['2025-S2', '2026-S1']
+
+=== nrg_pc_205 updated=2026-10-19T11:00:00+0200 label=Electricity prices for non-household consumers - half-yearly data
+  freq: ['S'] ['Half-yearly, semesterly']
+  siec: ['E7000'] ['Electricity']
+  nrg_cons: ['TOT_KWH', 'MWH_LT20', 'MWH20-499', 'MWH500-1999', 'MWH2000-19999', 'MWH20000-69999', 'MWH70000-149999', 'MWH_GE150000', 'MWH30', 'MWH50', 'MWH160', 'MWH1250', 'MWH2000', 'MWH10000', 'MWH24000', 'MWH50000', 'MWH70000'] ['Consumption of kWh - all bands', 'Consumption less than 20 MWh - band IA', 'Consumption from 20 MWh to 499 MWh - band IB', 'Consumption from 500 MWh to 1 999 MWh - band IC', 'Consumption from 2 000 MWh to 19 999 MWh - band ID', 'Consumption from 20 000 MWh to 69 999 MWh - band IE', 'Consumption from 70 000 MWh to 149 999 MWh - band IF', 'Consumption 150 000 MWh or over - band IG', 'Consumption - 30 MWh - maximum demand: 30 kW - annual load: 1 000 hours - band IA (pre-2007)', 'Consumption - 50 MWh - maximum demand: 50 kW - annual load: 1 000 hours - band IB (pre-2007)', 'Consumption - 160 MWh - maximum demand: 100 kW - annual load: 1 600 hours - band IC (pre-2007)', 'Consumption - 1 250 MWh - maximum demand: 500 kW - annual load: 2 500 hours - band ID (pre-2007)']
+  unit: ['KWH'] ['Kilowatt-hour']
+  tax: ['X_TAX', 'X_VAT', 'I_TAX'] ['Excluding taxes and levies', 'Excluding VAT and other recoverable taxes and levies', 'All taxes and levies included']
+  currency: ['EUR', 'PPS', 'NAC'] ['Euro', 'Purchasing Power Standard', 'National currency']
+  geo: ['EU27_2020', 'BG'] ['European Union - 27 countries (from 2020)', 'Bulgaria']
+  time: ['2025-S2', '2026-S1'] ['2025-S2', '2026-S1']
