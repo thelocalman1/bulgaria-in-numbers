@@ -1,12 +1,9 @@
 // Site search. The index (/search-index.json) is written when the site is built and lists every
 // page, article and figure. Searching happens here in the browser; nothing is sent anywhere.
+// Two places use it: the magnifying glass in the header (a box under the header, results as you
+// type) and the /search/ page (the fallback without JavaScript, and "see all results").
 (function () {
-  var form = document.querySelector('.search-form');
-  if (!form) return;
-  var input = document.getElementById('sq');
-  var status = document.querySelector('.search-status');
-  var list = document.querySelector('.search-results');
-  var index = null;
+  var index = null, loading = [];
 
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function esc(s) {
@@ -39,52 +36,98 @@
     return total;
   }
   function snippet(e, words) {
-    if (e.k === 'Figure') return e.d;
     if (e.d) return e.d;
-    var x = e.x, lx = norm(x), at = lx.indexOf(words[0]);
-    var from = Math.max(0, at - 60);
+    var x = e.x, at = norm(x).indexOf(words[0]), from = Math.max(0, at - 60);
     return (from ? '…' : '') + x.slice(from, from + 200) + '…';
   }
-  function run(q) {
-    var words = norm(q).split(/[^a-z0-9%€.]+/).filter(function (w) { return w.length > 1; });
-    list.innerHTML = '';
-    if (!words.length) { status.textContent = ''; return; }
-    var found = [];
-    index.forEach(function (e) {
-      var s = score(e, words);
-      if (s) found.push({ e: e, s: s });
-    });
-    found.sort(function (a, b) { return b.s - a.s; });
-    status.textContent = found.length ? found.length + (found.length === 1 ? ' result' : ' results') + ' for “' + q + '”'
-      : 'Nothing found for “' + q + '”. Try another word, or browse the All numbers index.';
-    list.innerHTML = found.slice(0, 30).map(function (f) {
-      var e = f.e;
-      var val = e.v ? '<span class="sr-value">' + esc(e.v) + '</span>' : '';
-      return '<li><p class="sr-kind">' + esc(e.k) + (e.k === 'Figure' ? ' · ' + esc(e.h) : '') + '</p>' +
-        '<a class="sr-title" href="' + esc(e.u) + '">' + esc(e.t) + '</a>' + val +
-        '<p class="sr-text">' + esc(snippet(e, words)) + '</p></li>';
-    }).join('');
-  }
-  function load(then) {
+  function load(then, status) {
     if (index) return then();
-    status.textContent = 'Loading…';
+    loading.push(then);
+    if (loading.length > 1) return;
+    if (status) status.textContent = 'Loading…';
     fetch('/search-index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-      .then(function (data) { index = data; then(); })
-      .catch(function () { status.textContent = 'Search could not load. Please try again.'; });
+      .then(function (data) { index = data; var l = loading; loading = []; l.forEach(function (f) { f(); }); })
+      .catch(function () { loading = []; if (status) status.textContent = 'Search could not load. Please try again.'; });
   }
-  var q = new URLSearchParams(location.search).get('q') || '';
-  input.value = q;
-  if (q) load(function () { run(q); }); else input.focus();
-  var timer;
-  input.addEventListener('input', function () {
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      load(function () { run(input.value); });
-      history.replaceState(null, '', input.value ? '?q=' + encodeURIComponent(input.value) : location.pathname);
-    }, 150);
-  });
-  form.addEventListener('submit', function (ev) {
+
+  // Wires one search box. max: how many results to show (the rest via a link to /search/).
+  function attach(input, status, list, max, onUrl) {
+    function run() {
+      var q = input.value.trim();
+      var words = norm(q).split(/[^a-z0-9%€.]+/).filter(function (w) { return w.length > 1; });
+      list.innerHTML = '';
+      if (!words.length) { status.textContent = ''; return; }
+      var found = [];
+      index.forEach(function (e) { var s = score(e, words); if (s) found.push({ e: e, s: s }); });
+      found.sort(function (a, b) { return b.s - a.s; });
+      status.textContent = found.length
+        ? found.length + (found.length === 1 ? ' result' : ' results') + ' for “' + q + '”'
+        : 'Nothing found for “' + q + '”. Try another word, or browse the All numbers index.';
+      var html = found.slice(0, max).map(function (f) {
+        var e = f.e, val = e.v ? '<span class="sr-value">' + esc(e.v) + '</span>' : '';
+        return '<li><p class="sr-kind">' + esc(e.k) + (e.k === 'Figure' ? ' · ' + esc(e.h) : '') + '</p>' +
+          '<a class="sr-title" href="' + esc(e.u) + '">' + esc(e.t) + '</a>' + val +
+          '<p class="sr-text">' + esc(snippet(e, words)) + '</p></li>';
+      }).join('');
+      if (found.length > max) {
+        html += '<li class="sr-all"><a href="/search/?q=' + encodeURIComponent(q) + '">See all ' + found.length +
+          ' results</a></li>';
+      }
+      list.innerHTML = html;
+    }
+    var timer;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { load(run, status); if (onUrl) onUrl(input.value); }, 120);
+    });
+    input.form.addEventListener('submit', function (ev) { ev.preventDefault(); load(run, status); });
+    return run;
+  }
+
+  // The /search/ page.
+  var pageInput = document.getElementById('sq');
+  if (pageInput) {
+    var runPage = attach(pageInput, document.querySelector('main .search-status'),
+      document.querySelector('main .search-results'), 50, function (v) {
+        history.replaceState(null, '', v ? '?q=' + encodeURIComponent(v) : location.pathname);
+      });
+    var q = new URLSearchParams(location.search).get('q') || '';
+    pageInput.value = q;
+    if (q) load(runPage, document.querySelector('main .search-status')); else pageInput.focus();
+  }
+
+  // The header magnifying glass.
+  var btn = document.querySelector('.site-head .search-btn');
+  var panel = document.getElementById('hsearch-panel');
+  if (!btn || !panel) return;
+  var hInput = document.getElementById('hq');
+  attach(hInput, panel.querySelector('.search-status'), panel.querySelector('.search-results'), 8);
+  function setOpen(open) {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      // Close any open topic menu so the two panels never overlap.
+      [].forEach.call(document.querySelectorAll('.site-head .menu-btn[aria-expanded="true"]'), function (b) {
+        if (b !== btn) b.setAttribute('aria-expanded', 'false');
+      });
+      hInput.focus();
+      load(function () {}, null);
+    }
+  }
+  btn.addEventListener('click', function (ev) {
     ev.preventDefault();
-    load(function () { run(input.value); });
+    ev.stopPropagation();
+    setOpen(panel.hidden);
+  });
+  document.addEventListener('click', function (ev) {
+    if (!panel.hidden && ev.target.closest && !ev.target.closest('.hsearch')) setOpen(false);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); }
+    // "/" opens search from anywhere except while typing.
+    if (ev.key === '/' && panel.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      ev.preventDefault();
+      setOpen(true);
+    }
   });
 })();

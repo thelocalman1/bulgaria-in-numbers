@@ -165,8 +165,16 @@ def menus(available: set[str] | None = None) -> str:
             '<a class="menu-btn nav-link plain" href="/all-numbers/" data-prefix="/all-numbers/">All numbers</a>'
             # Latest (articles plus new figures) is a plain link, not a menu of its own.
             '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>'
-            f'<a class="menu-btn nav-link search-link" href="/search/" data-prefix="/search/" aria-label="Search">'
-            f'{icon("search", "ico", 18)}<span class="search-word">Search</span></a>')
+            # Search: a magnifying glass that opens a search box under the header, with results as
+            # you type (assets/search.js). Without JavaScript it is a link to the /search/ page.
+            f'<div class="hsearch"><a class="menu-btn search-btn" href="/search/" role="button" aria-expanded="false" '
+            f'aria-controls="hsearch-panel" aria-label="Search the site" title="Search">{icon("search", "ico", 20)}</a>'
+            '<div class="search-panel" id="hsearch-panel" hidden><div class="search-inner">'
+            '<form class="search-form" action="/search/" method="get" role="search">'
+            '<label for="hq" class="visually-hidden">Search for a figure, topic or article</label>'
+            '<input type="search" id="hq" name="q" placeholder="Search figures, topics and articles" autocomplete="off">'
+            '</form><p class="search-status" aria-live="polite"></p><ol class="search-results"></ol>'
+            '</div></div></div>')
 
 
 def footer_topics(available: set[str] | None = None) -> str:

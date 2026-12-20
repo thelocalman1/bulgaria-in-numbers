@@ -283,6 +283,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/nav.js?v={ASSET_V}" defer></script>
+<script src="/assets/search.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
 <script src="/assets/forms.js?v={ASSET_V}" defer></script>{consent}{support_pop_js}
