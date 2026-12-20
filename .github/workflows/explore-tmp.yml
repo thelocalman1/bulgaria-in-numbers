@@ -12,4 +12,4 @@ jobs:
       - run: python3 explore_tmp.py
       - run: |
           git config user.name bot; git config user.email bot@x
-          git add tmpx && git commit -qm "temp files" && git push -q origin HEAD:${GITHUB_REF_NAME}
+          git add tmpx data && git commit -qm "temp files" && git push -q origin HEAD:${GITHUB_REF_NAME}

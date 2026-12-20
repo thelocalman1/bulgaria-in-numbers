@@ -1,19 +1,9 @@
-import sys
-sys.path.insert(0, "scripts")
-import eurostat as es
-out = open("tmpx/report.txt", "w")
-for ds, p in [("nrg_pc_204", [("lastTimePeriod","2"),("geo","BG"),("geo","EU27_2020")]),
-              ("nrg_pc_205", [("lastTimePeriod","2"),("geo","BG"),("geo","EU27_2020")])]:
-    try:
-        d = es.download(es.url(ds, p))
-        out.write(f"\n=== {ds} updated={d.get('updated')} label={d.get('label')}\n")
-        for dim in d["id"]:
-            cat = d["dimension"][dim]["category"]
-            out.write(f"  {dim}: {list(cat['index'])} {list(cat.get('label',{}).values())[:12]}\n")
-        rows = es.rows(d)
-        for r in rows:
-            if r.get("tax") in ("I_TAX", "X_TAX") and r.get("currency") == "EUR" and r.get("consom") in ("KWH2500-4999", "MWH500-1999"):
-                out.write(f"  {r}\n")
-    except Exception as e:
-        out.write(f"{ds} FAIL {e}\n")
-out.close()
+import subprocess, sys, urllib.request
+r = subprocess.run([sys.executable, "scripts/fetch_electricity.py"], capture_output=True, text=True)
+out = f"rc={r.returncode}\n{r.stdout}\n{r.stderr}\n"
+try:
+    b = urllib.request.urlopen(urllib.request.Request("https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_monthly.csv", headers={"User-Agent":"bulgaria-in-numbers/1.0"}), timeout=60).read()
+    out += b[:600].decode() + "\n" + "\n".join(l for l in b.decode().splitlines() if "Bulgaria" in l)[-800:]
+except Exception as e:
+    out += f"ember raw fail {e}"
+open("tmpx/report.txt", "w").write(out)
