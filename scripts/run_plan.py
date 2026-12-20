@@ -112,7 +112,8 @@ SOURCES = [
     # Article data, fetched once and then frozen; a new article arrives with a push.
     Source("foodprices", "fetch_food_markups.py", daily_only=True),
     Source("caarticle", "fetch_current_account_article.py", daily_only=True),
-    Source("photos", "commons_photo.py", daily_only=True),
+    # A new article's photo.json arrives with its push, so the photo is fetched in that run.
+    Source("photos", "commons_photo.py", daily_only=True, paths=("data/analysis/",)),
     # Files Pesho uploads on github.com (a push to main); the daily run retries what is left.
     Source("minfin", "read_minfin_inbox.py", daily_only=True, paths=("inbox/minfin/",)),
     Source("ibex", "read_ibex_inbox.py", daily_only=True, paths=("inbox/ibex/",)),
