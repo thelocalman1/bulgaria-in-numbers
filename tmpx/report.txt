@@ -1,41 +1,180 @@
 
-=== noi https://www.nssi.bg/publikacii/statistika/ -> 200 text/html len=326217
-<!DOCTYPE html> <html lang="bg-BG" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link rel="stylesheet" href="/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/
-  L /publikacii/statistika/
-  L /publikacii/statistika/bezrabotitsa/
-  L /publikacii/statistika/budjet/
-  L /publikacii/statistika/ikonomicheski-i-sotsialni-pokazateli/
-  L /publikacii/statistika/kalendar/
-  L /publikacii/statistika/obshto-zabolyavane-i-maichinstvo/
-  L /publikacii/statistika/osiguritelen-arhiv-statistika/
-  L /publikacii/statistika/pensii-statistika/
-  L /publikacii/statistika/trudovi-zlopoluki/
-  L /wp-content/uploads/2022/04/cropped-logo-noi-180x180.png
-  L /wp-content/uploads/2022/04/cropped-logo-noi-192x192.png
-  L /wp-content/uploads/2022/04/cropped-logo-noi-32x32.png
-  L /wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2Fpublikacii%2Fstatistika%2F
+=== ggdebt gov_10q_ggdebt updated=2026-11-12T23:00:00+0100 label=Quarterly government debt
+  freq: ['Q'] 
+  na_item: ['GD'] ['Government consolidated gross debt']
+  sector: ['S13'] 
+  unit: ['PC_GDP'] 
+  geo: ['EU27_2020', 'EA21', 'EA20', 'BG'] ['European Union - 27 countries (from 2020)', 'Euro area – 21 countries (from 2026)', 'Euro area – 20 countries (2023-2025)', 'Bulgaria']
+  time: ['2023-Q1', '2023-Q2', '2023-Q3', '2023-Q4', '2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2'] 
+  {'period': '2023-Q1', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 22.2, 'status': ''}
+  {'period': '2023-Q2', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 21.5, 'status': ''}
+  {'period': '2023-Q3', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 21.0, 'status': ''}
+  {'period': '2023-Q4', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 22.9, 'status': ''}
+  {'period': '2024-Q1', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 22.4, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 22.0, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 24.3, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 23.8, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 23.7, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 26.3, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 28.4, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 30.0, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 28.6, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 28.7, 'status': 'p'}
+  {'period': '2023-Q1', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.9, 'status': 'p'}
+  {'period': '2023-Q2', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.3, 'status': 'p'}
+  {'period': '2023-Q3', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.8, 'status': 'p'}
+  {'period': '2023-Q4', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.7, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.1, 'status': 'p'}
+  {'period': '2024-Q2', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.3, 'status': 'p'}
+  {'period': '2024-Q3', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.2, 'status': 'p'}
+  {'period': '2024-Q4', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.6, 'status': 'p'}
+  {'period': '2025-Q1', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.2, 'status': 'p'}
+  {'period': '2025-Q2', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.7, 'status': 'p'}
+  {'period': '2025-Q3', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.1, 'status': 'p'}
+  {'period': '2025-Q4', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.7, 'status': 'p'}
+  {'period': '2026-Q1', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.9, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'EA20', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 89.3, 'status': 'p'}
+  {'period': '2023-Q1', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.5, 'status': 'p'}
+  {'period': '2023-Q2', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.9, 'status': 'p'}
+  {'period': '2023-Q3', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.4, 'status': 'p'}
+  {'period': '2023-Q4', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.3, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.6, 'status': 'p'}
+  {'period': '2024-Q2', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.8, 'status': 'p'}
+  {'period': '2024-Q3', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.8, 'status': 'p'}
+  {'period': '2024-Q4', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.1, 'status': 'p'}
+  {'period': '2025-Q1', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 86.8, 'status': 'p'}
+  {'period': '2025-Q2', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.3, 'status': 'p'}
+  {'period': '2025-Q3', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.7, 'status': 'p'}
+  {'period': '2025-Q4', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 87.3, 'status': 'p'}
+  {'period': '2026-Q1', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.4, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'EA21', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 88.8, 'status': 'p'}
+  {'period': '2023-Q1', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 82.1, 'status': 'p'}
+  {'period': '2023-Q2', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.7, 'status': 'p'}
+  {'period': '2023-Q3', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.1, 'status': 'p'}
+  {'period': '2023-Q4', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 80.3, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 80.7, 'status': 'p'}
+  {'period': '2024-Q2', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 80.9, 'status': 'p'}
+  {'period': '2024-Q3', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 80.8, 'status': 'p'}
+  {'period': '2024-Q4', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 80.3, 'status': 'p'}
+  {'period': '2025-Q1', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.0, 'status': 'p'}
+  {'period': '2025-Q2', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.4, 'status': 'p'}
+  {'period': '2025-Q3', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.7, 'status': 'p'}
+  {'period': '2025-Q4', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 81.5, 'status': 'p'}
+  {'period': '2026-Q1', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 82.5, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'EU27_2020', 'unit': 'PC_GDP', 'sector': 'S13', 'na_item': 'GD', 'freq': 'Q', 'value': 82.9, 'status': 'p'}
 
-=== noi https://www.nssi.bg/en/statistics/ -> 200 text/html len=307563
-<!DOCTYPE html> <html lang="en-US" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link rel="stylesheet" href="/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/
-  L /en/statistics/
-  L /en/statistics/economic-and-social-indicators/
-  L /en/statistics/occupational-diseases/
-  L /en/statistics/pensions/
-  L /en/statistics/work-accidents/
-  L /en/wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2Fen%2Fstatistics%2F
-  L /wp-content/uploads/2022/04/cropped-logo-noi-180x180.png
-  L /wp-content/uploads/2022/04/cropped-logo-noi-192x192.png
-  L /wp-content/uploads/2022/04/cropped-logo-noi-32x32.png
-  L /wp-content/uploads/Publications_web_NOI_2026_months_EN.xlsx
+=== ggnfa gov_10q_ggnfa updated=2026-10-21T11:00:00+0200 label=Quarterly non-financial accounts for general government
+  freq: ['Q'] 
+  unit: ['PC_GDP'] 
+  s_adj: ['NSA', 'SA', 'SCA'] 
+  sector: ['S13'] 
+  na_item: ['B9', 'TE', 'TR'] ['Net lending (+)/net borrowing (-)', 'Total general government expenditure', 'Total general government revenue']
+  geo: ['BG'] ['Bulgaria']
+  time: ['2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1', '2026-Q2'] 
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -4.0, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -1.4, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.5, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.2, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.8, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -1.1, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.4, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -7.1, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -8.4, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.1, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 39.9, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.4, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 36.4, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.1, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 43.2, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.3, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 37.7, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 45.9, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 43.4, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 41.6, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 35.8, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 37.0, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 32.8, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.8, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 39.3, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 41.3, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 34.3, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.7, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 35.0, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'NSA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.4, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -4.0, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.3, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -6.2, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 0.5, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.6, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.3, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -6.2, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -3.2, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -7.9, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': -5.3, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.7, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 39.0, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 41.1, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.2, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 41.8, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.9, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.7, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 41.7, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.0, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 42.0, 'status': 'p'}
+  {'period': '2024-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 34.6, 'status': ''}
+  {'period': '2024-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 35.6, 'status': ''}
+  {'period': '2024-Q3', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 34.9, 'status': ''}
+  {'period': '2024-Q4', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.7, 'status': ''}
+  {'period': '2025-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.2, 'status': ''}
+  {'period': '2025-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 39.6, 'status': ''}
+  {'period': '2025-Q3', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 36.6, 'status': ''}
+  {'period': '2025-Q4', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 38.5, 'status': ''}
+  {'period': '2026-Q1', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 34.2, 'status': 'p'}
+  {'period': '2026-Q2', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 's_adj': 'SCA', 'unit': 'PC_GDP', 'freq': 'Q', 'value': 36.8, 'status': 'p'}
 
-=== imf https://api.imf.org/external/sdmx/2.1/dataflow -> 200 application/vnd.sdmx.structure+xml;version=2.1 len=466636
-<?xml version='1.0' encoding='UTF-8'?> <mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xsi:schemaLocation="http://www.s
+=== edpt1 gov_10dd_edpt1 updated=2026-10-21T11:00:00+0200 label=Government deficit/surplus, debt and associated data
+  freq: ['A'] 
+  unit: ['PC_GDP'] 
+  sector: ['S13'] 
+  na_item: ['B9', 'GD'] ['Net lending (+)/net borrowing (-)', 'Government consolidated gross debt']
+  geo: ['EU27_2020', 'BG'] ['European Union - 27 countries (from 2020)', 'Bulgaria']
+  time: ['2023', '2024', '2025'] 
+  {'period': '2023', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -2.0, 'status': ''}
+  {'period': '2024', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -3.0, 'status': ''}
+  {'period': '2025', 'geo': 'BG', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -4.0, 'status': ''}
+  {'period': '2023', 'geo': 'EU27_2020', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -3.4, 'status': ''}
+  {'period': '2024', 'geo': 'EU27_2020', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -3.1, 'status': ''}
+  {'period': '2025', 'geo': 'EU27_2020', 'na_item': 'B9', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': -3.1, 'status': ''}
+  {'period': '2023', 'geo': 'BG', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 22.8, 'status': ''}
+  {'period': '2024', 'geo': 'BG', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 23.7, 'status': ''}
+  {'period': '2025', 'geo': 'BG', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 29.9, 'status': ''}
+  {'period': '2023', 'geo': 'EU27_2020', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 80.3, 'status': ''}
+  {'period': '2024', 'geo': 'EU27_2020', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 80.3, 'status': ''}
+  {'period': '2025', 'geo': 'EU27_2020', 'na_item': 'GD', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 81.5, 'status': ''}
 
-=== imf-data WEO BGR -> 200 application/vnd.sdmx.data+csv;version=1.0.0 len=107284
-DATAFLOW,COUNTRY,INDICATOR,FREQUENCY,TIME_PERIOD,OBS_VALUE,SCALE,PRECISION,DECIMALS_DISPLAYED,FUNCTIONAL_CAT,INT_ACC_ITEM,NA_STO,GFS_STO,COICOP_1999,TRADE_FLOW,COMMODITY,SOC_CONCEPTS,SECTOR,ACCOUNTING_ENTRY,INDEX_TYPE,PRICES,STATISTICAL_MEASURES,EXRATE,TRANSFORMATION,UNIT,REPORTING_PERIOD_TYPE,DERIVATION_TYPE,OVERLAP,COUNTRY_UPDATE_DATE,DOI,FULL_DESCRIPTION,AUTHOR,PUBLISHER,DEPARTMENT,CONTACT_POIN
+=== exp gov_10a_exp updated=2026-10-21T23:00:00+0200 label=General government expenditure by function (COFOG)
+  freq: ['A'] 
+  unit: ['PC_TOT'] 
+  sector: ['S13'] 
+  cofog99: ['TOTAL', 'GF01', 'GF0101', 'GF0102', 'GF0103', 'GF0104', 'GF0105', 'GF0106', 'GF0107', 'GF0108', 'GF02', 'GF0201', 'GF0202', 'GF0203', 'GF0204'] ['Total', 'General public services', 'Executive and legislative organs, financial and fiscal affairs, external affairs', 'Foreign economic aid', 'General services', 'Basic research', 'R&D General public services', 'General public services n.e.c.', 'Public debt transactions', 'Transfers of a general character between different levels of government', 'Defence', 'Military defence']
+  na_item: ['TE'] ['Total general government expenditure']
+  geo: ['BG'] ['Bulgaria']
+  time: ['2025'] 
 
-=== egov searchDataset -> 403 text/html; charset=iso-8859-1 len=199
-<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"> <html><head> <title>403 Forbidden</title> </head><body> <h1>Forbidden</h1> <p>You don't have permission to access this resource.</p> </body></html> 
+=== main gov_10a_main updated=2026-10-21T11:00:00+0200 label=Government revenue, expenditure and main aggregates
+  freq: ['A'] 
+  unit: ['PC_GDP'] 
+  sector: ['S13'] 
+  na_item: ['TE', 'TR'] ['Total general government expenditure', 'Total general government revenue']
+  geo: ['EU27_2020', 'BG'] ['European Union - 27 countries (from 2020)', 'Bulgaria']
+  time: ['2024', '2025'] 
+  {'period': '2024', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 39.0, 'status': ''}
+  {'period': '2025', 'geo': 'BG', 'na_item': 'TE', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 42.1, 'status': ''}
+  {'period': '2024', 'geo': 'EU27_2020', 'na_item': 'TE', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 48.9, 'status': ''}
+  {'period': '2025', 'geo': 'EU27_2020', 'na_item': 'TE', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 49.4, 'status': ''}
+  {'period': '2024', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 36.0, 'status': ''}
+  {'period': '2025', 'geo': 'BG', 'na_item': 'TR', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 38.1, 'status': ''}
+  {'period': '2024', 'geo': 'EU27_2020', 'na_item': 'TR', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 45.8, 'status': ''}
+  {'period': '2025', 'geo': 'EU27_2020', 'na_item': 'TR', 'sector': 'S13', 'unit': 'PC_GDP', 'freq': 'A', 'value': 46.3, 'status': ''}
 
-=== egov listOrganisations -> 403 text/html; charset=iso-8859-1 len=199
-<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"> <html><head> <title>403 Forbidden</title> </head><body> <h1>Forbidden</h1> <p>You don't have permission to access this resource.</p> </body></html> 
+WEO len 4326888
