@@ -273,11 +273,58 @@ def rail_killed():
     return _rail_nsi("killed", "People killed on the railways", "People killed in rail accidents")
 
 
+
+def _pov(ind: str, name: str, label: str, fmt):
+    rows = [r for r in _rows("poverty/poverty_living_standards.csv") if r["indicator"] == ind and r["geo"] == "BG"]
+    r = max(rows, key=lambda x: x["period"])
+    m = _meta("poverty/meta.json")
+    return ("people", name, fmt(float(r["value"])), f"{label}, {r['period']} survey",
+            eurostat_src(m["datasets"][ind]["dataset"], m["retrieved"]), "/poverty-and-inequality/")
+
+
+def arope():
+    return _pov("arope", "At risk of poverty or social exclusion", "Share of people at risk of poverty or social exclusion", pct)
+
+
+def gini():
+    return _pov("gini", "Income inequality (Gini)", "Gini coefficient of disposable income, 0 to 100", lambda v: f"{v:.1f}")
+
+
+def poverty_line():
+    return _pov("threshold_single", "Poverty line, single adult", "Yearly income below which a single adult counts as at risk of poverty",
+                lambda v: f"€{v:,.0f}")
+
+
+def _fc(src: str, ind: str, name: str):
+    import page_forecasts as pf
+    by, meta = pf.load()
+    y = pf.headline_year(by)
+    d = by.get((src, "BG", ind), {})
+    if y not in d:
+        raise ValueError(f"no {src} {ind} for {y}")
+    s = meta["sources"][src]
+    return ("economy", name, pf.show(ind, d[y]["value"]), f"{pf.SOURCES[src]} forecast for {y}",
+            {"label": f"{pf.SOURCES[src]}, {'AMECO' if src == 'ec' else 'World Economic Outlook' if src == 'imf' else 'Global Economic Prospects'}",
+             "url": s["page"], "retrieved": s.get("retrieved", meta["retrieved"])}, "/economic-forecasts/")
+
+
+def imf_growth():
+    return _fc("imf", "gdp_growth", "IMF growth forecast")
+
+
+def wb_growth():
+    return _fc("wb", "gdp_growth", "World Bank growth forecast")
+
+
+def ec_inflation():
+    return _fc("ec", "inflation", "EC inflation forecast")
+
+
 EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants,
           gdp_euros, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          rail_accidents, rail_killed]
+          rail_accidents, rail_killed, arope, gini, poverty_line, imf_growth, wb_growth, ec_inflation]
 
 
 # The homepage tiles are named after their page; in a table of figures the figure's own name reads better.
@@ -285,7 +332,9 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "industry": "Industrial output, monthly change", "ai": "Companies using AI",
                 "farm": "Real farm income per worker", "trade": "Current account balance",
                 "rail": "Rail accident rate", "euro": "Price rise since the euro", "inflation": "Annual inflation",
-                "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate"}
+                "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
+                "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",
+                "forecasts": "EC growth forecast"}
 
 
 def rows(summaries: dict) -> list[dict]:
