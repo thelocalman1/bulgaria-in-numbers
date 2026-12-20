@@ -151,5 +151,22 @@
     "image": "https://bulgariainnumbers.eu/charts/analysis-current-account-12m-2026.png",
     "alt": "Chart: Bulgaria's current account balance as 12-month totals since 2010, falling to a deficit of €9.2 billion in October 2026.",
     "link": "https://bulgariainnumbers.eu/analysis/current-account-deficit-2026/"
+  },
+  {
+    "id": "budget-debt-2026-article-2026-12-19",
+    "date": "2026-12-19",
+    "platforms": [
+      "x"
+    ],
+    "title": "Bulgaria's budget gap reaches €5.2 billion by October, while its debt stays among the EU's lowest",
+    "text": "Bulgaria's budget ran a deficit of €5.2 billion from January to October 2026, against €3.4 billion a year earlier. Central government debt reached €39.7 billion, 30.4% of GDP, still among the lowest in the EU.",
+    "hashtags": [
+      "#Bulgaria",
+      "#Budget",
+      "#PublicDebt"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/analysis-government-debt-2000-2025.png",
+    "alt": "Chart: government debt as a share of GDP in Bulgaria and the EU, 2000 to 2025. Bulgaria at 29.9% in 2025, the EU at 81.5%.",
+    "link": "https://bulgariainnumbers.eu/analysis/budget-deficit-debt-2026/"
   }
 ]

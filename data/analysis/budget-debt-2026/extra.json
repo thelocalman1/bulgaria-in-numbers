@@ -1,0 +1,17 @@
+{
+  "period": "2026-10",
+  "revenue_prev_year": 34145.3,
+  "expenditure_prev_year": 37514.9,
+  "tax_revenue_growth_pct": 8.7,
+  "grants_prev_year": 1155.2,
+  "nontax_fall": 595.1,
+  "interest_prev_year": 693.6,
+  "noninterest": 40702.1,
+  "noninterest_growth": 4710.3,
+  "noninterest_growth_pct": 13.1,
+  "intl_bonds_start": 22659.1,
+  "intl_bonds_end": 27455.1,
+  "intl_bond_proceeds_ytd": 4620.5,
+  "gdp_forecast_2026": 130459.0,
+  "gdp_forecast_source": "Ministry of Finance, Autumn Macroeconomic Forecast 2026"
+}
