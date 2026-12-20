@@ -104,10 +104,15 @@
    "label": "Consolidated budget balance, January to October 2026",
    "day": "2026-12-20",
    "figure": "\u2212\u20ac5.2bn"
+  },
+  "electricity-prices": {
+   "label": "Average wholesale price per megawatt-hour, November 2026",
+   "day": "2026-12-20",
+   "figure": "\u20ac253"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-20": 2
+  "2026-12-20": 3
  }
 }

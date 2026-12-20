@@ -193,7 +193,7 @@ def search_page(page, asset_v: str = "") -> str:
   <noscript><p>Search needs JavaScript. The <a href="/all-numbers/">All numbers</a> index lists every figure
   on one page.</p></noscript>
 </article>
-<script src="/assets/search.js?v=""" + asset_v + """" defer></script>"""
+"""
     return page("Search | Bulgaria in Numbers", "Search every page, article and figure on Bulgaria in Numbers.",
                 "/search/", body)
 
