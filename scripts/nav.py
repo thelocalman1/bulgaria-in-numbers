@@ -113,7 +113,7 @@ TOPICS = [
         ("rail", "Rail safety", "/rail-safety/", "train-front"),
     ]},
     {"id": "regions", "name": "Regions", "icon": "map-pin", "path": "/regions/",
-     "intro": "How Bulgaria's 28 provinces and six planning regions compare in output, population and jobs.",
+     "intro": "How Bulgaria's provinces and planning regions compare in output, population and jobs.",
      "pages": [
         ("provinces", "Provinces compared", "/provinces/", "map-pin"),
     ]},

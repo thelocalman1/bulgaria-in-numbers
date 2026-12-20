@@ -131,8 +131,8 @@ DATASETS = {
         "chart": "job-vacancies",
     },
     "/provinces/": {
-        "name": "Bulgaria's 28 provinces compared: GDP per person, population and jobs",
-        "description": "GDP per person in euros and in purchasing power for each of Bulgaria's 28 "
+        "name": "Bulgaria's provinces compared: GDP per person, population and jobs",
+        "description": "GDP per person in euros and in purchasing power for each of Bulgaria's "
                        "provinces, population and its change, births minus deaths and net migration, "
                        "and unemployment and employment in the six planning regions, from Eurostat.",
         "keywords": ["provinces", "regions", "regional GDP", "population", "Bulgaria"],
