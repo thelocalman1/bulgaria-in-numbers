@@ -58,9 +58,10 @@ TILES = {
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
-                ("forecasts", "Economic forecasts", "telescope")],
+                ("forecasts", "Economic forecasts", "telescope"),
+                ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "safety": [("rail", "Rail safety", "train-front")],
-    "public-money": [("publicfinance", "Government debt", "scale")],
+    "public-money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank")],
     "energy": [("electricity", "Electricity prices", "plug")],
 }
 
@@ -146,6 +147,14 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from page_public_finances import pct, q_short
         return (pct(s["value"]), f"Government debt as a share of GDP, {q_short(s['period'])}",
                 "/government-debt-and-budget/")
+    if key == "pensions":
+        return (f"€{s['value']:,.0f}", f"Average monthly pension, {month_name(s['period'])}", "/pensions/")
+    if key == "loans":
+        return (f"{s['value']:.2f}%", f"Interest rate on new home loans, {month_name(s['period'])}",
+                "/interest-rates-and-loans/")
+    if key == "extdebt":
+        return (f"€{s['value'] / 1000:,.1f}bn", f"Gross external debt, end of {month_name(s['period'])}",
+                "/external-debt-and-reserves/")
     if key == "electricity":
         return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
                 "/electricity-prices/")

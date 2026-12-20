@@ -105,6 +105,10 @@ RELEASED = {
                         lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
     "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
     "electricity-prices": ("Electricity prices", "plug", _electricity_date),
+    # NOI and BNB files carry no release date we can read; the day we first read the new month is used.
+    "pensions": ("Pensions", "piggy-bank", lambda: _meta("pensions")["retrieved"]),
+    "interest-rates": ("Interest rates and loans", "percent", lambda: _meta("bnb-money")["retrieved"]),
+    "external-debt": ("External debt and reserves", "globe", lambda: _meta("bnb-money")["retrieved"]),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "house-prices": ("House prices", "home", lambda: _iso(_meta("house-prices")["eurostat_updated"])),

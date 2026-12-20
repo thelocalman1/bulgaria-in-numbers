@@ -1,0 +1,22 @@
+{
+  "institution": "Bulgarian National Bank (BNB)",
+  "retrieved": "2026-12-20",
+  "files": {
+    "rates": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ir_all_tables_en.xlsx",
+    "loans": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_cred_ms_en.xlsx",
+    "debt": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ged_stock_sec_m_n_en.xlsx",
+    "debt_gdp": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ged_total_m_n_en.xlsx"
+  },
+  "pages": {
+    "rates": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StInterestRate/StIRInterestRate/index.htm",
+    "loans": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StMonetaryStatistics/index.htm",
+    "debt": "https://www.bnb.bg/Statistics/StExternalSector/StGrossExternalDebt/index.htm",
+    "reserves": "https://www.bnb.bg/Statistics/StExternalSector/StTemplateInternationalReserves/index.htm"
+  },
+  "latest": {
+    "rates": "2026-10",
+    "loans": "2026-10",
+    "debt": "2026-09",
+    "reserves": "2026-11"
+  }
+}

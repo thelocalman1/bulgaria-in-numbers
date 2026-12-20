@@ -75,6 +75,8 @@ TOPIC_TAGS = {
     "electricity-prices": ["#Electricity", "#Energy"],
     "house-prices": ["#HousePrices", "#RealEstate"],
     "poverty": ["#Poverty", "#Inequality"], "economic-forecasts": ["#Economy", "#Forecast"],
+    "pensions": ["#Pensions", "#SocialSecurity"], "interest-rates": ["#InterestRates", "#Mortgages"],
+    "external-debt": ["#ExternalDebt", "#Economy"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 

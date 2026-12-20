@@ -30,6 +30,8 @@ import fetch_minimum_wage
 import fetch_population
 import fetch_public_finances as fpf
 import fetch_electricity as fel
+import fetch_pensions as fpe
+import fetch_bnb_money as fbm
 import read_ibex_inbox as rib
 import fetch_rail
 import fetch_unemployment
@@ -156,6 +158,27 @@ def sources() -> list[dict]:
          "what": "World Economic Outlook forecasts of government debt and budget balance",
          "code": ", ".join(fpf.IMF_INDICATORS), "when": "Twice a year, in April and October.",
          "meta": _meta("public-finances/meta.json").get("imf", {})},
+        {"page": ("Pensions", "/pensions/"), "inst": "National Social Security Institute (NOI)",
+         "what": "Quarterly statistical bulletin \"Pensions\" (Excel): number of pensioners and average pension "
+                 "by month, by kind of pension and by sex. Months with one-off Easter and Christmas supplements "
+                 "use the figure without them, from the note under the table.",
+         "code": "STATB<quarter><year>.xls", "when": "Quarterly, about two months after the quarter ends.",
+         "meta": _meta("pensions/meta.json")},
+        {"page": ("Pensions", "/pensions/"), "inst": "Eurostat",
+         "what": "Spending on all pensions as a share of GDP, EU countries",
+         "code": fpe.SPENDING[0], "when": "Once a year.",
+         "meta": _meta("pensions/meta.json").get("spending", {})},
+        {"page": ("Interest rates and loans", "/interest-rates-and-loans/"), "inst": "Bulgarian National Bank (BNB)",
+         "what": "Interest rates on new loans and deposits in euros (households and companies), and loans "
+                 "outstanding to households and companies",
+         "code": f"{fbm.FILES['rates']}, {fbm.FILES['loans']}", "when": "Monthly, about four weeks after the month ends.",
+         "meta": _meta("bnb-money/meta.json")},
+        {"page": ("External debt and reserves", "/external-debt-and-reserves/"), "inst": "Bulgarian National Bank (BNB)",
+         "what": "Gross external debt by sector and as a share of GDP, and official reserve assets (Part I of "
+                 "the international reserves template)",
+         "code": f"{fbm.FILES['debt']}, {fbm.FILES['debt_gdp']}",
+         "when": "External debt monthly, about seven weeks after the month ends; reserves monthly.",
+         "meta": _meta("bnb-money/meta.json")},
         {"page": ("Electricity prices", "/electricity-prices/"),
          "inst": "Independent Bulgarian Energy Exchange (IBEX)",
          "what": "Day-ahead market prices and volumes for each delivery period. The exchange's website blocks "
@@ -310,6 +333,20 @@ def checks() -> list[tuple[str, str]]:
          f"{_num(fpf.BALANCE_RANGE[0])}% to {_num(fpf.BALANCE_RANGE[1])}%, a move in Bulgarian debt of more than "
          f"{_num(fpf.MAX_DEBT_JUMP_Q)} points in a new quarter, a revision of more than {_num(fpf.MAX_REVISION)} "
          f"points, or a newest quarter more than {fpf.MAX_STALENESS_DAYS} days old."),
+        ("Pensions",
+         f"An average pension outside €{_num(fpe.AVG_RANGE[0])} to €{_num(fpe.AVG_RANGE[1])}, a number of pensioners "
+         f"outside {fpe.PENSIONERS_RANGE[0]:,} to {fpe.PENSIONERS_RANGE[1]:,}, a move of more than "
+         f"{_pct(fpe.MAX_MONTH_JUMP)} between months, a month with a one-off supplement but no figure without it, "
+         f"or a newest month more than {fpe.MAX_STALENESS_DAYS} days old."),
+        ("Interest rates and loans",
+         f"A rate outside {_num(fbm.RATE_RANGE[0])}% to {_num(fbm.RATE_RANGE[1])}%, a move of more than "
+         f"{_num(fbm.MAX_RATE_JUMP)} points in a month since 2015, a change in loans outstanding of more than "
+         f"{_pct(fbm.MAX_LOAN_JUMP)} in a month over the last two years, or a newest month more than "
+         f"{fbm.MAX_STALENESS_DAYS} days old."),
+        ("External debt and reserves",
+         f"External debt outside EUR {fbm.DEBT_RANGE[0]:,.0f} to {fbm.DEBT_RANGE[1]:,.0f} million, sectors that do "
+         f"not add up to the total, reserves outside EUR {fbm.RESERVES_RANGE[0]:,.0f} to "
+         f"{fbm.RESERVES_RANGE[1]:,.0f} million, or a newest month more than {fbm.MAX_STALENESS_DAYS} days old."),
         ("Electricity prices",
          f"An exchange price outside €{_num(rib.PRICE_RANGE[0])} to €{_num(rib.PRICE_RANGE[1])} per MWh, a day "
          f"without a full set of delivery periods, a monthly average outside €{_num(fel.WHOLESALE_RANGE[0])} to "
