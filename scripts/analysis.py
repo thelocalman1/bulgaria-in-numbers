@@ -13,6 +13,7 @@ import re
 from datetime import date
 
 import analysis_current_account
+import analysis_electricity
 import analysis_explosions
 import analysis_inflation_nov
 import analysis_food_prices
@@ -21,7 +22,7 @@ import embed
 import seo
 import nav
 
-ARTICLES = [analysis_current_account, analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
+ARTICLES = [analysis_electricity, analysis_current_account, analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
 
 
 

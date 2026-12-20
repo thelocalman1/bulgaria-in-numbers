@@ -1,0 +1,7 @@
+{
+  "note": "Frozen copies of data/electricity/ and data/ibex/day_ahead_daily.csv as of December 20, 2026, for the dated electricity prices article. Not updated.",
+  "frozen": "2026-12-20",
+  "period": "2026-11",
+  "ibex_last_day": "2026-12-20",
+  "household_half": "2026-S1"
+}
