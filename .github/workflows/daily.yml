@@ -44,6 +44,13 @@ jobs:
           python tests/make_fixture.py
           python -m unittest discover -s tests -v
 
+      - name: Start keeping copies of downloaded source files
+        # scripts/hooks/sitecustomize.py saves every official file the fetch steps download
+        # (PDF, Excel, JSON, ZIP ...) to RAW_CAPTURE_DIR; archive_sources.py stores new ones.
+        run: |
+          echo "RAW_CAPTURE_DIR=/tmp/raw-capture" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/scripts/hooks" >> "$GITHUB_ENV"
+
       - name: Fetch and validate Eurostat data
         run: python scripts/fetch_inflation.py
 
@@ -180,6 +187,17 @@ jobs:
         id: photos
         continue-on-error: true
         run: python scripts/commons_photo.py
+
+      - name: Archive new versions of the source files (GitHub release sources-YYYY-MM)
+        id: rawarchive
+        # Only files whose checksum changed since the last stored copy are uploaded, and
+        # data/raw-archive/manifest.csv gets a line for each. Copying stops here.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          echo "RAW_CAPTURE_DIR=" >> "$GITHUB_ENV"
+          python scripts/archive_sources.py
 
       - name: Log new figures for the Latest page
         id: latest
@@ -349,9 +367,9 @@ jobs:
           fi
 
       - name: Fail the run if a secondary update failed
-        if: steps.inflationeu.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.industry.outcome == 'failure' || steps.industrynsi.outcome == 'failure' || steps.vacancies.outcome == 'failure' || steps.migration.outcome == 'failure' || steps.trade.outcome == 'failure' || steps.rail.outcome == 'failure' || steps.farm.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.foodspend.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
+        if: steps.inflationeu.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.industry.outcome == 'failure' || steps.industrynsi.outcome == 'failure' || steps.vacancies.outcome == 'failure' || steps.migration.outcome == 'failure' || steps.trade.outcome == 'failure' || steps.rail.outcome == 'failure' || steps.farm.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.foodspend.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.rawarchive.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
         run: |
-          echo "EU countries inflation: ${{ steps.inflationeu.outcome }}, national CPI: ${{ steps.cpi.outcome }}, NSI items PDF: ${{ steps.cpiitems.outcome }}, wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, AI and innovation: ${{ steps.innovation.outcome }}, industry: ${{ steps.industry.outcome }}, industry NSI: ${{ steps.industrynsi.outcome }}, job vacancies: ${{ steps.vacancies.outcome }}, migration: ${{ steps.migration.outcome }}, trade and investment: ${{ steps.trade.outcome }}, rail safety: ${{ steps.rail.outcome }}, farm productivity: ${{ steps.farm.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}, social posts: ${{ steps.social.outcome }}"
+          echo "EU countries inflation: ${{ steps.inflationeu.outcome }}, national CPI: ${{ steps.cpi.outcome }}, NSI items PDF: ${{ steps.cpiitems.outcome }}, wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, AI and innovation: ${{ steps.innovation.outcome }}, industry: ${{ steps.industry.outcome }}, industry NSI: ${{ steps.industrynsi.outcome }}, job vacancies: ${{ steps.vacancies.outcome }}, migration: ${{ steps.migration.outcome }}, trade and investment: ${{ steps.trade.outcome }}, rail safety: ${{ steps.rail.outcome }}, farm productivity: ${{ steps.farm.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}, social posts: ${{ steps.social.outcome }}, source archive: ${{ steps.rawarchive.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 

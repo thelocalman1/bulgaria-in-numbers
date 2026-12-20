@@ -1,0 +1,61 @@
+name: Monthly backup
+
+# On the 1st of each month: copy last month's raw source files (GitHub release
+# sources-YYYY-MM), every data CSV and the newsletter list to the web host, in the
+# "backups" folder beside public_html (not served). Then open an issue, so GitHub emails
+# a short summary with how to download the files to a computer.
+on:
+  schedule:
+    - cron: "40 4 1 * *"     # 1st of the month, about 06:40 Sofia
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to back up as YYYY-MM (empty = last month)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monthly-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Back up to the web host
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/backup_monthly.py ${{ inputs.month }}
+
+      - name: Email the summary through an issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ -f summary.md ]; then
+            title="Monthly backup done, $(date -u '+%-d %b %Y')"
+            cp summary.md body.md
+          else
+            title="Monthly backup FAILED, $(date -u '+%-d %b %Y')"
+            printf 'The monthly backup did not finish. Nothing was lost: last month'"'"'s backup is still on the host. Log: %s\n' "$url" > body.md
+          fi
+          for n in $(gh issue list --state open --search "Monthly backup in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Superseded by a newer backup report."
+          done
+          printf '\n\n@%s' "${{ github.repository_owner }}" >> body.md
+          gh issue create --title "$title" --body-file body.md
