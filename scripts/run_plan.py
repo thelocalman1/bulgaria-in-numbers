@@ -3,8 +3,9 @@
 A private repository gets 2,000 free Actions minutes a month. Most runs used to fetch every
 source, rebuild every page and upload the site even when nothing had changed. Now:
 
-- Once a day (the first scheduled run of the Sofia day) every source is checked and the site
-  is rebuilt and uploaded, as before. Nothing can go more than a day without a check.
+- Once a day (the first scheduled run of the Sofia day, at night right after NSI's website
+  allowance resets) every source is checked and the site is rebuilt and uploaded.
+  Nothing can go more than a day without a check.
 - The other scheduled runs check only sources with a reason to look:
   * the official release calendar (data/releases/calendar.ics) lists a release for it that
     started in the last 36 hours,
@@ -88,6 +89,10 @@ SOURCES = [
            watch=r"^(Eurostat|Euro indicators).*/industrial-production/"),
     Source("industrynsi", "fetch_industry_nsi.py", watch=r"^NSI \|.*/industrial-production/"),
     Source("vacancies", "fetch_vacancies.py", ("jvs_q_r21",), watch=r"/job-vacancies/"),
+    Source("publicfinance", "fetch_public_finances.py",
+           ("gov_10q_ggdebt", "gov_10dd_edpt1", "gov_10a_main", "gov_10a_exp"), watch=r"/government-debt-and-budget/"),
+    # Ember's monthly wholesale file has no feed; the daily full check picks up a new month.
+    Source("electricity", "fetch_electricity.py", ("nrg_pc_204", "nrg_pc_205"), watch=r"/electricity-prices/"),
     Source("migration", "fetch_migration.py", calendar=r"^NSI: Population and demographic",
            watch=r"^NSI \|.*/(migration|population)/"),
     Source("trade", "fetch_trade.py", watch=r"^BNB.*/trade-and-investment/"),
@@ -99,8 +104,9 @@ SOURCES = [
     Source("fuel", "fetch_fuel.py", weekdays=(0, 1, 2, 3)),
     Source("food", "fetch_food_inflation.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
     Source("foodspend", "fetch_food_spending.py", ("nama_10_cp18",)),
-    # KZP publishes one file a day, so the daily full run is enough.
-    Source("basket", "fetch_basket.py", daily_only=True),
+    # KZP publishes one file a day. The daily full run is now at night, possibly before
+    # that day's file, so every run looks (4 seconds; it builds only on a new file).
+    Source("basket", "fetch_basket.py", weekdays=(0, 1, 2, 3, 4, 5, 6)),
     Source("euro", "fetch_euro_prices.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
     Source("accidents", "fetch_accidents.py", ("hsw_ph3_06",)),
     # Article data, fetched once and then frozen; a new article arrives with a push.

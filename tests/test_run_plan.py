@@ -57,7 +57,8 @@ class PlanTest(unittest.TestCase):
         self.assertNotIn("industry", due)
         # Thursday is a weekly fuel check day; daily-only sources wait for tomorrow
         self.assertIn("fuel", due)
-        self.assertNotIn("basket", due)
+        self.assertIn("basket", due)
+        self.assertNotIn("photos", due)
         self.assertNotIn("migration", due)
 
     def test_release_watch_hits(self):

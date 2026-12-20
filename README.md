@@ -8,7 +8,7 @@ No number is typed in by hand.
 
 ## How it works
 
-A GitHub Actions workflow (`.github/workflows/daily.yml`) runs four times a day. To stay
+A GitHub Actions workflow (`.github/workflows/daily.yml`) runs five times a day (the first at 02:17 Sofia, right after NSI's website gets its daily request allowance back). To stay
 within the free Actions minutes of a private repository, `scripts/run_plan.py` decides first
 which sources each run checks: the first run of the day checks every source and rebuilds the
 site; later runs check only sources with a release in the official calendar, a release seen
