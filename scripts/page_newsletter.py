@@ -178,6 +178,10 @@ def privacy_page(page, analytics: bool = False) -> str:
   confirmation link, your address is deleted after seven days. When you unsubscribe, it is
   deleted from the list straight away. We keep a dated log of signups and unsubscribes that holds
   only a scrambled code made from the address, not the address itself.</p>
+  <p>Once a month a backup copy of the list is saved in a private folder on the same server, which
+  is not reachable from the web, and the editor may keep a copy on a private computer. Backups are deleted after a
+  year, so an address you removed can stay in an older backup for up to twelve months. It is
+  never used from there.</p>
 
   <h2 id="contact">Contact form</h2>
   <p>Messages sent through the <a href="/contact/">contact form</a> reach us by email. The
@@ -196,7 +200,7 @@ def privacy_page(page, analytics: bool = False) -> str:
   by writing to us through the <a href="/contact/">contact page</a>. You also have the right to
   complain to a data protection authority. In Bulgaria that is the Commission for Personal Data
   Protection (<a href="https://www.cpdp.bg/en/">cpdp.bg</a>).</p>
-  <p class="note">Last updated: 12 December 2026.</p>""",
+  <p class="note">Last updated: 20 December 2026.</p>""",
                        description="What personal data Bulgaria in Numbers collects, why, and how to "
                                    "ask for it to be deleted.")
 
