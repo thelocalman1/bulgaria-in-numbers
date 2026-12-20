@@ -124,7 +124,8 @@ def main() -> int:
         return 1
     ember, ember_error = [], ""
     try:
-        ember = parse_ember(download_text(EMBER_URL))
+        # The current month is still running in Ember's file; keep finished months only.
+        ember = [r for r in parse_ember(download_text(EMBER_URL)) if r["period"] < now.strftime("%Y-%m")]
         for r in ember:
             if not WHOLESALE_RANGE[0] <= r["value"] <= WHOLESALE_RANGE[1]:
                 raise ValidationError(f"Ember price outside {WHOLESALE_RANGE}: {r}.")
@@ -138,8 +139,13 @@ def main() -> int:
         print(f"VALIDATION FAILED: {e}", file=sys.stderr)
         return 2
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    es.write_csv(HOUSE_CSV, house, FIELDS)
-    es.write_csv(BUSINESS_CSV, business, FIELDS)
+    for path, rows in ((HOUSE_CSV, house), (BUSINESS_CSV, business)):
+        # Four decimals: prices per kWh (es.write_csv rounds to two, which would cut 0.1341 to 0.13).
+        with path.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            for r in rows:
+                w.writerow({**r, "value": f"{r['value']:.4f}"})
     old = json.loads(META_PATH.read_text()) if META_PATH.exists() else {}
     if ember:
         with EMBER_CSV.open("w", newline="") as f:
