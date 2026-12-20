@@ -5,8 +5,11 @@ minfin.bg blocks automatic downloads, so its monthly budget bulletin is dropped 
 1. On minfin.bg, open Статистика > Месечен бюлетин за изпълнението на бюджета and download the
    newest month's PDF ("Информационен бюлетин. Изпълнение на държавния бюджет и основните
    показатели по консолидираната фискална програма").
+   Also, from Статистика > Консолидирана фискална програма > "Данни по консолидираната фискална
+   програма (месечни)", download the newest month's .xls file (named like 2026-EU funds_1026_BG_WEB.xls).
+   It comes out the same day as the bulletin and splits spending by kind.
 2. On github.com, open this folder (inbox/minfin), click "Add file" > "Upload files", drop the
-   PDF and click "Commit changes". Any file name works.
+   PDF and the .xls and click "Commit changes". Any file name works.
 3. The site update starts on its own. It reads the figures, publishes them on
    /government-debt-and-budget/, keeps the PDF as data/minfin/bulletins/BULETIN_<year>-<month>.pdf
    and empties this folder. If the file stays here, it could not be read: the pipeline alert

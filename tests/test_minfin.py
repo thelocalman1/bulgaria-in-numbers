@@ -51,6 +51,19 @@ class MinfinInbox(unittest.TestCase):
             rm.parse("Some other PDF")
 
 
+class KfpTable(unittest.TestCase):
+    ROW = {"revenue": 100.0, "expenditure": 110.0, "transfers_net": 0.0, "eu_contribution": 5.0, "balance": -15.0,
+           "staff": 30.0, "running_costs": 10.0, "interest": 5.0, "social": 40.0, "subsidies": 5.0,
+           "transfers_abroad": 0.0, "capital": 20.0, "state_reserve": 0.0}
+
+    def test_check_passes_when_it_adds_up(self):
+        rm.check_kfp({**self.ROW, "revenue": 10000.0, "balance": 9885.0})
+
+    def test_check_rejects_items_that_do_not_add_up(self):
+        with self.assertRaises(rm.ReadError):
+            rm.check_kfp({**self.ROW, "revenue": 10000.0, "balance": 9885.0, "capital": 30.0})
+
+
 class MinfinReminder(unittest.TestCase):
     def test_reminds_once_then_stops(self):
         with tempfile.TemporaryDirectory() as d:

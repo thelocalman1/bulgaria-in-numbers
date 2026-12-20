@@ -76,6 +76,44 @@ def load_minfin() -> list[dict]:
         return sorted(csv.DictReader(f), key=lambda r: r["period"])
 
 
+def load_kfp() -> list[dict]:
+    p = MINFIN_DIR / "kfp_monthly.csv"
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return sorted(csv.DictReader(f), key=lambda r: r["period"])
+
+
+KFP_ITEMS = [("social", "Pensions, benefits, scholarships and other social payments"), ("staff", "Staff pay"),
+             ("capital", "Investment (capital spending)"), ("running_costs", "Running costs"),
+             ("subsidies", "Subsidies"), ("interest", "Interest on debt"),
+             ("transfers_abroad", "Transfers abroad"), ("state_reserve", "State reserve, net")]
+
+
+def kfp_block(k: dict, e) -> str:
+    """Spending by kind and the EU funds part, from the monthly consolidated fiscal programme table."""
+    total = float(k["expenditure"])
+    items = sorted(((lab, float(k[f])) for f, lab in KFP_ITEMS), key=lambda x: -x[1])
+    rows = "\n".join(f'<tr><th scope="row">{e(lab)}</th><td>{v:,.1f}</td><td>{100 * v / total:.1f}%</td></tr>'
+                      for lab, v in items if abs(v) >= 0.05)
+    months = "January" if k["period"].endswith("-01") else f"January to {month_name(k['period']).split()[0]}"
+    top = items[0]
+    text = (f"Of the {bn(total)} spent from {months} {k['period'][:4]}, not counting Bulgaria's payment into the "
+            f"EU budget, {100 * top[1] / total:.0f}% went to {top[0].lower()}. Money from EU funds made up "
+            f"{bn(float(k['eu_revenue']))} of the revenue and paid for {bn(float(k['eu_expenditure']))} of the spending.")
+    return f"""
+    <h3>What the money was spent on</h3>
+    <p>{e(text)}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Kind of spending, {e(months)} {k['period'][:4]}</th><th scope="col">€ million</th><th scope="col">Share</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+    </div>"""
+
+
 def bn(v: float) -> str:
     return f"€{abs(v) / 1000:.1f} billion"
 
@@ -184,7 +222,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     # Ministry of Finance bulletins, year to date
     mf = load_minfin()
+    kfp = load_kfp()
     mf_block, mf_dd = "", ""
+    kfp_html = kfp_block(kfp[-1], e) if kfp else ""
+    kfp_link = (f' &middot; <a href="/data/minfin/{e(kfp[-1]["file"])}">Consolidated fiscal programme table for '
+                f'{e(month_name(kfp[-1]["period"]))}</a> (Excel, archived copy)' if kfp else "")
     if mf:
         r = mf[-1]
         mrows = "\n".join(
@@ -208,12 +250,16 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Cash figures from the Ministry of Finance on the national method, added up from January.
     They differ from Eurostat's deficit below, which counts income and spending when they are due
     rather than when money moves.</p>
-    <p class="download"><a href="/data/minfin/{e(r['file'])}">Ministry of Finance bulletin for {e(month_name(r['period']))}</a> (PDF, archived copy) &middot; <a href="/data/minfin-budget-monthly.csv" download>Download the monthly figures as CSV</a></p>
+{kfp_html}
+    <p class="download"><a href="/data/minfin/{e(r['file'])}">Ministry of Finance bulletin for {e(month_name(r['period']))}</a> (PDF, archived copy){kfp_link} &middot; <a href="/data/minfin-budget-monthly.csv" download>Download the monthly figures as CSV</a></p>
   </section>"""
         mf_dd = (f'<dt>This year\'s budget</dt><dd>Ministry of Finance of Bulgaria, {e(MINFIN_NAME)} '
                  f'(Информационен бюлетин „Изпълнение на държавния бюджет и основните показатели по '
                  f'консолидираната фискална програма“), {e(month_name(r["period"]))}{e(pub)}. '
-                 f'<a href="/data/minfin/{e(r["file"])}">Archived copy</a>. Figures read from the text by code.</dd>')
+                 f'<a href="/data/minfin/{e(r["file"])}">Archived copy</a>. Figures read from the text by code.'
+                 + (f' Spending by kind: Ministry of Finance, Данни по консолидираната фискална програма (месечни), '
+                    f'{e(month_name(kfp[-1]["period"]))}, <a href="/data/minfin/{e(kfp[-1]["file"])}">archived copy</a>.' if kfp else "")
+                 + '</dd>')
 
     # Debt chart, quarterly
     start = bg[0]["period"]

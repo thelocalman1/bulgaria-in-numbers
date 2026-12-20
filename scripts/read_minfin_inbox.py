@@ -11,6 +11,13 @@ and empties the inbox.
 The figures are year-to-date cash data for the consolidated fiscal programme (КФП: the state
 budget, municipalities, social security funds and the other budgets in it), in EUR million.
 
+The same inbox takes the monthly consolidated fiscal programme table, "Данни по
+консолидираната фискална програма (месечни)" (an Excel 97 .xls file, "Информация за изпълнението
+на консолидирана фискална програма - национален бюджет и европейски средства"). It splits
+spending by kind (staff, social payments, capital ...) and shows the part paid from EU funds.
+Its figures go to data/minfin/kfp_monthly.csv and the file to data/minfin/kfp/KFP_<year>-<month>.xls.
+Reading .xls needs the xlrd package (installed by the workflow step).
+
 A file that cannot be read, or whose figures do not add up, stays in the inbox and the step
 fails, so the pipeline alert issue says so. Exit codes: 0 = OK or nothing to do, 2 = a file
 could not be read.
@@ -33,6 +40,19 @@ INBOX = ROOT / "inbox" / "minfin"
 DATA_DIR = ROOT / "data" / "minfin"
 FILES_DIR = DATA_DIR / "bulletins"
 CSV_PATH = DATA_DIR / "budget_monthly.csv"
+KFP_DIR = DATA_DIR / "kfp"
+KFP_CSV = DATA_DIR / "kfp_monthly.csv"
+# Row label at the start of column A -> field. Columns: B = total, C = national budget, D = EU funds.
+KFP_ROWS = [("I. Приходи, помощи и дарения", "revenue"), ("Данъчни приходи", "tax_revenue"),
+            ("Неданъчни приходи", "nontax_revenue"), ("Помощи", "grants"), ("ІІ. Разходи", "expenditure"),
+            ("Персонал", "staff"), ("Издръжка", "running_costs"), ("Лихви", "interest"),
+            ("Социални разходи", "social"), ("Субсидии", "subsidies"),
+            ("Предоставени текущи и капиталови трансфери за чужбина", "transfers_abroad"),
+            ("Капиталови разходи", "capital"), ("Прираст на държавния резерв", "state_reserve"),
+            ("ІІІ. Трансфери-нето", "transfers_net"), ("IV.  Вноска в общия бюджет на ЕС", "eu_contribution"),
+            ("V. Бюджетно салдо", "balance")]
+KFP_FIELDS = (["period"] + [f for _l, f in KFP_ROWS] + ["eu_revenue", "eu_expenditure", "eu_balance",
+              "file", "sha256", "read"])
 MONTHS = {"ЯНУАРИ": 1, "ФЕВРУАРИ": 2, "МАРТ": 3, "АПРИЛ": 4, "МАЙ": 5, "ЮНИ": 6, "ЮЛИ": 7,
           "АВГУСТ": 8, "СЕПТЕМВРИ": 9, "ОКТОМВРИ": 10, "НОЕМВРИ": 11, "ДЕКЕМВРИ": 12}
 NUM = r"(-?\d{1,3}(?:[ \u00a0\u202f]\d{3})*(?:,\d+)?)"
@@ -123,6 +143,77 @@ def check(r: dict) -> None:
         raise ReadError(f"Balance {r['balance_pct_gdp']}% of GDP looks wrong.")
 
 
+def _norm(s: str) -> str:
+    """Latin and Cyrillic look-alikes (I/І) and spacing differ between rows; compare loosely."""
+    return re.sub(r"\s+", " ", str(s)).replace("І", "I").strip()
+
+
+def parse_kfp(path: Path) -> dict:
+    import xlrd  # only needed for this file type
+    sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
+    rows = [[c.value for c in sh.row(i)] for i in range(sh.nrows)]
+    head = " ".join(_norm(c) for r in rows[:6] for c in r if c)
+    if "КОНСОЛИДИРАНА ФИСКАЛНА ПРОГРАМА" not in head.upper():
+        raise ReadError("Not a consolidated fiscal programme table.")
+    m = re.search(r"КЪМ (\d\d)\.(\d\d)\.(\d{4})", head.upper())
+    if not m:
+        raise ReadError("No 'към DD.MM.YYYY' date in the title.")
+    out = {"period": f"{m[3]}-{m[2]}"}
+    for label, field in KFP_ROWS:
+        row = next((r for r in rows if r and _norm(r[0]).startswith(_norm(label))), None)
+        if row is None or not isinstance(row[1], float):
+            raise ReadError(f"Row '{label}' not found.")
+        out[field] = round(row[1], 1)
+        if field == "revenue":
+            out["eu_revenue"] = round(row[3], 1)
+        elif field == "expenditure":
+            out["eu_expenditure"] = round(row[3], 1)
+        elif field == "balance":
+            out["eu_balance"] = round(row[3], 1)
+    return out
+
+
+def check_kfp(r: dict) -> None:
+    if not REVENUE_RANGE[0] <= r["revenue"] <= REVENUE_RANGE[1]:
+        raise ReadError(f"Revenue {r['revenue']} outside {REVENUE_RANGE}.")
+    calc = r["revenue"] - r["expenditure"] + r["transfers_net"] - r["eu_contribution"]
+    if abs(calc - r["balance"]) > TOLERANCE:
+        raise ReadError(f"Revenue minus spending, transfers and EU contribution is {calc:.1f}, not {r['balance']}.")
+    parts = sum(r[k] for k in ("staff", "running_costs", "interest", "social", "subsidies",
+                               "transfers_abroad", "capital", "state_reserve"))
+    if abs(parts - r["expenditure"]) > TOLERANCE:
+        raise ReadError(f"Spending items add up to {parts:.1f}, not {r['expenditure']}.")
+
+
+def load_kfp() -> list[dict]:
+    if not KFP_CSV.exists():
+        return []
+    with KFP_CSV.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def save_kfp(rows: list[dict]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with KFP_CSV.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=KFP_FIELDS)
+        w.writeheader()
+        for x in sorted(rows, key=lambda x: x["period"]):
+            w.writerow({k: (f"{x[k]:g}" if isinstance(x.get(k), float) else x.get(k, "")) for k in KFP_FIELDS})
+
+
+def store(path: Path, r: dict, rows: dict, dest: Path) -> None:
+    r.update({"file": dest.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+              "read": datetime.now(timezone.utc).strftime("%Y-%m-%d")})
+    old = rows.get(r["period"])
+    if old and old.get("sha256") == r["sha256"]:
+        print(f"{path.name}: {r['period']} already stored, same file.")
+    elif old:
+        print(f"{path.name}: {r['period']} replaces the stored file (revised or reissued).")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(path), dest)
+    rows[r["period"]] = r
+
+
 def load() -> list[dict]:
     if not CSV_PATH.exists():
         return []
@@ -141,13 +232,27 @@ def save(rows: list[dict]) -> None:
 
 
 def main() -> int:
-    files = sorted(p for p in INBOX.glob("*") if p.is_file() and p.suffix.lower() == ".pdf") if INBOX.exists() else []
+    files = sorted(p for p in INBOX.glob("*") if p.is_file() and p.suffix.lower() in (".pdf", ".xls")) if INBOX.exists() else []
     if not files:
         print("MinFin inbox is empty.")
         return 0
     rows = {x["period"]: x for x in load()}
+    kfp = {x["period"]: x for x in load_kfp()}
     failed = []
-    for path in files:
+    for path in [f for f in files if f.suffix.lower() == ".xls"]:
+        try:
+            r = parse_kfp(path)
+            check_kfp(r)
+        except Exception as e:  # noqa: BLE001  (xlrd raises its own error types)
+            print(f"::error::Could not read {path.name}: {e} The file stays in inbox/minfin/.")
+            failed.append(path.name)
+            continue
+        store(path, r, kfp, KFP_DIR / f"KFP_{r['period']}.xls")
+        print(f"KFP {r['period']}: revenue {r['revenue']:,.1f}, spending {r['expenditure']:,.1f}, "
+              f"balance {r['balance']:,.1f} EUR million.")
+    if kfp:
+        save_kfp(list(kfp.values()))
+    for path in [f for f in files if f.suffix.lower() == ".pdf"]:
         try:
             r = parse(pdf_text(path))
             check(r)
@@ -168,7 +273,8 @@ def main() -> int:
         rows[r["period"]] = r
         print(f"{dest.name}: revenue {r['revenue']:,.1f}, spending {r['expenditure']:,.1f}, "
               f"balance {r['balance']:,.1f} EUR million ({r['balance_pct_gdp']}% of GDP).")
-    save(list(rows.values()))
+    if rows:
+        save(list(rows.values()))
     if failed:
         print(f"READ FAILED: {', '.join(failed)}", file=sys.stderr)
         return 2

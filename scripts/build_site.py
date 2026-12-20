@@ -806,6 +806,9 @@ def main() -> int:
     if (page_public_finances.MINFIN_DIR / "budget_monthly.csv").exists():
         shutil.copy(page_public_finances.MINFIN_DIR / "budget_monthly.csv", SITE_DIR / "data" / "minfin-budget-monthly.csv")
         shutil.copytree(page_public_finances.MINFIN_DIR / "bulletins", SITE_DIR / "data" / "minfin", dirs_exist_ok=True)
+    if (page_public_finances.MINFIN_DIR / "kfp_monthly.csv").exists():
+        shutil.copy(page_public_finances.MINFIN_DIR / "kfp_monthly.csv", SITE_DIR / "data" / "minfin-kfp-monthly.csv")
+        shutil.copytree(page_public_finances.MINFIN_DIR / "kfp", SITE_DIR / "data" / "minfin", dirs_exist_ok=True)
     if has_fuel:
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_weekly.csv", SITE_DIR / "data" / "fuel-prices-weekly.csv")
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_latest_eu.csv", SITE_DIR / "data" / "fuel-prices-eu-latest.csv")
