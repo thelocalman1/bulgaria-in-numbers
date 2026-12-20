@@ -57,7 +57,7 @@ TILES = {
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
-    "public": [("publicfinance", "Government debt", "scale")],
+    "public-money": [("publicfinance", "Government debt", "scale")],
 }
 
 
