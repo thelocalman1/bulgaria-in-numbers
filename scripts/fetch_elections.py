@@ -41,9 +41,9 @@ TURNOUT_CSV = DATA_DIR / "turnout.csv"
 META_PATH = DATA_DIR / "meta.json"
 UA = {"User-Agent": "bulgaria-in-numbers/1.0 (+https://bulgariainnumbers.eu)"}
 FIRST_YEAR = 2021
-RESULT_FIELDS = ["election", "date", "kind", "round", "number", "name", "votes", "share", "seats"]
+RESULT_FIELDS = ["election", "date", "kind", "round", "number", "name", "nominated_by", "votes", "share", "seats"]
 TURNOUT_FIELDS = ["election", "date", "kind", "round", "registered", "added", "voted", "turnout",
-                  "invalid", "none_of_the_above", "valid_for_parties", "url"]
+                  "invalid", "none_of_the_above", "none_share", "valid_for_parties", "url"]
 SLUG_RE = re.compile(r'href="(?:https?://results\.cik\.bg)?/?((?:pe|ns|pi|pvr|pvrns|europe)\d{4}(?:\d{2})?'
                      r'(?:_\d{2})?(?:_ks)?(?:/tur[12])?)/rezultati/index\.html"')
 MONTHS = {"януари": 1, "февруари": 2, "март": 3, "април": 4, "май": 5, "юни": 6, "юли": 7,
@@ -83,6 +83,8 @@ class _Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self._cell is not None:
+            self._cell.append("\n")      # a tag inside a cell starts a new line of its text
         if tag in ("h1", "h3") and self._table is None:
             self._tag, self._text = tag, []
         elif tag == "table":
@@ -97,7 +99,8 @@ class _Page(HTMLParser):
             self.items.append((tag, " ".join("".join(self._text).split())))
             self._tag = self._text = None
         elif tag in ("td", "th") and self._cell is not None:
-            self._row.append(" ".join("".join(self._cell).split()))
+            lines = (" ".join(x.split()) for x in "".join(self._cell).split("\n"))
+            self._row.append("\n".join(x for x in lines if x))
             self._cell = None
         elif tag == "tr" and self._row is not None:
             self._table[1].append(self._row)
@@ -158,7 +161,7 @@ def _protocol(rows: list[list[str]]) -> dict:
     for r in rows:
         if len(r) < 2 or not re.search(r"\d", r[1]):
             continue
-        label, n = r[0].lower(), _int(r[1])
+        label, n = " ".join(r[0].split()).lower(), _int(r[1])
         if "брой на избирателите в избирателните списъци" in label and "registered" not in out:
             out["registered"] = n
             if "включително" in label:
@@ -192,9 +195,9 @@ def parse(html_text: str, slug: str) -> tuple[list[dict], list[dict]]:
             heading = it[1]
         elif it[0] == "table":
             rows = it[2]
-            if rows and rows[0] and rows[0][0] == "№":
+            if rows and rows[0] and rows[0][0].strip() == "№":
                 tables.append((heading, rows))
-            elif any("КОНСТАТИРА" in (r[0] if r else "") for r in rows[:2]):
+            elif any("КОНСТАТИРА" in (r[0] if r else "") for r in rows[:3]):
                 protocols.append(rows)
     if not tables:
         raise ValidationError(f"{slug}: no results table.")
@@ -214,20 +217,25 @@ def parse(html_text: str, slug: str) -> tuple[list[dict], list[dict]]:
         base = pr["registered"] + added
         valid = 0
         for r in rows[1:]:
+            r = [" ".join(c.split()) if j != 1 else c for j, c in enumerate(r)]
             if len(r) < 4 or not r[0] or not re.search(r"\d", r[2]):
                 continue                       # spacer rows and preference sub-rows
             if r[0] == "-":
                 pr["none"] = _int(r[2])        # "I support no one", CIK's national total
+                # In 2021 CIK's shares also counted these votes, so the parties' shares add up
+                # to 100% minus this one.
+                pr["none_share"] = float(r[3].rstrip("%")) if re.search(r"\d", r[3]) else 0.0
                 continue
             share = r[3].rstrip("%").strip()
             seats = r[4] if len(r) > 4 else ""
             results.append({"election": slug, "date": d, "kind": kind, "round": rnd, "number": r[0],
-                            "name": r[1], "votes": _int(r[2]),
+                            "name": r[1].split("\n")[0], "nominated_by": " ".join(r[1].split("\n")[1:]), "votes": _int(r[2]),
                             "share": float(share) if share else "", "seats": _int(seats) if seats.strip() else ""})
             valid += _int(r[2])
         turnout.append({"election": slug, "date": d, "kind": kind, "round": rnd,
                         "registered": pr["registered"], "added": added, "voted": pr["voted"],
                         "turnout": round(pr["voted"] / base * 100, 2), "invalid": pr.get("invalid", ""),
+                        "none_share": pr.get("none_share", 0.0),
                         "none_of_the_above": pr.get("none", ""), "valid_for_parties": valid,
                         "url": f"{BASE}{slug}/rezultati/index.html"})
     return results, turnout
@@ -247,7 +255,7 @@ def validate(results: list[dict], turnout: list[dict], old_turnout: list[dict]) 
         seats = sum(r["seats"] for r in rows if r["seats"] != "")
         if t["kind"] in SEATS and seats and seats != SEATS[t["kind"]]:
             raise ValidationError(f"{t['election']} {t['kind']}: seats add up to {seats}, not {SEATS[t['kind']]}.")
-        shares = sum(r["share"] for r in rows if r["share"] != "")
+        shares = sum(r["share"] for r in rows if r["share"] != "") + float(t.get("none_share") or 0)
         if not 98.5 <= shares <= 101.5:
             raise ValidationError(f"{t['election']} {t['kind']}: shares add up to {shares:.2f}%.")
     notes = []

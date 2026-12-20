@@ -53,9 +53,12 @@ TILES = {
              ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
     "people": [("population", "Population", "population"), ("migration", "Migration", "plane")],
+    "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
+                ("elections", "Elections", "vote")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
-                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
+                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
+                ("tourism", "Tourism", "luggage")],
     "safety": [("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale")],
     "energy": [("electricity", "Electricity prices", "plug")],
@@ -164,6 +167,16 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from text_euro import signed
         return (signed(s["value"]), f"Change in real farm income per full-time worker, {s['period']}"
                 + (" (first estimate)" if "e" in s.get("status", "") else ""), "/farm-productivity/")
+    if key == "health":
+        return (f"{s['value']:.1f} years", f"Life expectancy at birth, {s['period']}"
+                + (" (estimate)" if "e" in s.get("status", "") else ""), "/health/")
+    if key == "education":
+        return (f"{s['value']:.1f}%", f"Young people aged 18 to 24 who left school early, {s['period']}", "/education/")
+    if key == "elections":
+        return f"{s['value']:.1f}%", f"Turnout, {s['label']}", "/elections/"
+    if key == "tourism":
+        from page_tourism import big
+        return (big(s["value"]), f"Nights spent at tourist accommodation, {month_name(s['period'])}", "/tourism/")
     if key == "petrol":
         from text_fuel import day, eur
         return eur(s["value"]), f"Average price of a liter of petrol, week of {day(s['period'])}", "/fuel-prices/"

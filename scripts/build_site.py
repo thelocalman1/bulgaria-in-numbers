@@ -35,6 +35,10 @@ import page_migration  # noqa: E402
 import page_trade  # noqa: E402
 import page_rail  # noqa: E402
 import page_farm  # noqa: E402
+import page_health  # noqa: E402
+import page_education  # noqa: E402
+import page_tourism  # noqa: E402
+import page_elections  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
@@ -197,9 +201,14 @@ def available_pages() -> set[str]:
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
-             "electricity": page_electricity}
+             "electricity": page_electricity, "health": page_health, "education": page_education,
+             "tourism": page_tourism, "elections": page_elections}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
+    "health": [("health.csv", "health.csv")],
+    "education": [("education.csv", "education.csv")],
+    "tourism": [("tourism.csv", "tourism.csv")],
+    "elections": [("turnout.csv", "election-turnout.csv"), ("results.csv", "election-results.csv")],
     "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
                     ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),

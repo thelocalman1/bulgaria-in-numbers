@@ -664,13 +664,103 @@ def card_euro() -> dict | None:
     }
 
 
+def _status(r: dict) -> str:
+    s = r.get("status", "")
+    return ", estimate" if "e" in s else ", provisional" if "p" in s else ""
+
+
+def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str, caption: str, source: str,
+                tick_fmt) -> dict | None:
+    import topic_page as tp
+    if not mod.available():
+        return None
+    by, meta = mod.load()
+    bg = by[(key, "BG")]
+    cur = bg[-1]
+    lead, rest = mod.sentences(by)
+    eu = [r for r in by.get((key, tp.EU), []) if r["period"] >= bg[0]["period"]]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)}]
+    if eu:
+        series.append({"name": "EU", "color": OTHER, "points": _pts(eu)})
+    return {
+        "slug": slug, "path": mod.PATH, "kicker": "Society", "question": question,
+        "figure": figure_fmt(cur["value"]), "label": f"{label}, {cur['period']}{_status(cur)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None, figure_fmt, tick_fmt,
+                            floor_zero=False),
+        "caption": f"{caption}, {bg[0]['period']} to {cur['period']}",
+        "source": f"Eurostat, {source} ({meta['series'][key]['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_health() -> dict | None:
+    import page_health as m
+    return _bg_eu_card(m, m.LE, "health", "How long do people live in Bulgaria?", lambda v: f"{v:.1f}",
+                       "Life expectancy at birth in years", "Life expectancy at birth, Bulgaria and EU, years",
+                       "life expectancy", lambda t: f"{t:g}")
+
+
+def card_education() -> dict | None:
+    import page_education as m
+    return _bg_eu_card(m, m.EL, "education", "How many young Bulgarians leave school early?",
+                       lambda v: f"{v:.1f}%", "Young people aged 18 to 24 who left school early",
+                       "Early leavers from education and training, aged 18 to 24, Bulgaria and EU",
+                       "education statistics", lambda t: f"{t:g}%")
+
+
+def card_tourism() -> dict | None:
+    import page_tourism as m
+    from common import month_name, month_short
+    if not m.available():
+        return None
+    by, meta = m.load()
+    tot = by[("nights_TOTAL", "BG")]
+    cur, p = tot[-1], tot[-1]["period"]
+    lead, rest = m.sentences(by)
+    start = tot[-37]["period"] if len(tot) > 37 else tot[0]["period"]
+    series = [{"name": "Nights", "color": ACCENT, "points": _pts([r for r in tot if r["period"] >= start])}]
+    return {
+        "slug": "tourism", "path": m.PATH, "kicker": "Economy",
+        "question": "How many tourists stay in Bulgaria?",
+        "figure": m.big(cur["value"]), "label": f"Nights spent at tourist accommodation, {month_name(p)}{_status(cur)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda q: q[:4] if q.endswith("-01") else None,
+                            lambda v: f"{v / 1e6:.1f}m", lambda t: f"{t / 1e6:g}m"),
+        "caption": f"Nights spent at tourist accommodation per month, {month_short(start)} to {month_short(p)}",
+        "source": f"Eurostat, tourism statistics ({meta['series']['nights_TOTAL']['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_elections() -> dict | None:
+    import page_elections as m
+    if not m.available():
+        return None
+    turnout, results, _meta = m.load()
+    last = turnout[-1]
+    lead, rest = m.sentences(turnout, results)
+    parl = [t for t in turnout if t["kind"] == "parliament"][-6:]
+    bars = [{"name": m.day(t["date"]), "value": t["turnout"], "accent": t is parl[-1]} for t in parl]
+    return {
+        "slug": "elections", "path": m.PATH, "kicker": "Society",
+        "question": "How many Bulgarians vote?",
+        "figure": f"{last['turnout']:.1f}%", "label": f"Turnout, {m.label(last)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, lambda v: f"{v:.1f}%"),
+        "caption": "Turnout in the latest National Assembly elections, % of voters on the lists",
+        "source": "Central Election Commission (CIK), our calculation",
+        "post": [lead] + rest[:2],
+    }
+
+
 # Short display names for the basket bars (labels only; prices come from the data).
 SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chicken",
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
-         card_basket, card_euro]
+         card_basket, card_euro, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

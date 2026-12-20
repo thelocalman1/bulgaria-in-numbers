@@ -285,7 +285,9 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "industry": "Industrial output, monthly change", "ai": "Companies using AI",
                 "farm": "Real farm income per worker", "trade": "Current account balance",
                 "rail": "Rail accident rate", "euro": "Price rise since the euro", "inflation": "Annual inflation",
-                "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate"}
+                "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
+                "health": "Life expectancy at birth", "education": "Early school leavers",
+                "elections": "Election turnout", "tourism": "Tourist nights"}
 
 
 def rows(summaries: dict) -> list[dict]:

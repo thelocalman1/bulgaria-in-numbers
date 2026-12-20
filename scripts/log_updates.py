@@ -108,6 +108,11 @@ RELEASED = {
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),
+    "health": ("Health", "heart-pulse", lambda: _iso(_meta("health")["series"]["life_expectancy_T"]["eurostat_updated"])),
+    "education": ("Education", "graduation-cap",
+                  lambda: _iso(_meta("education")["series"]["early_leavers"]["eurostat_updated"])),
+    "tourism": ("Tourism", "luggage", lambda: _iso(_meta("tourism")["series"]["nights_TOTAL"]["eurostat_updated"])),
+    "elections": ("Elections", "vote", lambda: _meta("elections")["retrieved"]),
     "fuel-prices": ("Fuel prices", "fuel", lambda: _meta("fuel")["latest_bulletin"]),
     "shopping-basket": ("Shopping basket", "basket", lambda: _meta("basket")["latest_archive"]),
 }
