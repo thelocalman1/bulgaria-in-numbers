@@ -1,0 +1,14 @@
+name: Probe sources (temporary)
+on:
+  push:
+    branches: ["claude/project-thread-p5k7pc"]
+    paths: ["probe/**", ".github/workflows/probe-p5k7.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python probe/probe.py
