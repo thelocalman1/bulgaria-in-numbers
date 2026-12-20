@@ -151,5 +151,22 @@
     "image": "https://bulgariainnumbers.eu/charts/analysis-current-account-12m-2026.png",
     "alt": "Chart: Bulgaria's current account balance as 12-month totals since 2010, falling to a deficit of €9.2 billion in October 2026.",
     "link": "https://bulgariainnumbers.eu/analysis/current-account-deficit-2026/"
+  },
+  {
+    "id": "electricity-prices-2026-article-2026-12-20",
+    "date": "2026-12-21",
+    "platforms": [
+      "x"
+    ],
+    "title": "Electricity at €253 a megawatt-hour: Bulgaria's exchange price climbs to a level last seen in 2022",
+    "text": "Power on Bulgaria's exchange averaged €252.85/MWh in November 2026, 108% more than a year earlier. Prices doubled across the region. Households still pay the third lowest rate in the EU.",
+    "hashtags": [
+      "#Bulgaria",
+      "#Electricity",
+      "#Energy"
+    ],
+    "image": "https://bulgariainnumbers.eu/charts/analysis-electricity-wholesale-2016-2026.png",
+    "alt": "Chart: Bulgaria's monthly wholesale electricity price since 2016, rising to €252.85 per megawatt-hour in November 2026, the highest since September 2022.",
+    "link": "https://bulgariainnumbers.eu/analysis/electricity-prices-autumn-2026/"
   }
 ]
