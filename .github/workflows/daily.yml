@@ -298,7 +298,7 @@ jobs:
           # check go out in the daytime (the night run does not post).
           if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ steps.plan.outputs.event }}" != "schedule" ] \
              || [ "${{ github.event.schedule }}" = "20 9 * * *" ] \
-             || [ -n "$(git status --porcelain --untracked-files=all -- data | grep -E '\.csv$|data/analysis/')" ]; then
+             || [ -n "$(git status --porcelain --untracked-files=all -- data ':!data/raw-archive' | grep -E '\.csv$|data/analysis/')" ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"; echo "Rebuilding the site."
           else
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "No data changed, nothing to rebuild or upload."
