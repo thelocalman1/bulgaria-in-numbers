@@ -1,8 +1,10 @@
 """Site navigation: topics, the pages under each, and their icons.
 
-Every page belongs to one topic. The header menus, the label above each page title
-("Prices / Inflation"), the homepage sections and the footer all read from TOPICS, so a new
-page only needs one entry here to show up everywhere with the same name and icon.
+Every page belongs to one topic, and every topic has a hub page (/prices/, /people/ ...) that
+leads with its main figure and folds the others below it. The header's Topics menu, the label
+above each page title ("Prices / Inflation"), the hubs, the homepage sections and the footer all
+read from TOPICS, so a new page only needs one entry here to show up everywhere with the same
+name and icon. A topic with no built page yet stays out of the menus and gets no hub page.
 
 Icons are from Lucide (https://lucide.dev), ISC License, Copyright (c) Lucide Icons and
 Contributors. Only the shapes are copied here; they draw in the current text color.
@@ -34,6 +36,14 @@ ICONS = {
     "train-front": '<path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/>',
     "wheat": '<path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>',
     "lightbulb": '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    "triangle-alert": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    "coins": '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+    "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    # site structure: topics menu, all numbers, search
+    "layout-grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+    "table": '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+    "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     # analysis section
     "newspaper": '<path d="M15 18h-5"/><path d="M18 14h-8"/><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/>',
     # support page
@@ -46,33 +56,72 @@ ICONS = {
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
 
-# Topic id -> name, icon and pages (id, menu name, path, icon). Order is the menu order.
+# Topic hubs, in menu order: id, name, icon, hub page path, the hub's one-line intro (no
+# figures in it) and its pages (id, menu name, path, icon). The first page's figure leads the hub.
+# Topics without pages (public money, energy, regions) are kept here so that a new source has
+# a place to go; they appear once their first page is built.
 TOPICS = [
-    {"id": "prices", "name": "Prices", "icon": "tag", "pages": [
+    {"id": "prices", "name": "Prices", "icon": "tag", "path": "/prices/",
+     "intro": "How fast prices are rising in Bulgaria, what fuel and a basket of staple foods cost, "
+              "and how prices have moved since the switch to the euro.",
+     "pages": [
         ("inflation", "Inflation", "/inflation/", "trending-up"),
         ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
         ("fuel", "Fuel prices", "/fuel-prices/", "fuel"),
         ("basket", "Shopping basket", "/shopping-basket/", "basket"),
     ]},
-    {"id": "work", "name": "Work and pay", "icon": "briefcase", "pages": [
+    {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
+     "intro": "What people in Bulgaria earn, how many are out of work and how many jobs employers "
+              "are trying to fill.",
+     "pages": [
         ("wages", "Wages", "/wages/", "wallet"),
         ("unemployment", "Unemployment", "/unemployment/", "job-search"),
         ("vacancies", "Job vacancies", "/job-vacancies/", "clipboard-list"),
     ]},
-    {"id": "people", "name": "People", "icon": "people", "pages": [
+    {"id": "people", "name": "People", "icon": "people", "path": "/people/",
+     "intro": "How many people live in Bulgaria, how many are born and die each year, and who moves "
+              "to and from the country.",
+     "pages": [
         ("population", "Population", "/population/", "population"),
         ("migration", "Migration", "/migration/", "plane"),
-        ("rail", "Rail safety", "/rail-safety/", "train-front"),
     ]},
-    {"id": "economy", "name": "Economy", "icon": "landmark", "pages": [
+    {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
+     "intro": "The size of Bulgaria's economy per person, what its factories and farms produce, how "
+              "companies use new technology and how the country trades with the world.",
+     "pages": [
         ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
         ("industry", "Industrial production", "/industrial-production/", "cog"),
         ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),
         ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
     ]},
+    {"id": "public-money", "name": "Public money", "icon": "coins", "path": "/public-money/",
+     "intro": "What the Bulgarian state collects and spends, what it owes and what it pays out in pensions.",
+     "pages": []},
+    {"id": "energy", "name": "Energy", "icon": "zap", "path": "/energy/",
+     "intro": "What electricity costs on Bulgaria's power exchange and where the country's energy comes from.",
+     "pages": []},
+    {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",
+     "intro": "How safe it is to travel and live in Bulgaria, measured by accidents and crime.",
+     "pages": [
+        ("rail", "Rail safety", "/rail-safety/", "train-front"),
+    ]},
+    {"id": "regions", "name": "Regions", "icon": "map-pin", "path": "/regions/",
+     "intro": "How Bulgaria's regions and cities compare with each other.",
+     "pages": []},
 ]
 PAGES = {p[0]: {"topic": t, "name": p[1], "path": p[2], "icon": p[3]} for t in TOPICS for p in t["pages"]}
+HUBS = {t["id"]: t for t in TOPICS}
+
+
+def built_topics(available: set[str] | None = None) -> list[tuple[dict, list[tuple]]]:
+    """(topic, its built pages) for every topic that has at least one built page."""
+    out = []
+    for t in TOPICS:
+        pages = [p for p in t["pages"] if available is None or p[0] in available]
+        if pages:
+            out.append((t, pages))
+    return out
 
 
 def icon(name: str, cls: str = "ico", size: int = 20) -> str:
@@ -86,36 +135,37 @@ def kicker(page_id: str) -> str:
     p = PAGES[page_id]
     t = p["topic"]
     return (f'<p class="kicker crumb">{icon(p["icon"], "ico", 18)}'
-            f'<a href="/#{t["id"]}">{html.escape(t["name"])}</a>'
+            f'<a href="{t["path"]}">{html.escape(t["name"])}</a>'
             f'<span class="sep" aria-hidden="true">/</span><span>{html.escape(p["name"])}</span></p>')
 
 
 def menus(available: set[str] | None = None) -> str:
-    """The topic menus in the header. Pages not built yet (not in available) are left out."""
-    out = []
-    for t in TOPICS:
-        pages = [p for p in t["pages"] if available is None or p[0] in available]
-        if not pages:
-            continue
-        items = "".join(f'<li><a href="{path}" data-path="{path}">{icon(ic, "ico", 18)}{html.escape(name)}</a></li>'
+    """The header: one Topics menu that opens a panel with every hub and its pages, then the
+    All numbers index and Latest as plain links. One menu instead of one per topic, so the header
+    stays the same size however many hubs there are. Pages not built yet are left out."""
+    e = html.escape
+    cols, paths = [], []
+    for t, pages in built_topics(available):
+        paths.append(t["path"])
+        items = "".join(f'<li><a href="{path}" data-path="{path}">{icon(ic, "ico", 18)}{e(name)}</a></li>'
                         for _, name, path, ic in pages)
-        paths = " ".join(p[2] for p in pages)
-        out.append(
-            f'<div class="menu" data-paths="{paths}">'
-            f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-{t["id"]}">'
-            f'{html.escape(t["name"])}{icon("chevron", "chev", 14)}</button>'
-            f'<ul class="menu-list" id="m-{t["id"]}">{items}</ul></div>')
-    # Latest (articles plus new figures) is a plain link after the topic menus, not a menu of its own.
-    out.append('<a class="menu-btn nav-link" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>')
-    return "".join(out)
+        paths += [p[2] for p in pages]
+        cols.append(f'<div class="mega-col"><a class="mega-hub" href="{t["path"]}" data-path="{t["path"]}">'
+                    f'{icon(t["icon"], "ico", 18)}{e(t["name"])}</a><ul>{items}</ul></div>')
+    return (f'<div class="menu mega" data-paths="{" ".join(paths)}">'
+            f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-topics">'
+            f'Topics{icon("chevron", "chev", 14)}</button>'
+            f'<div class="menu-list mega-panel" id="m-topics"><div class="mega-grid">{"".join(cols)}</div></div></div>'
+            '<a class="menu-btn nav-link plain" href="/all-numbers/" data-prefix="/all-numbers/">All numbers</a>'
+            # Latest (articles plus new figures) is a plain link, not a menu of its own.
+            '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>'
+            f'<a class="menu-btn nav-link search-link" href="/search/" data-prefix="/search/" aria-label="Search">'
+            f'{icon("search", "ico", 18)}<span class="search-word">Search</span></a>')
 
 
 def footer_topics(available: set[str] | None = None) -> str:
     cols = []
-    for t in TOPICS:
-        pages = [p for p in t["pages"] if available is None or p[0] in available]
-        if not pages:
-            continue
+    for t, pages in built_topics(available):
         links = "".join(f'<li><a href="{path}">{html.escape(name)}</a></li>' for _, name, path, _ in pages)
-        cols.append(f'<div><h2>{html.escape(t["name"])}</h2><ul>{links}</ul></div>')
+        cols.append(f'<div><h2><a href="{t["path"]}">{html.escape(t["name"])}</a></h2><ul>{links}</ul></div>')
     return "".join(cols)
