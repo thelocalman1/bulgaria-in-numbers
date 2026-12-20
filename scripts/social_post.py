@@ -73,6 +73,8 @@ TOPIC_TAGS = {
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
     "state-budget": ["#Budget", "#PublicFinance"],
     "electricity-prices": ["#Electricity", "#Energy"],
+    "house-prices": ["#HousePrices", "#RealEstate"],
+    "poverty": ["#Poverty", "#Inequality"], "economic-forecasts": ["#Economy", "#Forecast"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 

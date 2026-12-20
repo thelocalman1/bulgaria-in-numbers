@@ -1,0 +1,73 @@
+{
+  "institution": "Eurostat",
+  "datasets": {
+    "poverty": {
+      "dataset": "ilc_li02",
+      "dataset_label": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?rskpovth=B_60&unit=PC&sex=T&age=TOTAL&statinfo=MED_EI&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "poverty_child": {
+      "dataset": "ilc_li02",
+      "dataset_label": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?rskpovth=B_60&unit=PC&sex=T&age=Y_LT18&statinfo=MED_EI&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "poverty_65": {
+      "dataset": "ilc_li02",
+      "dataset_label": "At-risk-of-poverty rate by poverty threshold, age and sex - EU-SILC and ECHP surveys",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li02?rskpovth=B_60&unit=PC&sex=T&age=Y_GE65&statinfo=MED_EI&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "arope": {
+      "dataset": "ilc_peps01n",
+      "dataset_label": "Persons at risk of poverty or social exclusion by age and sex",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?unit=PC&sex=T&age=TOTAL&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "deprivation": {
+      "dataset": "ilc_mdsd11",
+      "dataset_label": "Severe material and social deprivation rate by age and sex",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdsd11?unit=PC&sex=T&age=TOTAL&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "gini": {
+      "dataset": "ilc_di12",
+      "dataset_label": "Gini coefficient of equivalised disposable income by age",
+      "eurostat_updated": "2026-11-12T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di12?age=TOTAL&statinfo=GINI_HND&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "s80s20": {
+      "dataset": "ilc_di11",
+      "dataset_label": "Income quintile share ratio S80/S20 for disposable income by sex and age group",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di11?unit=RAT&sex=T&age=TOTAL&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cold_home": {
+      "dataset": "ilc_mdes01",
+      "dataset_label": "Inability to keep home adequately warm",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes01?unit=PC&hhcomp=TOTAL&rskpovth=TOTAL&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "threshold_single": {
+      "dataset": "ilc_li01",
+      "dataset_label": "At-risk-of-poverty thresholds",
+      "eurostat_updated": "2026-10-20T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li01?unit=EUR&hhcomp=A1&statinfo=MED_EI&sinceTimePeriod=2007&rskpovth=B_60&rskpovth=A_60&geo=BG&lang=EN"
+    },
+    "threshold_family": {
+      "dataset": "ilc_li01",
+      "dataset_label": "At-risk-of-poverty thresholds",
+      "eurostat_updated": "2026-10-20T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_li01?unit=EUR&hhcomp=A2_CH2_LT14&statinfo=MED_EI&sinceTimePeriod=2007&rskpovth=B_60&rskpovth=A_60&geo=BG&lang=EN"
+    },
+    "median_income": {
+      "dataset": "ilc_di03",
+      "dataset_label": "Mean and median income by age and sex",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?unit=EUR&statinfo=MED_EI&sex=T&age=TOTAL&sinceTimePeriod=2007&geo=BG&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-16T23:00:00+0100",
+  "retrieved": "2026-12-20"
+}
