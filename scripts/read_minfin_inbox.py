@@ -18,6 +18,12 @@ spending by kind (staff, social payments, capital ...) and shows the part paid f
 Its figures go to data/minfin/kfp_monthly.csv and the file to data/minfin/kfp/KFP_<year>-<month>.xls.
 Reading .xls needs the xlrd package (installed by the workflow step).
 
+It also takes the monthly bulletin "Дълг и гаранции на подсектор „Централно управление“"
+(PDF): the debt of the central government subsector at the end of each month, domestic and
+external, and as a share of GDP. Its table repeats the last few quarter ends and months, with
+revisions marked "*", so every date in it is stored and a newer bulletin overwrites older values.
+Figures go to data/minfin/debt_monthly.csv and the file to data/minfin/debt/DEBT_<year>-<month>.pdf.
+
 A file that cannot be read, or whose figures do not add up, stays in the inbox and the step
 fails, so the pipeline alert issue says so. Exit codes: 0 = OK or nothing to do, 2 = a file
 could not be read.
@@ -214,6 +220,76 @@ def store(path: Path, r: dict, rows: dict, dest: Path) -> None:
     rows[r["period"]] = r
 
 
+DEBT_DIR = DATA_DIR / "debt"
+DEBT_CSV = DATA_DIR / "debt_monthly.csv"
+DEBT_FIELDS = ["period", "total", "domestic", "external", "pct_gdp", "revised", "guaranteed", "file", "read"]
+DEBT_ROWS = {"Вътрешен дълг": "domestic", "Външен дълг": "external", "Общо дълг на подсектор ЦУ": "total",
+             "Общо дълг на подсектор ЦУ/БВП, %": "pct_gdp"}
+DEBT_RANGE = (5_000.0, 150_000.0)   # EUR million
+
+
+def pdf_layout(path: Path) -> str:
+    return subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(path), "-"], capture_output=True,
+                          check=True).stdout.decode("utf-8", "replace")
+
+
+def parse_debt(layout: str, flat: str) -> tuple[str, list[dict]]:
+    """(bulletin month, one row per date in the debt table)."""
+    m = re.search(r"МЕСЕЧЕН БЮЛЕТИН\s+(\w+) (\d{4})", flat)
+    if not m or m[1].upper() not in MONTHS:
+        raise ReadError("No 'МЕСЕЧЕН БЮЛЕТИН <month> <year>' title.")
+    month = f"{m[2]}-{MONTHS[m[1].upper()]:02d}"
+    lines = layout.splitlines()
+    i = next((k for k, ln in enumerate(lines) if re.match(r"\s*Структура(\s+\d\d\.\d\d\.\d{4}){3,}", ln)), None)
+    if i is None:
+        raise ReadError("Debt table header with dates not found.")
+    dates = re.findall(r"(\d\d)\.(\d\d)\.(\d{4})", lines[i])
+    periods = [f"{y}-{mo}" for _d, mo, y in dates]
+    rows = {p: {"period": p, "revised": ""} for p in periods}
+    for ln in lines[i + 1:i + 40]:
+        cells = re.split(r"\s{2,}", ln.strip())
+        label = cells[0] if cells else ""
+        if label in DEBT_ROWS and len(cells) >= len(periods) + 1:
+            field = DEBT_ROWS[label]
+            for p, c in zip(periods, cells[-len(periods):]):
+                rows[p][field] = float(c.replace("*", "").replace(" ", ""))
+                if "*" in c and field == "total":
+                    rows[p]["revised"] = "1"
+    out = [r for r in rows.values() if all(k in r for k in ("total", "domestic", "external", "pct_gdp"))]
+    if not out or out[-1]["period"] != month:
+        raise ReadError("Debt table rows not found, or the newest column is not the bulletin's month.")
+    g = re.search(r"гарантирания дълг на подсектор ЦУ възлиза на (\d[\d .]*\d) млн", flat)
+    if g:
+        out[-1]["guaranteed"] = float(g[1].replace(" ", ""))
+    return month, out
+
+
+def check_debt(rows: list[dict]) -> None:
+    for r in rows:
+        if not DEBT_RANGE[0] <= r["total"] <= DEBT_RANGE[1]:
+            raise ReadError(f"Debt {r['total']} outside {DEBT_RANGE}.")
+        if abs(r["domestic"] + r["external"] - r["total"]) > TOLERANCE:
+            raise ReadError(f"Domestic plus external debt is not the total for {r['period']}.")
+        if not 5 <= r["pct_gdp"] <= 150:
+            raise ReadError(f"Debt {r['pct_gdp']}% of GDP looks wrong.")
+
+
+def load_debt() -> list[dict]:
+    if not DEBT_CSV.exists():
+        return []
+    with DEBT_CSV.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def save_debt(rows: list[dict]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with DEBT_CSV.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=DEBT_FIELDS)
+        w.writeheader()
+        for x in sorted(rows, key=lambda x: x["period"]):
+            w.writerow({k: (f"{x[k]:g}" if isinstance(x.get(k), float) else x.get(k, "")) for k in DEBT_FIELDS})
+
+
 def load() -> list[dict]:
     if not CSV_PATH.exists():
         return []
@@ -252,9 +328,35 @@ def main() -> int:
               f"balance {r['balance']:,.1f} EUR million.")
     if kfp:
         save_kfp(list(kfp.values()))
+    debt = {x["period"]: x for x in load_debt()}
     for path in [f for f in files if f.suffix.lower() == ".pdf"]:
         try:
-            r = parse(pdf_text(path))
+            flat = pdf_text(path)
+        except subprocess.CalledProcessError as e:
+            print(f"::error::Could not read {path.name}: {e} The file stays in inbox/minfin/.")
+            failed.append(path.name)
+            continue
+        if "ДЪЛГ И ГАРАНЦИИ" in flat.upper()[:3000]:
+            try:
+                month, drows = parse_debt(pdf_layout(path), flat)
+                check_debt(drows)
+            except (ReadError, ValueError, subprocess.CalledProcessError) as e:
+                print(f"::error::Could not read {path.name}: {e} The file stays in inbox/minfin/.")
+                failed.append(path.name)
+                continue
+            dest = DEBT_DIR / f"DEBT_{month}.pdf"
+            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            for r in drows:
+                old = debt.get(r["period"], {})
+                keep_g = old.get("guaranteed", "") if "guaranteed" not in r else r["guaranteed"]
+                debt[r["period"]] = {**old, **r, "guaranteed": keep_g, "file": dest.name, "read": today}
+            DEBT_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(path), dest)
+            print(f"{dest.name}: central government debt {drows[-1]['total']:,.1f} EUR million, "
+                  f"{drows[-1]['pct_gdp']}% of GDP.")
+            continue
+        try:
+            r = parse(flat)
             check(r)
         except (ReadError, ValueError, subprocess.CalledProcessError) as e:
             print(f"::error::Could not read {path.name}: {e} The file stays in inbox/minfin/.")
@@ -275,6 +377,8 @@ def main() -> int:
               f"balance {r['balance']:,.1f} EUR million ({r['balance_pct_gdp']}% of GDP).")
     if rows:
         save(list(rows.values()))
+    if debt:
+        save_debt(list(debt.values()))
     if failed:
         print(f"READ FAILED: {', '.join(failed)}", file=sys.stderr)
         return 2

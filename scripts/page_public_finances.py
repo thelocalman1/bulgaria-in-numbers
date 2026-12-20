@@ -84,6 +84,51 @@ def load_kfp() -> list[dict]:
         return sorted(csv.DictReader(f), key=lambda r: r["period"])
 
 
+def load_mf_debt() -> list[dict]:
+    p = MINFIN_DIR / "debt_monthly.csv"
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return sorted(csv.DictReader(f), key=lambda r: r["period"])
+
+
+def mf_debt_block(rows: list[dict], e) -> str:
+    r = rows[-1]
+    m = month_name(r["period"])
+    tot, ext = float(r["total"]), float(r["external"])
+    text = [f"At the end of {m}, the central government owed {bn(tot)}, equal to {float(r['pct_gdp']):.1f}% of GDP, "
+            f"according to the Ministry of Finance's preliminary monthly figures. Of that, {bn(ext)} "
+            f"({100 * ext / tot:.0f}%) was owed abroad, mostly on bonds sold on international markets."]
+    prev = rows[-2] if len(rows) > 1 else None
+    if prev:
+        d = tot - float(prev["total"])
+        text.append(f"At the end of {month_name(prev['period'])} the figure was {bn(float(prev['total']))}, "
+                    f"so debt {'rose' if d > 0 else 'fell'} by {bn(d)}.")
+    if r.get("guaranteed"):
+        text.append(f"On top of that, the state had guaranteed {bn(float(r['guaranteed']))} of loans taken by others.")
+    trows = "\n".join(
+        f'<tr><th scope="row">End of {month_name(x["period"])}</th><td>{float(x["total"]):,.1f}</td>'
+        f'<td>{float(x["domestic"]):,.1f}</td><td>{float(x["external"]):,.1f}</td><td>{float(x["pct_gdp"]):.1f}%</td></tr>'
+        for x in reversed(rows[-12:]))
+    return f"""
+  <section class="block" id="monthly-debt">
+    <h2>Debt at the end of each month</h2>
+    <p>{e(" ".join(text))}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Date</th><th scope="col">Total, € million</th><th scope="col">Owed in Bulgaria</th><th scope="col">Owed abroad</th><th scope="col">% of GDP</th></tr></thead>
+      <tbody>
+{trows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Central government only, at face value. Eurostat's figure below also counts municipalities and
+    social security funds and is published quarterly. Monthly shares use the Ministry of Finance's forecast of
+    this year's GDP, so they can differ from Eurostat's.</p>
+    <p class="download"><a href="/data/minfin/{e(r['file'])}">Ministry of Finance debt bulletin for {e(m)}</a> (PDF, archived copy) &middot; <a href="/data/minfin-debt-monthly.csv" download>Download as CSV</a></p>
+  </section>"""
+
+
 KFP_ITEMS = [("social", "Pensions, benefits, scholarships and other social payments"), ("staff", "Staff pay"),
              ("capital", "Investment (capital spending)"), ("running_costs", "Running costs"),
              ("subsidies", "Subsidies"), ("interest", "Interest on debt"),
@@ -223,6 +268,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     # Ministry of Finance bulletins, year to date
     mf = load_minfin()
     kfp = load_kfp()
+    mfd = load_mf_debt()
+    mf_debt_html = mf_debt_block(mfd, e) if mfd else ""
     mf_block, mf_dd = "", ""
     kfp_html = kfp_block(kfp[-1], e) if kfp else ""
     kfp_link = (f' &middot; <a href="/data/minfin/{e(kfp[-1]["file"])}">Consolidated fiscal programme table for '
@@ -425,6 +472,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 
 {mf_block}
+{mf_debt_html}
 
   <section class="block">
     <h2>Debt since {e(start[:4])}, Bulgaria and the EU</h2>
@@ -506,6 +554,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Revenue and spending</dt><dd><a href="{BROWSER.format(mm['dataset'])}">{e(mm.get('dataset_label') or 'Government revenue, expenditure and main aggregates')}</a>, code {e(mm['dataset'])}, total revenue (TR) and total expenditure (TE), % of GDP. <a href="{e(mm['query_url'])}">API query</a></dd>
       <dt>Spending by function</dt><dd><a href="{BROWSER.format(mc['dataset'])}">{e(mc.get('dataset_label') or 'General government expenditure by function (COFOG)')}</a>, code {e(mc['dataset'])}, total expenditure, share of the total. <a href="{e(mc['query_url'])}">API query</a></dd>
       {mf_dd}
+      {('<dt>Monthly debt</dt><dd>Ministry of Finance of Bulgaria, monthly bulletin "Debt and guarantees of the central government subsector" (Дълг и гаранции на подсектор „Централно управление“), ' + e(month_name(mfd[-1]["period"])) + ', preliminary data. <a href="/data/minfin/' + e(mfd[-1]["file"]) + '">Archived copy</a>.</dd>') if mfd else ''}
       {imf_dd}
       <dt>Latest period</dt><dd>Debt: {e(q_short(p))}{prov}. Deficit: {e(y)}.</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>

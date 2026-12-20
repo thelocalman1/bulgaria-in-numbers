@@ -393,7 +393,8 @@ def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
     state["minfin_reminded"] = key
     return ["", f"**Ministry of Finance:** the budget bulletin for {MONTH_NAMES[m - 1]} {y} "
                 f"should be out on minfin.bg (Статистика > Месечен бюлетин за изпълнението на бюджета). "
-                f"Drop the PDF, plus the month's .xls from Консолидирана фискална програма > Данни по КФП (месечни), "
+                f"Drop the PDF, plus the month's .xls from Консолидирана фискална програма > Данни по КФП (месечни) "
+                f"and the debt bulletin (Дълг и гаранции на подсектор „Централно управление“), "
                 f"into inbox/minfin/ on github.com and the site updates itself."]
 
 

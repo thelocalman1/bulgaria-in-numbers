@@ -64,6 +64,30 @@ class KfpTable(unittest.TestCase):
             rm.check_kfp({**self.ROW, "revenue": 10000.0, "balance": 9885.0, "capital": 30.0})
 
 
+class DebtBulletin(unittest.TestCase):
+    LAYOUT = """
+     Структура                         31.12.2025      31.03.2026    30.09.2026   31.10.2026
+     Вътрешен дълг                         8 909.5       8 339.7     8 760.7*      8 755.2
+     Външен дълг                          25 293.8     25 299.6      28 655.4     30 914.6
+     Общо дълг на подсектор ЦУ            34 203.2     33 639.3     37 416.1*     39 669.8
+     Общо дълг на подсектор ЦУ/БВП, %         29.3          25.8         28.7         30.4
+"""
+    FLAT = "ДЪЛГ И ГАРАНЦИИ МЕСЕЧЕН БЮЛЕТИН ОКТОМВРИ 2026 гарантирания дълг на подсектор ЦУ възлиза на 740.7 млн. евро"
+
+    def test_parse(self):
+        month, rows = rm.parse_debt(self.LAYOUT, self.FLAT)
+        rm.check_debt(rows)
+        self.assertEqual(month, "2026-10")
+        self.assertEqual([r["period"] for r in rows], ["2025-12", "2026-03", "2026-09", "2026-10"])
+        self.assertEqual(rows[2]["revised"], "1")
+        self.assertEqual(rows[-1]["guaranteed"], 740.7)
+
+    def test_check_rejects_parts_that_do_not_add_up(self):
+        _m, rows = rm.parse_debt(self.LAYOUT.replace("30 914.6", "31 914.6"), self.FLAT)
+        with self.assertRaises(rm.ReadError):
+            rm.check_debt(rows)
+
+
 class MinfinReminder(unittest.TestCase):
     def test_reminds_once_then_stops(self):
         with tempfile.TemporaryDirectory() as d:
