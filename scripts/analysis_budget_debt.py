@@ -47,7 +47,7 @@ TITLES = [
     "Spending runs ahead of revenue: Bulgaria's budget deficit hits €5.2 billion in ten months",
     "Bulgaria's debt grows by €5.5 billion this year, yet stays among the lowest in the EU",
 ]
-TITLE = TITLES[0]
+TITLE = TITLES[1]
 DEK = "Ministry of Finance figures for January to October show spending up 13.7% on a year earlier and revenue up 9.8%."
 TOPIC = "Public money"
 
