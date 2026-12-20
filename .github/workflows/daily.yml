@@ -7,6 +7,11 @@ on:
     # To stay within the free Actions minutes of a private repository, only the first run of
     # the day checks every source; the others check only sources with a release due or seen
     # (scripts/run_plan.py) and usually finish in under a minute.
+    # NSI's website (Cloudflare Workers) runs out of its daily request allowance most days
+    # and then answers everyone, people included, with error 1027 / HTTP 429 until the
+    # allowance resets at 00:00 UTC (seen Dec 18 to 20, 2026). This run comes right after the
+    # reset, so it is also the day's full check of every source (scripts/run_plan.py).
+    - cron: "17 0 * * *"    # 02:17 Sofia, just after NSI's allowance resets
     - cron: "20 9 * * *"    # 11:20 Sofia, after NSI's 11:00 releases
     - cron: "30 10 * * *"   # 12:30 Sofia, after Eurostat's 11:00 CET releases
     - cron: "0 13 * * *"    # 15:00 Sofia, catch-up
@@ -269,7 +274,10 @@ jobs:
         # Rebuild on the daily full run, on a push or manual run, or when a data file changed.
         # Otherwise the site on the server is already up to date and the run ends here.
         run: |
+          # The 11:20 Sofia run always rebuilds too, so social posts from the night's full
+          # check go out in the daytime (the night run does not post).
           if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ steps.plan.outputs.event }}" != "schedule" ] \
+             || [ "${{ github.event.schedule }}" = "20 9 * * *" ] \
              || [ -n "$(git status --porcelain --untracked-files=all -- data | grep -E '\.csv$|data/analysis/')" ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"; echo "Rebuilding the site."
           else
@@ -425,6 +433,8 @@ jobs:
 
       - name: Post to social media (one post per run)
         id: social
+        # Not from the night run (02:17 Sofia); the 11:20 run rebuilds and posts instead.
+        if: github.event.schedule != '17 0 * * *'
         # A platform that refuses a post must not undo the site update; the run is marked
         # failed at the end so an issue is opened.
         continue-on-error: true
