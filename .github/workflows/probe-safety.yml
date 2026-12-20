@@ -1,0 +1,12 @@
+name: probe safety (temporary)
+on:
+  push:
+    branches: ["claude/project-thread-zv7de4"]
+    paths: ["probe_safety.py", ".github/workflows/probe-safety.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python probe_safety.py
