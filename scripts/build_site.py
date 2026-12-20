@@ -42,6 +42,7 @@ import page_nsi  # noqa: E402
 import page_method  # noqa: E402
 import page_newsletter  # noqa: E402
 import home  # noqa: E402
+import hubs  # noqa: E402
 import nav
 import social_links  # noqa: E402
 import support  # noqa: E402
@@ -68,7 +69,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/", "/method/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/", "/method/", "/search/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -749,6 +750,15 @@ def main() -> int:
                                    else (None, None))
     # The prices since the euro page appears once its first fetch has stored data.
     euro_html, euro_summary = (page_euro.build(page, fmt_date) if page_euro.available() else (None, None))
+    summaries = {"inflation": summary, "average-wage": wage_summary,
+                 "minimum-wage": minw_summary, "unemployment": unemp_summary,
+                 "population": pop_summary, "gdp": gdp_summary, "industry": ind_summary,
+                 "ai": inno_summary,
+                 **{pid: s for pid, (_h, s) in new_built.items()},
+                 "petrol": fuel_summary, "basket": basket_summary,
+                 "euro": euro_summary}
+    # Topic hubs, the All numbers index and the search page (scripts/hubs.py).
+    hub_files, figure_rows = hubs.build(page, fmt_date, summaries, available_pages(), ASSET_V)
     for path, content in [("inflation/index.html", inf_html),
                           ("wages/index.html", wages_html),
                           *page_pay.redirects(SITE_URL).items(),
@@ -761,14 +771,9 @@ def main() -> int:
                           *([("fuel-prices/index.html", fuel_html)] if has_fuel else []),
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
                           *([("prices-since-euro/index.html", euro_html)] if euro_html else []),
-                          ("index.html", home.build(page, fmt_date, {
-                              "inflation": summary, "average-wage": wage_summary,
-                              "minimum-wage": minw_summary, "unemployment": unemp_summary,
-                              "population": pop_summary, "gdp": gdp_summary, "industry": ind_summary,
-                              "ai": inno_summary,
-                              **{pid: s for pid, (_h, s) in new_built.items()},
-                              "petrol": fuel_summary, "basket": basket_summary,
-                              "euro": euro_summary}, latest_html=latest.home_block(page))),
+                          ("index.html", home.build(page, fmt_date, summaries,
+                                                    latest_html=latest.home_block(page))),
+                          *hub_files.items(),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
                           *page_method.build(page, fmt_date).items(),
@@ -828,6 +833,8 @@ def main() -> int:
         shutil.copy(page_basket.DATA_DIR / "hicp_food_annual_rate.csv", SITE_DIR / "data" / "food-inflation-hicp.csv")
     if euro_html:
         shutil.copy(page_euro.DATA_DIR / "hicp_index.csv", SITE_DIR / "data" / "hicp-index-since-euro.csv")
+    # Written last, from the finished pages, so every page and article is searchable.
+    (SITE_DIR / "search-index.json").write_text(hubs.search_index(SITE_DIR, figure_rows), encoding="utf-8")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     return 0
 

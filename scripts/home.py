@@ -52,11 +52,11 @@ TILES = {
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
-    "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
-               ("rail", "Rail safety", "train-front")],
+    "people": [("population", "Population", "population"), ("migration", "Migration", "plane")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
+    "safety": [("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale")],
     "energy": [("electricity", "Electricity prices", "plug")],
 }

@@ -1,0 +1,323 @@
+"""Every figure on the site in one list: the rows of the "All numbers" index, the hub tables
+and the figure entries of the site search.
+
+Each row has the topic, the figure's name, its latest value, what it measures (with the
+period), the source and the page it comes from. The main figure of each page comes from that
+page's summary (home.tile_parts, the same text as the homepage tiles). The other rows are
+read here from the CSV files in data/, the same files the pages are built from. Nothing
+here contains a number: every value is read from the data.
+
+A row whose file is missing or unreadable is left out with a printed note, so one broken file
+never stops the build.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+from common import ROOT, drop_flash, month_name
+
+DATA = ROOT / "data"
+
+
+def eurostat_src(dataset: str, retrieved: str = "") -> dict:
+    return {"label": f"Eurostat, dataset {dataset}",
+            "url": f"https://ec.europa.eu/eurostat/databrowser/view/{dataset}/default/table?lang=en",
+            "retrieved": retrieved}
+
+
+def _rows(path: str) -> list[dict]:
+    with (DATA / path).open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def _meta(path: str) -> dict:
+    return json.loads((DATA / path).read_text(encoding="utf-8"))
+
+
+def _last(rows: list[dict], **match) -> dict:
+    """The newest row (by period) whose columns equal match; numeric value required."""
+    keep = [r for r in rows if all(r.get(k) == v for k, v in match.items()) and r.get("value", "x") != ""]
+    if not keep:
+        raise ValueError(f"no rows for {match}")
+    return max(keep, key=lambda r: r.get("period") or r.get("year") or r.get("date"))
+
+
+def _monthly_final(rows: list[dict], **match) -> dict:
+    """Like _last, but drops trailing flash estimates (status "e"), as the pages do."""
+    keep = sorted((r for r in rows if all(r.get(k) == v for k, v in match.items()) and r["value"] != ""),
+                  key=lambda r: r["period"])
+    keep = drop_flash(keep, keys=())
+    if not keep:
+        raise ValueError(f"no final rows for {match}")
+    return keep[-1]
+
+
+def pct(v: float) -> str:
+    return f"{v:.1f}%".replace("-", "−")
+
+
+def signed_pct(v: float) -> str:
+    r = round(v, 1)
+    return "0.0%" if r == 0 else ("+" if r > 0 else "−") + f"{abs(r):.1f}%"
+
+
+def whole(v: float) -> str:
+    return f"{v:,.0f}".replace("-", "−")
+
+
+def signed_whole(v: float) -> str:
+    return ("+" if round(v) > 0 else "") + whole(v)
+
+
+def eur_bn(million: float) -> str:
+    return f"€{million / 1000:.1f}bn".replace("€-", "−€")
+
+
+def quarter(p: str) -> str:
+    y, q = p.split("-Q")
+    return f"{['first', 'second', 'third', 'fourth'][int(q) - 1]} quarter of {y}"
+
+
+def prov(status: str) -> str:
+    return " (provisional)" if "p" in (status or "") else (" (estimate)" if "e" in (status or "") else "")
+
+
+# --- extra figures, one function each: (topic id, name, value, label, source, page path) ---
+
+def nsi_cpi():
+    r = _monthly_final(_rows("inflation/nsi_cpi_annual_rate.csv"))
+    m = _meta("inflation/nsi_cpi_meta.json")
+    return ("prices", "National consumer price index (NSI)", pct(float(r["value"])),
+            f"Annual change in NSI's national CPI, {month_name(r['period'])}",
+            {"label": f"{m['institution']}, {m['file']}", "url": m["page_url"], "retrieved": m["retrieved"]},
+            "/inflation/")
+
+
+def euro_area_inflation():
+    r = _monthly_final(_rows("inflation/hicp_annual_rate.csv"), geo="EA")
+    m = _meta("inflation/meta.json")
+    return ("prices", "Euro area inflation, for comparison", pct(float(r["value"])),
+            f"Annual inflation in the euro area as a whole, {month_name(r['period'])}",
+            eurostat_src(m["dataset"], m["retrieved"]), "/inflation/")
+
+
+def food_inflation():
+    r = _monthly_final(_rows("basket/hicp_food_annual_rate.csv"), geo="BG")
+    m = _meta("basket/food_meta.json")
+    return ("prices", "Food price inflation", pct(float(r["value"])),
+            f"Annual change in prices of food and soft drinks, {month_name(r['period'])}",
+            eurostat_src(m["dataset"], m["retrieved"]), "/shopping-basket/")
+
+
+def _fuel(product: str, name: str):
+    import text_fuel
+    r = _last(_rows("fuel/fuel_prices_weekly.csv"), geo="BG", product=product)
+    m = _meta("fuel/meta.json")
+    return ("prices", name, text_fuel.eur(float(r["value"])),
+            f"Average price of a liter of {text_fuel.NAMES[product]}, week of {text_fuel.day(r['period'])}",
+            {"label": f"{m['institution']}, Weekly Oil Bulletin", "url": m["page_url"], "retrieved": m["retrieved"]},
+            "/fuel-prices/")
+
+
+def diesel():
+    return _fuel("diesel", "Diesel price")
+
+
+def lpg():
+    return _fuel("lpg", "LPG price")
+
+
+def youth_unemployment():
+    r = _monthly_final(_rows("unemployment/unemployment_rate.csv"), geo="BG", age="Y_LT25")
+    m = _meta("unemployment/meta.json")
+    return ("work", "Youth unemployment", pct(float(r["value"])),
+            f"Unemployment rate of people under 25, {month_name(r['period'])}",
+            eurostat_src(m["dataset"], m["retrieved"]), "/unemployment/")
+
+
+def _decrees():
+    rows = sorted(_rows("minimum-wage/decrees.csv"), key=lambda r: r["effective_from"])
+    return rows
+
+
+def _decree_src(r):
+    return {"label": f"{r['act']}, {r['gazette']}", "url": r["gazette_url"], "retrieved": ""}
+
+
+def minimum_hourly():
+    from datetime import date
+    import text_minwage
+    today = date.today().isoformat()
+    cur = [r for r in _decrees() if r["effective_from"] <= today][-1]
+    return ("work", "Minimum hourly wage", f"€{float(cur['hourly_eur']):.2f}",
+            f"Minimum hourly wage before tax, since {text_minwage.long_date(cur['effective_from'])}",
+            _decree_src(cur), "/wages/#minimum")
+
+
+def minimum_next():
+    from datetime import date
+    import text_minwage
+    today = date.today().isoformat()
+    nxt = [r for r in _decrees() if r["effective_from"] > today]
+    if not nxt:
+        return None
+    r = nxt[0]
+    return ("work", "Next minimum wage", text_minwage.eur(float(r["monthly_eur"])),
+            f"Minimum monthly wage before tax from {text_minwage.long_date(r['effective_from'])}",
+            _decree_src(r), "/wages/#minimum")
+
+
+def nsi_vacancies():
+    r = max(_rows("vacancies/nsi_job_vacancies.csv"), key=lambda r: r["period"])
+    m = _meta("vacancies/meta.json")["nsi"]
+    return ("work", "Job vacancies (NSI)", whole(float(r["vacancies"])),
+            f"Vacant jobs at the end of the {quarter(r['period'])}{prov(r['status'])}",
+            {"label": f"{m['institution']}, {m['file']}", "url": m["page"], "retrieved": m["retrieved"]},
+            "/job-vacancies/")
+
+
+def _demo(code: str, name: str, label: str, signed: bool = False):
+    r = _last(_rows("population/population_change.csv"), geo="BG", indic_de=code)
+    m = _meta("population/meta.json")
+    v = float(r["value"])
+    return ("people", name, signed_whole(v) if signed else whole(v), f"{label}, {r['period']}{prov(r['status'])}",
+            eurostat_src(m["dataset"], m["retrieved"]), "/population/")
+
+
+def births():
+    return _demo("LBIRTH", "Births", "Babies born alive in Bulgaria")
+
+
+def deaths():
+    return _demo("DEATH", "Deaths", "Deaths in Bulgaria")
+
+
+def natural_change():
+    return _demo("NATGROW", "Natural change", "Births minus deaths", signed=True)
+
+
+def _migration(col: str, name: str, label: str):
+    r = max((x for x in _rows("migration/international_migration.csv") if x["sex"] == "total"),
+            key=lambda x: x["year"])
+    m = _meta("migration/meta.json")
+    return ("people", name, whole(float(r[col])), f"{label}, {r['year']}",
+            {"label": f"{m['institution']}, {m['age']['file']}", "url": m["age"]["page"],
+             "retrieved": m["retrieved"]}, "/migration/")
+
+
+def immigrants():
+    return _migration("immigrants", "People who moved to Bulgaria", "People who moved to Bulgaria from abroad")
+
+
+def emigrants():
+    return _migration("emigrants", "People who left Bulgaria", "People who moved from Bulgaria to another country")
+
+
+def gdp_euros():
+    r = _last(_rows("gdp/gdp_per_person.csv"), geo="BG", unit="CP_EUR_HAB")
+    m = _meta("gdp/meta.json")
+    return ("economy", "GDP per person in euros", "€" + whole(float(r["value"])),
+            f"Economic output per person at current prices, {r['period']}{prov(r['status'])}",
+            eurostat_src(m["money"]["dataset"], m["retrieved"]), "/gdp-per-person/")
+
+
+def industry_annual():
+    r = _monthly_final(_rows("industry/industrial_production.csv"), geo="BG", s_adj="CA", unit="PCH_SM")
+    m = _meta("industry/meta.json")
+    return ("economy", "Industrial output, annual change", signed_pct(float(r["value"])),
+            f"Change in industrial output on the same month a year earlier, {month_name(r['period'])}",
+            eurostat_src(m["dataset"], m["retrieved"]), "/industrial-production/")
+
+
+def innovation_active():
+    r = _last(_rows("innovation/innovation_active.csv"), geo="BG")
+    m = _meta("innovation/meta.json")
+    ds = m["innovation"][0]["dataset"] if isinstance(m.get("innovation"), list) else "inn_cis14_bas"
+    return ("economy", "Innovative companies", pct(float(r["value"])),
+            f"Companies with 10 or more employees that were innovation-active, {int(r['period']) - 2} to {r['period']}",
+            eurostat_src(ds, m["retrieved"]), "/innovation-and-ai/")
+
+
+def _fdi(col: str, name: str, label: str):
+    r = max(_rows("trade/fdi_yearly.csv"), key=lambda x: x["year"])
+    m = _meta("trade/meta.json")
+    return ("economy", name, eur_bn(float(r[col])), f"{label}, {r['year']}",
+            {"label": f"{m['institution']}, {m['fdi']['title']}", "url": m["fdi"]["page"],
+             "retrieved": m["retrieved"]}, "/trade-and-investment/")
+
+
+def fdi_flow():
+    return _fdi("flow_total", "Foreign direct investment", "New foreign direct investment in Bulgaria during the year")
+
+
+def fdi_stock():
+    return _fdi("stock_total", "Foreign investment held in Bulgaria",
+                "Total foreign direct investment in Bulgaria at the end of the year")
+
+
+def _rail_nsi(col: str, name: str, label: str):
+    r = max(_rows("rail/nsi_rail_accidents.csv"), key=lambda x: x["period"])
+    m = _meta("rail/meta.json")["nsi"]
+    return ("safety", name, whole(float(r[col])), f"{label}, {r['period']}",
+            {"label": f"{m['institution']}, {m['files'][0]}", "url": m["pages"][0], "retrieved": m["retrieved"]},
+            "/rail-safety/")
+
+
+def rail_accidents():
+    return _rail_nsi("accidents", "Rail accidents", "Accidents on Bulgaria's railways")
+
+
+def rail_killed():
+    return _rail_nsi("killed", "People killed on the railways", "People killed in rail accidents")
+
+
+EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
+          youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
+          births, deaths, natural_change, immigrants, emigrants,
+          gdp_euros, industry_annual, innovation_active, fdi_flow, fdi_stock,
+          rail_accidents, rail_killed]
+
+
+# The homepage tiles are named after their page; in a table of figures the figure's own name reads better.
+FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "migration": "Net migration",
+                "industry": "Industrial output, monthly change", "ai": "Companies using AI",
+                "farm": "Real farm income per worker", "trade": "Current account balance",
+                "rail": "Rail accident rate", "euro": "Price rise since the euro", "inflation": "Annual inflation",
+                "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate"}
+
+
+def rows(summaries: dict) -> list[dict]:
+    """Every figure, in menu order (topic, then main figures first, then extras)."""
+    import home
+    import nav
+    out = []
+    for t in nav.TOPICS:
+        for key, name, ic in home.TILES.get(t["id"], []):
+            s = summaries.get(key)
+            parts = home.tile_parts(key, s) if s else None
+            if not parts:
+                continue
+            value, label, href = parts
+            src = s.get("source")
+            out.append({"topic": t["id"], "key": key, "name": FIGURE_NAMES.get(key, name), "icon": ic, "value": value, "label": label,
+                        "sources": [src] if isinstance(src, dict) else list(src or []), "href": href,
+                        "main": True, "summary": s})
+    built = {r["href"].split("#")[0] for r in out}
+    for fn in EXTRAS:
+        try:
+            got = fn()
+        except (OSError, ValueError, KeyError, IndexError) as exc:
+            print(f"All numbers: left out {fn.__name__} ({exc})")
+            continue
+        if not got:
+            continue
+        topic, name, value, label, src, href = got
+        if href.split("#")[0] not in built:
+            continue  # the page it belongs to is not built
+        out.append({"topic": topic, "key": fn.__name__, "name": name, "icon": "", "value": value, "label": label,
+                    "sources": [src], "href": href, "main": False, "summary": None})
+    order = {t["id"]: i for i, t in enumerate(nav.TOPICS)}
+    out.sort(key=lambda r: (order[r["topic"]], not r["main"]))
+    return out
