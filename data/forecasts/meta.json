@@ -1,0 +1,47 @@
+{
+  "sources": {
+    "ec": {
+      "files_dated": "2026-11-24",
+      "first_forecast_year": "2026",
+      "series": {
+        "BGR.1.1.0.0.OVGD": "Gross domestic product at 2020 reference levels Mrd EURO-BGN",
+        "BGR.1.0.0.0.ZCPIH": "Harmonised consumer price index (All-items) (2025 = 100)",
+        "BGR.1.0.0.0.ZUTN": "Unemployment rate: total :- Member States: definition EUROSTAT (Percentage of active population)",
+        "BGR.1.0.319.0.UBLGE": "Net lending (+) or net borrowing (-): general government :- Excessive deficit procedure (Including one-off proceeds relative to the allocation of mobile phone licences (UMTS)) (Percentage of GDP at current prices (excessive deficit procedure))",
+        "BGR.1.0.319.0.UDGG": "General government consolidated gross debt :- Excessive deficit procedure (based on ESA 2010) (Percentage of GDP at current prices (excessive deficit procedure))",
+        "BGR.1.0.310.0.UBCA": "Balance on current transactions with the rest of the world (National accounts) (Percentage of gross domestic product at current prices)",
+        "EU27.1.1.0.0.OVGD": "Gross domestic product at 2020 reference levels Mrd ECU/EUR, Weighted mean of t/t-1 national growth rates (weights: t-1 current prices in ECU/EUR)",
+        "EU27.1.0.0.0.ZCPIH": "Harmonised consumer price index (All-items) (2025 = 100)",
+        "EU27.1.0.0.0.ZUTN": "Unemployment rate: total :- Member States: definition EUROSTAT (Percentage of active population)",
+        "EU27.1.0.319.0.UBLGE": "Net lending (+) or net borrowing (-): general government :- Excessive deficit procedure (Including one-off proceeds relative to the allocation of mobile phone licences (UMTS)) (Percentage of GDP at current prices (excessive deficit procedure))",
+        "EU27.1.0.319.0.UDGG": "General government consolidated gross debt :- Excessive deficit procedure (based on ESA 2010) (Percentage of GDP at current prices (excessive deficit procedure))",
+        "EU27.1.0.310.0.UBCA": "Balance on current transactions with the rest of the world (National accounts) (Percentage of gross domestic product at current prices)"
+      },
+      "retrieved": "2026-12-20",
+      "query_url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+      "page": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en"
+    },
+    "imf": {
+      "latest_actual": {
+        "current_account": "2025",
+        "balance": "2025",
+        "debt": "2025",
+        "unemployment": "2025",
+        "gdp_growth": "2025",
+        "inflation": "2025"
+      },
+      "publication_date": "2026-10-13",
+      "retrieved": "2026-12-20",
+      "query_url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BGR.NGDP_RPCH+PCPIPCH+LUR+GGXCNL_NGDP+GGXWDG_NGDP+BCA_NGDPD.A",
+      "page": "https://data.imf.org/en/datasets/IMF.RES:WEO"
+    },
+    "wb": {
+      "last_updated": "2026-06-11",
+      "indicator_name": "GDP growth, constant (average 2010-19 prices and exchange rates)",
+      "retrieved": "2026-12-20",
+      "query_url": "https://api.worldbank.org/v2/country/BGR/indicator/NYGDPMKTPKDZ?source=27&format=json&per_page=100",
+      "page": "https://www.worldbank.org/en/publication/global-economic-prospects"
+    }
+  },
+  "retrieved": "2026-12-20"
+}
