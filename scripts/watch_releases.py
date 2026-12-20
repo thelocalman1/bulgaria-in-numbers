@@ -70,6 +70,7 @@ PAGES = [
     ("aact_", "/farm-productivity/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
+    ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
 ]
 NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),

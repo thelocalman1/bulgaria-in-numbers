@@ -25,6 +25,7 @@ import fetch_inflation
 import fetch_innovation
 import fetch_minimum_wage
 import fetch_population
+import fetch_public_finances as fpf
 import fetch_rail
 import fetch_unemployment
 import fetch_migration
@@ -126,6 +127,17 @@ def sources() -> list[dict]:
                  "and imports of goods by main trading partner",
          "code": "BNB statistical database (FDI_BPM6, FTRD)",
          "when": "Monthly; investment by country once a year.", "meta": _meta("trade/meta.json")},
+        {"page": ("Government debt and budget", "/government-debt-and-budget/"), "inst": "Eurostat",
+         "what": "Government debt (quarterly and yearly), budget balance, revenue, spending and spending "
+                 "by function, as reported by the Ministry of Finance and NSI under EU rules",
+         "code": f"{fpf.DEBT_Q[0]}, {fpf.EDP[0]}, {fpf.MAIN[0]}, {fpf.COFOG[0]}",
+         "when": "Debt quarterly, about 16 weeks after the quarter ends; deficit in April and October.",
+         "meta": _meta("public-finances/meta.json")},
+        {"page": ("Government debt and budget", "/government-debt-and-budget/"),
+         "inst": "International Monetary Fund (IMF)",
+         "what": "World Economic Outlook forecasts of government debt and budget balance",
+         "code": ", ".join(fpf.IMF_INDICATORS), "when": "Twice a year, in April and October.",
+         "meta": _meta("public-finances/meta.json").get("imf", {})},
         {"page": ("Job vacancies", "/job-vacancies/"), "inst": "Eurostat",
          "what": "Job vacancy rate, industry, construction and services, not seasonally adjusted",
          "code": _meta("vacancies/meta.json").get("dataset", fetch_vacancies.DATASET),
@@ -236,6 +248,11 @@ def checks() -> list[tuple[str, str]]:
         ("GDP per person",
          f"A move of more than {_num(g.MAX_JUMP)} index points in a year, or a revision of more than "
          f"{_num(g.MAX_REVISION)} points."),
+        ("Government debt and budget",
+         f"Debt outside {_num(fpf.DEBT_RANGE[0])}% to {_num(fpf.DEBT_RANGE[1])}% of GDP, a budget balance outside "
+         f"{_num(fpf.BALANCE_RANGE[0])}% to {_num(fpf.BALANCE_RANGE[1])}%, a move in Bulgarian debt of more than "
+         f"{_num(fpf.MAX_DEBT_JUMP_Q)} points in a new quarter, a revision of more than {_num(fpf.MAX_REVISION)} "
+         f"points, or a newest quarter more than {fpf.MAX_STALENESS_DAYS} days old."),
         ("Job vacancies",
          f"A rate outside {_num(fetch_vacancies.RATE_RANGE[0])}% to {_num(fetch_vacancies.RATE_RANGE[1])}%, "
          f"a move of more than {_num(fetch_vacancies.MAX_JUMP)} points in a new quarter, a revision of more "

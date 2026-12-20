@@ -396,6 +396,33 @@ def card_vacancies() -> dict | None:
     }
 
 
+def card_public_finances() -> dict | None:
+    import page_public_finances as pf
+    if not pf.available():
+        return None
+    by, _cofog, _imf, meta = pf.load()
+    cur = by[("Q", "BG", "GD")][-1]
+    p = cur["period"]
+    lead, rest = pf.sentences(by, meta)
+    ea = meta.get("euro_area_code", "EA21")
+    bars = [{"name": COUNTRY_NAMES.get(g, "Euro area" if g == ea else g), "value": r["value"],
+             "accent": g == "BG"}
+            for g in ("BG", "RO", "HR", "EL", ea, "EU27_2020")
+            for r in by.get(("Q", g, "GD"), []) if r["period"] == p]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "government-debt", "path": pf.PATH, "kicker": "Public money",
+        "question": "How much does Bulgaria's government owe?",
+        "figure": pf.pct(cur["value"]),
+        "label": f"Government debt as a share of GDP, {pf.q_short(p)}" + (", provisional" if "p" in cur["status"] else ""),
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pf.pct),
+        "caption": f"Government debt, % of GDP, {pf.q_short(p)}",
+        "source": f"Eurostat, quarterly government debt ({meta['debt_quarterly']['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_rail() -> dict | None:
     import page_rail as pr
     if not pr.available():
@@ -591,7 +618,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_fuel,
+         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_fuel,
          card_basket, card_euro]
 
 

@@ -1,0 +1,407 @@
+"""The government debt and budget page. build_site passes in its shared page() wrapper.
+
+No figures are typed here; every number comes from data/public-finances/."""
+from __future__ import annotations
+
+import csv
+import html
+import json
+
+import embed
+import nav
+import ranks
+import viz
+from chart import line_chart
+from common import ROOT
+from eurostat import COUNTRY
+
+DATA_DIR = ROOT / "data" / "public-finances"
+PATH = "/government-debt-and-budget/"
+BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=en"
+QUARTER_END = {1: "March", 2: "June", 3: "September", 4: "December"}
+MINUS = "\u2212"
+# Plain American English names for the ten COFOG functions.
+FUNCTION_NAMES = {"GF01": "General public services (administration, debt interest)", "GF02": "Defense",
+                  "GF03": "Police, courts and fire service", "GF04": "Economic affairs (transport, energy, farming)",
+                  "GF05": "Environmental protection", "GF06": "Housing and community amenities",
+                  "GF07": "Health", "GF08": "Recreation, culture and religion", "GF09": "Education",
+                  "GF10": "Social protection (pensions, benefits)"}
+
+
+def available() -> bool:
+    return (DATA_DIR / "meta.json").exists()
+
+
+def pct(v: float) -> str:
+    return f"{v:.1f}%".replace("-", MINUS)
+
+
+def pct_gdp(v: float) -> str:
+    return f"{abs(v):.1f}% of GDP"
+
+
+def signed(v: float) -> str:
+    return ("+" if v > 0 else MINUS if v < 0 else "") + f"{abs(v):.1f}%"
+
+
+def q_short(p: str) -> str:
+    y, q = p.split("-Q")
+    return f"Q{q} {y}"
+
+
+def q_end(p: str) -> str:
+    y, q = p.split("-Q")
+    return f"the end of {QUARTER_END[int(q)]} {y}"
+
+
+def _read(name: str) -> list[dict]:
+    p = DATA_DIR / name
+    if not p.exists():
+        return []
+    with p.open(newline="") as f:
+        return [{**r, "value": float(r["value"])} for r in csv.DictReader(f)]
+
+
+def load():
+    meta = json.loads((DATA_DIR / "meta.json").read_text())
+    by = {}
+    for name in ("debt_quarterly.csv", "deficit_debt_yearly.csv", "revenue_spending.csv"):
+        freq = "Q" if "quarterly" in name else "A"
+        for r in _read(name):
+            by.setdefault((freq, r["geo"], r["item"]), []).append(r)
+    for s in by.values():
+        s.sort(key=lambda r: r["period"])
+    return by, _read("spending_by_function.csv"), _read("imf_forecasts.csv"), meta
+
+
+def at(series: list[dict], period: str) -> dict | None:
+    return next((r for r in series if r["period"] == period), None)
+
+
+def eu_values(by: dict, freq: str, item: str, period: str) -> dict[str, float]:
+    return {g: r["value"] for (f, g, i), s in by.items() if f == freq and i == item and g in COUNTRY
+            for r in s if r["period"] == period}
+
+
+def sentences(by: dict, meta: dict) -> tuple[str, list[str]]:
+    bg = by[("Q", "BG", "GD")]
+    cur, p = bg[-1], bg[-1]["period"]
+    lead = (f"At {q_end(p)}, Bulgaria's government owed debts equal to {pct(cur['value'])} of the "
+            f"country's yearly economic output (GDP).")
+    rest = []
+    eu = at(by.get(("Q", "EU27_2020", "GD"), []), p)
+    ea = at(by.get(("Q", meta.get("euro_area_code", "EA21"), "GD"), []), p)
+    if eu and ea:
+        rest.append(f"Across the EU the figure was {pct(eu['value'])}, and in the euro area {pct(ea['value'])}.")
+    rk = ranks.phrase(ranks.order(eu_values(by, "Q", "GD", p)), "lowest")
+    if rk:
+        rest.append(f"Bulgaria's debt was {rk}.")
+    ya = at(bg, f"{int(p[:4]) - 1}{p[4:]}")
+    if ya:
+        d = cur["value"] - ya["value"]
+        rest.append(f"A year earlier it was {pct(ya['value'])}"
+                    + (f", so it rose by {abs(d):.1f} percentage points." if d > 0.05 else
+                       f", so it fell by {abs(d):.1f} percentage points." if d < -0.05 else "."))
+    return lead, rest
+
+
+def deficit_text(by: dict) -> str:
+    b9 = by[("A", "BG", "B9")]
+    cur = b9[-1]
+    y = cur["period"]
+    if cur["value"] < 0:
+        s = (f"In {y} the government spent more than it collected, and the gap, the budget deficit, "
+             f"was {pct_gdp(cur['value'])}.")
+        s += (" That is above the 3% limit in the EU's fiscal rules." if cur["value"] < -3.0 else
+              " That is within the 3% limit in the EU's fiscal rules.")
+    else:
+        s = f"In {y} the government collected more than it spent, a surplus of {pct_gdp(cur['value'])}."
+    eu = at(by.get(("A", "EU27_2020", "B9"), []), y)
+    if eu:
+        s += (f" The EU as a whole had a deficit of {pct_gdp(eu['value'])}." if eu["value"] < 0 else
+              f" The EU as a whole had a surplus of {pct_gdp(eu['value'])}.")
+    prev = at(b9, str(int(y) - 1))
+    if prev:
+        s += (f" Bulgaria's deficit in {prev['period']} was {pct_gdp(prev['value'])}." if prev["value"] < 0
+              else f" In {prev['period']} Bulgaria had a surplus of {pct_gdp(prev['value'])}.")
+    return s
+
+
+def build(page, fmt_date) -> tuple[str, dict]:
+    by, cofog, imf, meta = load()
+    e = html.escape
+    bg = by[("Q", "BG", "GD")]
+    eu = by.get(("Q", "EU27_2020", "GD"), [])
+    cur, p = bg[-1], bg[-1]["period"]
+    lead, rest = sentences(by, meta)
+    mq, my, mm, mc = (meta["debt_quarterly"], meta["deficit_debt_yearly"], meta["revenue_spending"],
+                      meta["spending_by_function"])
+
+    # Debt chart, quarterly
+    start = bg[0]["period"]
+    series = [{"name": "Bulgaria", "key": "bg", "points": bg},
+              {"name": "EU", "key": "ea", "points": [r for r in eu if r["period"] >= start]}]
+    title = f"Government debt as a share of GDP, Bulgaria and EU, {q_short(start)} to {q_short(p)}"
+    opts = dict(tick_fmt=lambda t: f"{t:g}%", value_fmt=pct, hover_label=q_short,
+                x_label=lambda q: q[:4] if q.endswith("Q1") and int(q[:4]) % 2 == 0 else "")
+    chart = (line_chart(series, title, 720, 360, "wide", **opts)
+             + line_chart(series, title, 360, 300, "narrow",
+                          **{**opts, "x_label": lambda q: q[:4] if q.endswith("Q1") and int(q[:4]) % 4 == 0 else ""}))
+
+    # Deficit chart, yearly
+    b9 = by[("A", "BG", "B9")]
+    eu9 = by.get(("A", "EU27_2020", "B9"), [])
+    y = b9[-1]["period"]
+    dseries = [{"name": "Bulgaria", "key": "bg", "points": b9},
+               {"name": "EU", "key": "ea", "points": [r for r in eu9 if r["period"] >= b9[0]["period"]]}]
+    dtitle = f"Government budget balance as a share of GDP, Bulgaria and EU, {b9[0]['period']} to {y}"
+    dopts = dict(tick_fmt=lambda t: f"{t:g}%".replace("-", MINUS), value_fmt=signed, hover_label=str,
+                 floor_zero=False, x_label=lambda a: a if int(a) % 5 == 0 else "")
+    dchart = (line_chart(dseries, dtitle, 720, 340, "wide", **dopts)
+              + line_chart(dseries, dtitle, 360, 280, "narrow",
+                           **{**dopts, "x_label": lambda a: a if int(a) % 10 == 0 else ""}))
+
+    debt_y_rank = ranks.order(eu_values(by, "A", "GD", y))
+    def_rank = ranks.order(eu_values(by, "A", "B9", y), high_first=True)
+
+    # Revenue and spending
+    rev_block = ""
+    tr, te = by.get(("A", "BG", "TR"), []), by.get(("A", "BG", "TE"), [])
+    if tr and te:
+        ry = tr[-1]["period"]
+        etr, ete = at(by.get(("A", "EU27_2020", "TR"), []), ry), at(by.get(("A", "EU27_2020", "TE"), []), ry)
+        t_bg, s_bg = tr[-1]["value"], at(te, ry)["value"]
+        eu_part = (f" Across the EU, governments collected {pct(etr['value'])} and spent {pct(ete['value'])}, "
+                   f"so the state takes a smaller share of the economy in Bulgaria than across the EU as a whole."
+                   if etr and ete and t_bg < etr["value"] else
+                   f" Across the EU, governments collected {pct(etr['value'])} and spent {pct(ete['value'])}."
+                   if etr and ete else "")
+        rrows = "\n".join(
+            f'<tr><th scope="row">{r["period"]}</th><td>{pct(r["value"])}</td>'
+            f'<td>{pct(at(te, r["period"])["value"]) if at(te, r["period"]) else "n/a"}</td></tr>'
+            for r in reversed(tr[-10:]))
+        rev_block = f"""
+  <section class="block">
+    <h2>How much the state collects and spends</h2>
+    <p>In {e(ry)} all levels of government in Bulgaria, including social security funds and
+    municipalities, collected revenue equal to {pct(t_bg)} of GDP and spent {pct(s_bg)}.{e(eu_part)}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Year</th><th scope="col">Revenue, % of GDP</th><th scope="col">Spending, % of GDP</th></tr></thead>
+      <tbody>
+{rrows}
+      </tbody>
+    </table>
+    </div>
+  </section>"""
+
+    # Spending by function
+    fun_block = ""
+    if cofog:
+        cy = max(r["period"] for r in cofog if r["geo"] == "BG")
+        bgf = {r["code"]: r["value"] for r in cofog if r["geo"] == "BG" and r["period"] == cy}
+        euf = {r["code"]: r["value"] for r in cofog if r["geo"] == "EU27_2020" and r["period"] == cy}
+        order = sorted(bgf, key=lambda c: -bgf[c])
+        top = order[0]
+        frows = "\n".join(
+            f'<tr><th scope="row">{e(FUNCTION_NAMES.get(c, c))}</th><td>{pct(bgf[c])}</td>'
+            f'<td>{pct(euf[c]) if c in euf else "n/a"}</td></tr>' for c in order)
+        bigger = [c for c in order if c in euf and bgf[c] - euf[c] >= 1.5]
+        names = [FUNCTION_NAMES[c].split(" (")[0].lower() for c in bigger[:3]]
+        joined = (names[0] if len(names) == 1 else f"{names[0]} and to {names[1]}" if len(names) == 2
+                  else f"{names[0]}, to {names[1]} and to {names[2]}" if names else "")
+        more = f" Compared with the EU average, a larger share went to {joined}." if names else ""
+        per100 = round(bgf[top])
+        fun_block = f"""
+  <section class="block">
+    <h2>Where the money goes</h2>
+    <p>Of every €100 that Bulgarian governments spent in {e(cy)}, about €{per100} went to
+    {e(FUNCTION_NAMES[top].split(" (")[0].lower())}, the largest item.{e(more)}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">What the money paid for</th><th scope="col">Bulgaria, share of spending</th><th scope="col">EU, share of spending</th></tr></thead>
+      <tbody>
+{frows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Classification of the functions of government (COFOG). Eurostat publishes this split about a year after the other figures.</p>
+  </section>"""
+
+    # IMF forecasts
+    imf_block, imf_dd = "", ""
+    proj = [r for r in imf if r["projection"] == "1"]
+    if proj:
+        im = meta.get("imf", {})
+        years = sorted({r["period"] for r in proj})[:5]
+        get = {(r["indicator"], r["period"]): r["value"] for r in imf}
+        last = years[-1]
+        irows = "\n".join(
+            f'<tr><th scope="row">{yy}</th><td>{pct(get[("debt", yy)]) if ("debt", yy) in get else "n/a"}</td>'
+            f'<td>{signed(get[("balance", yy)]) if ("balance", yy) in get else "n/a"}</td></tr>' for yy in years)
+        pub = fmt_date(im.get("publication_date", "")) if im.get("publication_date") else ""
+        d_last = get.get(("debt", last))
+        imf_block = f"""
+  <section class="block">
+    <h2>What the IMF expects</h2>
+    <p>The International Monetary Fund's World Economic Outlook{f" of {e(pub)}" if pub else ""} projects
+    Bulgaria's government debt at {pct(d_last)} of GDP in {e(last)}. These are forecasts, not
+    official statistics, and the IMF's past years can differ slightly from Eurostat's newer figures.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Year (IMF projection)</th><th scope="col">Government debt, % of GDP</th><th scope="col">Budget balance, % of GDP</th></tr></thead>
+      <tbody>
+{irows}
+      </tbody>
+    </table>
+    </div>
+  </section>"""
+        imf_dd = (f'<dt>Forecasts</dt><dd>International Monetary Fund (IMF), <a href="{e(im.get("page", ""))}">'
+                  f'World Economic Outlook</a>, indicators GGXWDG_NGDP (general government gross debt) and '
+                  f'GGXCNL_NGDP (net lending/borrowing), % of GDP. <a href="{e(im.get("query_url", ""))}">API query</a>. '
+                  f'Retrieved {fmt_date(im.get("retrieved", ""))}.</dd>')
+
+    # Yearly table
+    gd = by[("A", "BG", "GD")]
+    eu_gd, eu_b9 = by.get(("A", "EU27_2020", "GD"), []), by.get(("A", "EU27_2020", "B9"), [])
+    def cell(s, yy, f):
+        r = at(s, yy)
+        return f(r["value"]) if r else "n/a"
+    trows = "\n".join(
+        f'<tr><th scope="row">{r["period"]}</th><td>{signed(r["value"])}</td><td>{cell(gd, r["period"], pct)}</td>'
+        f'<td>{cell(eu_b9, r["period"], signed)}</td><td>{cell(eu_gd, r["period"], pct)}</td></tr>'
+        for r in reversed(b9[-15:]))
+
+    chips = []
+    ya = at(bg, f"{int(p[:4]) - 1}{p[4:]}")
+    if ya:
+        d = cur["value"] - ya["value"]
+        chips.append(viz.chip(d, f"{viz.signed(d)} pts on a year earlier"))
+    eq = at(eu, p)
+    if eq:
+        d = cur["value"] - eq["value"]
+        chips.append(viz.chip(d, f"{viz.signed(d)} pts vs EU"))
+    trend = viz.trend(chips, [r["value"] for r in bg[-20:]],
+                      caption=f"Last five years, {q_short(bg[-20:][0]['period'])} to {q_short(p)}")
+    prov = " (provisional)" if "p" in cur["status"] else ""
+    body = f"""
+<article class="indicator">
+  {nav.kicker("publicfinance")}
+  <h1>Government debt and budget</h1>
+  <section class="hero">
+    <div class="figure">
+      <span class="num">{pct(cur['value'])}</span>
+      <span class="num-label">Government debt as a share of GDP, {e(q_end(p)[4:])}{prov}</span>
+      {trend}
+    </div>
+    <div class="explain">
+      <p>{e(lead)}</p>
+      <p>{e(" ".join(rest))}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Debt since {e(start[:4])}, Bulgaria and the EU</h2>
+    {embed.block("government-debt", PATH, title,
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
+                 '<span class="hint">Consolidated gross debt of all levels of government, % of GDP.</span>',
+                 chart, f"Eurostat, dataset {mq['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER.format(mq["dataset"]))}
+    <p class="note">The EU's fiscal rules set a reference value of 60% of GDP for government debt.</p>
+  </section>
+
+  <section class="block">
+    <h2>Budget deficit and surplus each year</h2>
+    <p>{e(deficit_text(by))}</p>
+    {embed.block("government-deficit", PATH, dtitle,
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU '
+                 '<span class="hint">Below zero is a deficit, above zero a surplus, % of GDP.</span>',
+                 dchart, f"Eurostat, dataset {my['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                 BROWSER.format(my["dataset"]))}
+  </section>
+
+  <section class="block">
+    <h2>Government debt across the EU, {e(y)}</h2>
+    <p>Countries are listed from the lowest debt to the highest.</p>
+    <ol class="ranking">
+{ranks.bars(debt_y_rank, pct)}
+    </ol>
+    <p class="note">% of GDP, end of year.{ranks.missing(debt_y_rank, y)}</p>
+  </section>
+
+  <section class="block">
+    <h2>Budget balance across the EU, {e(y)}</h2>
+    <p>Countries are listed from the largest surplus to the largest deficit.</p>
+    <ol class="ranking">
+{ranks.bars(def_rank, signed)}
+    </ol>
+    <p class="note">% of GDP.{ranks.missing(def_rank, y)}</p>
+  </section>
+{rev_block}
+{fun_block}
+{imf_block}
+
+  <section class="block two">
+    <div>
+      <h2>What counts as government debt</h2>
+      <p>The figure covers everything owed by the central government, municipalities and the
+      social security funds, after debts they owe each other are taken out. It is measured at
+      face value and divided by the GDP of the past four quarters, the method every EU country
+      uses so that the figures can be compared.</p>
+    </div>
+    <div>
+      <h2>Why the deficit matters for debt</h2>
+      <p>A deficit has to be covered by borrowing or by spending savings, so years of deficits
+      push debt up. Debt as a share of GDP can still fall if the economy and prices grow faster
+      than the debt itself.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Year by year</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Year</th><th scope="col">Bulgaria, budget balance</th><th scope="col">Bulgaria, debt</th><th scope="col">EU, budget balance</th><th scope="col">EU, debt</th></tr></thead>
+      <tbody>
+{trows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">% of GDP. A minus sign marks a deficit.</p>
+    <p class="download"><a href="/data/government-debt-quarterly.csv" download>Download quarterly debt as CSV</a> &middot; <a href="/data/government-deficit-debt-yearly.csv" download>Download yearly deficit and debt as CSV</a> (all EU countries)</p>
+  </section>
+
+  <section class="block source">
+    <h2>Source and method</h2>
+    <dl>
+      <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from figures reported by Bulgaria's Ministry of Finance and National Statistical Institute</dd>
+      <dt>Quarterly debt</dt><dd><a href="{BROWSER.format(mq['dataset'])}">{e(mq.get('dataset_label') or 'Quarterly government debt')}</a>, code {e(mq['dataset'])}, government consolidated gross debt (GD), general government (S13), % of GDP. Euro area = {e(meta.get('euro_area_code', 'EA21'))}. Updated by Eurostat {fmt_date(mq.get('eurostat_updated', ''))}. <a href="{e(mq['query_url'])}">API query</a></dd>
+      <dt>Yearly deficit and debt</dt><dd><a href="{BROWSER.format(my['dataset'])}">{e(my.get('dataset_label') or 'Government deficit/surplus, debt and associated data')}</a>, code {e(my['dataset'])}, net lending (+) / net borrowing (−) (B9) and gross debt (GD), % of GDP. Updated by Eurostat {fmt_date(my.get('eurostat_updated', ''))}. <a href="{e(my['query_url'])}">API query</a></dd>
+      <dt>Revenue and spending</dt><dd><a href="{BROWSER.format(mm['dataset'])}">{e(mm.get('dataset_label') or 'Government revenue, expenditure and main aggregates')}</a>, code {e(mm['dataset'])}, total revenue (TR) and total expenditure (TE), % of GDP. <a href="{e(mm['query_url'])}">API query</a></dd>
+      <dt>Spending by function</dt><dd><a href="{BROWSER.format(mc['dataset'])}">{e(mc.get('dataset_label') or 'General government expenditure by function (COFOG)')}</a>, code {e(mc['dataset'])}, total expenditure, share of the total. <a href="{e(mc['query_url'])}">API query</a></dd>
+      {imf_dd}
+      <dt>Latest period</dt><dd>Debt: {e(q_short(p))}{prov}. Deficit: {e(y)}.</dd>
+      <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
+    </dl>
+    <p>Text is generated from the data by code. Figures are those published by Eurostat and the
+    IMF; the rankings and the "of every €100" figure are our calculation. The Ministry of
+    Finance's monthly cash budget figures are not shown yet.</p>
+  </section>
+
+  <section class="block reuse">
+    <h2>Reuse</h2>
+    <p>The text and charts on this page are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
+    Bulgaria in Numbers with a link to this page. The underlying data is
+    &copy; European Union, published by Eurostat and reused under its
+    <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.
+    IMF forecasts &copy; International Monetary Fund.</p>
+  </section>
+</article>
+"""
+    summary = {"value": cur["value"], "period": p, "status": cur["status"], "lead": lead,
+               "paras": [lead, " ".join(rest)],
+               "source": {"label": f"Eurostat, dataset {mq['dataset']}", "url": BROWSER.format(mq["dataset"]),
+                          "retrieved": meta["retrieved"]}}
+    page_title = f"Bulgaria's government debt: {pct(cur['value'])} of GDP in {q_short(p)}"
+    return page(page_title, lead, PATH, body), summary

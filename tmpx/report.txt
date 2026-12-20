@@ -1,4 +1,0 @@
-rc=0
-BG debt 2026-Q2: 28.7% of GDP. BG balance 2025: -4.0% of GDP. COFOG years: ['2022', '2023', '2024']. IMF rows: 68.
-OK
-
