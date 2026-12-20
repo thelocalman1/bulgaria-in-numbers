@@ -18,3 +18,4 @@ for name in z.namelist():
             print(name, "|", ";".join(p[:5])[:200], "|", ";".join(p[-8:]))
 b = get("https://api.worldbank.org/v2/sources/27/indicators?format=json&per_page=100")
 for x in json.loads(b)[1]: print("  WB", x["id"], x["name"])
+# run Sun Dec 20 17:51:03 UTC 2026
