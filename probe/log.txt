@@ -1,5 +1,6 @@
-OK st.html 207197
-OK st_obshta.html 258000
-OK st_years.html 186300
-OK st_road.html 217245
-OK st_obshtini.html 227453
+OK ptp_2026_11.pdf 1412033
+OK tptp_2026_11.pdf 360544
+OK ptp_2025.pdf 1314789
+OK tptp_2025.pdf 50004
+OK road_2026_11.xlsx 4418603
+OK trav_1951_2017.xls 34816
