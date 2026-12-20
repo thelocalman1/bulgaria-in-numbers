@@ -3,8 +3,9 @@
 A private repository gets 2,000 free Actions minutes a month. Most runs used to fetch every
 source, rebuild every page and upload the site even when nothing had changed. Now:
 
-- Once a day (the first scheduled run of the Sofia day) every source is checked and the site
-  is rebuilt and uploaded, as before. Nothing can go more than a day without a check.
+- Once a day (the first scheduled run of the Sofia day, at night right after NSI's website
+  allowance resets) every source is checked and the site is rebuilt and uploaded.
+  Nothing can go more than a day without a check.
 - The other scheduled runs check only sources with a reason to look:
   * the official release calendar (data/releases/calendar.ics) lists a release for it that
     started in the last 36 hours,
@@ -98,8 +99,9 @@ SOURCES = [
     Source("fuel", "fetch_fuel.py", weekdays=(0, 1, 2, 3)),
     Source("food", "fetch_food_inflation.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
     Source("foodspend", "fetch_food_spending.py", ("nama_10_cp18",)),
-    # KZP publishes one file a day, so the daily full run is enough.
-    Source("basket", "fetch_basket.py", daily_only=True),
+    # KZP publishes one file a day. The daily full run is now at night, possibly before
+    # that day's file, so every run looks (4 seconds; it builds only on a new file).
+    Source("basket", "fetch_basket.py", weekdays=(0, 1, 2, 3, 4, 5, 6)),
     Source("euro", "fetch_euro_prices.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
     Source("accidents", "fetch_accidents.py", ("hsw_ph3_06",)),
     # Article data, fetched once and then frozen; a new article arrives with a push.
