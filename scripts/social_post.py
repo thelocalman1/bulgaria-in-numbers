@@ -70,7 +70,9 @@ TOPIC_TAGS = {
     "industrial-production": ["#Industry", "#Economy"], "job-vacancies": ["#Jobs", "#LabourMarket"],
     "rail-safety": ["#Rail", "#Safety"], "farm-productivity": ["#Farming", "#Agriculture"],
     "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
-    "trade": ["#Trade", "#Investment"],
+    "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
+    "state-budget": ["#Budget", "#PublicFinance"],
+    "electricity-prices": ["#Electricity", "#Energy"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 

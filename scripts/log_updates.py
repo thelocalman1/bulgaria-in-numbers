@@ -39,7 +39,8 @@ BASKET_GAP_DAYS = 7
 # A figure already on Latest gets one more row when the source revises it (the headline figure
 # as shown changes) or when a flash, provisional or first estimate becomes final. Daily shop
 # prices and weekly fuel prices are left out: their newest figure is replaced too often.
-NO_REVISIONS = {"shopping-basket", "fuel-prices"}
+# electricity-prices: a month switches from Ember to our IBEX file, which is not a revision.
+NO_REVISIONS = {"shopping-basket", "fuel-prices", "electricity-prices"}
 PRELIMINARY = (", flash estimate", ", provisional", ", first estimate")
 REVISED, FINAL = " (revised)", " (final)"
 
@@ -64,6 +65,23 @@ def _gazette_date() -> str:
     return date(int(m[3]), MONTHS[m[1]], int(m[2])).isoformat()
 
 
+def _electricity_date() -> str:
+    """The day the newest month appeared: the day our IBEX file was read, or Ember's retrieval."""
+    import page_electricity as pe
+    ember, daily, _h, _b, meta = pe.load()
+    bg, src = pe.wholesale(ember, daily)
+    m = list(bg)[-1]
+    if src[m] == "IBEX":
+        return date.today().isoformat()
+    return meta.get("ember", {}).get("retrieved") or meta["retrieved"]
+
+
+def _minfin_published() -> str:
+    import page_public_finances as pf
+    r = pf.load_minfin()[-1]
+    return r.get("published") or r["read"]
+
+
 # slug of the social card -> (page name, icon, how to date it)
 RELEASED = {
     "inflation": ("Inflation", "chart", lambda: _iso(_meta("inflation")["eurostat_updated"])),
@@ -83,6 +101,10 @@ RELEASED = {
     "trade": ("Trade and investment", "ship",
               lambda: (datetime.strptime(_meta("trade")["bop"]["as_of"], "%d %B %Y").date().isoformat()
                        if _meta("trade")["bop"].get("as_of") else _meta("trade")["retrieved"])),
+    "government-debt": ("Government debt and budget", "scale",
+                        lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
+    "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
+    "electricity-prices": ("Electricity prices", "plug", _electricity_date),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),

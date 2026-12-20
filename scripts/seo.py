@@ -130,6 +130,31 @@ DATASETS = {
         "csv": ["job-vacancy-rate.csv", "job-vacancies-nsi.csv"],
         "chart": "job-vacancies",
     },
+    "/government-debt-and-budget/": {
+        "name": "Bulgaria's government debt and budget deficit compared with the EU",
+        "description": "Quarterly government debt and yearly budget balance for Bulgaria, the EU and "
+                       "every EU country, revenue and spending as a share of GDP, spending by function, "
+                       "from Eurostat, with IMF forecasts.",
+        "keywords": ["government debt", "budget deficit", "public finances", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "gov_10q_ggdebt"), (EUROSTAT, "gov_10dd_edpt1"),
+                    (EUROSTAT, "gov_10a_main"), (EUROSTAT, "gov_10a_exp")],
+        "csv": ["government-debt-quarterly.csv", "government-deficit-debt-yearly.csv"],
+        "chart": "government-debt",
+    },
+    "/electricity-prices/": {
+        "name": "Electricity prices in Bulgaria: wholesale, household and business",
+        "description": "Monthly and daily day-ahead electricity prices on Bulgaria's power exchange (IBEX), "
+                       "prices in neighboring countries, and household and business electricity prices "
+                       "compared with the EU, from Eurostat.",
+        "keywords": ["electricity prices", "IBEX", "power exchange", "energy", "Bulgaria", "EU"],
+        "sources": [({"@type": "Organization", "name": "Independent Bulgarian Energy Exchange",
+                      "url": "https://ibex.bg"}, "https://ibex.bg/"),
+                    ({"@type": "Organization", "name": "Ember", "url": "https://ember-energy.org"},
+                     "https://ember-energy.org/data/european-wholesale-electricity-price-data"),
+                    (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205")],
+        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv"],
+        "chart": "electricity-wholesale",
+    },
     "/rail-safety/": {
         "name": "Rail accidents in Bulgaria compared with the EU",
         "description": "Significant railway accidents, deaths and serious injuries in Bulgaria, and "

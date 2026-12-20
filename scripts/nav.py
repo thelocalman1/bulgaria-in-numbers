@@ -52,6 +52,8 @@ ICONS = {
     "credit-card": '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
     "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "plug": '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    "scale": '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -97,10 +99,14 @@ TOPICS = [
     ]},
     {"id": "public-money", "name": "Public money", "icon": "coins", "path": "/public-money/",
      "intro": "What the Bulgarian state collects and spends, what it owes and what it pays out in pensions.",
-     "pages": []},
+     "pages": [
+        ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
+    ]},
     {"id": "energy", "name": "Energy", "icon": "zap", "path": "/energy/",
      "intro": "What electricity costs on Bulgaria's power exchange and where the country's energy comes from.",
-     "pages": []},
+     "pages": [
+        ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
+    ]},
     {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",
      "intro": "How safe it is to travel and live in Bulgaria, measured by accidents and crime.",
      "pages": [
