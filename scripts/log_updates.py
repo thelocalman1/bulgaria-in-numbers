@@ -105,6 +105,8 @@ RELEASED = {
                         lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
     "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
     "electricity-prices": ("Electricity prices", "plug", _electricity_date),
+    "road-safety": ("Road safety", "car", lambda: _meta("road").get("mvr", {}).get("retrieved") or _meta("road")["retrieved"]),
+    "crime": ("Crime", "siren", lambda: _meta("crime").get("mvr_yearly", {}).get("retrieved") or _meta("crime")["retrieved"]),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),

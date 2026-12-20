@@ -178,7 +178,8 @@ def parse_provinces(rows: list[list], year: int) -> list[dict]:
     return out
 
 
-def latest_workbook(page: bytes) -> tuple[int, str]:
+def workbooks(page: bytes) -> list[tuple[int, str]]:
+    """(year, url) of every yearly .xlsx workbook listed, newest first."""
     found = []
     for href, label in mvr.links(page):
         m = re.search(r"Полицейска статистика (\d{4})", label)
@@ -186,13 +187,11 @@ def latest_workbook(page: bytes) -> tuple[int, str]:
             found.append((int(m[1]), href))
     if not found:
         raise ValidationError("No yearly police statistics workbook (.xlsx) listed by MVR.")
-    return max(found)
+    return sorted(set(found), reverse=True)
 
 
-def fetch_yearly() -> tuple[list, list, list, dict]:
-    page, _ = mvr.get(YEAR_PAGE)
-    year, url = latest_workbook(page)
-    blob, stamp = mvr.get(url)
+def read_year(url: str, year: int) -> tuple[list, list, list]:
+    blob, _ = mvr.get(url)
     wb = read_workbook(blob)
     sheet = lambda name: next(v for k, v in wb.items() if k.strip() == name)  # noqa: E731
     series = parse_series(sheet("Общо състояние"))
@@ -202,7 +201,20 @@ def fetch_yearly() -> tuple[list, list, list, dict]:
     last = next((s for s in series if s["year"] == year), None)
     if last is None or last["registered"] != total["registered"]:
         raise ValidationError(f"MVR {year} total {total['registered']:g} does not match its own series.")
-    return series, kinds, provinces, {"year": year, "url": url, "file_last_modified": stamp}
+    return series, kinds, provinces
+
+
+def fetch_yearly(stored_years: set[int]) -> tuple[list, list, list, dict]:
+    """The newest workbook every run, and the one before it once, for the year-on-year columns."""
+    page, _ = mvr.get(YEAR_PAGE)
+    books = workbooks(page)
+    year, url = books[0]
+    series, kinds, provinces = read_year(url, year)
+    for y2, url2 in books[1:2]:
+        if y2 not in stored_years:
+            _s, k2, p2 = read_year(url2, y2)
+            kinds, provinces = k2 + kinds, p2 + provinces
+    return series, kinds, provinces, {"year": year, "url": url}
 
 
 # ---------------------------------------------------------------- monthly bulletins
@@ -322,7 +334,7 @@ def main() -> int:
     warnings = []
     yearly = None
     try:
-        series, kinds, provinces, ymeta = fetch_yearly()
+        series, kinds, provinces, ymeta = fetch_yearly({int(r["year"]) for r in read_csv(TYPES_CSV)})
         validate_mvr(series, [], now.year)
         yearly = (series, kinds, provinces)
     except Exception as e:  # noqa: BLE001
@@ -343,7 +355,8 @@ def main() -> int:
     if yearly:
         series, kinds, provinces = yearly
         # Keep the kinds and provinces of earlier workbooks; this year's rows replace their own.
-        keep = lambda path, rows: [r for r in read_csv(path) if int(r["year"]) != ymeta["year"]] + rows  # noqa: E731
+        new_years = {int(r["year"]) for r in kinds}
+        keep = lambda path, rows: [r for r in read_csv(path) if int(r["year"]) not in new_years] + rows  # noqa: E731
         write(YEARS_CSV, series, YEARS_FIELDS)
         write(TYPES_CSV, sorted(keep(TYPES_CSV, kinds), key=lambda r: (int(r["year"]), r["kind"])), TYPES_FIELDS)
         write(PROV_CSV, sorted(keep(PROV_CSV, provinces), key=lambda r: (int(r["year"]), r["province"])), PROV_FIELDS)

@@ -29,6 +29,8 @@ import fetch_public_finances as fpf
 import fetch_electricity as fel
 import read_ibex_inbox as rib
 import fetch_rail
+import fetch_road
+import fetch_crime
 import fetch_unemployment
 import fetch_migration
 import fetch_trade
@@ -179,6 +181,29 @@ def sources() -> list[dict]:
          "what": "Job vacancies, occupied posts and job vacancy rate at the end of the quarter",
          "code": fetch_vacancies.NSI_FILE, "when": "Quarterly.",
          "meta": _meta("vacancies/meta.json").get("nsi", {})},
+        {"page": ("Road safety", "/road-safety/"), "inst": "Eurostat",
+         "what": "Road traffic deaths, number and per 100,000 inhabitants, and people killed by road "
+                 "user and age",
+         "code": f"{fetch_road.SDG_DS}, {fetch_road.WHO_DS}",
+         "when": "Once a year, about ten months after the year ends.", "meta": _meta("road/meta.json")},
+        {"page": ("Road safety", "/road-safety/"), "inst": "Ministry of Interior (MVR)",
+         "what": "Monthly road accident reports: accidents with casualties, people killed and injured "
+                 "since January, and the table by month (PDF, read with pdftotext)",
+         "code": "Road Police statistics page", "when": "Monthly, in the first half of the next month.",
+         "meta": _meta("road/meta.json").get("mvr", {})},
+        {"page": ("Crime", "/crime/"), "inst": "Ministry of Interior (MVR)",
+         "what": "Yearly police statistics workbook: crimes registered and solved since 2000, by kind "
+                 "and by province",
+         "code": "STAT_<year>.xlsx", "when": "Once a year, early in the next year.",
+         "meta": _meta("crime/meta.json").get("mvr_yearly", {})},
+        {"page": ("Crime", "/crime/"), "inst": "Ministry of Interior (MVR)",
+         "what": "Monthly bulletin on the state of crime: all crimes registered, share solved and the "
+                 "main kinds of crime (PDF, read with pdftotext)",
+         "code": "Monthly bulletin PDF", "when": "Monthly, about six weeks after the month ends.",
+         "meta": _meta("crime/meta.json").get("mvr_monthly", {})},
+        {"page": ("Crime", "/crime/"), "inst": "Eurostat",
+         "what": "Police-recorded offences per 100,000 inhabitants in every EU country",
+         "code": fetch_crime.DS, "when": "Once a year.", "meta": _meta("crime/meta.json")},
         {"page": ("Rail safety", "/rail-safety/"), "inst": "Eurostat",
          "what": "Significant rail accidents and their victims, and train-kilometers, for the "
                  "accident rate per million train-km",
@@ -296,6 +321,16 @@ def checks() -> list[tuple[str, str]]:
          f"a move of more than {_num(fetch_vacancies.MAX_JUMP)} points in a new quarter, a revision of more "
          f"than {_num(fetch_vacancies.MAX_REVISION)} point, or a newest quarter more than "
          f"{fetch_vacancies.MAX_STALENESS_DAYS} days old."),
+        ("Road safety",
+         f"Bulgarian road deaths outside {fetch_road.BG_DEATHS_RANGE[0]} to {fetch_road.BG_DEATHS_RANGE[1]} a year, "
+         f"a rate outside {fetch_road.BG_RATE_RANGE[0]} to {fetch_road.BG_RATE_RANGE[1]} per 100,000, a revision "
+         f"of more than {_pct(fetch_road.MAX_REVISION)}, or no figure for the last {fetch_road.MAX_STALENESS_YEARS} "
+         f"years. The Ministry of Interior's monthly table must add up to its running totals."),
+        ("Crime",
+         f"A yearly total outside {fetch_crime.BG_TOTAL_RANGE[0]:,} to {fetch_crime.BG_TOTAL_RANGE[1]:,}, a "
+         f"monthly total outside {fetch_crime.BG_MONTH_RANGE[0]:,} to {fetch_crime.BG_MONTH_RANGE[1]:,}, a "
+         f"yearly workbook whose total does not match its own series, or a revision of more than "
+         f"{_pct(fetch_crime.MAX_REVISION)} to a Eurostat count."),
         ("Rail safety",
          f"Bulgarian accidents outside {fetch_rail.BG_ACC_RANGE[0]} to {fetch_rail.BG_ACC_RANGE[1]} a year, "
          f"train-km outside {fetch_rail.BG_TKM_RANGE[0] / 1000:g} to {fetch_rail.BG_TKM_RANGE[1] / 1000:g} "

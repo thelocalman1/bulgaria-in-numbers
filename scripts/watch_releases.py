@@ -67,7 +67,8 @@ PAGES = [
     ("earn_mw", "/wages/"), ("nama_10_fte", "/wages/"), ("earn_", "/wages/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
-    ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"), ("rail_", "/rail-safety/"),
+    ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"),
+    ("tran_sf_road", "/road-safety/"), ("sdg_11_40", "/road-safety/"), ("crim_", "/crime/"), ("rail_", "/rail-safety/"),
     ("aact_", "/farm-productivity/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
@@ -82,6 +83,7 @@ NSI_PAGES = [
     ("population", "/population/"),
     ("industrial production", "/industrial-production/"),
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
+    ("road traffic accident", "/road-safety/"), ("crime", "/crime/"),
     ("agricultur", "/farm-productivity/"),
 ]
 BNB_PAGES = [

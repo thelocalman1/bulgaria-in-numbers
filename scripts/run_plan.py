@@ -98,6 +98,11 @@ SOURCES = [
     Source("trade", "fetch_trade.py", watch=r"^BNB.*/trade-and-investment/"),
     Source("rail", "fetch_rail.py", ("tran_sf_railac", "tran_sf_railvi", "rail_tf_trainmv"),
            watch=r"/rail-safety/"),
+    # MVR posts its monthly road and crime reports on no fixed day and has no feed; the daily
+    # full check picks up a new report within a day.
+    Source("road", "fetch_road.py", ("sdg_11_40", "tran_sf_roadus"), watch=r"/road-safety/",
+           paths=("scripts/mvr.py",)),
+    Source("crime", "fetch_crime.py", ("crim_off_cat",), watch=r"/crime/", paths=("scripts/mvr.py",)),
     Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
     # The Weekly Oil Bulletin usually comes out on Monday or Tuesday, sometimes later in a
     # holiday week; a check is four seconds and builds nothing unless a new week appeared.

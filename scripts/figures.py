@@ -265,6 +265,59 @@ def _rail_nsi(col: str, name: str, label: str):
             "/rail-safety/")
 
 
+def _mvr_road():
+    import page_road as pr
+    _d, _p, ytd, _m, meta = pr.load()
+    run = pr.running(ytd)
+    if not run:
+        raise ValueError("no running total for an incomplete year")
+    return run, meta["mvr"]
+
+
+def road_running():
+    import page_road as pr
+    run, m = _mvr_road()
+    return ("safety", "Road deaths so far this year", whole(run["killed"]),
+            f"People killed on the roads, January to {pr.month_long(run['period'])} {run['period'][:4]} (not yet final)",
+            {"label": "Ministry of Interior (MVR), road accident report", "url": m["page"], "retrieved": m["retrieved"]},
+            "/road-safety/")
+
+
+def road_injured():
+    import page_road as pr
+    run, m = _mvr_road()
+    return ("safety", "Road injuries so far this year", whole(run["injured"]),
+            f"People injured on the roads, January to {pr.month_long(run['period'])} {run['period'][:4]} (not yet final)",
+            {"label": "Ministry of Interior (MVR), road accident report", "url": m["page"], "retrieved": m["retrieved"]},
+            "/road-safety/")
+
+
+def _crime_kind(kind: str, name: str, label: str):
+    rows = [r for r in _rows("crime/mvr_crimes_by_kind.csv") if r["kind"] == kind]
+    r = max(rows, key=lambda x: int(x["year"]))
+    m = _meta("crime/meta.json")["mvr_yearly"]
+    return ("safety", name, whole(float(r["registered"])), f"{label}, {r['year']}",
+            {"label": f"Ministry of Interior (MVR), police statistics {r['year']}", "url": m["page"],
+             "retrieved": m["retrieved"]}, "/crime/")
+
+
+def murders():
+    return _crime_kind("murder", "Murders", "Murders registered by the police")
+
+
+def thefts():
+    return _crime_kind("theft", "Thefts", "Thefts registered by the police")
+
+
+def crime_month():
+    r = max(_rows("crime/mvr_crimes_monthly.csv"), key=lambda x: x["period"])
+    m = _meta("crime/meta.json")["mvr_monthly"]
+    return ("safety", "Crimes in the latest month", whole(float(r["registered"])),
+            f"All crimes registered by the police, {month_name(r['period'])}",
+            {"label": "Ministry of Interior (MVR), monthly bulletin", "url": m["page"], "retrieved": m["retrieved"]},
+            "/crime/")
+
+
 def rail_accidents():
     return _rail_nsi("accidents", "Rail accidents", "Accidents on Bulgaria's railways")
 
@@ -277,14 +330,14 @@ EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants,
           gdp_euros, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          rail_accidents, rail_killed]
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed]
 
 
 # The homepage tiles are named after their page; in a table of figures the figure's own name reads better.
 FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "migration": "Net migration",
                 "industry": "Industrial output, monthly change", "ai": "Companies using AI",
                 "farm": "Real farm income per worker", "trade": "Current account balance",
-                "rail": "Rail accident rate", "euro": "Price rise since the euro", "inflation": "Annual inflation",
+                "rail": "Rail accident rate", "road": "Road deaths", "crime": "Registered crimes", "euro": "Price rise since the euro", "inflation": "Annual inflation",
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate"}
 
 

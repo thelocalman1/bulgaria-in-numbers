@@ -501,6 +501,59 @@ def card_rail() -> dict | None:
     }
 
 
+def card_road() -> dict | None:
+    import page_road as pr
+    if not pr.available():
+        return None
+    deaths, _people, ytd, _monthly, meta = pr.load()
+    killed, year, _src = pr.headline(deaths, ytd)
+    lead, rest = pr.sentences(deaths, ytd)
+    y = pr.latest(deaths)
+    top = pr.ranked(deaths, y)[:4]
+    if "BG" not in {g for g, _v in top}:
+        top = top[:3] + [("BG", pr.series(deaths, "BG", "RT")[y]["value"])]
+    bars = [{"name": COUNTRY_NAMES[g], "value": v, "accent": g == "BG"} for g, v in top]
+    eu = pr.series(deaths, "EU27_2020", "RT").get(y)
+    if eu:
+        bars.append({"name": "EU", "value": eu["value"], "accent": False})
+    return {
+        "slug": "road-safety", "path": pr.PATH, "kicker": "Safety",
+        "question": "How many people die on Bulgaria's roads?",
+        "figure": pr.whole(killed),
+        "label": f"People killed in road accidents in Bulgaria, {year}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pr.r1),
+        "caption": f"Road deaths per 100,000 people, highest in the EU and EU average, {y}",
+        "source": f"Ministry of Interior; Eurostat ({meta['deaths']['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_crime() -> dict | None:
+    import page_crime as pc
+    if not pc.available():
+        return None
+    years, kinds, _prov, monthly, eu, _meta = pc.load()
+    lead, rest = pc.sentences(years, kinds, monthly, eu)
+    y = int(years[-1]["year"])
+    series = [{"name": "Registered", "color": ACCENT,
+               "points": [(str(int(r["year"])), r["registered"]) for r in years]},
+              {"name": "Solved", "color": OTHER,
+               "points": [(str(int(r["year"])), r["solved"]) for r in years]}]
+    return {
+        "slug": "crime", "path": pc.PATH, "kicker": "Safety",
+        "question": "Is crime in Bulgaria going up or down?",
+        "figure": pc.whole(years[-1]["registered"]),
+        "label": f"Crimes against people and property registered by the police, {y}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else "", pc.whole,
+                            lambda t: f"{t / 1000:g}k"),
+        "caption": f"Crimes registered and solved in the same year, {years[0]['year']:.0f} to {y}",
+        "source": "Ministry of Interior, police statistics",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_migration() -> dict | None:
     import page_migration as pm
     if not pm.available():
@@ -669,7 +722,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
+         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
          card_basket, card_euro]
 
 
