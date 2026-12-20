@@ -19,6 +19,8 @@ EL, TER = "early_leavers", "tertiary_25_34"
 TARGET_URL = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021G0226(01)"
 EL_TARGET = 9.0      # early leavers from education and training: less than 9%
 TER_TARGET = 45.0    # tertiary attainment, aged 25 to 34: at least 45%
+PISA_TARGET = 15.0   # low-achieving 15-year-olds in reading, mathematics and science: less than 15%
+PISA = {"pisa_READ": "Reading", "pisa_EF461": "Mathematics", "pisa_SCI": "Science"}
 
 
 def available() -> bool:
@@ -77,6 +79,36 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  tp.bg_eu_chart(by, TER, tt, pct, tick_fmt=lambda v: f"{v:g}%", floor_zero=True),
                  f"Eurostat, dataset edat_lfse_03, retrieved {fmt_date(meta['retrieved'])}",
                  tp.BROWSER.format("edat_lfse_03"))}
+  </section>""")
+
+    pr = by.get(("pisa_READ", "BG"))
+    if pr:
+        py = pr[-1]["period"]
+        prow = []
+        for k, nm in PISA.items():
+            b, u = tp.at(by.get((k, "BG"), []), py), tp.at(by.get((k, tp.EU), []), py)
+            if b:
+                prev = by[(k, "BG")][-2] if len(by[(k, "BG")]) > 1 else None
+                prow.append(f'<tr><th scope="row">{nm}</th><td>{pct(b["value"])}</td>'
+                            f'<td>{pct(u["value"]) if u else "n/a"}</td>'
+                            f'<td>{pct(prev["value"]) + " in " + prev["period"] if prev else "n/a"}</td></tr>')
+        rb, ru = pr[-1], tp.at(by.get(("pisa_READ", tp.EU), []), py)
+        s = (f"In the OECD's PISA test of {py}, {pct(rb['value'])} of Bulgarian 15-year-olds did not reach the basic "
+             f"level in reading")
+        s += f", against {pct(ru['value'])} across the EU." if ru else "."
+        ph = tp.rank_phrase(by, "pisa_READ", py, "highest")
+        if ph:
+            s += f" The share was {ph}."
+        s += f" The EU aims to bring the share below {PISA_TARGET:g}% in each subject by 2030."
+        blocks.append(f"""
+  <section class="block">
+    <h2>How 15-year-olds do in the PISA test</h2>
+    <p>{e(s)}</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Subject, {py}</th><th scope="col">Bulgaria, below basic level</th><th scope="col">EU</th><th scope="col">Bulgaria, previous test</th></tr></thead>
+      <tbody>{"".join(prow)}</tbody>
+    </table></div>
+    <p class="note">Share of pupils tested who scored below level 2, which the OECD treats as the basic level needed to take part fully in society.</p>
   </section>""")
 
     side = []
@@ -153,7 +185,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <div>
       <h2>The EU's goals for 2030</h2>
       <p>EU governments agreed in 2021 to bring the share of early leavers below {EL_TARGET:g}% and to
-      raise the share of people aged 25 to 34 with a degree to at least {TER_TARGET:g}% by 2030, as
+      raise the share of people aged 25 to 34 with a degree to at least {TER_TARGET:g}% by 2030, and to bring the
+      share of 15-year-olds below the basic level in PISA under {PISA_TARGET:g}%, as
       averages for the whole EU. <a href="{TARGET_URL}">Council Resolution on the European Education Area</a>.</p>
     </div>
   </section>
@@ -175,7 +208,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from the labor force survey and government finance data of Bulgaria's National Statistical Institute</dd>
-      {tp.source_rows(meta, fmt_date, {EL: "Early leavers", TER: "Degree holders", "adult_learning": "Adult learning", "education_spending_gdp": "Education spending"})}
+      {tp.source_rows(meta, fmt_date, {EL: "Early leavers", TER: "Degree holders", "pisa_READ": "PISA, reading", "pisa_EF461": "PISA, mathematics", "pisa_SCI": "PISA, science", "adult_learning": "Adult learning", "education_spending_gdp": "Education spending"})}
       <dt>EU targets</dt><dd><a href="{TARGET_URL}">Council Resolution on a strategic framework for European cooperation in education and training towards the European Education Area and beyond (2021-2030)</a>, Official Journal C 66, 26 February 2021, Annex I</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>

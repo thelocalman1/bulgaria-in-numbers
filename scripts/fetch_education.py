@@ -7,6 +7,9 @@ Series (all EU countries and the EU):
   (ISCED 5 to 8), % of the age group.
 - adult_learning: trng_lfse_01, people aged 25 to 64 who took part in education or training
   in the last four weeks, % of the age group.
+- pisa_{READ,EF461,SCI}: sdg_04_40, 15-year-olds below the basic level (level 2) in the OECD's
+  PISA test in reading, mathematics and science, % of those tested. PISA runs every three or
+  four years; Eurostat republishes the OECD results.
 - education_spending_gdp: gov_10a_exp, general government (S13) total expenditure (TE) on
   education (COFOG GF09), % of GDP.
 
@@ -38,6 +41,10 @@ SERIES = [
     Series("adult_learning", "trng_lfse_01", [("unit", "PC"), ("sex", "T"), ("age", "Y25-64")],
            "Participation in education and training in the last four weeks, aged 25 to 64, %",
            SHARE_RANGE, max_revision=MAX_REVISION),
+    *[Series(f"pisa_{f}", "sdg_04_40", [("unit", "PC"), ("sex", "T"), ("levels", "LOW"), ("field", f)],
+             f"Low-achieving 15-year-olds in {name} (OECD PISA, below level 2), % of pupils tested",
+             SHARE_RANGE, since="2009", max_age=5)
+      for f, name in (("READ", "reading"), ("EF461", "mathematics"), ("SCI", "science"))],
     Series("education_spending_gdp", "gov_10a_exp", [("unit", "PC_GDP"), ("sector", "S13"), ("cofog99", "GF09"),
                                                      ("na_item", "TE")],
            "General government total expenditure on education (COFOG GF09), % of GDP", (0.5, 12.0),
