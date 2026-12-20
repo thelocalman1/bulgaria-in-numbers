@@ -34,7 +34,7 @@ PARAMS = ([("sinceTimePeriod", SINCE)] + [("unit", u) for u in UNITS]
           + [("purchase", p) for p in PURCHASES] + [("geo", g) for g in GEOS] + [("lang", "EN")])
 FIELDS = ["geo", "purchase", "unit", "period", "value", "status"]
 
-ANNUAL_RANGE = (-40.0, 60.0)      # % change on a year earlier, any country
+ANNUAL_RANGE = (-50.0, 100.0)     # % change on a year or quarter earlier, any country (DK new dwellings +84.5% in 2013)
 INDEX_RANGE = (20.0, 600.0)       # 2015 = 100
 MAX_BG_JUMP = 15.0                # pp change in BG's yearly rate from one quarter to the next (new quarters)
 MAX_REVISION = 3.0                # pp, change to a stored BG yearly rate
