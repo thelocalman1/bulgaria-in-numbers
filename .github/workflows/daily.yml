@@ -171,6 +171,7 @@ jobs:
 
       - name: Read Ministry of Finance bulletins dropped into inbox/minfin/
         id: minfin
+        if: contains(steps.plan.outputs.due, ' minfin ')
         # minfin.bg blocks automatic downloads, so Pesho uploads the monthly PDF on github.com.
         # No network needed; a file that cannot be read stays in the inbox and is flagged.
         continue-on-error: true
@@ -188,6 +189,7 @@ jobs:
 
       - name: Read IBEX day-ahead files dropped into inbox/ibex/
         id: ibex
+        if: contains(steps.plan.outputs.due, ' ibex ')
         # ibex.bg blocks automatic downloads, so Pesho uploads the monthly CSV on github.com.
         continue-on-error: true
         run: python scripts/read_ibex_inbox.py

@@ -81,9 +81,11 @@ class PlanTest(unittest.TestCase):
         self.assertTrue(p["notes"])
 
     def test_push_checks_only_changed_fetch_scripts(self):
-        self.assertEqual(set(run("push", scripts={"fetch_trade.py", "page_trade.py"})["due"]), {"trade"})
-        self.assertEqual(run("push", scripts={"home.py"})["due"], {})
-        self.assertEqual(set(run("push", scripts={"eurostat.py"})["due"]), set(rp.BY_ID))
+        self.assertEqual(set(run("push", scripts={"scripts/fetch_trade.py", "scripts/page_trade.py"})["due"]),
+                         {"trade"})
+        self.assertEqual(run("push", scripts={"scripts/home.py", "data/x.csv"})["due"], {})
+        self.assertEqual(set(run("push", scripts={"inbox/minfin/b.pdf"})["due"]), {"minfin"})
+        self.assertEqual(set(run("push", scripts={"scripts/eurostat.py"})["due"]), set(rp.BY_ID))
         self.assertEqual(set(run("push", scripts=None)["due"]), set(rp.BY_ID))
 
     def test_manual_run_checks_everything(self):
@@ -117,7 +119,7 @@ class WorkflowTest(unittest.TestCase):
         gated = set(re.findall(r"if: contains\(steps\.plan\.outputs\.due, ' (\w+) '\)", text))
         self.assertEqual(gated, set(rp.BY_ID))
         for block in re.split(r"\n      - ", text):
-            if re.search(r"run: .*python scripts/(fetch_\w+|commons_photo)\.py", block):
+            if re.search(r"python scripts/(fetch_\w+|commons_photo|read_\w+_inbox)\.py", block):
                 sid = re.search(r"\n\s+id: (\w+)", block)
                 self.assertTrue(sid and sid.group(1) in rp.BY_ID, block[:80])
                 self.assertIn(rp.BY_ID[sid.group(1)].script, block)

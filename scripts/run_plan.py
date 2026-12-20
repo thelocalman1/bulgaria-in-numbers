@@ -63,6 +63,7 @@ class Source:
     watch: str = ""               # regex on release-watch hits: "<feed> | <title> | <pages>"
     weekdays: tuple = ()          # Sofia weekdays (0 = Monday) to check on every run
     daily_only: bool = False      # checked only on the daily full run (one-off or daily data)
+    paths: tuple = ()             # other repo paths whose change in a push makes it due (inboxes)
 
 
 SOURCES = [
@@ -112,6 +113,9 @@ SOURCES = [
     Source("foodprices", "fetch_food_markups.py", daily_only=True),
     Source("caarticle", "fetch_current_account_article.py", daily_only=True),
     Source("photos", "commons_photo.py", daily_only=True),
+    # Files Pesho uploads on github.com (a push to main); the daily run retries what is left.
+    Source("minfin", "read_minfin_inbox.py", daily_only=True, paths=("inbox/minfin/",)),
+    Source("ibex", "read_ibex_inbox.py", daily_only=True, paths=("inbox/ibex/",)),
 ]
 BY_ID = {s.id: s for s in SOURCES}
 
@@ -192,8 +196,8 @@ def fetch_toc() -> dict[str, date]:
         return parse_toc(r.read().decode("utf-8", "replace"))
 
 
-def changed_scripts(before: str) -> set[str] | None:
-    """File names under scripts/ changed since `before`, or None if that cannot be told."""
+def changed_paths(before: str) -> set[str] | None:
+    """Repository paths changed since `before`, or None if that cannot be told."""
     if not before or set(before) == {"0"}:
         return None
     try:
@@ -201,13 +205,13 @@ def changed_scripts(before: str) -> set[str] | None:
                              capture_output=True, text=True, check=True).stdout
     except Exception:  # noqa: BLE001
         return None
-    return {Path(p).name for p in out.split() if p.startswith("scripts/")}
+    return set(out.split())
 
 
 # ---------------------------------------------------------------- the plan
 
 def plan(event: str, now: datetime, state: dict, calendar_text: str, hits: list[dict],
-         toc: dict[str, date] | None, scripts_changed: set[str] | None) -> dict:
+         toc: dict[str, date] | None, changed: set[str] | None) -> dict:
     """Return {"full": bool, "due": {id: reason}, "notes": [...]}."""
     local = sofia_now(now)
     today = local.date()
@@ -215,10 +219,14 @@ def plan(event: str, now: datetime, state: dict, calendar_text: str, hits: list[
     if event == "workflow_dispatch":
         return {"full": True, "due": {s.id: "manual run" for s in SOURCES}, "notes": notes}
     if event == "push":
-        if scripts_changed is None or scripts_changed & SHARED:
-            why = "push changed shared code" if scripts_changed else "push (changes unknown)"
+        if changed is None or {"scripts/" + f for f in SHARED} & changed:
+            why = "push changed shared code" if changed else "push (changes unknown)"
             return {"full": False, "due": {s.id: why for s in SOURCES}, "notes": notes}
-        due = {s.id: "push changed " + s.script for s in SOURCES if s.script in scripts_changed}
+        due = {}
+        for s in SOURCES:
+            hit = sorted(p for p in changed if p == "scripts/" + s.script or p.startswith(s.paths or ("\0",)))
+            if hit:
+                due[s.id] = "push changed " + hit[0]
         return {"full": False, "due": due, "notes": notes}
     if state.get("full_check") != today.isoformat():
         return {"full": True, "due": {s.id: "daily full check" for s in SOURCES}, "notes": notes}
@@ -307,7 +315,7 @@ def main(argv: list[str]) -> int:
         except (FileNotFoundError, ValueError):
             pass
         cal = CALENDAR.read_text(encoding="utf-8") if CALENDAR.exists() else ""
-        scripts = changed_scripts(os.environ.get("BEFORE_SHA", "")) if event == "push" else None
+        scripts = changed_paths(os.environ.get("BEFORE_SHA", "")) if event == "push" else None
         p = plan(event, now, state, cal, hits, toc, scripts)
         rows = "\n".join(f"| {sid} | {why} |" for sid, why in p["due"].items()) or "| (none) | |"
         kind = "full check of every source" if p["full"] else "checking only sources with a reason"
