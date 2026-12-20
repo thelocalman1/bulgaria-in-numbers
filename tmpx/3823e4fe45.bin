@@ -1,0 +1,9 @@
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperJS check</title>
+<noscript><meta http-equiv="refresh" content="0;url=/__superjs/noscript"></noscript>
+</head><body>
+<script>window.__SUPERJS_TARGET__ = "\/en\/";</script>
+<script src="/__superjs/js-challenge.js" defer></script>
+</body></html>
+        
