@@ -29,6 +29,7 @@ import page_gdp  # noqa: E402
 import page_innovation  # noqa: E402
 import page_industry  # noqa: E402
 import page_vacancies  # noqa: E402
+import page_provinces  # noqa: E402
 import page_public_finances  # noqa: E402
 import page_electricity  # noqa: E402
 import page_migration  # noqa: E402
@@ -197,9 +198,12 @@ def available_pages() -> set[str]:
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
-             "electricity": page_electricity}
+             "electricity": page_electricity, "provinces": page_provinces}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
+    "provinces": [("province_population.csv", "provinces-population.csv"),
+                  ("province_population_change.csv", "provinces-population-change.csv"),
+                  ("province_gdp.csv", "provinces-gdp.csv"), ("region_labour.csv", "regions-labour.csv")],
     "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
                     ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),

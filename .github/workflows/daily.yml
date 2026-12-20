@@ -425,7 +425,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
         run: |
           sleep 5
-          for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies government-debt-and-budget rail-safety farm-productivity fuel-prices shopping-basket prices-since-euro; do
+          for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies provinces government-debt-and-budget rail-safety farm-productivity fuel-prices shopping-basket prices-since-euro; do
             # A page whose first fetch has not succeeded yet is not built; its own step flags that.
             [ -f site/$page/index.html ] || { echo "$page not built, skipped"; continue; }
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
