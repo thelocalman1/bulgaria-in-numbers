@@ -113,9 +113,16 @@ def fetch(url, tries=4):
             wait = 5 * (i + 1)
             if (getattr(e, "code", None) or 0) >= 500:  # server down or timing out: give it longer
                 wait = 20 * (i + 1)
-            if getattr(e, "code", None) == 429:  # Eurostat rate limit: back off properly
-                wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
-                wait = max(wait, 30 * (i + 1))
+            if getattr(e, "code", None) == 429:
+                if "eurostat" not in url:
+                    # NSI has answered GitHub's runners with 429 for days at a time (Dec 2026).
+                    # Long waits only burned Actions minutes; the next run tries again.
+                    if i >= 1:
+                        raise
+                    wait = 15
+                else:  # Eurostat rate limit: back off properly
+                    wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
+                    wait = max(wait, 30 * (i + 1))
             print(f"retry in {wait}s {url}: {e}")
             time.sleep(wait)
 
@@ -324,6 +331,26 @@ def link_source(url, pattern, prefix, seen, first_time, getter):
     return keys, found[:LINK_CAP]
 
 
+# Releases found on the last collect(), for data/releases/hits.json. The data workflow
+# (scripts/run_plan.py) reads that file to check the matching sources soon after a release.
+LAST_HITS = []
+HITS_KEEP_DAYS = 14
+
+
+def hit_record(feed, line, now):
+    """{day, feed, title, pages} for one found line."""
+    title = re.search(r"\[(.*?)\]\(", line)
+    on_site = line.split("**on the site:**", 1)[1].split("(updates", 1)[0] if "**on the site:**" in line else ""
+    return {"day": now.astimezone(timezone(timedelta(hours=2))).date().isoformat(), "feed": feed,
+            "title": title.group(1) if title else line[:120],
+            "pages": re.findall(r"/[a-z0-9/-]*?/(?=[,\s]|$)", on_site.strip())}
+
+
+def merge_hits(old, new, now):
+    cutoff = (now - timedelta(days=HITS_KEEP_DAYS)).date().isoformat()
+    return [h for h in old + new if h.get("day", "") >= cutoff]
+
+
 def collect(state, now=None, getter=fetch, pause=4.0):
     """Returns (markdown lines, new state). state maps source name -> list of keys seen."""
     now = now or datetime.now(timezone.utc)
@@ -351,6 +378,7 @@ def collect(state, now=None, getter=fetch, pause=4.0):
         new_state[name] = merged[-400:]
         if found:
             lines += [f"### {name}", ""] + found + [""]
+            LAST_HITS.extend(hit_record(name, line, now) for line in found)
     if "NSI" in failed:
         name = "NSI calendar"
         keys, found = nsi_calendar_source(set(state.get(name, [])), since, now)
@@ -440,6 +468,15 @@ def main():
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)
+    hits_path = os.path.join(os.path.dirname(state_path) or ".", "hits.json")
+    try:
+        old_hits = json.load(open(hits_path, encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        old_hits = []
+    hits = merge_hits(old_hits, LAST_HITS, datetime.now(timezone.utc))
+    if hits != old_hits:
+        with open(hits_path, "w", encoding="utf-8") as f:
+            json.dump(hits, f, ensure_ascii=False, indent=1)
     if not lines:
         print("Nothing new about Bulgaria.")
         return
