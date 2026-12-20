@@ -113,10 +113,6 @@ SOURCES = [
     Source("foodprices", "fetch_food_markups.py", daily_only=True),
     Source("caarticle", "fetch_current_account_article.py", daily_only=True),
     Source("photos", "commons_photo.py", daily_only=True),
-    Source("publicfinance", "fetch_public_finances.py",
-           ("gov_10q_ggdebt", "gov_10dd_edpt1", "gov_10a_main", "gov_10a_exp")),
-    # Ember's monthly CSV gets a new month early each month: the daily full run finds it.
-    Source("electricity", "fetch_electricity.py", ("nrg_pc_204", "nrg_pc_205")),
     # Files Pesho uploads on github.com (a push to main); the daily run retries what is left.
     Source("minfin", "read_minfin_inbox.py", daily_only=True, paths=("inbox/minfin/",)),
     Source("ibex", "read_ibex_inbox.py", daily_only=True, paths=("inbox/ibex/",)),
