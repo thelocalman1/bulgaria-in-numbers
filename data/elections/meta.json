@@ -1,0 +1,19 @@
+{
+  "institution": "Central Election Commission (CIK)",
+  "index_url": "https://results.cik.bg/",
+  "elections": [
+    "pi2021",
+    "pi2021_07",
+    "pvrns2021/tur1",
+    "pvrns2021/tur2",
+    "ns2022",
+    "ns2023",
+    "europe2024",
+    "pe202410_ks",
+    "pe202604",
+    "pvr202610/tur1",
+    "pvr202610/tur2"
+  ],
+  "skipped_incomplete": [],
+  "retrieved": "2026-12-20"
+}

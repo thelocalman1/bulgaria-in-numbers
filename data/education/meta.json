@@ -22,6 +22,27 @@
       "eurostat_updated": "2026-12-10T23:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/trng_lfse_01?unit=PC&sex=T&age=Y25-64&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     },
+    "pisa_READ": {
+      "dataset": "sdg_04_40",
+      "dataset_label": "Low achieving 15-year-olds in reading, mathematics and science by sex",
+      "series": "Low-achieving 15-year-olds in reading (OECD PISA, below level 2), % of pupils tested",
+      "eurostat_updated": "2026-11-06T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_04_40?unit=PC&sex=T&levels=LOW&field=READ&sinceTimePeriod=2009&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "pisa_EF461": {
+      "dataset": "sdg_04_40",
+      "dataset_label": "Low achieving 15-year-olds in reading, mathematics and science by sex",
+      "series": "Low-achieving 15-year-olds in mathematics (OECD PISA, below level 2), % of pupils tested",
+      "eurostat_updated": "2026-11-06T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_04_40?unit=PC&sex=T&levels=LOW&field=EF461&sinceTimePeriod=2009&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "pisa_SCI": {
+      "dataset": "sdg_04_40",
+      "dataset_label": "Low achieving 15-year-olds in reading, mathematics and science by sex",
+      "series": "Low-achieving 15-year-olds in science (OECD PISA, below level 2), % of pupils tested",
+      "eurostat_updated": "2026-11-06T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_04_40?unit=PC&sex=T&levels=LOW&field=SCI&sinceTimePeriod=2009&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
     "education_spending_gdp": {
       "dataset": "gov_10a_exp",
       "dataset_label": "General government expenditure by function (COFOG)",
