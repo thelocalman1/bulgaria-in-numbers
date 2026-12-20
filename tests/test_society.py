@@ -81,6 +81,11 @@ class ElectionsTest(unittest.TestCase):
         self.assertEqual(len([r for r in res if r["kind"] == "parliament"]), 2)  # preference row skipped
         fe.validate(res, tur, [])
 
+    def test_runoff_date_from_open_data_page(self):
+        od = "резултатите от новите избори за президент и вицепрезидент 1 ноември 2026 г., решение 03.11.2026"
+        self.assertEqual(fe.runoff_date("2026-10-25", od), "2026-11-01")
+        self.assertIsNone(fe.runoff_date("2026-10-25", "25 октомври 2026"))
+
     def test_seat_total_checked(self):
         res, tur = fe.parse(PE.replace(">131<", ">130<"), "pe202604")
         with self.assertRaisesRegex(fe.ValidationError, "seats"):

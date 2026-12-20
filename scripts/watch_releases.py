@@ -66,7 +66,7 @@ PAGES = [
     ("une_", "/unemployment/"), ("ei_lmhr", "/unemployment/"),
     ("earn_mw", "/wages/"), ("nama_10_fte", "/wages/"), ("earn_", "/wages/"),
     ("demo_mlexp", "/health/"), ("demo_minf", "/health/"), ("hlth_", "/health/"),
-    ("edat_", "/education/"), ("trng_", "/education/"), ("tour_", "/tourism/"),
+    ("edat_", "/education/"), ("trng_", "/education/"), ("sdg_04_40", "/education/"), ("tour_", "/tourism/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
     ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"), ("rail_", "/rail-safety/"),

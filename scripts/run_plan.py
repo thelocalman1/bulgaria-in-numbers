@@ -101,9 +101,9 @@ SOURCES = [
     Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
     Source("health", "fetch_health.py", ("demo_mlexpec", "hlth_sha11_hf", "demo_minfind", "hlth_silc_08",
                                          "hlth_rs_prs2"), watch=r"/health/", paths=("scripts/eurostat_topic.py",)),
-    Source("education", "fetch_education.py", ("edat_lfse_14", "edat_lfse_03", "trng_lfse_01", "gov_10a_exp"),
+    Source("education", "fetch_education.py", ("edat_lfse_14", "edat_lfse_03", "trng_lfse_01", "gov_10a_exp", "sdg_04_40"),
            watch=r"/education/", paths=("scripts/eurostat_topic.py",)),
-    Source("tourism", "fetch_tourism.py", ("tour_occ_nim", "tour_occ_arm", "tour_occ_ninat"),
+    Source("tourism", "fetch_tourism.py", ("tour_occ_nim", "tour_occ_arm", "tour_occ_ninat", "tour_occ_arnat"),
            watch=r"/tourism/", paths=("scripts/eurostat_topic.py",)),
     # CIK has no feed or calendar here; the daily full check picks up a new election's final page.
     Source("elections", "fetch_elections.py", daily_only=True),

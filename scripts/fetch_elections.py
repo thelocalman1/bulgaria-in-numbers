@@ -139,11 +139,27 @@ def slugs(index_html: str) -> list[str]:
     return sorted(out, key=lambda s: (re.search(r"\d{4}(\d{2})?", s).group(), s))
 
 
+DATE_RE = re.compile(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})")
+
+
 def page_date(title: str) -> str:
-    m = re.search(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")\s+(\d{4})", title.lower())
+    m = DATE_RE.search(title.lower())
     if not m:
         raise ValidationError(f"No date in the page title {title!r}.")
     return f"{m.group(3)}-{MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+
+
+def runoff_date(first: str, opendata_html: str) -> str | None:
+    """Recent second-round pages repeat the first round's date in their title; the open data
+    page names the runoff's own date. The earliest date 1 to 21 days after the first round."""
+    from datetime import date
+    d0 = date.fromisoformat(first)
+    found = []
+    for m in DATE_RE.finditer(opendata_html.lower()):
+        d = date(int(m.group(3)), MONTHS[m.group(2)], int(m.group(1)))
+        if 1 <= (d - d0).days <= 21:
+            found.append(d)
+    return min(found).isoformat() if found else None
 
 
 def _kind(heading: str, header: list[str], slug: str, i: int) -> str:
@@ -182,13 +198,16 @@ def _protocol(rows: list[list[str]]) -> dict:
     return out
 
 
-def parse(html_text: str, slug: str) -> tuple[list[dict], list[dict]]:
-    """(results rows, turnout rows) for one CIK results page."""
+def parse(html_text: str, slug: str, opendata_html: str = "") -> tuple[list[dict], list[dict]]:
+    """(results rows, turnout rows) for one CIK results page. For a second round, the open
+    data page is used to find the runoff's own date."""
     p = _Page()
     p.feed(html_text)
     title = next((t for k, t in p.items if k == "h1" and re.search(r"\d{4}", t)), "")
     d = page_date(title)
     rnd = int(slug[-1]) if "/tur" in slug else 1
+    if rnd == 2 and opendata_html:
+        d = runoff_date(d, opendata_html) or d
     heading, tables, protocols = "", [], []
     for it in p.items:
         if it[0] == "h3":
@@ -295,8 +314,14 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"FETCH FAILED: {e}\nURL: {url}", file=sys.stderr)
             return 1
+        opendata = ""
+        if s.endswith("/tur2"):
+            try:
+                opendata = get(f"{BASE}{s}/opendata/index.html")
+            except Exception as e:  # noqa: BLE001  the date falls back to the results page title
+                print(f"No open data page for {s} ({e}).")
         try:
-            r, t = parse(page, s)
+            r, t = parse(page, s, opendata)
         except ValidationError as e:
             if "count not complete" in str(e):
                 print(f"Skipped for now: {e}")
