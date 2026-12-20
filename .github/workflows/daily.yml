@@ -153,11 +153,13 @@ jobs:
 
       - name: Fetch and validate government debt and budget (Eurostat gov_10q_ggdebt, gov_10dd_edpt1, gov_10a_main, gov_10a_exp; IMF WEO)
         id: publicfinance
+        if: contains(steps.plan.outputs.due, ' publicfinance ')
         continue-on-error: true
         run: python scripts/fetch_public_finances.py
 
       - name: Read Ministry of Finance bulletins dropped into inbox/minfin/
         id: minfin
+        if: contains(steps.plan.outputs.due, ' minfin ')
         # minfin.bg blocks automatic downloads, so Pesho uploads the monthly PDF on github.com.
         # No network needed; a file that cannot be read stays in the inbox and is flagged.
         continue-on-error: true
@@ -169,11 +171,13 @@ jobs:
 
       - name: Fetch and validate electricity prices (Eurostat nrg_pc_204, nrg_pc_205; Ember wholesale)
         id: electricity
+        if: contains(steps.plan.outputs.due, ' electricity ')
         continue-on-error: true
         run: python scripts/fetch_electricity.py
 
       - name: Read IBEX day-ahead files dropped into inbox/ibex/
         id: ibex
+        if: contains(steps.plan.outputs.due, ' ibex ')
         # ibex.bg blocks automatic downloads, so Pesho uploads the monthly CSV on github.com.
         continue-on-error: true
         run: python scripts/read_ibex_inbox.py
