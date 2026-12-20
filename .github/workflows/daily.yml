@@ -17,6 +17,10 @@ on:
         description: "Kept for old links; posting now runs on every main run"
         type: boolean
         default: false
+      as_schedule:
+        description: "Plan this run like a scheduled one (to test the source planner on a branch)"
+        type: boolean
+        default: false
   push:
     # Only main. Work branches are not run on every push, to stay within the free Actions
     # minutes of a private repository; start a branch run by hand (workflow_dispatch) when needed.
@@ -52,6 +56,7 @@ jobs:
         id: plan
         env:
           BEFORE_SHA: ${{ github.event.before }}
+          PLAN_EVENT: ${{ inputs.as_schedule && 'schedule' || github.event_name }}
         run: python scripts/run_plan.py plan
 
       - name: Run tests
@@ -237,7 +242,7 @@ jobs:
         # Rebuild on the daily full run, on a push or manual run, or when a data file changed.
         # Otherwise the site on the server is already up to date and the run ends here.
         run: |
-          if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ] \
+          if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ steps.plan.outputs.event }}" != "schedule" ] \
              || [ -n "$(git status --porcelain --untracked-files=all -- data | grep -E '\.csv$|data/analysis/')" ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"; echo "Rebuilding the site."
           else

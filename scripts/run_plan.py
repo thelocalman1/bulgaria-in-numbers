@@ -287,7 +287,7 @@ def main(argv: list[str]) -> int:
     today = sofia_now(now).date()
     state = load_state()
     if cmd == "plan":
-        event = os.environ.get("GITHUB_EVENT_NAME", "schedule")
+        event = os.environ.get("PLAN_EVENT") or os.environ.get("GITHUB_EVENT_NAME", "schedule")
         toc = None
         needs_toc = event == "schedule" and state.get("full_check") == today.isoformat()
         if needs_toc:
@@ -312,7 +312,7 @@ def main(argv: list[str]) -> int:
         _summary(report)
         due = " ".join(p["due"])
         idle = "true" if not p["due"] and event == "schedule" else "false"
-        _output(due=f" {due} ", full=str(p["full"]).lower(), idle=idle)
+        _output(due=f" {due} ", full=str(p["full"]).lower(), idle=idle, event=event)
         return 0
     if cmd == "record":
         steps = json.loads(os.environ.get("STEPS") or "{}")
