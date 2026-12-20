@@ -50,7 +50,8 @@ P3 = [("geo", g) for g in PROVINCES + ["BG"]]
 P2 = [("geo", g) for g in REGIONS + ["BG", "EU27_2020"]]
 QUERIES = {
     "population": (POP_DS, [("sex", "T"), ("age", "TOTAL"), ("sinceTimePeriod", "2000")] + P3),
-    "change": (CHANGE_DS, [("indic_de", c) for c in CHANGE_CODES] + [("sinceTimePeriod", "2000")] + P3),
+    # From 2005: the 2001 census correction put rates near -120 per 1,000 in some provinces.
+    "change": (CHANGE_DS, [("indic_de", c) for c in CHANGE_CODES] + [("sinceTimePeriod", "2005")] + P3),
     "gdp": (GDP_DS, [("unit", u) for u in GDP_UNITS] + [("sinceTimePeriod", "2000")] + P3),
     "unemployment": (UNEMP_DS, [("sex", "T"), ("age", "Y15-74"), ("isced11", "TOTAL"), ("unit", "PC"),
                                 ("sinceTimePeriod", "2005")] + P2),
@@ -60,7 +61,7 @@ QUERIES = {
 
 POP_RANGE = (20_000, 2_000_000)       # one province
 POP_SUM_TOLERANCE = 0.01              # provinces must add up to the national total within 1%
-RATE_RANGE = (-100.0, 100.0)          # per 1,000 people (2001 census break: -62)
+RATE_RANGE = (-60.0, 60.0)            # per 1,000 people
 GDP_PCT_RANGE = (10.0, 250.0)         # PPS per person, % of EU average
 GDP_EUR_RANGE = (1_000.0, 100_000.0)
 LABOUR_RANGE = (0.0, 100.0)
