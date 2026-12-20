@@ -1,27 +1,26 @@
-import urllib.request, ssl, re, json
-UA = {"User-Agent": "BulgariaInNumbersBot/1.0 (+https://bulgariainnumbers.eu)", "Accept": "*/*"}
-ctx = ssl.create_default_context(); ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+import urllib.request, json, sys
+sys.path.insert(0, "scripts")
+import eurostat as es
 out = open("tmpx/report.txt", "w")
-def get(url, data=None, hdr=None):
-    h = dict(UA); h.update(hdr or {})
+qs = {
+ "ggdebt": ("gov_10q_ggdebt", [("unit","PC_GDP"),("sector","S13"),("na_item","GD"),("geo","BG"),("geo","EU27_2020"),("geo","EA20"),("geo","EA21"),("sinceTimePeriod","2023-Q1")]),
+ "ggnfa": ("gov_10q_ggnfa", [("unit","PC_GDP"),("sector","S13"),("na_item","B9"),("na_item","TR"),("na_item","TE"),("geo","BG"),("sinceTimePeriod","2024-Q1")]),
+ "edpt1": ("gov_10dd_edpt1", [("unit","PC_GDP"),("sector","S13"),("na_item","B9"),("na_item","GD"),("geo","BG"),("geo","EU27_2020"),("sinceTimePeriod","2023")]),
+ "exp": ("gov_10a_exp", [("unit","PC_TOT"),("sector","S13"),("na_item","TE"),("geo","BG"),("lastTimePeriod","1")]),
+ "main": ("gov_10a_main", [("unit","PC_GDP"),("sector","S13"),("na_item","TR"),("na_item","TE"),("geo","BG"),("geo","EU27_2020"),("lastTimePeriod","2")]),
+}
+for k,(ds,p) in qs.items():
     try:
-        r = urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=40, context=ctx)
-        return r.status, dict(r.headers), r.read()
-    except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers), e.read()
+        d = es.download(es.url(ds,p))
+        out.write(f"\n=== {k} {ds} updated={d.get('updated')} label={d.get('label')}\n")
+        for dim in d["id"]:
+            cat = d["dimension"][dim]["category"]
+            out.write(f"  {dim}: {list(cat['index'])[:15]} {[cat.get('label',{}).get(x) for x in list(cat['index'])[:12]] if dim in ('cofog99','na_item','geo') else ''}\n")
+        for r in es.rows(d)[:60]: out.write(f"  {r}\n")
     except Exception as e:
-        return None, {}, repr(e).encode()
-def rep(tag, u, s, h, b, links=None):
-    out.write(f"\n=== {tag} {u} -> {s} {h.get('Content-Type')} len={len(b)}\n" + b[:400].decode("utf-8","replace").replace("\n"," ") + "\n")
-    if links:
-        for l in sorted(set(re.findall(r'href="([^"#]+)"', b.decode("utf-8","replace")))):
-            if re.search(links, l, re.I): out.write("  L " + l + "\n")
-for u in ["https://www.nssi.bg/publikacii/statistika/", "https://www.nssi.bg/en/statistics/"]:
-    s,h,b = get(u); rep("noi", u, s, h, b, r"xls|pdf|statist|uploads/|pension")
-for u in ["https://api.imf.org/external/sdmx/2.1/dataflow"]:
-    s,h,b = get(u); rep("imf", u, s, h, b)
-s,h,b = get("https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BGR.NGDP_RPCH.A", hdr={"Accept":"application/vnd.sdmx.data+csv"}); rep("imf-data", "WEO BGR", s, h, b)
-s,h,b = get("https://data.egov.bg/api/searchDataset", data=json.dumps({"criteria":{"keywords":"бюджет"},"records_per_page":50}).encode(), hdr={"Content-Type":"application/json"}); rep("egov", "searchDataset", s, h, b[:3000])
-open("tmpx/egov.json","wb").write(b[:2_000_000])
-s,h,b = get("https://data.egov.bg/api/listOrganisations", data=json.dumps({"criteria":{"keywords":"финансите"}}).encode(), hdr={"Content-Type":"application/json"}); rep("egov", "listOrganisations", s, h, b[:3000])
+        out.write(f"\n=== {k} FAIL {e}\n")
+req = urllib.request.Request("https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BGR..A", headers={"Accept":"application/vnd.sdmx.data+csv","User-Agent":"bulgaria-in-numbers/1.0"})
+b = urllib.request.urlopen(req, timeout=90).read()
+open("tmpx/weo_bgr.csv","wb").write(b)
+out.write(f"\nWEO len {len(b)}\n")
 out.close()
