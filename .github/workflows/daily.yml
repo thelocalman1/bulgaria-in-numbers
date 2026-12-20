@@ -4,6 +4,9 @@ on:
   schedule:
     # GitHub often starts scheduled runs late, so the pipeline runs several times a day.
     # Every run is safe to repeat: data, Latest and the upload change only when a source has.
+    # To stay within the free Actions minutes of a private repository, only the first run of
+    # the day checks every source; the others check only sources with a release due or seen
+    # (scripts/run_plan.py) and usually finish in under a minute.
     - cron: "20 9 * * *"    # 11:20 Sofia, after NSI's 11:00 releases
     - cron: "30 10 * * *"   # 12:30 Sofia, after Eurostat's 11:00 CET releases
     - cron: "0 13 * * *"    # 15:00 Sofia, catch-up
@@ -32,29 +35,46 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # A normal full run takes about 8 minutes; this stops a stuck run from eating the
+    # month's free minutes.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history (a few MB), so a push run can see which fetch scripts it changed.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      - name: Decide which sources to check on this run
+        id: plan
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python scripts/run_plan.py plan
+
       - name: Run tests
+        if: steps.plan.outputs.idle != 'true'
         run: |
           python tests/make_fixture.py
           python -m unittest discover -s tests -v
 
       - name: Fetch and validate Eurostat data
+        id: inflation
+        if: contains(steps.plan.outputs.due, ' inflation ')
         run: python scripts/fetch_inflation.py
 
       - name: Fetch inflation for every EU country (Eurostat prc_hicp_minr)
         id: inflationeu
+        if: contains(steps.plan.outputs.due, ' inflationeu ')
         # Country ranking and neighbors charts on /inflation/. A failure keeps the last good file.
         continue-on-error: true
         run: python scripts/fetch_inflation_eu.py
 
       - name: Fetch and validate national CPI (NSI CPI_1.4_EN.xlsx)
         id: cpi
+        if: contains(steps.plan.outputs.due, ' cpi ')
         # The national CPI sits beside the Eurostat HICP on /inflation/. If NSI fails,
         # the last good CPI data stays and the job is marked failed at the end.
         continue-on-error: true
@@ -62,6 +82,7 @@ jobs:
 
       - name: Read item prices from NSI's CPI press release PDF
         id: cpiitems
+        if: contains(steps.plan.outputs.due, ' cpiitems ')
         # NSI publishes single items (tomatoes, A95 ...) only as text in the release PDF.
         # A failure keeps the last good items and opens the pipeline alert.
         continue-on-error: true
@@ -71,6 +92,7 @@ jobs:
 
       - name: Fetch and validate wage data (NSI, Eurostat)
         id: wages
+        if: contains(steps.plan.outputs.due, ' wages ')
         # A wage problem must not hold back the inflation update. The last good wage data
         # stays on the site, and the job is marked failed at the end so an issue is opened.
         continue-on-error: true
@@ -78,115 +100,158 @@ jobs:
 
       - name: Fetch and validate unemployment data (Eurostat)
         id: unemployment
+        if: contains(steps.plan.outputs.due, ' unemployment ')
         continue-on-error: true
         run: python scripts/fetch_unemployment.py
 
       - name: Fetch and validate minimum wage data (Eurostat, decrees)
         id: minwage
+        if: contains(steps.plan.outputs.due, ' minwage ')
         continue-on-error: true
         run: python scripts/fetch_minimum_wage.py
 
       - name: Fetch and validate population data (Eurostat demo_gind)
         id: population
+        if: contains(steps.plan.outputs.due, ' population ')
         continue-on-error: true
         run: python scripts/fetch_population.py
 
       - name: Fetch and validate GDP per person data (Eurostat prc_ppp_ind, nama_10_pc)
         id: gdp
+        if: contains(steps.plan.outputs.due, ' gdp ')
         continue-on-error: true
         run: python scripts/fetch_gdp.py
 
       - name: Fetch and validate AI use and innovation (Eurostat isoc_e_aits, inn_cis14_bas)
         id: innovation
+        if: contains(steps.plan.outputs.due, ' innovation ')
         continue-on-error: true
         run: python scripts/fetch_innovation.py
 
       - name: Fetch and validate industrial production (Eurostat sts_inpr_m)
         id: industry
+        if: contains(steps.plan.outputs.due, ' industry ')
         continue-on-error: true
         run: python scripts/fetch_industry.py
 
       - name: Fetch and validate industrial production (NSI)
         id: industrynsi
+        if: contains(steps.plan.outputs.due, ' industrynsi ')
         continue-on-error: true
         run: python scripts/fetch_industry_nsi.py
 
       - name: Fetch and validate job vacancies (Eurostat jvs_q_r21, NSI)
         id: vacancies
+        if: contains(steps.plan.outputs.due, ' vacancies ')
         continue-on-error: true
         run: python scripts/fetch_vacancies.py
 
       - name: Fetch and validate international migration (NSI Pop_5.7, Pop_5.8)
         id: migration
+        if: contains(steps.plan.outputs.due, ' migration ')
         continue-on-error: true
         run: python scripts/fetch_migration.py
 
       - name: Fetch and validate trade and investment (BNB balance of payments, FDI, trade partners)
         id: trade
+        if: contains(steps.plan.outputs.due, ' trade ')
         continue-on-error: true
         run: python scripts/fetch_trade.py
 
       - name: Fetch and validate rail safety (Eurostat tran_sf_railac, tran_sf_railvi, rail_tf_trainmv, NSI)
         id: rail
+        if: contains(steps.plan.outputs.due, ' rail ')
         continue-on-error: true
         run: python scripts/fetch_rail.py
 
       - name: Fetch and validate farm income and output (Eurostat aact_eaa06, aact_eaa01)
         id: farm
+        if: contains(steps.plan.outputs.due, ' farm ')
         continue-on-error: true
         run: python scripts/fetch_farm.py
 
       - name: Fetch and validate fuel prices (EC Weekly Oil Bulletin)
         id: fuel
+        if: contains(steps.plan.outputs.due, ' fuel ')
         continue-on-error: true
         run: python scripts/fetch_fuel.py
 
       - name: Fetch and validate food inflation (Eurostat prc_hicp_minr CP01)
         id: food
+        if: contains(steps.plan.outputs.due, ' food ')
         continue-on-error: true
         run: python scripts/fetch_food_inflation.py
 
       - name: Fetch household food spending per person (Eurostat nama_10_cp18 CP01)
         id: foodspend
+        if: contains(steps.plan.outputs.due, ' foodspend ')
         continue-on-error: true
         run: python scripts/fetch_food_spending.py
 
       - name: Fetch and validate shop prices (KZP Kolko struva open data)
         id: basket
+        if: contains(steps.plan.outputs.due, ' basket ')
         continue-on-error: true
         run: python scripts/fetch_basket.py
 
       - name: Fetch and validate price index levels since the euro (Eurostat prc_hicp_minr)
         id: euro
+        if: contains(steps.plan.outputs.due, ' euro ')
         continue-on-error: true
         run: python scripts/fetch_euro_prices.py
 
       - name: Fetch fatal accidents at work by cause (Eurostat hsw_ph3_06)
         id: accidents
+        if: contains(steps.plan.outputs.due, ' accidents ')
         continue-on-error: true
         run: python scripts/fetch_accidents.py
 
       - name: Fetch data for the food prices article (Eurostat, NSI EKATTE, KZP; once, then frozen)
         id: foodprices
+        if: contains(steps.plan.outputs.due, ' foodprices ')
         continue-on-error: true
         run: python scripts/fetch_food_markups.py
 
       - name: Freeze data for the current account article (BNB copy, Eurostat bop_gdp6_q; once)
         id: caarticle
+        if: contains(steps.plan.outputs.due, ' caarticle ')
         continue-on-error: true
         run: python scripts/fetch_current_account_article.py
 
       - name: Fetch article photos and their credits (Wikimedia Commons)
         id: photos
+        if: contains(steps.plan.outputs.due, ' photos ')
         continue-on-error: true
         run: python scripts/commons_photo.py
 
+      - name: Remember failed sources (retried later today) and the daily full check
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          STEPS: ${{ toJSON(steps) }}
+          DUE: ${{ steps.plan.outputs.due }}
+          FULL: ${{ steps.plan.outputs.full }}
+        run: python scripts/run_plan.py record
+
+      - name: Decide whether to rebuild and upload the site
+        id: publish
+        # Rebuild on the daily full run, on a push or manual run, or when a data file changed.
+        # Otherwise the site on the server is already up to date and the run ends here.
+        run: |
+          if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ github.event_name }}" != "schedule" ] \
+             || [ -n "$(git status --porcelain --untracked-files=all -- data | grep -E '\.csv$|data/analysis/')" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"; echo "Rebuilding the site."
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "No data changed, nothing to rebuild or upload."
+          fi
+
       - name: Log new figures for the Latest page
         id: latest
+        if: steps.publish.outputs.go == 'true'
         continue-on-error: true
         run: python scripts/log_updates.py
 
       - name: Build site
+        if: steps.publish.outputs.go == 'true'
         env:
           # Optional repository variables (Settings > Secrets and variables > Actions > Variables).
           # When empty, the values in scripts/build_site.py are used.
@@ -196,6 +261,7 @@ jobs:
 
       - name: Make social cards (1080x1350 PNG)
         id: cards
+        if: steps.publish.outputs.go == 'true'
         # A card problem must not hold back the site. Cards that fail are left out and the
         # run is marked failed at the end.
         continue-on-error: true
@@ -203,15 +269,17 @@ jobs:
 
       - name: Make chart PNGs for the download links
         id: chartpngs
+        if: steps.publish.outputs.go == 'true'
         # A chart that cannot be photographed loses its download link; the site still goes out.
         continue-on-error: true
         run: python scripts/chart_png.py
 
       - name: Write sitemap.xml and robots.txt, check link preview images
+        if: steps.publish.outputs.go == 'true'
         run: python scripts/seo.py
 
       - name: Keep the social cards as a download on this run
-        if: always() && hashFiles('site/social/*.png') != ''
+        if: always() && steps.publish.outputs.go == 'true' && hashFiles('site/social/*.png') != ''
         uses: actions/upload-artifact@v4
         with:
           name: social-cards
@@ -233,8 +301,22 @@ jobs:
             git push
           fi
 
+      - name: Commit the run plan state
+        if: always() && github.ref == 'refs/heads/main' && steps.plan.outcome == 'success'
+        run: |
+          [ -n "$(git status --porcelain --untracked-files=all -- data/runs)" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/runs/
+          git commit -q -m "Run plan state ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q origin main && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
       - name: Deploy to bulgariainnumbers.eu
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
@@ -247,7 +329,7 @@ jobs:
 
       - name: Check HTTPS redirects
         id: https
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
         run: |
           sleep 3
           check() {  # url, expected status, expected Location (or empty)
@@ -272,7 +354,7 @@ jobs:
         run: python scripts/deploy_ftps.py --remove-https-rules
 
       - name: Check the live page matches the build
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
         run: |
           sleep 5
           for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies rail-safety farm-productivity fuel-prices shopping-basket prices-since-euro; do

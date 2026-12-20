@@ -1,0 +1,340 @@
+"""Decide which sources the data workflow checks on this run, to save GitHub Actions minutes.
+
+A private repository gets 2,000 free Actions minutes a month. Most runs used to fetch every
+source, rebuild every page and upload the site even when nothing had changed. Now:
+
+- Once a day (the first scheduled run of the Sofia day) every source is checked and the site
+  is rebuilt and uploaded, as before. Nothing can go more than a day without a check.
+- The other scheduled runs check only sources with a reason to look:
+  * the official release calendar (data/releases/calendar.ics) lists a release for it that
+    started in the last 36 hours,
+  * the release watch (releases.yml) saw a new release for it today or yesterday
+    (data/releases/hits.json),
+  * Eurostat's table of contents says one of its datasets was updated today or yesterday,
+  * it failed earlier today (same-day retry),
+  * it is a weekly source and this is one of its usual publication days.
+- A push to main (a merge) checks only sources whose fetch script changed, then rebuilds and
+  uploads the site from the stored data. A manual run checks everything.
+- The site is rebuilt and uploaded only on the daily full run, on a push or manual run, or
+  when a fetched data file actually changed.
+
+Usage:
+  run_plan.py plan     writes due=" id id ", full=, idle= to $GITHUB_OUTPUT
+  run_plan.py record   after the fetch steps: remembers failures and the daily full check
+                       (needs STEPS = toJSON(steps) and DUE in the environment)
+  run_plan.py toc      prints when Eurostat last updated each dataset the sources use
+
+ADDING A SOURCE: add a Source line to SOURCES below with the workflow step id, then give the
+step in .github/workflows/daily.yml
+    if: contains(steps.plan.outputs.due, ' <id> ')
+tests/test_run_plan.py checks that every fetch step and every Source match.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "data" / "runs" / "state.json"
+CALENDAR = ROOT / "data" / "releases" / "calendar.ics"
+HITS = ROOT / "data" / "releases" / "hits.json"
+WORKFLOW = ROOT / ".github" / "workflows" / "daily.yml"
+TOC_URL = "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en"
+UA = {"User-Agent": "bulgaria-in-numbers/1.0 (+https://bulgariainnumbers.eu)"}
+
+# Shared code: a change here can affect every source, so a push that touches it checks all.
+SHARED = {"common.py", "eurostat.py", "xlsx_read.py", "kzp.py", "run_plan.py"}
+
+
+@dataclass
+class Source:
+    id: str                       # the step id in daily.yml
+    script: str                   # fetch script, so a push that changes it re-checks the source
+    eurostat: tuple = ()          # Eurostat dataset codes: checked when the table of contents moves
+    calendar: str = ""            # regex on the release calendar's SUMMARY lines
+    watch: str = ""               # regex on release-watch hits: "<feed> | <title> | <pages>"
+    weekdays: tuple = ()          # Sofia weekdays (0 = Monday) to check on every run
+    daily_only: bool = False      # checked only on the daily full run (one-off or daily data)
+
+
+SOURCES = [
+    Source("inflation", "fetch_inflation.py", ("prc_hicp_minr",),
+           calendar=r"^Eurostat: HICP inflation", watch=r"^(Eurostat|Euro indicators).*/inflation/"),
+    Source("inflationeu", "fetch_inflation_eu.py", ("prc_hicp_minr",),
+           calendar=r"^Eurostat: HICP inflation", watch=r"^(Eurostat|Euro indicators).*/inflation/"),
+    Source("cpi", "fetch_cpi.py", calendar=r"^NSI: Inflation(?! flash)", watch=r"^NSI \|.*/inflation/"),
+    Source("cpiitems", "fetch_cpi_items.py", calendar=r"^NSI: Inflation(?! flash)",
+           watch=r"^NSI \|.*/inflation/"),
+    Source("wages", "fetch_wages.py", ("nama_10_fte",), calendar=r"^NSI: Average wage",
+           watch=r"^NSI \|.*/wages/"),
+    Source("unemployment", "fetch_unemployment.py", ("une_rt_m",),
+           calendar=r"^Eurostat: Unemployment", watch=r"/unemployment/"),
+    Source("minwage", "fetch_minimum_wage.py", ("earn_mw_cur",), calendar=r"Minimum wages",
+           watch=r"^(Eurostat|Euro indicators).*/wages/"),
+    Source("population", "fetch_population.py", ("demo_gind",), calendar=r"Population",
+           watch=r"/population/"),
+    Source("gdp", "fetch_gdp.py", ("prc_ppp_ind_1", "nama_10_pc"), calendar=r"PPS|Price levels",
+           watch=r"/gdp-per-person/"),
+    Source("innovation", "fetch_innovation.py", ("isoc_e_aits", "isoc_eb_ai", "inn_cis14_bas")),
+    Source("industry", "fetch_industry.py", ("sts_inpr_m",),
+           watch=r"^(Eurostat|Euro indicators).*/industrial-production/"),
+    Source("industrynsi", "fetch_industry_nsi.py", watch=r"^NSI \|.*/industrial-production/"),
+    Source("vacancies", "fetch_vacancies.py", ("jvs_q_r21",), watch=r"/job-vacancies/"),
+    Source("migration", "fetch_migration.py", calendar=r"^NSI: Population and demographic",
+           watch=r"^NSI \|.*/(migration|population)/"),
+    Source("trade", "fetch_trade.py", watch=r"^BNB.*/trade-and-investment/"),
+    Source("rail", "fetch_rail.py", ("tran_sf_railac", "tran_sf_railvi", "rail_tf_trainmv"),
+           watch=r"/rail-safety/"),
+    Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
+    # The Weekly Oil Bulletin usually comes out on Monday or Tuesday, sometimes later in a
+    # holiday week; a check is four seconds and builds nothing unless a new week appeared.
+    Source("fuel", "fetch_fuel.py", weekdays=(0, 1, 2, 3)),
+    Source("food", "fetch_food_inflation.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
+    Source("foodspend", "fetch_food_spending.py", ("nama_10_cp18",)),
+    # KZP publishes one file a day, so the daily full run is enough.
+    Source("basket", "fetch_basket.py", daily_only=True),
+    Source("euro", "fetch_euro_prices.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
+    Source("accidents", "fetch_accidents.py", ("hsw_ph3_06",)),
+    # Article data, fetched once and then frozen; a new article arrives with a push.
+    Source("foodprices", "fetch_food_markups.py", daily_only=True),
+    Source("caarticle", "fetch_current_account_article.py", daily_only=True),
+    Source("photos", "commons_photo.py", daily_only=True),
+]
+BY_ID = {s.id: s for s in SOURCES}
+
+
+# ---------------------------------------------------------------- time and state
+
+def sofia_now(now: datetime | None = None) -> datetime:
+    now = now or datetime.now(timezone.utc)
+    try:
+        from zoneinfo import ZoneInfo
+        return now.astimezone(ZoneInfo("Europe/Sofia"))
+    except Exception:  # noqa: BLE001  no tz database: winter offset is close enough
+        return now.astimezone(timezone(timedelta(hours=2)))
+
+
+def load_state(path: Path = STATE) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def save_state(state: dict, path: Path = STATE) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+
+
+# ---------------------------------------------------------------- reasons to look
+
+def calendar_due(text: str, now: datetime) -> list[tuple[datetime, str]]:
+    """Calendar releases that started in the last 36 hours: [(start, summary)].
+    `now` is Sofia local time."""
+    out = []
+    for block in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
+        start = re.search(r"^DTSTART[^:]*:(\d{8}T\d{4})", block, re.M)
+        summary = re.search(r"^SUMMARY:(.+)$", block, re.M)
+        if not (start and summary):
+            continue
+        when = datetime.strptime(start.group(1), "%Y%m%dT%H%M")  # Sofia local time
+        if when <= now.replace(tzinfo=None) <= when + timedelta(hours=36):
+            out.append((when, summary.group(1).strip().replace("\\,", ",")))
+    return out
+
+
+def recent_hits(hits: list[dict], today: date) -> list[str]:
+    """Release-watch hits from today or yesterday as "<feed> | <title> | <pages>" lines."""
+    keep = {today.isoformat(), (today - timedelta(days=1)).isoformat()}
+    return [f"{h.get('feed', '')} | {h.get('title', '')} | {' '.join(h.get('pages', []))}"
+            for h in hits if h.get("day") in keep]
+
+
+def parse_toc(text: str) -> dict[str, date]:
+    """Eurostat table of contents (TXT, tab separated) -> {dataset code: last data update}."""
+    lines = text.splitlines()
+    if not lines:
+        raise ValueError("empty table of contents")
+    head = [h.strip().strip('"').lower() for h in lines[0].split("\t")]
+    code_i = next(i for i, h in enumerate(head) if h == "code")
+    upd_i = next(i for i, h in enumerate(head) if "last update of data" in h)
+    out = {}
+    for line in lines[1:]:
+        cells = [c.strip().strip('"') for c in line.split("\t")]
+        if len(cells) <= max(code_i, upd_i):
+            continue
+        m = re.match(r"(\d{2})\.(\d{2})\.(\d{4})", cells[upd_i])
+        if m:
+            d = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+            code = cells[code_i].lower()
+            out[code] = max(d, out.get(code, d))
+    if not out:
+        raise ValueError("no dataset dates found in the table of contents")
+    return out
+
+
+def fetch_toc() -> dict[str, date]:
+    req = urllib.request.Request(TOC_URL, headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return parse_toc(r.read().decode("utf-8", "replace"))
+
+
+def changed_scripts(before: str) -> set[str] | None:
+    """File names under scripts/ changed since `before`, or None if that cannot be told."""
+    if not before or set(before) == {"0"}:
+        return None
+    try:
+        out = subprocess.run(["git", "diff", "--name-only", before, "HEAD"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+    except Exception:  # noqa: BLE001
+        return None
+    return {Path(p).name for p in out.split() if p.startswith("scripts/")}
+
+
+# ---------------------------------------------------------------- the plan
+
+def plan(event: str, now: datetime, state: dict, calendar_text: str, hits: list[dict],
+         toc: dict[str, date] | None, scripts_changed: set[str] | None) -> dict:
+    """Return {"full": bool, "due": {id: reason}, "notes": [...]}."""
+    local = sofia_now(now)
+    today = local.date()
+    notes = []
+    if event == "workflow_dispatch":
+        return {"full": True, "due": {s.id: "manual run" for s in SOURCES}, "notes": notes}
+    if event == "push":
+        if scripts_changed is None or scripts_changed & SHARED:
+            why = "push changed shared code" if scripts_changed else "push (changes unknown)"
+            return {"full": False, "due": {s.id: why for s in SOURCES}, "notes": notes}
+        due = {s.id: "push changed " + s.script for s in SOURCES if s.script in scripts_changed}
+        return {"full": False, "due": due, "notes": notes}
+    if state.get("full_check") != today.isoformat():
+        return {"full": True, "due": {s.id: "daily full check" for s in SOURCES}, "notes": notes}
+
+    due: dict[str, str] = {}
+    failed = state.get("failed", {})
+    events = calendar_due(calendar_text, local)
+    hit_lines = recent_hits(hits, today)
+    window = {today, today - timedelta(days=1)}
+    if toc is None:
+        notes.append("Eurostat table of contents not readable: Eurostat sources checked anyway.")
+    for s in SOURCES:
+        if failed.get(s.id) == today.isoformat():
+            due[s.id] = "failed earlier today, retrying"
+        elif s.daily_only:
+            continue
+        elif s.calendar and any(re.search(s.calendar, summ) for _, summ in events):
+            summ = next(summ for _, summ in events if re.search(s.calendar, summ))
+            due[s.id] = "release calendar: " + summ
+        elif s.watch and any(re.search(s.watch, h) for h in hit_lines):
+            due[s.id] = "release watch: " + next(h for h in hit_lines if re.search(s.watch, h))[:120]
+        elif s.eurostat and toc is None:
+            due[s.id] = "Eurostat table of contents not readable"
+        elif s.eurostat and any(toc.get(code) in window for code in s.eurostat):
+            codes = [c for c in s.eurostat if toc.get(c) in window]
+            due[s.id] = "Eurostat updated " + ", ".join(codes)
+        elif local.weekday() in s.weekdays:
+            due[s.id] = "weekly publication day"
+    return {"full": False, "due": due, "notes": notes}
+
+
+def record(state: dict, due: list[str], steps: dict, full: bool, today: date) -> dict:
+    """Update state after the fetch steps: failures to retry today, and the daily full check."""
+    failed = {k: v for k, v in state.get("failed", {}).items() if v == today.isoformat()}
+    completed = True
+    for sid in due:
+        outcome = (steps.get(sid) or {}).get("outcome")
+        if outcome == "success":
+            failed.pop(sid, None)
+        else:  # failed, or skipped because an earlier step stopped the run
+            failed[sid] = today.isoformat()
+            completed = completed and outcome == "failure"
+    state = dict(state)
+    state["failed"] = dict(sorted(failed.items()))
+    # A full check that was cut short (a step never ran) is done again on the next run.
+    if full and completed:
+        state["full_check"] = today.isoformat()
+    return state
+
+
+# ---------------------------------------------------------------- command line
+
+def _output(**kv) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    lines = [f"{k}={v}" for k, v in kv.items()]
+    if path:
+        with open(path, "a") as f:
+            f.write("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+def _summary(text: str) -> None:
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a") as f:
+            f.write(text + "\n")
+
+
+def main(argv: list[str]) -> int:
+    cmd = argv[1] if len(argv) > 1 else "plan"
+    now = datetime.now(timezone.utc)
+    today = sofia_now(now).date()
+    state = load_state()
+    if cmd == "plan":
+        event = os.environ.get("GITHUB_EVENT_NAME", "schedule")
+        toc = None
+        needs_toc = event == "schedule" and state.get("full_check") == today.isoformat()
+        if needs_toc:
+            try:
+                toc = fetch_toc()
+            except Exception as e:  # noqa: BLE001
+                print(f"Eurostat table of contents failed: {e}")
+        hits = []
+        try:
+            hits = json.loads(HITS.read_text())
+        except (FileNotFoundError, ValueError):
+            pass
+        cal = CALENDAR.read_text(encoding="utf-8") if CALENDAR.exists() else ""
+        scripts = changed_scripts(os.environ.get("BEFORE_SHA", "")) if event == "push" else None
+        p = plan(event, now, state, cal, hits, toc, scripts)
+        rows = "\n".join(f"| {sid} | {why} |" for sid, why in p["due"].items()) or "| (none) | |"
+        kind = "full check of every source" if p["full"] else "checking only sources with a reason"
+        report = f"### Run plan: {kind}\n\n| Source | Why |\n|---|---|\n{rows}\n"
+        for n in p["notes"]:
+            report += f"\n{n}\n"
+        print(report)
+        _summary(report)
+        due = " ".join(p["due"])
+        idle = "true" if not p["due"] and event == "schedule" else "false"
+        _output(due=f" {due} ", full=str(p["full"]).lower(), idle=idle)
+        return 0
+    if cmd == "record":
+        steps = json.loads(os.environ.get("STEPS") or "{}")
+        due = os.environ.get("DUE", "").split()
+        full = os.environ.get("FULL") == "true"
+        new = record(state, due, steps, full, today)
+        if new != state:
+            save_state(new)
+            print(f"State updated: {json.dumps(new)}")
+        else:
+            print("State unchanged.")
+        return 0
+    if cmd == "toc":  # check by hand: when Eurostat last updated each dataset we use
+        toc = fetch_toc()
+        print(f"{len(toc)} datasets in Eurostat's table of contents")
+        for s in SOURCES:
+            for code in s.eurostat:
+                print(f"{s.id:12} {code:16} {toc.get(code, 'NOT FOUND')}")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
