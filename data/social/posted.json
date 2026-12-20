@@ -99,10 +99,15 @@
    "label": "Government debt as a share of GDP, Q2 2026",
    "day": "2026-12-20",
    "figure": "28.7%"
+  },
+  "state-budget": {
+   "label": "Consolidated budget balance, January to October 2026",
+   "day": "2026-12-20",
+   "figure": "\u2212\u20ac5.2bn"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-20": 1
+  "2026-12-20": 2
  }
 }
