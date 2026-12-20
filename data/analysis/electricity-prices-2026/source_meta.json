@@ -1,0 +1,25 @@
+{
+  "institution": "Eurostat",
+  "retrieved": "2026-12-20",
+  "household": {
+    "dataset": "nrg_pc_204",
+    "dataset_label": "Electricity prices for household consumers - bi-annual data",
+    "eurostat_updated": "2026-10-19T23:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?siec=E7000&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&sinceTimePeriod=2015-S1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020"
+  },
+  "business": {
+    "dataset": "nrg_pc_205",
+    "dataset_label": "Electricity prices for non-household consumers - half-yearly data",
+    "eurostat_updated": "2026-10-19T11:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?siec=E7000&nrg_cons=MWH500-1999&unit=KWH&tax=X_VAT&currency=EUR&sinceTimePeriod=2015-S1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020"
+  },
+  "ember": {
+    "institution": "Ember",
+    "dataset": "European wholesale electricity price data (monthly)",
+    "url": "https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_monthly.csv",
+    "page": "https://ember-energy.org/data/european-wholesale-electricity-price-data",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-20"
+  },
+  "eurostat_updated": "2026-10-19T23:00:00+0200"
+}

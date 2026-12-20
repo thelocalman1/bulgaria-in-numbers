@@ -884,19 +884,28 @@ table.claims th:last-child { text-align: left; }
 .mega-panel a.mega-hub { font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em;
   padding: 8px 10px 10px; border-bottom: 2px solid var(--rule); margin-bottom: 6px; }
 .mega-panel a { padding: 8px 10px; white-space: normal; }
+/* All numbers and Latest sit right after the Topics menu; the search glass goes to the right end. */
 a.nav-link.plain { margin-left: 0; padding-left: 12px; }
 a.nav-link.plain::before { display: none; }
-a.nav-link.plain:first-of-type { margin-left: auto; }
-a.nav-link.search-link { margin-left: 0; padding-left: 12px; gap: 6px; }
-a.nav-link.search-link::before { display: none; }
-.search-link .ico { color: var(--ink-2); }
-@media (max-width: 1000px) { .search-word { display: none; } }
+.hsearch { display: flex; margin-left: auto; }
+.search-btn { padding: 0 10px; color: var(--ink-2); }
+.search-btn:hover, .search-btn[aria-expanded="true"] { color: var(--accent); }
+.search-btn[aria-expanded="true"] { border-bottom-color: var(--accent); }
+.search-panel { position: absolute; top: 100%; left: 0; right: 0; margin-top: 2px; background: var(--bg);
+  border-bottom: 2px solid var(--rule); box-shadow: 0 10px 24px rgba(0, 0, 0, .10); padding: 20px 0 22px; }
+.search-panel[hidden] { display: none; }
+.search-inner { max-width: 1016px; margin: 0 auto; padding: 0 20px; max-height: 70vh; overflow-y: auto; }
+.search-panel .search-form { margin: 0 0 8px; max-width: none; }
+.search-panel .search-status { margin: 8px 0; }
+.search-panel .search-results { max-width: none; }
+.search-panel .search-results:empty { border-top: 0; }
+.sr-all { font: 600 15px/1.3 var(--sans); }
 @media (max-width: 560px) {
   .mega-panel { padding: 14px 0 18px; max-height: 75vh; overflow-y: auto; }
   .mega-grid { grid-template-columns: 1fr 1fr; gap: 12px 12px; padding: 0 8px; }
   .mega-panel a { font-size: 14px; padding: 7px 8px; gap: 8px; }
   .menu.mega .chev { display: inline-block; }
-  a.nav-link.plain:first-of-type { margin-left: 0; }
+  .search-inner { padding: 0 12px; }
 }
 .foot-grid h2 a { color: var(--ink); }
 @media (min-width: 760px) {
