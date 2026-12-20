@@ -61,7 +61,7 @@ QUERIES = {
 
 POP_RANGE = (20_000, 2_000_000)       # one province
 POP_SUM_TOLERANCE = 0.01              # provinces must add up to the national total within 1%
-RATE_RANGE = (-60.0, 60.0)            # per 1,000 people
+RATE_RANGE = (-150.0, 150.0)          # per 1,000; census corrections reach -120 (2001) and -75 (2021)
 GDP_PCT_RANGE = (10.0, 250.0)         # PPS per person, % of EU average
 GDP_EUR_RANGE = (1_000.0, 100_000.0)
 LABOUR_RANGE = (0.0, 100.0)
