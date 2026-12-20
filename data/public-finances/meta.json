@@ -1,0 +1,50 @@
+{
+  "institution": "Eurostat",
+  "euro_area_code": "EA21",
+  "retrieved": "2026-12-20",
+  "debt_quarterly": {
+    "dataset": "gov_10q_ggdebt",
+    "dataset_label": "Quarterly government debt",
+    "eurostat_updated": "2026-11-12T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=2010-Q1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&geo=EA21&lang=EN"
+  },
+  "deficit_debt_yearly": {
+    "dataset": "gov_10dd_edpt1",
+    "dataset_label": "Government deficit/surplus, debt and associated data",
+    "eurostat_updated": "2026-10-21T11:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?unit=PC_GDP&sector=S13&na_item=B9&na_item=GD&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&geo=EA21&lang=EN"
+  },
+  "revenue_spending": {
+    "dataset": "gov_10a_main",
+    "dataset_label": "Government revenue, expenditure and main aggregates",
+    "eurostat_updated": "2026-10-21T11:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?unit=PC_GDP&sector=S13&na_item=TR&na_item=TE&sinceTimePeriod=2000&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "spending_by_function": {
+    "dataset": "gov_10a_exp",
+    "dataset_label": "General government expenditure by function (COFOG)",
+    "eurostat_updated": "2026-10-21T23:00:00+0200",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?unit=PC_TOT&sector=S13&na_item=TE&lastTimePeriod=4&geo=BG&geo=EU27_2020&lang=EN&cofog99=GF01&cofog99=GF02&cofog99=GF03&cofog99=GF04&cofog99=GF05&cofog99=GF06&cofog99=GF07&cofog99=GF08&cofog99=GF09&cofog99=GF10"
+  },
+  "imf": {
+    "institution": "International Monetary Fund (IMF)",
+    "dataset": "World Economic Outlook (WEO)",
+    "indicators": [
+      "GGXWDG_NGDP",
+      "GGXCNL_NGDP"
+    ],
+    "query_url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BGR.GGXWDG_NGDP+GGXCNL_NGDP.A",
+    "page": "https://data.imf.org/en/datasets/IMF.RES:WEO",
+    "retrieved": "2026-12-20",
+    "latest_actual": {
+      "balance": "2025",
+      "debt": "2025"
+    },
+    "publication_date": "2026-10-13",
+    "series_names": {
+      "balance": "Net lending (+) / net borrowing (-), General government, Percent of GDP",
+      "debt": "Gross debt, General government, Percent of GDP"
+    }
+  },
+  "eurostat_updated": "2026-11-12T23:00:00+0100"
+}

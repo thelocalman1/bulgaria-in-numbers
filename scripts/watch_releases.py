@@ -14,6 +14,7 @@ on the next run (three a day). If NSI's site is down, the NSI releases that the 
 calendar listed as due are reported instead, marked as not confirmed. No figures
 are published from here; this only alerts.
 """
+import csv
 import json
 import html
 import os
@@ -70,6 +71,8 @@ PAGES = [
     ("aact_", "/farm-productivity/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
+    ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
+    ("nrg_pc_", "/electricity-prices/"),
 ]
 NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),
@@ -110,9 +113,16 @@ def fetch(url, tries=4):
             wait = 5 * (i + 1)
             if (getattr(e, "code", None) or 0) >= 500:  # server down or timing out: give it longer
                 wait = 20 * (i + 1)
-            if getattr(e, "code", None) == 429:  # Eurostat rate limit: back off properly
-                wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
-                wait = max(wait, 30 * (i + 1))
+            if getattr(e, "code", None) == 429:
+                if "eurostat" not in url:
+                    # NSI has answered GitHub's runners with 429 for days at a time (Dec 2026).
+                    # Long waits only burned Actions minutes; the next run tries again.
+                    if i >= 1:
+                        raise
+                    wait = 15
+                else:  # Eurostat rate limit: back off properly
+                    wait = int(e.headers.get("Retry-After") or 0) if e.headers else 0
+                    wait = max(wait, 30 * (i + 1))
             print(f"retry in {wait}s {url}: {e}")
             time.sleep(wait)
 
@@ -321,6 +331,26 @@ def link_source(url, pattern, prefix, seen, first_time, getter):
     return keys, found[:LINK_CAP]
 
 
+# Releases found on the last collect(), for data/releases/hits.json. The data workflow
+# (scripts/run_plan.py) reads that file to check the matching sources soon after a release.
+LAST_HITS = []
+HITS_KEEP_DAYS = 14
+
+
+def hit_record(feed, line, now):
+    """{day, feed, title, pages} for one found line."""
+    title = re.search(r"\[(.*?)\]\(", line)
+    on_site = line.split("**on the site:**", 1)[1].split("(updates", 1)[0] if "**on the site:**" in line else ""
+    return {"day": now.astimezone(timezone(timedelta(hours=2))).date().isoformat(), "feed": feed,
+            "title": title.group(1) if title else line[:120],
+            "pages": re.findall(r"/[a-z0-9/-]*?/(?=[,\s]|$)", on_site.strip())}
+
+
+def merge_hits(old, new, now):
+    cutoff = (now - timedelta(days=HITS_KEEP_DAYS)).date().isoformat()
+    return [h for h in old + new if h.get("day", "") >= cutoff]
+
+
 def collect(state, now=None, getter=fetch, pause=4.0):
     """Returns (markdown lines, new state). state maps source name -> list of keys seen."""
     now = now or datetime.now(timezone.utc)
@@ -348,6 +378,7 @@ def collect(state, now=None, getter=fetch, pause=4.0):
         new_state[name] = merged[-400:]
         if found:
             lines += [f"### {name}", ""] + found + [""]
+            LAST_HITS.extend(hit_record(name, line, now) for line in found)
     if "NSI" in failed:
         name = "NSI calendar"
         keys, found = nsi_calendar_source(set(state.get(name, [])), since, now)
@@ -362,6 +393,69 @@ def collect(state, now=None, getter=fetch, pause=4.0):
     return lines, new_state
 
 
+MINFIN_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "minfin", "budget_monthly.csv")
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+               "October", "November", "December"]
+
+
+def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
+    """minfin.bg cannot be read by the pipeline, so the email reminds Pesho to drop the monthly
+    budget bulletin into inbox/minfin/. The bulletin for a month comes out in the last working
+    days of the next month: one reminder from the 28th, one more on the 5th if still missing."""
+    now = now or datetime.now(timezone.utc)
+    if now.day >= 28:
+        y, m, step = now.year, now.month - 1, "1"
+    elif now.day >= 5:
+        y, m, step = now.year, now.month - 2, "2"
+    else:
+        return []
+    if m < 1:
+        y, m = y - 1, m + 12
+    period = f"{y}-{m:02d}"
+    try:
+        have = {r["period"] for r in csv.DictReader(open(csv_path, encoding="utf-8"))}
+    except FileNotFoundError:
+        have = set()
+    key = f"minfin-{period}-{step}"
+    if period in have or state.get("minfin_reminded") == key or (step == "2" and now.day > 7):
+        return []
+    state["minfin_reminded"] = key
+    return ["", f"**Ministry of Finance:** the budget bulletin for {MONTH_NAMES[m - 1]} {y} "
+                f"should be out on minfin.bg (Статистика > Месечен бюлетин за изпълнението на бюджета). "
+                f"Drop the PDF, plus the month's .xls from Консолидирана фискална програма > Данни по КФП (месечни) "
+                f"and the debt bulletin (Дълг и гаранции на подсектор „Централно управление“), "
+                f"into inbox/minfin/ on github.com and the site updates itself."]
+
+
+IBEX_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ibex", "day_ahead_daily.csv")
+
+
+def ibex_reminder(state, now=None, csv_path=IBEX_CSV):
+    """ibex.bg blocks automatic downloads and keeps only the last three months, so the email
+    reminds Pesho to export the finished month into inbox/ibex/: once from the 1st, once more
+    on the 8th to 10th if the month's last day is still missing."""
+    now = now or datetime.now(timezone.utc)
+    if now.day <= 7:
+        step = "1"
+    elif now.day <= 10:
+        step = "2"
+    else:
+        return []
+    y, m = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
+    last_day = (datetime(now.year, now.month, 1) - timedelta(days=1)).strftime("%Y-%m-%d")
+    try:
+        have = {r["date"] for r in csv.DictReader(open(csv_path, encoding="utf-8"))}
+    except FileNotFoundError:
+        have = set()
+    key = f"ibex-{y}-{m:02d}-{step}"
+    if last_day in have or state.get("ibex_reminded") == key:
+        return []
+    state["ibex_reminded"] = key
+    return ["", f"**IBEX electricity prices:** {MONTH_NAMES[m - 1]} {y} is finished. On ibex.bg, export the "
+                f"day-ahead market prices and volumes (historical data, CSV) for {MONTH_NAMES[m - 1]} "
+                f"and drop the file into inbox/ibex/ on github.com. IBEX keeps only the last three months."]
+
+
 def main():
     out, state_path = sys.argv[1], sys.argv[2]
     try:
@@ -369,9 +463,20 @@ def main():
     except FileNotFoundError:
         state = {}
     lines, new_state = collect(state)
+    lines += minfin_reminder(new_state)
+    lines += ibex_reminder(new_state)
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)
+    hits_path = os.path.join(os.path.dirname(state_path) or ".", "hits.json")
+    try:
+        old_hits = json.load(open(hits_path, encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        old_hits = []
+    hits = merge_hits(old_hits, LAST_HITS, datetime.now(timezone.utc))
+    if hits != old_hits:
+        with open(hits_path, "w", encoding="utf-8") as f:
+            json.dump(hits, f, ensure_ascii=False, indent=1)
     if not lines:
         print("Nothing new about Bulgaria.")
         return
