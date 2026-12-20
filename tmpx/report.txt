@@ -1,62 +1,41 @@
 
-=== minfin https://www.minfin.bg/en/ -> 403 text/html; charset=UTF-8 len=5153 server=cloudflare file=cfba26c89c
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== minfin https://www.minfin.bg/bg/ -> 403 text/html; charset=UTF-8 len=5153 server=cloudflare file=a2157e2a51
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== minfin https://minfin.bg/en/news/12740 -> 403 text/html; charset=UTF-8 len=5185 server=cloudflare file=818fad4e3d
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== minfin https://minfin.bg/upload/60954/BULETIN_February_2025.pdf -> 403 text/html; charset=UTF-8 len=5292 server=cloudflare file=6415adfcce
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== minfin https://www.minfin.bg/en/statistics -> 403 text/html; charset=UTF-8 len=5199 server=cloudflare file=12c7ead819
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== minfin https://www.minfin.bg/bg/statistics -> 403 text/html; charset=UTF-8 len=5198 server=cloudflare file=f4273139a0
-<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scal
-
-=== ibex https://ibex.bg/ -> 200 text/html len=364 server=Apache file=e3afdd2dc3
-<html><head><meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>SuperJS check</title> <noscript><meta http-equiv="refresh" content="0;url=/__superjs/noscript"></noscript> </head><body> <script>window.__SUPERJS_TARGET__ = "\/";</script> <script src="/__s
-
-=== ibex https://ibex.bg/en/ -> 200 text/html len=368 server=Apache file=3823e4fe45
-<html><head><meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1"> <title>SuperJS check</title> <noscript><meta http-equiv="refresh" content="0;url=/__superjs/noscript"></noscript> </head><body> <script>window.__SUPERJS_TARGET__ = "\/en\/";</script> <script src="
-
-=== noi https://www.nssi.bg/ -> 200 text/html len=289680 server=NSSI file=af99593bfa
-<!DOCTYPE html> <html lang="bg-BG" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link
-  L /news-budget-october-2026/
+=== noi https://www.nssi.bg/publikacii/statistika/ -> 200 text/html len=326217
+<!DOCTYPE html> <html lang="bg-BG" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link rel="stylesheet" href="/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/
   L /publikacii/statistika/
+  L /publikacii/statistika/bezrabotitsa/
+  L /publikacii/statistika/budjet/
+  L /publikacii/statistika/ikonomicheski-i-sotsialni-pokazateli/
+  L /publikacii/statistika/kalendar/
+  L /publikacii/statistika/obshto-zabolyavane-i-maichinstvo/
+  L /publikacii/statistika/osiguritelen-arhiv-statistika/
+  L /publikacii/statistika/pensii-statistika/
+  L /publikacii/statistika/trudovi-zlopoluki/
   L /wp-content/uploads/2022/04/cropped-logo-noi-180x180.png
   L /wp-content/uploads/2022/04/cropped-logo-noi-192x192.png
   L /wp-content/uploads/2022/04/cropped-logo-noi-32x32.png
-  L /wp-content/uploads/SPR-SOD97-2026_X.xlsx
-  L /wp-content/uploads/bb-plugin/cache/21-layout.css?ver=9caa424991fac1762643268c135c90c5
-  L /wp-content/uploads/bb-plugin/cache/393-layout-partial.css?ver=98f48fd1aaf6850f81ced191d9acfc08
-  L /wp-content/uploads/info_preizchislenie_pensii_042024.pdf
-  L /wp-content/uploads/smod_12_26_XI.xlsx
-  L https://reps.nssi.bg/ElServiceStatData/
+  L /wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2Fpublikacii%2Fstatistika%2F
 
-=== noi https://www.nssi.bg/en/ -> 200 text/html len=269860 server=NSSI file=c0a3a2fedd
-<!DOCTYPE html> <html lang="en-US" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link
+=== noi https://www.nssi.bg/en/statistics/ -> 200 text/html len=307563
+<!DOCTYPE html> <html lang="en-US" class="no-js">  <head> 	<meta charset="UTF-8"> 	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 	<meta name="viewport" content="width=device-width, initial-scale=1"> 	<meta name="theme-color" content="#14609e"> 	<link rel="pingback" href="/xmlrpc.php"> 	<link rel="stylesheet" href="/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/
   L /en/statistics/
+  L /en/statistics/economic-and-social-indicators/
+  L /en/statistics/occupational-diseases/
+  L /en/statistics/pensions/
+  L /en/statistics/work-accidents/
+  L /en/wp-json/oembed/1.0/embed?url=https%3A%2F%2F%2Fen%2Fstatistics%2F
   L /wp-content/uploads/2022/04/cropped-logo-noi-180x180.png
   L /wp-content/uploads/2022/04/cropped-logo-noi-192x192.png
   L /wp-content/uploads/2022/04/cropped-logo-noi-32x32.png
-  L /wp-content/uploads/bb-plugin/cache/12327-layout.css?ver=5c1a28f3c815b02c1fe9dcb125f8c5e2
-  L /wp-content/uploads/bb-plugin/cache/12502-layout-partial.css?ver=936926bb7ba7753de9b06138414423b7
+  L /wp-content/uploads/Publications_web_NOI_2026_months_EN.xlsx
 
-=== imf https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/BGR -> 403 text/html len=429 server=AkamaiGHost file=bd7273df6b
-<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;www&#46;imf&#46;org&#47;external&#47;datamapper&#47;api&#47;v1&#47;NGDP&#95;RPCH&#47;BGR" on this server.<P> Reference&#32;&#35;18&#46;76951eb8&#46;1797762242&#46;
+=== imf https://api.imf.org/external/sdmx/2.1/dataflow -> 200 application/vnd.sdmx.structure+xml;version=2.1 len=466636
+<?xml version='1.0' encoding='UTF-8'?> <mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xml="http://www.w3.org/XML/1998/namespace" xsi:schemaLocation="http://www.s
 
-=== imf https://www.imf.org/external/datamapper/api/v1/indicators -> 403 text/html len=418 server=AkamaiGHost file=be183b383d
-<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1>   You don't have permission to access "http&#58;&#47;&#47;www&#46;imf&#46;org&#47;external&#47;datamapper&#47;api&#47;v1&#47;indicators" on this server.<P> Reference&#32;&#35;18&#46;69951eb8&#46;1797762242&#46;1c139a4f <P
+=== imf-data WEO BGR -> 200 application/vnd.sdmx.data+csv;version=1.0.0 len=107284
+DATAFLOW,COUNTRY,INDICATOR,FREQUENCY,TIME_PERIOD,OBS_VALUE,SCALE,PRECISION,DECIMALS_DISPLAYED,FUNCTIONAL_CAT,INT_ACC_ITEM,NA_STO,GFS_STO,COICOP_1999,TRADE_FLOW,COMMODITY,SOC_CONCEPTS,SECTOR,ACCOUNTING_ENTRY,INDEX_TYPE,PRICES,STATISTICAL_MEASURES,EXRATE,TRANSFORMATION,UNIT,REPORTING_PERIOD_TYPE,DERIVATION_TYPE,OVERLAP,COUNTRY_UPDATE_DATE,DOI,FULL_DESCRIPTION,AUTHOR,PUBLISHER,DEPARTMENT,CONTACT_POIN
 
-=== wb https://api.worldbank.org/v2/country/BGR/indicator/NY.GDP.PCAP.CD?format=json&per_page=5 -> 200 application/json;charset=utf-8 len=1186 server=cloudflare file=9f2440c239
-[{"page":1,"pages":14,"per_page":5,"total":66,"sourceid":"2","lastupdated":"2026-12-16"},[{"indicator":{"id":"NY.GDP.PCAP.CD","value":"GDP per capita (current US$)"},"country":{"id":"BG","value":"Bulgaria"},"countryiso3code":"BGR","date":"2025","value":20430.6571100195,"unit":"","obs_status":"","dec
+=== egov searchDataset -> 403 text/html; charset=iso-8859-1 len=199
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"> <html><head> <title>403 Forbidden</title> </head><body> <h1>Forbidden</h1> <p>You don't have permission to access this resource.</p> </body></html> 
 
-=== CHROME https://www.minfin.bg/en/ len=44958 file=bde2007b7c
-b'<!DOCTYPE html>\n<html lang="en-us" dir="ltr"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,i'
-
-=== CHROME https://minfin.bg/en/news/12740 len=45006 file=2ace1524f6
-b'<!DOCTYPE html>\n<html lang="en-us" dir="ltr"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,i'
+=== egov listOrganisations -> 403 text/html; charset=iso-8859-1 len=199
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"> <html><head> <title>403 Forbidden</title> </head><body> <h1>Forbidden</h1> <p>You don't have permission to access this resource.</p> </body></html> 
