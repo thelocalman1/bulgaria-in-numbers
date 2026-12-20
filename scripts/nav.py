@@ -43,6 +43,8 @@ ICONS = {
     "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "coins": '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+    "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    "plug": '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
     "scale": '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
@@ -75,6 +77,9 @@ TOPICS = [
     ]},
     {"id": "public-money", "name": "Public money", "icon": "coins", "pages": [
         ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
+    ]},
+    {"id": "energy", "name": "Energy", "icon": "zap", "pages": [
+        ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
     ]},
 ]
 PAGES = {p[0]: {"topic": t, "name": p[1], "path": p[2], "icon": p[3]} for t in TOPICS for p in t["pages"]}

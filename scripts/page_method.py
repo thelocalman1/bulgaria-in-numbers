@@ -26,6 +26,8 @@ import fetch_innovation
 import fetch_minimum_wage
 import fetch_population
 import fetch_public_finances as fpf
+import fetch_electricity as fel
+import read_ibex_inbox as rib
 import fetch_rail
 import fetch_unemployment
 import fetch_migration
@@ -151,6 +153,24 @@ def sources() -> list[dict]:
          "what": "World Economic Outlook forecasts of government debt and budget balance",
          "code": ", ".join(fpf.IMF_INDICATORS), "when": "Twice a year, in April and October.",
          "meta": _meta("public-finances/meta.json").get("imf", {})},
+        {"page": ("Electricity prices", "/electricity-prices/"),
+         "inst": "Independent Bulgarian Energy Exchange (IBEX)",
+         "what": "Day-ahead market prices and volumes for each delivery period. The exchange's website blocks "
+                 "automatic downloads and keeps only the last three months, so we export the file by hand each "
+                 "month; code averages each day and keeps a dated copy.",
+         "code": "Day-ahead market, historical data",
+         "when": "Daily; we add each finished month early in the next month.",
+         "meta": {"retrieved": max(rib.load())} if rib.load() else {}},
+        {"page": ("Electricity prices", "/electricity-prices/"), "inst": "Ember (energy think tank, not official)",
+         "what": "Monthly average wholesale prices from ENTSO-E data, for months before our IBEX files and for "
+                 "neighboring countries. CC BY 4.0.",
+         "code": "European wholesale electricity price data", "when": "Monthly.",
+         "meta": _meta("electricity/meta.json").get("ember", {})},
+        {"page": ("Electricity prices", "/electricity-prices/"), "inst": "Eurostat",
+         "what": "Electricity prices for households (2,500 to 4,999 kWh, all taxes) and businesses "
+                 "(500 to 1,999 MWh, excluding VAT)",
+         "code": f"{fel.HOUSE[0]}, {fel.BUSINESS[0]}", "when": "Twice a year, about four months after each half-year.",
+         "meta": _meta("electricity/meta.json")},
         {"page": ("Job vacancies", "/job-vacancies/"), "inst": "Eurostat",
          "what": "Job vacancy rate, industry, construction and services, not seasonally adjusted",
          "code": _meta("vacancies/meta.json").get("dataset", fetch_vacancies.DATASET),
@@ -266,6 +286,11 @@ def checks() -> list[tuple[str, str]]:
          f"{_num(fpf.BALANCE_RANGE[0])}% to {_num(fpf.BALANCE_RANGE[1])}%, a move in Bulgarian debt of more than "
          f"{_num(fpf.MAX_DEBT_JUMP_Q)} points in a new quarter, a revision of more than {_num(fpf.MAX_REVISION)} "
          f"points, or a newest quarter more than {fpf.MAX_STALENESS_DAYS} days old."),
+        ("Electricity prices",
+         f"An exchange price outside €{_num(rib.PRICE_RANGE[0])} to €{_num(rib.PRICE_RANGE[1])} per MWh, a day "
+         f"without a full set of delivery periods, a monthly average outside €{_num(fel.WHOLESALE_RANGE[0])} to "
+         f"€{_num(fel.WHOLESALE_RANGE[1])}, a consumer price outside €{_num(fel.PRICE_RANGE[0])} to "
+         f"€{_num(fel.PRICE_RANGE[1])} per kWh, or a newest half-year more than {fel.MAX_STALENESS_DAYS} days old."),
         ("Job vacancies",
          f"A rate outside {_num(fetch_vacancies.RATE_RANGE[0])}% to {_num(fetch_vacancies.RATE_RANGE[1])}%, "
          f"a move of more than {_num(fetch_vacancies.MAX_JUMP)} points in a new quarter, a revision of more "

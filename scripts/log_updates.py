@@ -39,7 +39,8 @@ BASKET_GAP_DAYS = 7
 # A figure already on Latest gets one more row when the source revises it (the headline figure
 # as shown changes) or when a flash, provisional or first estimate becomes final. Daily shop
 # prices and weekly fuel prices are left out: their newest figure is replaced too often.
-NO_REVISIONS = {"shopping-basket", "fuel-prices"}
+# electricity-prices: a month switches from Ember to our IBEX file, which is not a revision.
+NO_REVISIONS = {"shopping-basket", "fuel-prices", "electricity-prices"}
 PRELIMINARY = (", flash estimate", ", provisional", ", first estimate")
 REVISED, FINAL = " (revised)", " (final)"
 
@@ -62,6 +63,17 @@ def _gazette_date() -> str:
     cur, _next = page_minwage.in_force(decrees, date.today())
     m = re.search(r"of (\w+) (\d+), (\d{4})", cur["gazette"])
     return date(int(m[3]), MONTHS[m[1]], int(m[2])).isoformat()
+
+
+def _electricity_date() -> str:
+    """The day the newest month appeared: the day our IBEX file was read, or Ember's retrieval."""
+    import page_electricity as pe
+    ember, daily, _h, _b, meta = pe.load()
+    bg, src = pe.wholesale(ember, daily)
+    m = list(bg)[-1]
+    if src[m] == "IBEX":
+        return date.today().isoformat()
+    return meta.get("ember", {}).get("retrieved") or meta["retrieved"]
 
 
 def _minfin_published() -> str:
@@ -92,6 +104,7 @@ RELEASED = {
     "government-debt": ("Government debt and budget", "scale",
                         lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
     "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
+    "electricity-prices": ("Electricity prices", "plug", _electricity_date),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),

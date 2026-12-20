@@ -72,6 +72,7 @@ TOPIC_TAGS = {
     "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
     "state-budget": ["#Budget", "#PublicFinance"],
+    "electricity-prices": ["#Electricity", "#Energy"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 

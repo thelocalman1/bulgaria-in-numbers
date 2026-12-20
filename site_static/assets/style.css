@@ -873,3 +873,23 @@ table.claims th:last-child { text-align: left; }
 .calc input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calc-month { display: block; font: 600 20px/1.3 var(--sans); margin: 2px 0 4px; }
 .calc-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); }
+/* Six topic menus (Public money, Energy) plus Latest. Up to 1240px the menus take their own row
+   under the brand, and on narrow screens that row scrolls sideways; the menus open below the
+   header, so nothing is clipped. Wider screens keep one row with tighter spacing. */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .head-row { gap: 20px; }
+  .topics { gap: 0; }
+  .menu-btn { padding: 0 8px; font-size: 14.5px; }
+  .util { gap: 14px; padding-left: 16px; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .head-row { flex-wrap: wrap; gap: 0 16px; padding-top: 12px; }
+  .util { margin-left: auto; }
+  .topics { order: 3; flex-basis: 100%; margin: 0 -12px; min-height: 46px; }
+}
+@media (max-width: 1240px) {
+  .topics { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .topics::-webkit-scrollbar { display: none; }
+  .menu { position: static; }
+  .menu-list { left: 0; right: 0; min-width: 0; }
+}

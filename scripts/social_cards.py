@@ -423,6 +423,33 @@ def card_public_finances() -> dict | None:
     }
 
 
+def card_electricity() -> dict | None:
+    import page_electricity as pe
+    if not pe.available():
+        return None
+    ember, daily, _h, _b, _meta = pe.load()
+    bg, src = pe.wholesale(ember, daily)
+    m = list(bg)[-1]
+    lead, rest = pe.sentences(bg)
+    names = {"BG": "Bulgaria", **dict(pe.NEIGHBORS)}
+    bars = [{"name": names[g], "value": (bg[m] if g == "BG" else ember.get(g, {}).get(m)), "accent": g == "BG"}
+            for g in ("BG", "RO", "EL", "HU", "RS", "DE")]
+    bars = sorted([b for b in bars if b["value"] is not None], key=lambda b: b["value"])
+    fmt = lambda v: f"€{v:,.0f}"  # noqa: E731
+    return {
+        "slug": "electricity-prices", "path": pe.PATH, "kicker": "Energy",
+        "question": "How much does electricity cost on Bulgaria's power exchange?",
+        "figure": fmt(bg[m]),
+        "label": f"Average wholesale price per megawatt-hour, {month_name(m)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, fmt),
+        "caption": f"Day-ahead price, EUR per MWh, {month_name(m)}",
+        "source": ("IBEX day-ahead market" if src[m] == "IBEX" else "Ember, from ENTSO-E data")
+                  + "; neighbors: Ember, from ENTSO-E data",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_state_budget() -> dict | None:
     import page_public_finances as pf
     mf = pf.load_minfin()
@@ -642,7 +669,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_fuel,
+         card_population, card_migration, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
          card_basket, card_euro]
 
 

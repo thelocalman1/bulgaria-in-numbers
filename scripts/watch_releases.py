@@ -72,6 +72,7 @@ PAGES = [
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
+    ("nrg_pc_", "/electricity-prices/"),
 ]
 NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),
@@ -398,6 +399,35 @@ def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
                 f"into inbox/minfin/ on github.com and the site updates itself."]
 
 
+IBEX_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ibex", "day_ahead_daily.csv")
+
+
+def ibex_reminder(state, now=None, csv_path=IBEX_CSV):
+    """ibex.bg blocks automatic downloads and keeps only the last three months, so the email
+    reminds Pesho to export the finished month into inbox/ibex/: once from the 1st, once more
+    on the 8th to 10th if the month's last day is still missing."""
+    now = now or datetime.now(timezone.utc)
+    if now.day <= 7:
+        step = "1"
+    elif now.day <= 10:
+        step = "2"
+    else:
+        return []
+    y, m = (now.year, now.month - 1) if now.month > 1 else (now.year - 1, 12)
+    last_day = (datetime(now.year, now.month, 1) - timedelta(days=1)).strftime("%Y-%m-%d")
+    try:
+        have = {r["date"] for r in csv.DictReader(open(csv_path, encoding="utf-8"))}
+    except FileNotFoundError:
+        have = set()
+    key = f"ibex-{y}-{m:02d}-{step}"
+    if last_day in have or state.get("ibex_reminded") == key:
+        return []
+    state["ibex_reminded"] = key
+    return ["", f"**IBEX electricity prices:** {MONTH_NAMES[m - 1]} {y} is finished. On ibex.bg, export the "
+                f"day-ahead market prices and volumes (historical data, CSV) for {MONTH_NAMES[m - 1]} "
+                f"and drop the file into inbox/ibex/ on github.com. IBEX keeps only the last three months."]
+
+
 def main():
     out, state_path = sys.argv[1], sys.argv[2]
     try:
@@ -406,6 +436,7 @@ def main():
         state = {}
     lines, new_state = collect(state)
     lines += minfin_reminder(new_state)
+    lines += ibex_reminder(new_state)
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)

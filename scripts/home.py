@@ -58,6 +58,7 @@ TILES = {
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
     "public-money": [("publicfinance", "Government debt", "scale")],
+    "energy": [("electricity", "Electricity prices", "plug")],
 }
 
 
@@ -142,6 +143,9 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from page_public_finances import pct, q_short
         return (pct(s["value"]), f"Government debt as a share of GDP, {q_short(s['period'])}",
                 "/government-debt-and-budget/")
+    if key == "electricity":
+        return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
+                "/electricity-prices/")
     if key == "vacancies":
         from page_vacancies import q_long
         return f"{s['value']:.1f}%", f"Job vacancy rate, {q_long(s['period'])}", "/job-vacancies/"

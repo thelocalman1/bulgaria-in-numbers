@@ -1,5 +1,0 @@
-rc=0
-BG household price 2026-S1: 0.1341 EUR/kWh. Ember rows: 1531, BG 2016-10 to 2026-11
-OK
-
-

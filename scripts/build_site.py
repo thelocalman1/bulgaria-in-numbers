@@ -30,6 +30,7 @@ import page_innovation  # noqa: E402
 import page_industry  # noqa: E402
 import page_vacancies  # noqa: E402
 import page_public_finances  # noqa: E402
+import page_electricity  # noqa: E402
 import page_migration  # noqa: E402
 import page_trade  # noqa: E402
 import page_rail  # noqa: E402
@@ -194,9 +195,12 @@ def available_pages() -> set[str]:
 
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
-             "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances}
+             "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
+             "electricity": page_electricity}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
+    "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
+                    ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),
                       ("deficit_debt_yearly.csv", "government-deficit-debt-yearly.csv"),
                       ("revenue_spending.csv", "government-revenue-spending.csv"),
@@ -802,6 +806,9 @@ def main() -> int:
         for src, name in NEW_CSV[pid]:
             if (NEW_PAGES[pid].DATA_DIR / src).exists():
                 shutil.copy(NEW_PAGES[pid].DATA_DIR / src, SITE_DIR / "data" / name)
+    if "electricity" in new_built:
+        page_electricity.write_downloads(SITE_DIR / "data")
+        page_electricity.copy_files(SITE_DIR / "data")
     # Ministry of Finance bulletins dropped into inbox/minfin/: the figures and the archived PDFs.
     if (page_public_finances.MINFIN_DIR / "budget_monthly.csv").exists():
         shutil.copy(page_public_finances.MINFIN_DIR / "budget_monthly.csv", SITE_DIR / "data" / "minfin-budget-monthly.csv")

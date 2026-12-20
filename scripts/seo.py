@@ -141,6 +141,20 @@ DATASETS = {
         "csv": ["government-debt-quarterly.csv", "government-deficit-debt-yearly.csv"],
         "chart": "government-debt",
     },
+    "/electricity-prices/": {
+        "name": "Electricity prices in Bulgaria: wholesale, household and business",
+        "description": "Monthly and daily day-ahead electricity prices on Bulgaria's power exchange (IBEX), "
+                       "prices in neighboring countries, and household and business electricity prices "
+                       "compared with the EU, from Eurostat.",
+        "keywords": ["electricity prices", "IBEX", "power exchange", "energy", "Bulgaria", "EU"],
+        "sources": [({"@type": "Organization", "name": "Independent Bulgarian Energy Exchange",
+                      "url": "https://ibex.bg"}, "https://ibex.bg/"),
+                    ({"@type": "Organization", "name": "Ember", "url": "https://ember-energy.org"},
+                     "https://ember-energy.org/data/european-wholesale-electricity-price-data"),
+                    (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205")],
+        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv"],
+        "chart": "electricity-wholesale",
+    },
     "/rail-safety/": {
         "name": "Rail accidents in Bulgaria compared with the EU",
         "description": "Significant railway accidents, deaths and serious injuries in Bulgaria, and "
