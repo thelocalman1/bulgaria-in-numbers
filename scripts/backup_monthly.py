@@ -198,8 +198,9 @@ def main() -> int:
     if stats["skipped"]:
         lines.append(f"- {len(stats['skipped'])} files over {MAX_FILE_MB} MB stay only in the GitHub release `{tag}`.")
     if nl_name:
-        n = "unknown number of" if subs is None else str(subs)
-        lines.append(f"- `{nl_name}`: newsletter list, {n} confirmed subscribers.")
+        n = "an unknown number of confirmed subscribers" if subs is None else \
+            f"{subs} confirmed subscriber{'' if subs == 1 else 's'}"
+        lines.append(f"- `{nl_name}`: newsletter list, {n}.")
     else:
         lines.append("- No newsletter list found on the host yet, so none was copied.")
     if removed:
