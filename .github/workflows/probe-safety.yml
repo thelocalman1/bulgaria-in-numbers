@@ -2,16 +2,21 @@ name: probe safety (temporary)
 on:
   push:
     branches: ["claude/project-thread-zv7de4"]
-    paths: ["probe_safety.py", ".github/workflows/probe-safety.yml"]
+    paths: ["scripts/fetch_road.py", "scripts/fetch_crime.py", "scripts/mvr.py", ".github/workflows/probe-safety.yml"]
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: python probe_safety.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - run: python scripts/fetch_road.py
+      - run: python scripts/fetch_crime.py
       - run: |
           git config user.name probe; git config user.email probe@users.noreply.github.com
-          git add probe && git commit -m "probe files" && git push
+          git add data/road data/crime && git commit -m "test fetch: road and crime data" && git push
