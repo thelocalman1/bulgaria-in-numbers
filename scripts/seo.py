@@ -30,6 +30,9 @@ EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.euro
 BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https://www.bnb.bg"}
 NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
 EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
+ECFIN = {"@type": "Organization", "name": "European Commission", "url": "https://economy-finance.ec.europa.eu"}
+IMF = {"@type": "Organization", "name": "International Monetary Fund", "url": "https://www.imf.org"}
+WB = {"@type": "Organization", "name": "World Bank", "url": "https://www.worldbank.org"}
 KZP = {"@type": "Organization", "name": "Commission for Consumer Protection (Bulgaria)", "url": "https://kolkostruva.bg"}
 
 
@@ -187,6 +190,37 @@ DATASETS = {
         "sources": [(EUROSTAT, "aact_eaa06"), (EUROSTAT, "aact_eaa01")],
         "csv": ["farm-income-per-worker.csv", "farm-output-values.csv"],
         "chart": "farm-productivity",
+    },
+    "/house-prices/": {
+        "name": "House prices in Bulgaria compared with the EU",
+        "description": "How fast home prices are rising in Bulgaria and every EU country, quarter by "
+                       "quarter, for new and existing homes, from Eurostat's house price index.",
+        "keywords": ["house prices", "home prices", "property", "real estate", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "prc_hpi_q")],
+        "csv": ["house-price-index.csv"],
+        "chart": "house-prices",
+    },
+    "/poverty-and-inequality/": {
+        "name": "Poverty and income inequality in Bulgaria compared with the EU",
+        "description": "The share of people at risk of poverty, the poverty line in euros, material "
+                       "deprivation and income inequality in Bulgaria and every EU country, from the "
+                       "EU-SILC survey published by Eurostat.",
+        "keywords": ["poverty", "inequality", "Gini", "living standards", "EU-SILC", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "ilc_li02"), (EUROSTAT, "ilc_peps01n"), (EUROSTAT, "ilc_mdsd11"),
+                    (EUROSTAT, "ilc_di12"), (EUROSTAT, "ilc_di11")],
+        "csv": ["poverty-living-standards.csv"],
+        "chart": "poverty",
+    },
+    "/economic-forecasts/": {
+        "name": "Economic forecasts for Bulgaria from the European Commission, IMF and World Bank",
+        "description": "Forecasts of growth, inflation, unemployment, the budget and government debt in "
+                       "Bulgaria from the European Commission, the IMF and the World Bank, side by side.",
+        "keywords": ["economic forecast", "GDP growth", "outlook", "IMF", "European Commission", "Bulgaria"],
+        "sources": [(ECFIN, "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en"),
+                    (IMF, "https://data.imf.org/en/datasets/IMF.RES:WEO"),
+                    (WB, "https://www.worldbank.org/en/publication/global-economic-prospects")],
+        "csv": ["economic-forecasts.csv"],
+        "chart": "economic-forecasts",
     },
     "/innovation-and-ai/": {
         "name": "AI use and innovation in Bulgarian companies compared with the EU",

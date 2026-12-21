@@ -73,6 +73,7 @@ PAGES = [
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
     ("nrg_pc_", "/electricity-prices/"),
+    ("prc_hpi", "/house-prices/"), ("ilc_", "/poverty-and-inequality/"),
 ]
 NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),
@@ -83,6 +84,8 @@ NSI_PAGES = [
     ("industrial production", "/industrial-production/"),
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
     ("agricultur", "/farm-productivity/"),
+    ("house price", "/house-prices/"), ("dwelling", "/house-prices/"),
+    ("poverty", "/poverty-and-inequality/"), ("income and living", "/poverty-and-inequality/"),
 ]
 BNB_PAGES = [
     ("balance of payments", "/trade-and-investment/"), ("direct investment", "/trade-and-investment/"),

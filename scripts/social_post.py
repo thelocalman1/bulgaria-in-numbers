@@ -74,6 +74,8 @@ TOPIC_TAGS = {
     "state-budget": ["#Budget", "#PublicFinance"],
     "electricity-prices": ["#Electricity", "#Energy"],
     "provinces": ["#Regions", "#Provinces"],
+    "house-prices": ["#HousePrices", "#RealEstate"],
+    "poverty": ["#Poverty", "#Inequality"], "economic-forecasts": ["#Economy", "#Forecast"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 
