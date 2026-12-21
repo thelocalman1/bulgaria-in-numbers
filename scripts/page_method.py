@@ -16,6 +16,9 @@ import fetch_basket
 import fetch_cpi
 import fetch_euro_prices
 import fetch_farm
+import fetch_forecasts
+import fetch_house_prices
+import fetch_poverty
 import fetch_food_inflation
 import fetch_fuel
 import fetch_gdp
@@ -227,6 +230,27 @@ def sources() -> list[dict]:
          "code": f"{fetch_farm.IND_DS}, {fetch_farm.VAL_DS}",
          "when": "First estimate in December, revised the next spring and autumn.",
          "meta": _meta("farm/meta.json")},
+        {"page": ("House prices", "/house-prices/"), "inst": "Eurostat",
+         "what": "House price index for all, new and existing dwellings, compiled in Bulgaria by NSI",
+         "code": fetch_house_prices.DATASET,
+         "when": "Quarterly, about three months after the quarter ends.",
+         "meta": _meta("house-prices/meta.json")},
+        {"page": ("Poverty and inequality", "/poverty-and-inequality/"), "inst": "Eurostat",
+         "what": "EU survey on income and living conditions (EU-SILC), carried out in Bulgaria by NSI: "
+                 "poverty rates, poverty lines, deprivation and income inequality",
+         "code": ", ".join(dict.fromkeys(s[0] for s in fetch_poverty.SPECS.values())),
+         "when": "Once a year; Bulgaria's figures usually come out in the spring after the survey year.",
+         "meta": _meta("poverty/meta.json")},
+        {"page": ("Economic forecasts", "/economic-forecasts/"), "inst": "European Commission",
+         "what": "AMECO database, which carries the Commission's economic forecast",
+         "code": ", ".join(c.split(".")[-1] for c, _h in fetch_forecasts.AMECO_CODES.values()),
+         "when": "Spring and autumn.", "meta": _meta("forecasts/meta.json")},
+        {"page": ("Economic forecasts", "/economic-forecasts/"), "inst": "International Monetary Fund (IMF)",
+         "what": "World Economic Outlook forecasts", "code": ", ".join(fetch_forecasts.IMF_INDICATORS),
+         "when": "Twice a year, in April and October.", "meta": _meta("forecasts/meta.json")},
+        {"page": ("Economic forecasts", "/economic-forecasts/"), "inst": "World Bank",
+         "what": "Global Economic Prospects growth forecast", "code": "NYGDPMKTPKDZ (source 27)",
+         "when": "Twice a year, in January and June.", "meta": _meta("forecasts/meta.json")},
         {"page": ("Innovation and AI", "/innovation-and-ai/"), "inst": "Eurostat",
          "what": "Share of companies with 10 or more staff that use AI",
          "code": inno.get("ai", {}).get("dataset", "isoc_e_aits"),
@@ -346,6 +370,22 @@ def checks() -> list[tuple[str, str]]:
          f"(2015 = 100), a yearly change outside {_num(fetch_farm.CHANGE_RANGE[0] - 100)}% to "
          f"+{_num(fetch_farm.CHANGE_RANGE[1] - 100)}%, or a revision of more than "
          f"{_num(fetch_farm.MAX_REVISION)} index points."),
+        ("House prices",
+         f"A yearly change outside {_num(fetch_house_prices.ANNUAL_RANGE[0])}% to "
+         f"+{_num(fetch_house_prices.ANNUAL_RANGE[1])}%, a jump of more than "
+         f"{_num(fetch_house_prices.MAX_BG_JUMP)} points in Bulgaria's yearly rate in a new quarter, a revision "
+         f"of more than {_num(fetch_house_prices.MAX_REVISION)} points, or a newest quarter more than "
+         f"{fetch_house_prices.MAX_STALENESS_DAYS} days old."),
+        ("Poverty and inequality",
+         f"Any figure outside its plausible range, a revision of more than "
+         f"{_num(fetch_poverty.MAX_REVISION_PC)} points to a stored Bulgarian rate (Gini "
+         f"{_num(fetch_poverty.MAX_REVISION['gini'])}, S80/S20 {_num(fetch_poverty.MAX_REVISION['s80s20'])}, "
+         f"euro amounts 10%), or no survey in the last {fetch_poverty.MAX_STALENESS_YEARS} years."),
+        ("Economic forecasts",
+         f"A source with no forecast published in the last {fetch_forecasts.MAX_VINTAGE_DAYS} days, or a "
+         f"figure outside its plausible range (growth {_num(fetch_forecasts.RANGES['gdp_growth'][0])}% to "
+         f"+{_num(fetch_forecasts.RANGES['gdp_growth'][1])}%). If one source cannot be read, the last stored "
+         f"copy of it stays."),
         ("Innovation and AI",
          f"A revision of more than {_num(fetch_innovation.MAX_REVISION)} points to a published figure."),
         ("Fuel prices",

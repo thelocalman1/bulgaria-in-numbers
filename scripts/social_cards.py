@@ -717,13 +717,84 @@ def card_euro() -> dict | None:
     }
 
 
+def card_house_prices() -> dict | None:
+    import page_house_prices as ph
+    if not ph.available():
+        return None
+    by, meta = ph.load()
+    bg = by[("BG", "TOTAL", "RCH_A")]
+    cur, p = bg[-1], bg[-1]["period"]
+    lead, rest = ph.sentences(by)
+    eu = by.get(("EU27_2020", "TOTAL", "RCH_A"), [])
+    start = bg[-20]["period"] if len(bg) >= 20 else bg[0]["period"]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts([r for r in bg if r["period"] >= start])},
+              {"name": "EU", "color": OTHER, "points": _pts([r for r in eu if r["period"] >= start])}]
+    return {
+        "slug": "house-prices", "path": ph.PATH, "kicker": "Prices",
+        "question": "How fast are home prices rising in Bulgaria?",
+        "figure": ph.signed(cur["value"]),
+        "label": f"Change in house prices from a year earlier, {ph.q_short(p)}" + (", provisional" if ph.prov(cur) else ""),
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda q: q[:4] if q.endswith("Q1") else None, ph.pct,
+                            lambda t: f"{t:g}%"),
+        "caption": f"House prices, change from a year earlier, {ph.q_short(start)} to {ph.q_short(p)}",
+        "source": f"Eurostat, house price index ({meta['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_poverty() -> dict | None:
+    import page_poverty as pp
+    if not pp.available():
+        return None
+    by, meta = pp.load()
+    cur = by[("poverty", "BG")][-1]
+    y = cur["period"]
+    lead, rest = pp.sentences(by)
+    bars = [{"name": COUNTRY_NAMES[g], "value": r["value"], "accent": g == "BG"}
+            for g in ("BG", "RO", "EL", "HR", "EU27_2020") for r in by.get(("poverty", g), []) if r["period"] == y]
+    bars.sort(key=lambda r: r["value"])
+    return {
+        "slug": "poverty", "path": pp.PATH, "kicker": "People",
+        "question": "How many people in Bulgaria live below the poverty line?",
+        "figure": pp.pct(cur["value"]),
+        "label": f"Share of people at risk of poverty, {y} survey",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pp.pct),
+        "caption": f"Share of people with income below 60% of the national median, {y} survey",
+        "source": f"Eurostat, EU-SILC ({meta['datasets']['poverty']['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_forecasts() -> dict | None:
+    import page_forecasts as pf
+    if not pf.available():
+        return None
+    by, meta = pf.load()
+    y = pf.headline_year(by)
+    lead, rest = pf.sentences(by, meta, y)
+    bars = [{"name": {"ec": "EU Commission"}.get(s, pf.SOURCES[s]), "value": by[(s, "BG", "gdp_growth")][y]["value"], "accent": s == "ec"}
+            for s in ("ec", "imf", "wb") if y in by.get((s, "BG", "gdp_growth"), {})]
+    return {
+        "slug": "economic-forecasts", "path": pf.PATH, "kicker": "Economy",
+        "question": f"How fast will Bulgaria's economy grow in {y}?",
+        "figure": pf.signed(by[("ec", "BG", "gdp_growth")][y]["value"]),
+        "label": f"European Commission growth forecast for {y}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pf.signed),
+        "caption": f"Forecasts for Bulgaria's real GDP growth in {y}",
+        "source": "European Commission (AMECO), IMF, World Bank",
+        "post": [lead] + rest[:2],
+    }
+
 # Short display names for the basket bars (labels only; prices come from the data).
 SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chicken",
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
-         card_basket, card_euro]
+         card_basket, card_euro, card_house_prices, card_poverty, card_forecasts]
 
 
 # ---------------------------------------------------------------------------

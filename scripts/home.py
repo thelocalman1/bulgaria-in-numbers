@@ -48,14 +48,17 @@ NUMBERS = ["inflation", "average-wage", "minimum-wage", "unemployment", "populat
 # Homepage tiles under each topic (topic ids from nav.TOPICS): number id, tile name, icon.
 TILES = {
     "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
-               ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket")],
+               ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
+               ("houseprices", "House prices", "home")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
-    "people": [("population", "Population", "population"), ("migration", "Migration", "plane")],
+    "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
+               ("poverty", "Poverty and inequality", "hand-heart")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
-                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship")],
+                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
+                ("forecasts", "Economic forecasts", "telescope")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale")],
@@ -166,6 +169,17 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from page_trade import bn_signed
         return (bn_signed(s["value"]), f"Current account balance, 12 months to {month_name(s['period'])}",
                 "/trade-and-investment/")
+    if key == "houseprices":
+        from page_house_prices import q_short, signed
+        return (signed(s["value"]), f"Change in house prices from a year earlier, {q_short(s['period'])}"
+                + (" (provisional)" if "p" in s.get("status", "") else ""), "/house-prices/")
+    if key == "poverty":
+        return (f"{s['value']:.1f}%", f"Share of people at risk of poverty, {s['period']} survey",
+                "/poverty-and-inequality/")
+    if key == "forecasts":
+        from page_forecasts import signed
+        return (signed(s["value"]), f"European Commission forecast for economic growth in {s['period']}",
+                "/economic-forecasts/")
     if key == "farm":
         from text_euro import signed
         return (signed(s["value"]), f"Change in real farm income per full-time worker, {s['period']}"
