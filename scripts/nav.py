@@ -67,7 +67,7 @@ ICONS = {
 
 # Topic hubs, in menu order: id, name, icon, hub page path, the hub's one-line intro (no
 # figures in it) and its pages (id, menu name, path, icon). The first page's figure leads the hub.
-# Topics without pages (public money, energy, regions) are kept here so that a new source has
+# Topics without pages are kept here so that a new source has
 # a place to go; they appear once their first page is built.
 TOPICS = [
     {"id": "prices", "name": "Prices", "icon": "tag", "path": "/prices/",
@@ -127,8 +127,10 @@ TOPICS = [
         ("rail", "Rail safety", "/rail-safety/", "train-front"),
     ]},
     {"id": "regions", "name": "Regions", "icon": "map-pin", "path": "/regions/",
-     "intro": "How Bulgaria's regions and cities compare with each other.",
-     "pages": []},
+     "intro": "How Bulgaria's provinces and planning regions compare in output, population and jobs.",
+     "pages": [
+        ("provinces", "Provinces compared", "/provinces/", "map-pin"),
+    ]},
 ]
 PAGES = {p[0]: {"topic": t, "name": p[1], "path": p[2], "icon": p[3]} for t in TOPICS for p in t["pages"]}
 HUBS = {t["id"]: t for t in TOPICS}

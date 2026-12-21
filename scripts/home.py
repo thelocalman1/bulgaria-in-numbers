@@ -63,6 +63,7 @@ TILES = {
     "safety": [("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank")],
     "energy": [("electricity", "Electricity prices", "plug")],
+    "regions": [("provinces", "Provinces compared", "map-pin")],
 }
 
 
@@ -158,6 +159,9 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "electricity":
         return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
                 "/electricity-prices/")
+    if key == "provinces":
+        return (f"{s['value']:.1f}×", f"GDP per person in {s['rich']} compared with {s['poor']}, {s['period']}",
+                "/provinces/")
     if key == "vacancies":
         from page_vacancies import q_long
         return f"{s['value']:.1f}%", f"Job vacancy rate, {q_long(s['period'])}", "/job-vacancies/"
