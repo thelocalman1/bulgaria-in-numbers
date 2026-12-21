@@ -39,6 +39,9 @@ import page_health  # noqa: E402
 import page_education  # noqa: E402
 import page_tourism  # noqa: E402
 import page_elections  # noqa: E402
+import page_house_prices  # noqa: E402
+import page_poverty  # noqa: E402
+import page_forecasts  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
@@ -202,13 +205,20 @@ def available_pages() -> set[str]:
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
              "electricity": page_electricity, "health": page_health, "education": page_education,
-             "tourism": page_tourism, "elections": page_elections}
+             "tourism": page_tourism, "elections": page_elections,
+             "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
     "health": [("health.csv", "health.csv")],
     "education": [("education.csv", "education.csv")],
     "tourism": [("tourism.csv", "tourism.csv")],
     "elections": [("turnout.csv", "election-turnout.csv"), ("results.csv", "election-results.csv")],
+    "houseprices": [("house_price_index.csv", "house-price-index.csv")],
+    "poverty": [("poverty_living_standards.csv", "poverty-living-standards.csv")],
+    "forecasts": [("forecasts.csv", "economic-forecasts.csv")],
+    "houseprices": [("house_price_index.csv", "house-price-index.csv")],
+    "poverty": [("poverty_living_standards.csv", "poverty-living-standards.csv")],
+    "forecasts": [("forecasts.csv", "economic-forecasts.csv")],
     "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
                     ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),

@@ -60,6 +60,10 @@ ICONS = {
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "plug": '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
     "scale": '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    # house prices, poverty, forecasts (Lucide "house", "hand-heart", "telescope")
+    "home": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    "hand-heart": '<path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/>',
+    "telescope": '<path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -71,12 +75,13 @@ ICONS = {
 TOPICS = [
     {"id": "prices", "name": "Prices", "icon": "tag", "path": "/prices/",
      "intro": "How fast prices are rising in Bulgaria, what fuel and a basket of staple foods cost, "
-              "and how prices have moved since the switch to the euro.",
+              "how prices have moved since the switch to the euro and how fast home prices are rising.",
      "pages": [
         ("inflation", "Inflation", "/inflation/", "trending-up"),
         ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
         ("fuel", "Fuel prices", "/fuel-prices/", "fuel"),
         ("basket", "Shopping basket", "/shopping-basket/", "basket"),
+        ("houseprices", "House prices", "/house-prices/", "home"),
     ]},
     {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
      "intro": "What people in Bulgaria earn, how many are out of work and how many jobs employers "
@@ -88,10 +93,11 @@ TOPICS = [
     ]},
     {"id": "people", "name": "People", "icon": "people", "path": "/people/",
      "intro": "How many people live in Bulgaria, how many are born and die each year, and who moves "
-              "to and from the country.",
+              "to and from the country, and how many live below the poverty line.",
      "pages": [
         ("population", "Population", "/population/", "population"),
         ("migration", "Migration", "/migration/", "plane"),
+        ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
     ]},
     {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
@@ -103,7 +109,8 @@ TOPICS = [
     ]},
     {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
      "intro": "The size of Bulgaria's economy per person, what its factories and farms produce, how "
-              "companies use new technology, how the country trades with the world and how many tourists it draws.",
+              "companies use new technology, how the country trades with the world, how many tourists it "
+              "draws and where forecasters expect the economy to go.",
      "pages": [
         ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
         ("industry", "Industrial production", "/industrial-production/", "cog"),
@@ -111,6 +118,7 @@ TOPICS = [
         ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
         ("tourism", "Tourism", "/tourism/", "luggage"),
+        ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
     ]},
     {"id": "public-money", "name": "Public money", "icon": "coins", "path": "/public-money/",
      "intro": "What the Bulgarian state collects and spends, what it owes and what it pays out in pensions.",

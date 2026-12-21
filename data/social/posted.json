@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-20",
+ "last_post_day": "2026-12-21",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -14,7 +14,8 @@
   "gdp-per-person-2026-12-17",
   "inflation-nov-2026-article-2026-12-17",
   "current-account-2026-article-2026-12-18",
-  "budget-debt-2026-article-2026-12-19"
+  "budget-debt-2026-article-2026-12-19",
+  "electricity-prices-2026-article-2026-12-20"
  ],
  "note": "First X post 2026-12-14, tweet 2132474497274204512. Cards are seeded on the next live run.",
  "cards": {

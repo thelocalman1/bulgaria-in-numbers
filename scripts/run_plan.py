@@ -107,6 +107,12 @@ SOURCES = [
            watch=r"/tourism/", paths=("scripts/eurostat_topic.py",)),
     # CIK has no feed or calendar here; the daily full check picks up a new election's final page.
     Source("elections", "fetch_elections.py", daily_only=True),
+    Source("houseprices", "fetch_house_prices.py", ("prc_hpi_q",), calendar=r"House price", watch=r"/house-prices/"),
+    Source("poverty", "fetch_poverty.py", ("ilc_li02", "ilc_peps01n", "ilc_mdsd11", "ilc_di12", "ilc_di11",
+                                           "ilc_mdes01", "ilc_li01", "ilc_di03"),
+           calendar=r"[Pp]overty|living conditions", watch=r"/poverty-and-inequality/"),
+    # EC, IMF and World Bank forecasts come a few times a year; the daily full check finds them.
+    Source("forecasts", "fetch_forecasts.py", daily_only=True),
     # The Weekly Oil Bulletin usually comes out on Monday or Tuesday, sometimes later in a
     # holiday week; a check is four seconds and builds nothing unless a new week appeared.
     Source("fuel", "fetch_fuel.py", weekdays=(0, 1, 2, 3)),
