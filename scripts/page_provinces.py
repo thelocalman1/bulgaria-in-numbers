@@ -85,6 +85,24 @@ def full_year(rows: list[dict], geos: list[str], **match) -> str:
     return max(y for y, g in have.items() if set(geos) <= g)
 
 
+BREAK_JUMP = 0.05   # a province changing by more than 5% in one year is a break in the series
+
+
+def series_breaks(pop: list[dict], provinces: list[str], last: str) -> list[tuple[str, list[str]]]:
+    """Years in the last ten in which a province's population jumps by more than BREAK_JUMP from
+    the year before. Eurostat's series for Sofia city and Sofia province has such a jump in 2013
+    (Sofia province +53%, Sofia city -11%) and the 2021 census correction another; comparing
+    across a break would show a change that never happened, so the comparison starts after it."""
+    d = {(r["geo"], r["period"]): r["value"] for r in pop}
+    out = []
+    for y in range(int(last) - 9, int(last) + 1):
+        hit = [g for g in provinces if (g, str(y - 1)) in d and (g, str(y)) in d
+               and abs(d[(g, str(y))] / d[(g, str(y - 1))] - 1) > BREAK_JUMP]
+        if hit:
+            out.append((str(y), hit))
+    return out
+
+
 def whole(v: float) -> str:
     return f"{v:,.0f}"
 
@@ -107,7 +125,8 @@ def facts(meta, provinces, pop, change, gdp, labour) -> dict:
     poor = min(provinces, key=lambda g: pps[g])
     py = full_year(pop, provinces)
     people = values(pop, py)
-    base_year = str(int(py) - 10)
+    breaks = series_breaks(pop, provinces, py)
+    base_year = max([str(int(py) - 10)] + [y for y, _g in breaks])
     then = values(pop, base_year)
     ten = {g: (people[g] / then[g] - 1) * 100 for g in provinces if g in then}
     cy = full_year(change, provinces, indic_de="GROWRT")
@@ -119,7 +138,7 @@ def facts(meta, provinces, pop, change, gdp, labour) -> dict:
         "bg_pps": values(gdp, gy, unit="PPS_HAB_EU27_2020").get("BG"),
         "below_half": sorted(g for g in provinces if pps[g] < 50),
         "py": py, "people": people, "total": people.get("BG") or sum(people[g] for g in provinces),
-        "base_year": base_year, "ten": ten,
+        "base_year": base_year, "ten": ten, "breaks": breaks,
         "cy": cy, "growrt": values(change, cy, indic_de="GROWRT"),
         "natrt": values(change, cy, indic_de="NATGROWRT"), "migrt": values(change, cy, indic_de="CNMIGRATRT"),
         "ly": ly, "unemp": values(labour, ly, indicator="unemployment_rate"),
@@ -154,7 +173,7 @@ def sentences(meta, f: dict) -> tuple[str, list[str]]:
     most = min(f["ten"], key=f["ten"].get)
     best = max(f["ten"], key=f["ten"].get)
     pop = (f"On January 1, {f['py']}, {share:.1f}% of Bulgaria's {whole(f['total'])} people lived in "
-           f"Sofia city. Over the ten years from {f['base_year']}, the population fell in "
+           f"Sofia city. Between {f['base_year']} and {f['py']}, the population fell in "
            f"{len(fell)} of the 28 provinces")
     pop += (f", most steeply in {n(most)} ({viz.signed(f['ten'][most])}%)" if fell else "")
     if f["ten"][best] >= 0:
@@ -326,6 +345,13 @@ def build(page, fmt_date) -> tuple[str, dict]:
                 f'code {e(d["dataset"])}. Updated by Eurostat {fmt_date(d.get("eurostat_updated", "")[:10])}. '
                 f'<a href="{e(d["query_url"])}">API query</a></dd>')
 
+    break_note = ""
+    if f["breaks"]:
+        y, gs = f["breaks"][-1]
+        break_note = (f" The comparison starts in {f['base_year']} because Eurostat's figures for "
+                      f"{_list([n(g) for g in gs])} jump by more than {BREAK_JUMP * 100:.0f}% between "
+                      f"{int(y) - 1} and {y}, a break in the series (for example a census correction) "
+                      f"rather than a real change.")
     ratio = f["ratio_eur"]
     body = f"""
 <article class="indicator">
@@ -375,8 +401,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Where the population grew and shrank since {f['base_year']}</h2>
     <p>{e(rest[1])}</p>
     {div}
-    <p class="note">Change in the population on January 1, {f['base_year']} to January 1, {py}.
-    Census years can bring breaks, when the count of residents is corrected.</p>
+    <p class="note">Change in the population from January 1, {f['base_year']} to January 1, {py}.{e(break_note)}</p>
   </section>
 
   <section class="block">

@@ -273,11 +273,43 @@ def rail_killed():
     return _rail_nsi("killed", "People killed on the railways", "People killed in rail accidents")
 
 
+def _regions_src(key: str) -> dict:
+    m = _meta("regions/meta.json")
+    return eurostat_src(m["datasets"][key]["dataset"], m["retrieved"])
+
+
+def sofia_city_population():
+    r = _last(_rows("regions/province_population.csv"), geo="BG411")
+    return ("regions", "Population of Sofia city", whole(float(r["value"])),
+            f"People living in Sofia city on January 1, {r['period']}", _regions_src("population"), "/provinces/")
+
+
+def _region_unemployment(highest: bool):
+    import page_provinces as pp
+    rows = [r for r in _rows("regions/region_labour.csv") if r["indicator"] == "unemployment_rate"
+            and r["geo"] in pp.REGION_EN]
+    y = max(r["period"] for r in rows)
+    pick = (max if highest else min)((r for r in rows if r["period"] == y), key=lambda r: float(r["value"]))
+    word = "Highest" if highest else "Lowest"
+    return ("regions", f"{word} regional unemployment rate", pct(float(pick["value"])),
+            f"Unemployment rate in the {pp.REGION_EN[pick['geo']]} region, the {word.lower()} of six, {y}",
+            _regions_src("unemployment"), "/provinces/")
+
+
+def region_unemployment_high():
+    return _region_unemployment(True)
+
+
+def region_unemployment_low():
+    return _region_unemployment(False)
+
+
 EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants,
           gdp_euros, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          rail_accidents, rail_killed]
+          rail_accidents, rail_killed, sofia_city_population, region_unemployment_high,
+          region_unemployment_low]
 
 
 # The homepage tiles are named after their page; in a table of figures the figure's own name reads better.
