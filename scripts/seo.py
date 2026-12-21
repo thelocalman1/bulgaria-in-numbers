@@ -134,6 +134,18 @@ DATASETS = {
         "csv": ["job-vacancy-rate.csv", "job-vacancies-nsi.csv"],
         "chart": "job-vacancies",
     },
+    "/provinces/": {
+        "name": "Bulgaria's provinces compared: GDP per person, population and jobs",
+        "description": "GDP per person in euros and in purchasing power for each of Bulgaria's "
+                       "provinces, population and its change, births minus deaths and net migration, "
+                       "and unemployment and employment in the six planning regions, from Eurostat.",
+        "keywords": ["provinces", "regions", "regional GDP", "population", "Bulgaria"],
+        "sources": [(EUROSTAT, "nama_10r_3gdp"), (EUROSTAT, "demo_r_pjanaggr3"), (EUROSTAT, "demo_r_gind3"),
+                    (EUROSTAT, "lfst_r_lfu3rt"), (EUROSTAT, "lfst_r_lfe2emprt")],
+        "csv": ["provinces-population.csv", "provinces-population-change.csv", "provinces-gdp.csv",
+                "regions-labour.csv"],
+        "chart": "provinces-gdp",
+    },
     "/government-debt-and-budget/": {
         "name": "Bulgaria's government debt and budget deficit compared with the EU",
         "description": "Quarterly government debt and yearly budget balance for Bulgaria, the EU and "

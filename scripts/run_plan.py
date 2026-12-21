@@ -89,6 +89,9 @@ SOURCES = [
            watch=r"^(Eurostat|Euro indicators).*/industrial-production/"),
     Source("industrynsi", "fetch_industry_nsi.py", watch=r"^NSI \|.*/industrial-production/"),
     Source("vacancies", "fetch_vacancies.py", ("jvs_q_r21",), watch=r"/job-vacancies/"),
+    Source("regions", "fetch_regions.py",
+           ("demo_r_pjanaggr3", "demo_r_gind3", "nama_10r_3gdp", "lfst_r_lfu3rt", "lfst_r_lfe2emprt"),
+           watch=r"/provinces/"),
     Source("publicfinance", "fetch_public_finances.py",
            ("gov_10q_ggdebt", "gov_10dd_edpt1", "gov_10a_main", "gov_10a_exp"), watch=r"/government-debt-and-budget/"),
     # Ember's monthly wholesale file has no feed; the daily full check picks up a new month.

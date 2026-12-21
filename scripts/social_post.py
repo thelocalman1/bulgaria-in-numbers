@@ -75,6 +75,7 @@ TOPIC_TAGS = {
     "electricity-prices": ["#Electricity", "#Energy"],
     "health": ["#Health", "#LifeExpectancy"], "education": ["#Education", "#Schools"],
     "tourism": ["#Tourism", "#Travel"], "elections": ["#Elections", "#Turnout"],
+    "provinces": ["#Regions", "#Provinces"],
     "house-prices": ["#HousePrices", "#RealEstate"],
     "poverty": ["#Poverty", "#Inequality"], "economic-forecasts": ["#Economy", "#Forecast"],
 }
