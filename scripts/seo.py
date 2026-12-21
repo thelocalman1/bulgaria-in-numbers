@@ -194,7 +194,7 @@ DATASETS = {
                        "with a degree, adult learning and government spending on education, compared "
                        "with every EU country, from Eurostat.",
         "keywords": ["education", "early school leavers", "tertiary education", "schools", "Bulgaria", "EU"],
-        "sources": [(EUROSTAT, "edat_lfse_14"), (EUROSTAT, "edat_lfse_03"), (EUROSTAT, "trng_lfse_01"),
+        "sources": [(EUROSTAT, "edat_lfse_14"), (EUROSTAT, "edat_lfse_03"), (EUROSTAT, "trng_lfse_01"), (EUROSTAT, "sdg_04_40"),
                     (EUROSTAT, "gov_10a_exp")],
         "csv": ["education.csv"],
         "chart": "early-school-leavers",
@@ -205,7 +205,7 @@ DATASETS = {
                        "Bulgaria each month, guests from abroad and from Bulgaria, and nights per "
                        "resident compared with the EU, from Eurostat.",
         "keywords": ["tourism", "tourist nights", "hotels", "travel", "Bulgaria", "EU"],
-        "sources": [(EUROSTAT, "tour_occ_nim"), (EUROSTAT, "tour_occ_arm"), (EUROSTAT, "tour_occ_ninat")],
+        "sources": [(EUROSTAT, "tour_occ_nim"), (EUROSTAT, "tour_occ_arm"), (EUROSTAT, "tour_occ_ninat"), (EUROSTAT, "tour_occ_arnat")],
         "csv": ["tourism.csv"],
         "chart": "tourist-nights",
     },

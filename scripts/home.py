@@ -168,15 +168,15 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return (signed(s["value"]), f"Change in real farm income per full-time worker, {s['period']}"
                 + (" (first estimate)" if "e" in s.get("status", "") else ""), "/farm-productivity/")
     if key == "health":
-        return (f"{s['value']:.1f} years", f"Life expectancy at birth, {s['period']}"
+        return (f"{s['value']:.1f}", f"Life expectancy at birth in years, {s['period']}"
                 + (" (estimate)" if "e" in s.get("status", "") else ""), "/health/")
     if key == "education":
         return (f"{s['value']:.1f}%", f"Young people aged 18 to 24 who left school early, {s['period']}", "/education/")
     if key == "elections":
         return f"{s['value']:.1f}%", f"Turnout, {s['label']}", "/elections/"
     if key == "tourism":
-        from page_tourism import big
-        return (big(s["value"]), f"Nights spent at tourist accommodation, {month_name(s['period'])}", "/tourism/")
+        return (f"{s['value'] / 1e6:.1f}", f"Million nights spent at tourist accommodation, {month_name(s['period'])}",
+                "/tourism/")
     if key == "petrol":
         from text_fuel import day, eur
         return eur(s["value"]), f"Average price of a liter of petrol, week of {day(s['period'])}", "/fuel-prices/"

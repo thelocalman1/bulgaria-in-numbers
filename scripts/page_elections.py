@@ -42,6 +42,7 @@ ENGLISH = {
     "ПП МЕЧ": "MECh",
     "АЛИАНС ЗА ПРАВА И СВОБОДИ – АПС": "Alliance for Rights and Freedoms (APS)",
     "БЪЛГАРСКИ ВЪЗХОД": "Bulgarian Rise",
+    "СИНЯ БЪЛГАРИЯ": "Blue Bulgaria",
     "ИЗПРАВИ СЕ! МУТРИ ВЪН!": "Stand Up! Thugs Out!",
 }
 
@@ -50,35 +51,41 @@ _TR = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "
        "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sht", "ъ": "a", "ь": "y", "ю": "yu", "я": "ya"}
 
 
+SMALL = {"за", "на", "и", "в", "с", "от", "до", "по"}
+
+
+def _tr_word(w: str) -> str:
+    low = w.lower()
+    t = re.sub(r"ия$", "ia", low)
+    t = "".join(_TR.get(c, c) for c in t)
+    if w.isupper() and len(w) > 1:
+        return t.upper()
+    if w[:1].isupper():
+        return t[:1].upper() + t[1:]
+    return t
+
+
 def translit(s: str) -> str:
-    """Bulgarian official transliteration ('ия' at the end of a word is 'ia')."""
-    s = re.sub(r"ия\b", "\x01", s)
-    s = re.sub(r"ИЯ\b", "\x02", s)
-    out = []
-    for ch in s:
-        low = ch.lower()
-        if ch == "\x01":
-            out.append("ia")
-        elif ch == "\x02":
-            out.append("IA")
-        elif low in _TR:
-            t = _TR[low]
-            out.append(t if ch == low else (t.upper() if len(t) == 1 or not ch.isupper() else t.capitalize()))
-        else:
-            out.append(ch)
-    text = "".join(out)
-    return text
+    """Bulgarian official transliteration (Transliteration Act; 'ия' at the end of a word is 'ia')."""
+    return re.sub(r"[А-Яа-я]+", lambda m: _tr_word(m.group()), s)
 
 
 def name(n: str, kind: str) -> str:
     if n in ENGLISH:
         return ENGLISH[n]
     if kind == "president":
-        return translit(re.sub(r"\s+и\s+", " and ", n))
-    t = translit(n)
-    if t.isupper() and len(t) > 4:          # CIK writes most party names in capitals
-        t = " ".join(w if len(w) <= 4 else w.capitalize() for w in t.split())
-    return t
+        # "Iliana Malinova Yotova and Kiril ..." -> the presidential candidate's first and last name
+        person = re.split(r"\s+и\s+", n)[0].split()
+        return translit(f"{person[0]} {person[-1]}" if len(person) > 1 else n)
+    words = []
+    for w in n.split():
+        if w.lower() in SMALL:
+            words.append(translit(w.lower()))
+        elif w.isupper() and len(re.sub(r"[^А-Я]", "", w)) > 4:   # CIK writes most party names in capitals
+            words.append(translit(re.sub(r"[А-Я]+", lambda m: m.group().capitalize(), w)))
+        else:
+            words.append(translit(w))
+    return " ".join(words)
 
 
 def available() -> bool:
@@ -123,18 +130,20 @@ def rows_for(results: list[dict], t: dict) -> list[dict]:
 
 def sentences(turnout: list[dict], results: list[dict]) -> tuple[str, list[str]]:
     last = turnout[-1]
-    lead = (f"{last['turnout']:.1f}% of voters on the electoral lists cast a ballot in Bulgaria's most recent "
-            f"national vote, the {KIND[last['kind']]} election"
-            f"{' (round ' + str(last['round']) + ')' if last['kind'] == 'president' else ''} on {day(last['date'])}, "
-            f"according to the Central Election Commission.")
+    what = {"parliament": "the election for the National Assembly", "europe": "the European Parliament election",
+            "president": ("the second round of the presidential election" if last["round"] == 2
+                          else "the presidential election")}[last["kind"]]
+    lead = (f"In Bulgaria's most recent national vote, {what} on {day(last['date'])}, "
+            f"{last['turnout']:.1f}% of voters on the electoral lists cast a ballot, according to the "
+            f"Central Election Commission.")
     rest = []
     parl = [t for t in turnout if t["kind"] == "parliament"]
     if len(parl) >= 2:
         hi = max(parl, key=lambda t: t["turnout"])
         lo = min(parl, key=lambda t: t["turnout"])
         rest.append(f"Bulgarians have elected a new National Assembly {len(parl)} times since {parl[0]['date'][:4]}. "
-                    f"Turnout in those votes ranged from {lo['turnout']:.1f}% in {day(lo['date'])} to "
-                    f"{hi['turnout']:.1f}% in {day(hi['date'])}.")
+                    f"Turnout in those votes ranged from {lo['turnout']:.1f}% on {day(lo['date'])} to "
+                    f"{hi['turnout']:.1f}% on {day(hi['date'])}.")
     lp = parl[-1] if parl else None
     if lp:
         top = rows_for(results, lp)[0]
@@ -192,8 +201,8 @@ def pres_block(results: list[dict], tours: list[dict]) -> str:
     return f"""
   <section class="block">
     <h2>The latest presidential election</h2>
-    <p>Candidates run in pairs, for president and vice president; the first name is the presidential candidate.
-    The first round shows the six pairs with the most votes.</p>
+    <p>Candidates run in pairs, for president and vice president; the names below are the presidential
+    candidates. The first round shows the six pairs with the most votes.</p>
     {"".join(parts)}
     <p class="note"><a href="{e(tours[-1]['url'])}">Results on the CIK website</a>.</p>
   </section>"""
