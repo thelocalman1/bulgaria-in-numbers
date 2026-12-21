@@ -11,16 +11,18 @@
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261215-3",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-4",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261216-2",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261216-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261217-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261217-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261217-1",
   "https://ec.europa.eu/eurostat/product?code=wdn-20261217-1",
   "https://ec.europa.eu/eurostat/product?code=wdn-20261218-1",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261218-2"
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261218-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261221-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261221-1"
  ],
  "Euro indicators": [
   "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
@@ -81,7 +83,10 @@
   "Monetary policy decisions https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
   "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A) https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
   "ECB wage tracker at 2.7% in 2027 https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-  "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates) https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
+  "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates) https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+  "Philip R. Lane: The December 2026 monetary policy decision https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+  "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+  "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html"
  ],
  "ECB statistical releases": [
   "Euro area monthly balance of payments: July 2026 https://www.ecb.europa.eu//press/stats/bop/2026/html/ecb.bp260918~ef4843e4f5.en.html",
@@ -267,7 +272,9 @@
   "EU and United Kingdom agree 2027 fishing opportunities worth more than €1.55 billion for EU fishers https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2885",
   "Statement by President von der Leyen on the attacks by Russia on commercial vessels in the Black sea https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2887",
   "Joint Statement by HR/VP Kallas and Commissioners Suica and Lahbib on latest executions in Jordan https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2889",
-  "President von der Leyen visits Serbia to express solidarity following the devastating explosion in Barič. https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890"
+  "Commission clears €3 billion French compensation for La Poste's three public service missions under State aid rules https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2881",
+  "President von der Leyen visits Serbia to express solidarity following the devastating explosion in Barič. https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
+  "Daily News 21 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
