@@ -241,6 +241,7 @@ jobs:
         if: contains(steps.plan.outputs.due, ' elections ')
         continue-on-error: true
         run: python scripts/fetch_elections.py
+
       - name: Fetch and validate house prices (Eurostat prc_hpi_q)
         id: houseprices
         if: contains(steps.plan.outputs.due, ' houseprices ')
