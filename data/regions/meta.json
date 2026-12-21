@@ -1,0 +1,74 @@
+{
+  "institution": "Eurostat",
+  "retrieved": "2026-12-20",
+  "names": {
+    "BG311": "Vidin",
+    "BG312": "Montana",
+    "BG313": "Vratsa",
+    "BG314": "Pleven",
+    "BG315": "Lovech",
+    "BG321": "Veliko Tarnovo",
+    "BG322": "Gabrovo",
+    "BG323": "Ruse",
+    "BG324": "Razgrad",
+    "BG325": "Silistra",
+    "BG331": "Varna",
+    "BG332": "Dobrich",
+    "BG333": "Shumen",
+    "BG334": "Targovishte",
+    "BG341": "Burgas",
+    "BG342": "Sliven",
+    "BG343": "Yambol",
+    "BG344": "Stara Zagora",
+    "BG411": "Sofia (stolitsa)",
+    "BG412": "Sofia",
+    "BG413": "Blagoevgrad",
+    "BG414": "Pernik",
+    "BG415": "Kyustendil",
+    "BG421": "Plovdiv",
+    "BG422": "Haskovo",
+    "BG423": "Pazardzhik",
+    "BG424": "Smolyan",
+    "BG425": "Kardzhali",
+    "BG31": "Severozapaden",
+    "BG32": "Severen tsentralen",
+    "BG33": "Severoiztochen",
+    "BG34": "Yugoiztochen",
+    "BG41": "Yugozapaden",
+    "BG42": "Yuzhen tsentralen",
+    "BG": "Bulgaria",
+    "EU27_2020": "European Union - 27 countries (from 2020)"
+  },
+  "datasets": {
+    "population": {
+      "dataset": "demo_r_pjanaggr3",
+      "dataset_label": "Population on 1 January by broad age group, sex and NUTS 3 region",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_pjanaggr3?sex=T&age=TOTAL&sinceTimePeriod=2000&geo=BG311&geo=BG312&geo=BG313&geo=BG314&geo=BG315&geo=BG321&geo=BG322&geo=BG323&geo=BG324&geo=BG325&geo=BG331&geo=BG332&geo=BG333&geo=BG334&geo=BG341&geo=BG342&geo=BG343&geo=BG344&geo=BG411&geo=BG412&geo=BG413&geo=BG414&geo=BG415&geo=BG421&geo=BG422&geo=BG423&geo=BG424&geo=BG425&geo=BG&lang=EN"
+    },
+    "change": {
+      "dataset": "demo_r_gind3",
+      "dataset_label": "Population change - Demographic balance and crude rates at regional level (NUTS 3) ",
+      "eurostat_updated": "2026-07-21T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_gind3?indic_de=GROWRT&indic_de=NATGROWRT&indic_de=CNMIGRATRT&sinceTimePeriod=2005&geo=BG311&geo=BG312&geo=BG313&geo=BG314&geo=BG315&geo=BG321&geo=BG322&geo=BG323&geo=BG324&geo=BG325&geo=BG331&geo=BG332&geo=BG333&geo=BG334&geo=BG341&geo=BG342&geo=BG343&geo=BG344&geo=BG411&geo=BG412&geo=BG413&geo=BG414&geo=BG415&geo=BG421&geo=BG422&geo=BG423&geo=BG424&geo=BG425&geo=BG&lang=EN"
+    },
+    "gdp": {
+      "dataset": "nama_10r_3gdp",
+      "dataset_label": "Gross domestic product (GDP) at current market prices by NUTS 3 region",
+      "eurostat_updated": "2026-02-10T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10r_3gdp?unit=EUR_HAB&unit=PPS_EU27_2020_HAB&unit=PPS_HAB_EU27_2020&sinceTimePeriod=2000&geo=BG311&geo=BG312&geo=BG313&geo=BG314&geo=BG315&geo=BG321&geo=BG322&geo=BG323&geo=BG324&geo=BG325&geo=BG331&geo=BG332&geo=BG333&geo=BG334&geo=BG341&geo=BG342&geo=BG343&geo=BG344&geo=BG411&geo=BG412&geo=BG413&geo=BG414&geo=BG415&geo=BG421&geo=BG422&geo=BG423&geo=BG424&geo=BG425&geo=BG&lang=EN"
+    },
+    "unemployment": {
+      "dataset": "lfst_r_lfu3rt",
+      "dataset_label": "Unemployment rates by educational attainment level and NUTS 2 region",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_r_lfu3rt?sex=T&age=Y15-74&isced11=TOTAL&unit=PC&sinceTimePeriod=2005&geo=BG31&geo=BG32&geo=BG33&geo=BG34&geo=BG41&geo=BG42&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "employment": {
+      "dataset": "lfst_r_lfe2emprt",
+      "dataset_label": "Employment rates by NUTS 2 region",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_r_lfe2emprt?sex=T&age=Y20-64&unit=PC&sinceTimePeriod=2005&geo=BG31&geo=BG32&geo=BG33&geo=BG34&geo=BG41&geo=BG42&geo=BG&geo=EU27_2020&lang=EN"
+    }
+  }
+}

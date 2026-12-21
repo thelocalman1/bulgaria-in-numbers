@@ -36,6 +36,7 @@ import fetch_unemployment
 import fetch_migration
 import fetch_trade
 import fetch_vacancies
+import fetch_regions
 import fetch_wages
 
 DATA = ROOT / "data"
@@ -182,6 +183,17 @@ def sources() -> list[dict]:
          "what": "Job vacancies, occupied posts and job vacancy rate at the end of the quarter",
          "code": fetch_vacancies.NSI_FILE, "when": "Quarterly.",
          "meta": _meta("vacancies/meta.json").get("nsi", {})},
+        {"page": ("Provinces compared", "/provinces/"), "inst": "Eurostat",
+         "what": "Population on January 1, population change rates and GDP per person (euros and "
+                 "purchasing power) for the 28 provinces (NUTS 3)",
+         "code": f"{fetch_regions.POP_DS}, {fetch_regions.CHANGE_DS}, {fetch_regions.GDP_DS}",
+         "when": "Once a year; GDP per province about 14 months after the year ends.",
+         "meta": _meta("regions/meta.json")},
+        {"page": ("Provinces compared", "/provinces/"), "inst": "Eurostat",
+         "what": "Unemployment rate (age 15 to 74) and employment rate (age 20 to 64) for the six "
+                 "planning regions (NUTS 2), from the Labour Force Survey",
+         "code": f"{fetch_regions.UNEMP_DS}, {fetch_regions.EMP_DS}",
+         "when": "Once a year, in spring for the previous year.", "meta": _meta("regions/meta.json")},
         {"page": ("Rail safety", "/rail-safety/"), "inst": "Eurostat",
          "what": "Significant rail accidents and their victims, and train-kilometers, for the "
                  "accident rate per million train-km",
@@ -320,6 +332,13 @@ def checks() -> list[tuple[str, str]]:
          f"a move of more than {_num(fetch_vacancies.MAX_JUMP)} points in a new quarter, a revision of more "
          f"than {_num(fetch_vacancies.MAX_REVISION)} point, or a newest quarter more than "
          f"{fetch_vacancies.MAX_STALENESS_DAYS} days old."),
+        ("Provinces compared",
+         f"A province missing from the newest year, provinces that do not add up to the national "
+         f"population within {_pct(fetch_regions.POP_SUM_TOLERANCE)}, GDP per person outside "
+         f"{_num(fetch_regions.GDP_PCT_RANGE[0])}% to {_num(fetch_regions.GDP_PCT_RANGE[1])}% of the EU average, "
+         f"a revision of more than {_pct(fetch_regions.MAX_POP_REVISION)} to a population or "
+         f"{_pct(fetch_regions.MAX_GDP_REVISION)} to GDP per person, or a newest population year more than "
+         f"{fetch_regions.MAX_POP_AGE_YEARS} years old."),
         ("Rail safety",
          f"Bulgarian accidents outside {fetch_rail.BG_ACC_RANGE[0]} to {fetch_rail.BG_ACC_RANGE[1]} a year, "
          f"train-km outside {fetch_rail.BG_TKM_RANGE[0] / 1000:g} to {fetch_rail.BG_TKM_RANGE[1] / 1000:g} "
