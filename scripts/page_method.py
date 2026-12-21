@@ -16,6 +16,10 @@ import fetch_basket
 import fetch_cpi
 import fetch_euro_prices
 import fetch_farm
+import fetch_elections
+import fetch_education
+import fetch_health
+import fetch_tourism
 import fetch_forecasts
 import fetch_house_prices
 import fetch_poverty
@@ -217,6 +221,24 @@ def sources() -> list[dict]:
          "code": f"{fetch_farm.IND_DS}, {fetch_farm.VAL_DS}",
          "when": "First estimate in December, revised the next spring and autumn.",
          "meta": _meta("farm/meta.json")},
+        *[{"page": (name, path), "inst": "Eurostat", "what": what,
+           "code": ", ".join(sorted({x.dataset for x in mod.SERIES})), "when": when,
+           "meta": _meta(f"{folder}/meta.json")}
+          for name, path, mod, folder, what, when in (
+            ("Health", "/health/", fetch_health, "health",
+             "Life expectancy, health spending, out-of-pocket payments, infant mortality, unmet need for "
+             "care and doctors per 100,000 people", "Once a year for each figure, at different times."),
+            ("Education", "/education/", fetch_education, "education",
+             "Early leavers from education and training, degree holders aged 25 to 34, adult learning "
+             "and government spending on education", "Once a year; the survey figures each spring."),
+            ("Tourism", "/tourism/", fetch_tourism, "tourism",
+             "Nights spent and guest arrivals at tourist accommodation, by guests from abroad and from "
+             "Bulgaria, and nights per 1,000 residents", "Monthly, about two months after the month ends."))],
+        {"page": ("Elections", "/elections/"), "inst": "Central Election Commission (CIK)",
+         "what": "National results and protocol of each vote for the National Assembly, President and "
+                 "European Parliament since 2021",
+         "code": "results.cik.bg, national results pages", "when": "After each national election.",
+         "meta": _meta("elections/meta.json")},
         {"page": ("House prices", "/house-prices/"), "inst": "Eurostat",
          "what": "House price index for all, new and existing dwellings, compiled in Bulgaria by NSI",
          "code": fetch_house_prices.DATASET,
@@ -354,6 +376,16 @@ def checks() -> list[tuple[str, str]]:
          f"(2015 = 100), a yearly change outside {_num(fetch_farm.CHANGE_RANGE[0] - 100)}% to "
          f"+{_num(fetch_farm.CHANGE_RANGE[1] - 100)}%, or a revision of more than "
          f"{_num(fetch_farm.MAX_REVISION)} index points."),
+        ("Health, education and tourism",
+         "A value outside the range set for each figure (for example life expectancy outside "
+         f"{_num(fetch_health.LIFE_RANGE[0])} to {_num(fetch_health.LIFE_RANGE[1])} years), a Bulgarian "
+         "figure that is older than expected, a stored figure that disappears, or a large revision "
+         f"(for example more than {_num(fetch_education.MAX_REVISION)} points for the education shares)."),
+        ("Elections",
+         "A vote whose count is not complete is left out until it is. A turnout outside "
+         f"{_num(fetch_elections.TURNOUT_RANGE[0])}% to {_num(fetch_elections.TURNOUT_RANGE[1])}%, seats "
+         "that do not add up to the size of the parliament, vote shares that do not add up to 100%, or a "
+         "stored election that disappears."),
         ("House prices",
          f"A yearly change outside {_num(fetch_house_prices.ANNUAL_RANGE[0])}% to "
          f"+{_num(fetch_house_prices.ANNUAL_RANGE[1])}%, a jump of more than "

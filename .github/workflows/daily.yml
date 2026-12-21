@@ -224,6 +224,30 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_farm.py
 
+      - name: Fetch and validate health figures (Eurostat demo_mlexpec, hlth_sha11_hf, demo_minfind, hlth_silc_08, hlth_rs_prs2)
+        id: health
+        if: contains(steps.plan.outputs.due, ' health ')
+        continue-on-error: true
+        run: python scripts/fetch_health.py
+
+      - name: Fetch and validate education figures (Eurostat edat_lfse_14, edat_lfse_03, trng_lfse_01, gov_10a_exp)
+        id: education
+        if: contains(steps.plan.outputs.due, ' education ')
+        continue-on-error: true
+        run: python scripts/fetch_education.py
+
+      - name: Fetch and validate tourism figures (Eurostat tour_occ_nim, tour_occ_arm, tour_occ_ninat)
+        id: tourism
+        if: contains(steps.plan.outputs.due, ' tourism ')
+        continue-on-error: true
+        run: python scripts/fetch_tourism.py
+
+      - name: Fetch and validate election results and turnout (CIK results.cik.bg)
+        id: elections
+        if: contains(steps.plan.outputs.due, ' elections ')
+        continue-on-error: true
+        run: python scripts/fetch_elections.py
+
       - name: Fetch and validate house prices (Eurostat prc_hpi_q)
         id: houseprices
         if: contains(steps.plan.outputs.due, ' houseprices ')
