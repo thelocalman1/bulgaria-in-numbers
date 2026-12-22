@@ -445,6 +445,30 @@ def consumption_per_person():
             eurostat_src(m["index"]["dataset"], m["retrieved"]), "/gdp-per-person/")
 
 
+def vat_revenue():
+    return _topic("taxes", "vat", "money", "VAT revenue", "VAT as a share of GDP", "/taxes/", pct, str)
+
+
+def hospital_stays():
+    return _topic("health", "hospital_stays", "society", "Hospital stays per 100 residents",
+                  "Hospital stays of at least one night per 100 residents", "/health/", lambda v: f"{v / 1000:.1f}", str)
+
+
+def recycled_materials():
+    return _topic("waste", "circular_use", "society", "Recycled materials in the economy",
+                  "Share of all materials used that comes from recycled waste", "/waste-and-recycling/", pct, str)
+
+
+def municipal_waste():
+    return _topic("waste", "municipal_waste", "society", "Municipal waste per person",
+                  "Municipal waste per person in a year", "/waste-and-recycling/", lambda v: f"{v:.0f} kg", str)
+
+
+def proper_meal():
+    return _pov("meal", "Cannot afford a proper meal",
+                "Share of people who cannot afford a meal with meat, fish or a vegetarian equivalent every second day", pct)
+
+
 def imf_growth():
     return _fc("imf", "gdp_growth", "IMF growth forecast")
 
@@ -462,7 +486,7 @@ EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           births, deaths, natural_change, immigrants, emigrants,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, gini, poverty_line, imf_growth, wb_growth, ec_inflation,
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, recycled_materials, municipal_waste, imf_growth, wb_growth, ec_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 
@@ -474,6 +498,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
+                "taxes": "Taxes as a share of GDP", "waste": "Municipal waste recycled",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

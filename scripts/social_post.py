@@ -81,6 +81,7 @@ TOPIC_TAGS = {
     "electricity-prices": ["#Electricity", "#Energy"],
     "economic-growth": ["#Economy", "#GDP"], "labor-costs": ["#Jobs", "#LabourMarket"],
     "construction": ["#Construction", "#Economy"],
+    "taxes": ["#Taxes", "#Economy"], "waste-and-recycling": ["#Recycling", "#Environment"],
     "health": ["#Health", "#LifeExpectancy"], "education": ["#Education", "#Schools"],
     "tourism": ["#Tourism", "#Travel"], "elections": ["#Elections", "#Turnout"],
     "provinces": ["#Regions", "#Provinces"],

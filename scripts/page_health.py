@@ -75,6 +75,20 @@ def spending_text(by: dict) -> str:
     return out
 
 
+def hospital_text(by: dict) -> str:
+    cur = by[("hospital_stays", "BG")][-1]
+    y = cur["period"]
+    s = (f"For every 100 people living in Bulgaria there were {cur['value'] / 1000:.1f} hospital stays of at "
+         f"least one night in {y}{tp.est(cur)}.")
+    ph = tp.place(by, "hospital_stays", y)
+    if ph:
+        s += f" That was {ph}."
+    d = tp.at(by.get(("hospital_days", "BG"), []), y)
+    if d:
+        s += f" The average stay lasted {d['value']:.1f} days."
+    return s + " One person can be counted several times in a year."
+
+
 def build(page, fmt_date) -> tuple[str, dict]:
     by, meta = load()
     e = html.escape
@@ -123,6 +137,17 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  f"Eurostat, dataset demo_minfind, retrieved {fmt_date(meta['retrieved'])}",
                  tp.BROWSER.format("demo_minfind"))}
   </section>""")
+
+    hs = by.get(("hospital_stays", "BG"))
+    if hs:
+        hp = hs[-1]["period"]
+        hds = meta["series"]["hospital_stays"]["dataset"]
+        blocks.append(tp.ranking_block(
+            by, "hospital_stays", hp, f"Hospital stays across the EU, {hp}",
+            hospital_text(by) + " Countries are listed from the most stays to the fewest.",
+            lambda v: f"{v / 1000:.1f}", f"Hospital stays of at least one night per 100 residents, {hp}.",
+            slug="hospital-stays-eu", path=PATH, title=f"Hospital stays per 100 residents across the EU, {hp}",
+            source=f"Eurostat, dataset {hds}, retrieved {fmt_date(meta['retrieved'])}"))
 
     un = by.get(("unmet_need", "BG"))
     doc = by.get(("doctors", "BG"))
@@ -221,7 +246,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from data reported by Bulgaria's National Statistical Institute and Ministry of Health</dd>
-      {tp.source_rows(meta, fmt_date, {LE: "Life expectancy", "life_expectancy_F": "Life expectancy, women", "life_expectancy_M": "Life expectancy, men", "health_spending_gdp": "Health spending", "out_of_pocket": "Paid by households", "infant_mortality": "Infant mortality", "unmet_need": "Unmet need for care", "doctors": "Doctors"})}
+      {tp.source_rows(meta, fmt_date, {LE: "Life expectancy", "life_expectancy_F": "Life expectancy, women", "life_expectancy_M": "Life expectancy, men", "health_spending_gdp": "Health spending", "out_of_pocket": "Paid by households", "infant_mortality": "Infant mortality", "hospital_stays": "Hospital stays", "hospital_days": "Days in hospital", "unmet_need": "Unmet need for care", "doctors": "Doctors"})}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Values are those published by Eurostat; the
