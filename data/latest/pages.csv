@@ -32,3 +32,5 @@ date,id,path,page,text
 2026-12-22,construction,/construction/,Construction,"Monthly volume of construction work in Bulgaria and the EU countries, with changes on the previous month and the previous year, from Eurostat."
 2026-12-22,growth,/economic-growth/,Economic growth,"Quarterly GDP growth in Bulgaria and every EU country, on a year earlier and on the previous quarter, with employment, from Eurostat's national accounts."
 2026-12-22,laborcosts,/labor-costs/,Labor costs,"How fast the cost of an hour of work is rising in Bulgaria and every EU country, and what an hour costs employers in euros, from Eurostat."
+2026-12-22,taxes,/taxes/,Taxes,"Taxes and social security contributions in Bulgaria and every EU country as a share of GDP, with VAT, income tax, excise duties and company tax, from Eurostat."
+2026-12-22,waste,/waste-and-recycling/,Waste and recycling,"Share of municipal waste recycled in Bulgaria and every EU country, waste and landfill per person, and recycled materials used by the economy, from Eurostat."
