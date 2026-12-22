@@ -162,7 +162,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Which prices rose most from {month_name(c['bg_base'])} to {month_name(c['cat_cur'])}</h2>
     <p>{e(te.category_sentence(cats, c['cat_cur']))}</p>
-    {viz.diverging([(r["name"], r["bg"]) for r in cats if r["bg"] is not None], total=("All items", tot["bg"]) if tot["bg"] is not None else None)}
+    {embed.visual("prices-since-euro-categories", PATH,
+                  f"Which prices rose most in Bulgaria, {month_name(c['bg_base'])} to {month_name(c['cat_cur'])}",
+                  viz.diverging([(r["name"], r["bg"]) for r in cats if r["bg"] is not None], total=("All items", tot["bg"]) if tot["bg"] is not None else None),
+                  legend="Change in consumer prices, %.", like="prices-since-euro")}
     <p class="note">Bulgaria. Red bars rose, green bars fell. The table below adds the euro area{" and Croatia" if has_hr else ""}.</p>
     <div class="table-wrap">
     <table class="euro-cats">
@@ -213,12 +216,12 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("euro")}
   <h1>Prices since the euro</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("prices-since-euro-headline", PATH, "Prices in Bulgaria since the euro", f"""
       <span class="num">{e(te.signed(c['total']))}</span>
       <span class="num-label">Change in consumer prices from {month_name(c['bg_base'])} to {month_name(c['cur'])}</span>
       {_trend}
-      {flash_note}
-    </div>
+      {flash_note}""",
+                    like="prices-since-euro")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>

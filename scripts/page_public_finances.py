@@ -460,11 +460,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("publicfinance")}
   <h1>Government debt and budget</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("government-debt-headline", PATH, "Government debt of Bulgaria", f"""
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Government debt as a share of GDP, {e(q_end(p)[4:])}{prov}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="government-debt")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -497,18 +497,22 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Government debt across the EU, {e(y)}</h2>
     <p>Countries are listed from the lowest debt to the highest.</p>
-    <ol class="ranking">
+    {embed.visual("government-debt-eu", PATH, f"Government debt across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(debt_y_rank, pct)}
-    </ol>
+    </ol>""",
+                  legend="% of GDP, end of year.",
+                  like="government-deficit")}
     <p class="note">% of GDP, end of year.{ranks.missing(debt_y_rank, y)}</p>
   </section>
 
   <section class="block">
     <h2>Budget balance across the EU, {e(y)}</h2>
     <p>Countries are listed from the largest surplus to the largest deficit.</p>
-    <ol class="ranking">
+    {embed.visual("budget-balance-eu", PATH, f"Budget balance across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(def_rank, signed)}
-    </ol>
+    </ol>""",
+                  legend="% of GDP. Above zero is a surplus, below zero a deficit.",
+                  like="government-deficit")}
     <p class="note">% of GDP.{ranks.missing(def_rank, y)}</p>
   </section>
 {rev_block}

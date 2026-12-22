@@ -179,9 +179,11 @@ def parl_block(results: list[dict], t: dict) -> str:
   <section class="block">
     <h2>{e(head)}</h2>
     <p>Parties with seats or at least 1% of the vote. Names in Latin letters; see the CIK page for the original Bulgarian names.{e(tail)}</p>
-    <ol class="ranking">
+    {embed.visual(f"election-{t['kind']}", PATH, f"Election to the {KIND[t['kind']]}, {day(t['date'])}", f"""<ol class="ranking">
 {items}
-    </ol>
+    </ol>""",
+                  legend="Share of valid votes for parties, coalitions and independent candidates.",
+                  source="Central Election Commission (CIK), results.cik.bg", source_url=t["url"])}
     <p class="note">{e(note)} <a href="{e(t['url'])}">Results on the CIK website</a>.</p>
   </section>"""
 
@@ -197,7 +199,12 @@ def pres_block(results: list[dict], tours: list[dict]) -> str:
             f'<span class="bar"><i style="width:{100 * r["share"] / top:.1f}%"></i></span>'
             f'<span class="v">{r["share"]:.1f}%</span></li>' for i, r in enumerate(rows))
         parts.append(f'<h3>Round {t["round"]}, {day(t["date"])}, turnout {t["turnout"]:.1f}%</h3>\n'
-                     f'    <ol class="ranking">\n{items}\n    </ol>')
+                     + "    " + embed.visual(
+                         f"election-president-round-{t['round']}", PATH,
+                         f"Presidential election, round {t['round']}, {day(t['date'])}",
+                         f'<ol class="ranking">\n{items}\n    </ol>',
+                         legend=f"Share of valid votes, %. Turnout {t['turnout']:.1f}%.",
+                         source="Central Election Commission (CIK), results.cik.bg", source_url=t["url"]))
     return f"""
   <section class="block">
     <h2>The latest presidential election</h2>
@@ -256,10 +263,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("elections")}
   <h1>Elections in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("elections-headline", PATH, "Voter turnout in Bulgaria", f"""
       <span class="num">{last['turnout']:.1f}%</span>
-      <span class="num-label">Turnout, {e(label(last))}</span>
-    </div>
+      <span class="num-label">Turnout, {e(label(last))}</span>""",
+                    source=f"Central Election Commission (CIK), results.cik.bg, retrieved {fmt_date(meta['retrieved'])}", source_url=last["url"])}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

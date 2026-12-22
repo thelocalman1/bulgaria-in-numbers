@@ -284,11 +284,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("industry")}
   <h1>Industrial production in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("industrial-production-headline", PATH, "Industrial production in Bulgaria", f"""
       <span class="num">{signed(cur['value'])}</span>
       <span class="num-label">Change in industrial output on the previous month, {month_name(p)}, seasonally and calendar adjusted</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="industrial-production")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in [lead] + paras)}
     </div>
@@ -337,9 +337,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Monthly change across the EU in {month_name(p)}</h2>
     <p>Countries are listed from the largest rise to the largest fall in output compared with the
     month before.</p>
-    <ol class="ranking">
+    {embed.visual("industrial-production-eu", PATH, f"Industrial production across the EU, {month_name(p)}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Change on the previous month, seasonally and calendar adjusted.",
+                  like="industrial-production")}
     <p class="note">Change on previous month, %, seasonally and calendar adjusted.{missing_note}</p>
   </section>
 

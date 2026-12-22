@@ -159,9 +159,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p>{e(hi['province'])} had the highest rate of registered crimes against people and property,
     {whole(hi['rate'])} per 100,000 people, and {e(lo['province'])} the lowest, {whole(lo['rate'])}.
     Provinces are listed from the highest rate to the lowest.</p>
-    <ol class="ranking">
+    {embed.visual("crime-provinces", PATH, f"Registered crimes by province, {y}", f"""<ol class="ranking">
 {province_bars(prov)}
-    </ol>
+    </ol>""",
+                  legend=f"Crimes against people and property per 100,000 people, {y}.",
+                  like="crime-registered")}
     <p class="note">Registered crimes against the person and property per 100,000 people, {y}. Crimes
     handled by national police directorates (border police, organized crime) are not assigned to a province.</p>
   </section>"""
@@ -222,11 +224,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("crime")}
   <h1>Crime in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("crime-headline", PATH, "Registered crime in Bulgaria", f"""
       <span class="num">{whole(cur['registered'])}</span>
       <span class="num-label">Crimes against people and property registered by the police, {y}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="crime-registered")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -263,9 +265,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <tbody>{erows}</tbody>
     </table></div>
     <h3>Intentional homicide per 100,000 people, {ey}</h3>
-    <ol class="ranking">
+    {embed.visual("homicide-eu", PATH, f"Intentional homicide in EU countries, {ey}", f"""<ol class="ranking">
 {ranks.bars(hom, lambda v: f"{v:.2f}")}
-    </ol>
+    </ol>""",
+                  legend=f"Police-recorded intentional homicides per 100,000 people, {ey}.",
+                  source=f"Eurostat, dataset {em['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=BROWSER.format(em["dataset"]))}
     <p class="note">Police-recorded intentional homicides per 100,000 inhabitants, {ey}.{e(ranks.missing(hom, ey))}</p>
     <p class="download"><a href="/data/crime-eu.csv" download>Download recorded offences for all EU countries as CSV</a></p>
   </section>

@@ -163,7 +163,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
             by, "nights_per_1000", ny, f"Tourist nights per 1,000 residents in {ny}, across the EU",
             "This compares the size of tourism with the size of each country's population. Countries are "
             "listed from the most nights per resident to the fewest.",
-            lambda v: f"{v:,.0f}", f"Nights spent at tourist accommodation per 1,000 inhabitants, {ny}.")
+            lambda v: f"{v:,.0f}", f"Nights spent at tourist accommodation per 1,000 inhabitants, {ny}.",
+            slug="tourist-nights-eu", path=PATH, title=f"Tourist nights per 1,000 residents across the EU, {ny}",
+            source=f"Eurostat, dataset {meta['series']['nights_per_1000']['dataset']}, retrieved {fmt_date(meta['retrieved'])}")
 
     mrows = "\n".join(
         f'<tr><th scope="row">{month_name(r["period"])}{tp.est(r)}</th><td>{r["value"]:,.0f}</td>'
@@ -180,11 +182,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("tourism")}
   <h1>Tourism in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("tourism-headline", PATH, "Tourist nights in Bulgaria", f"""
       <span class="num">{cur['value'] / 1e6:.1f}</span>
       <span class="num-label">Million nights spent at tourist accommodation, {month_name(p)}{tp.est(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    source=f"Eurostat, dataset {m['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=tp.BROWSER.format(m["dataset"]))}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

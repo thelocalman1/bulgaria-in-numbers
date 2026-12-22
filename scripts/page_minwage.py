@@ -104,12 +104,12 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
     _yearly = [r for r in bg if r["period"].endswith("S1")]
     _trend = viz.trend(_chips, [r["value"] for r in _yearly],
                        caption=f"Eurostat, each January, {_yearly[0]['period'][:4]} to {_yearly[-1]['period'][:4]}" if _yearly else "")
-    figure = f"""<div class="figure">
+    figure = embed.headline("minimum-wage-headline", "/wages/", "Minimum wage in Bulgaria", f"""
       <span class="num">{tm.eur(cur['monthly_eur'])}</span>
       <span class="num-label">Minimum monthly wage before tax, from {tm.long_date(cur['effective_from'])}</span>
-      {_trend}
-      <a class="fig-link" href="#minimum">Minimum wage figures</a>
-    </div>"""
+      {_trend}""",
+                            source=f"{cur['act']}; trend: Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=BROWSER,
+                            after='\n      <a class="fig-link" href="#minimum">Minimum wage figures</a>')
     sections = f"""
   <section class="block">
     <h3>How the minimum wage has risen since {pts[0]['period'][:4]}</h3>
@@ -151,9 +151,11 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
   <section class="block">
     <h3>The minimum wage in Bulgaria and the rest of the EU</h3>
     <p>{e(tm.eu_sentence(latest, r_eur, r_pps, COUNTRY))} {e(tm.no_minimum_sentence(missing, COUNTRY))}</p>
-    <ol class="ranking">
+    {embed.visual("minimum-wage-eu", "/wages/", f"Minimum wages across the EU, {tm.half_name(latest)}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Monthly minimum wage before tax, euros.",
+                  like="minimum-wage")}
     <p class="note">Monthly minimum wage, euros, {tm.half_name(latest)}. Eurostat rounds to whole euros.</p>
   </section>
 

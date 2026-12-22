@@ -153,11 +153,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("education")}
   <h1>Education in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("education-headline", PATH, "Early school leavers in Bulgaria", f"""
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Young people aged 18 to 24 who left school early, {y}{tp.est(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="early-school-leavers")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -171,7 +171,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  f"Eurostat, dataset {m_el['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  tp.BROWSER.format(m_el["dataset"]))}
   </section>
-{tp.ranking_block(by, EL, y, f"Early school leavers in {y} across the EU", "Countries are listed from the highest share to the lowest.", pct, f"People aged 18 to 24 with at most lower secondary education who are not in education or training, {y}.")}
+{tp.ranking_block(by, EL, y, f"Early school leavers in {y} across the EU", "Countries are listed from the highest share to the lowest.", pct, f"People aged 18 to 24 with at most lower secondary education who are not in education or training, {y}.",
+                  slug="early-school-leavers-eu", path=PATH, title=f"Early school leavers across the EU, {y}",
+                  source=f"Eurostat, dataset {m_el['dataset']}, retrieved {fmt_date(meta['retrieved'])}")}
 {"".join(blocks)}
 
   <section class="block two">

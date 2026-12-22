@@ -146,9 +146,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Net migration across the EU, {eu_year}</h2>
     <p>To compare countries of different sizes, Eurostat gives net migration per 1,000 residents.
     Bulgaria's figure for {eu_year} was {rate(bg_rate)}, {e(place)}.{eu_txt}</p>
-    <ol class="ranking">
+    {embed.visual("migration-eu", PATH, f"Net migration across the EU, {eu_year}", f"""<ol class="ranking">
 {ranks.bars(ranked, rate)}
-    </ol>
+    </ol>""",
+                  legend=f"Net migration plus statistical adjustment, per 1,000 residents.{flag_note}",
+                  source=f"Eurostat, dataset {pop_meta.get('dataset', 'demo_gind')}, retrieved {fmt_date(pop_meta.get('retrieved', ''))}", source_url=EU_BROWSER)}
     <p class="note">Net migration plus statistical adjustment, per 1,000 residents, from the highest
     to the lowest.{flag_note}{ranks.missing(ranked, str(eu_year))}</p>
   </section>"""
@@ -250,11 +252,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("migration")}
   <h1>Migration to and from Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("migration-headline", PATH, "Net migration to Bulgaria", f"""
       <span class="num">{signed(cur['net'])}</span>
       <span class="num-label">Net migration, {y}: people who moved to Bulgaria minus people who moved abroad</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="migration")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

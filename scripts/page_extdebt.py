@@ -110,11 +110,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("extdebt")}
   <h1>Bulgaria's external debt and reserves</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("external-debt-headline", PATH, "Bulgaria's gross external debt", f"""
       <span class="num">{bn(d['total']).replace(' billion', 'bn')}</span>
       <span class="num-label">Gross external debt, end of {e(month_name(d['period']))}{f", {g['pct_gdp']:.1f}% of GDP" if g else ""}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="external-debt")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

@@ -72,5 +72,40 @@ class EmbedTest(unittest.TestCase):
         self.assertIn("file://", s)
 
 
+class EveryVisualTest(unittest.TestCase):
+    """Every chart, ranking, map and trend line on the built site carries Share, PNG and embed."""
+
+    def setUp(self):
+        embed.CHARTS.clear()
+
+    def test_visual_shares_its_own_title_and_borrows_the_source(self):
+        embed.block("main", "/x/", "Main", "l", "<svg></svg>", "Eurostat, dataset x", "https://example.org")
+        out = embed.visual("rank", "/x/", "Rates & ranks", '<ol class="ranking"></ol>', like="main", legend="Unit, %.")
+        self.assertIn('data-title="Rates &amp; ranks"', out)
+        self.assertIn('href="/charts/rank.png"', out)
+        page = embed.pages("", "")["embed/rank/index.html"]
+        self.assertIn("Eurostat, dataset x", page)
+        self.assertIn("Unit, %.", page)
+        with self.assertRaises(ValueError):
+            embed.visual("nosource", "/x/", "T", "")
+
+    def test_no_visual_on_the_site_lacks_the_tools(self):
+        import build_site
+        if not (build_site.SITE_DIR / "inflation" / "index.html").exists():
+            build_site.main()
+        missing = []
+        for f in build_site.SITE_DIR.rglob("index.html"):
+            rel = f.relative_to(build_site.SITE_DIR).as_posix()
+            if rel.startswith(("embed/", "social/")):
+                continue
+            text = f.read_text()
+            rest = re.sub(r'<div class="(?:chart-wrap|visual)">.*?<div class="chart-tools">', "", text, flags=re.S)
+            missing += [(rel, v) for v in re.findall(
+                r'class="(ranking[^"]*|diverging|heatmap|pmap|multiples|chart (?:wide|narrow)[^"]*)"', rest)]
+            missing += [(rel, "spark") for part in rest.split('<svg class="spark"')[1:]
+                        if "chart-tools" not in part.split("</section>")[0]]
+        self.assertEqual(missing, [], "wrap these in embed.block(), embed.visual() or embed.headline()")
+
+
 if __name__ == "__main__":
     unittest.main()

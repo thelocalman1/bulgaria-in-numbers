@@ -171,9 +171,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Companies that innovate, {int(inn_y) - 2} to {inn_y}</h2>
     {''.join(f'<p>{e(x)}</p>' for x in inn_paras)}
-    <ol class="ranking">
+    {embed.visual("innovative-companies-eu", PATH, f"Companies that innovate across the EU, {int(inn_y) - 2} to {inn_y}", f"""<ol class="ranking">
 {bars(inn_ranked)}
-    </ol>
+    </ol>""",
+                  legend="Share of companies with 10 or more employees that were innovation-active.",
+                  source=f"Eurostat, dataset {waves[0]['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=CIS_BROWSER.format(waves[0]["dataset"]))}
     <p class="note">Share of companies with 10 or more employees that were innovation-active,
     {int(inn_y) - 2} to {inn_y}, Community Innovation Survey.{missing(inn_ranked, inn_y)}</p>
   </section>"""
@@ -192,11 +194,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("innovation")}
   <h1>Innovation and AI use in Bulgarian companies</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("ai-use-headline", PATH, "AI use in Bulgarian companies", f"""
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Companies with 10 or more employees using AI, {y}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="ai-use")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(ai_rest))}</p>
@@ -216,9 +218,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>AI use across the EU in {y}</h2>
     <p>Countries are listed from the lowest share to the highest.</p>
-    <ol class="ranking">
+    {embed.visual("ai-use-eu", PATH, f"AI use by companies across the EU, {y}", f"""<ol class="ranking">
 {bars(ai_ranked)}
-    </ol>
+    </ol>""",
+                  legend="Share of companies with 10 or more employees using at least one AI technology.",
+                  like="ai-use")}
     <p class="note">Share of companies with 10 or more employees using at least one AI technology, {y}.{missing(ai_ranked, y)}</p>
   </section>
 {inn_block}

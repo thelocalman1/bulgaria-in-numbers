@@ -10,10 +10,12 @@ never links to a missing file. The script then exits with an error so the run is
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,7 +38,8 @@ def font_faces() -> str:
 
 
 MEASURE = """<script>addEventListener('load',function(){document.fonts.ready.then(function(){
-document.body.setAttribute('data-h',Math.ceil(document.querySelector('.embed-card').getBoundingClientRect().height))})})</script>"""
+document.querySelectorAll('.embed-card').forEach(function(c){
+c.setAttribute('data-h',Math.ceil(c.getBoundingClientRect().height))})})})</script>"""
 
 
 def still_html(page: str, measure: bool) -> str:
@@ -59,17 +62,24 @@ def chrome_cmd(chrome: str, profile: str, h: int) -> list[str]:
             "--virtual-time-budget=4000", "--default-background-color=FAFAF7FF"]
 
 
-def render(chrome: str, page: str, out: Path, tmp: Path) -> None:
+def measure(chrome: str, pages: dict[str, str], tmp: Path) -> dict[str, int]:
+    """Height of every chart in CSS pixels, from one Chrome that loads all of them in one page."""
+    first = still_html(next(iter(pages.values())), True)
+    cards = "".join(f'<!--{slug}-->' + re.search(r'<div class="embed-card.*(?=</body>)', still_html(p, False), re.S).group(0)
+                    for slug, p in pages.items())
     src = tmp / "measure.html"
-    src.write_text(still_html(page, True))
+    src.write_text(re.sub(r'<div class="embed-card.*(?=<script)', lambda _m: cards, first, count=1, flags=re.S))
     with tempfile.TemporaryDirectory() as profile:
         dom = subprocess.run(chrome_cmd(chrome, profile, 1200) + ["--dump-dom", src.as_uri()],
-                             check=True, capture_output=True, text=True, timeout=120).stdout
-    m = re.search(r'data-h="(\d+)"', dom)
-    if not m:
-        raise RuntimeError("could not measure the chart height")
-    h = int(m.group(1))
-    if not 300 <= h <= 1400:
+                             check=True, capture_output=True, text=True, timeout=180).stdout
+    found = [int(h) for h in re.findall(r'<div class="embed-card[^>]*data-h="(\d+)"', dom)]
+    if len(found) != len(pages):
+        raise RuntimeError(f"measured {len(found)} of {len(pages)} charts")
+    return dict(zip(pages, found))
+
+
+def render(chrome: str, page: str, h: int, out: Path, tmp: Path) -> None:
+    if not 180 <= h <= 1600:
         raise RuntimeError(f"unexpected chart height {h}px")
     src = tmp / "still.html"
     src.write_text(still_html(page, False))
@@ -104,16 +114,34 @@ def main(argv: list[str]) -> int:
         return 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     failed = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for slug in slugs:
-            out = OUT_DIR / f"{slug}.png"
-            try:
-                render(chrome, (SITE_DIR / "embed" / slug / "index.html").read_text(), out, Path(tmp))
-            except (subprocess.SubprocessError, RuntimeError, SystemExit) as exc:
+    html = {slug: (SITE_DIR / "embed" / slug / "index.html").read_text() for slug in slugs}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            heights = measure(chrome, html, Path(tmp)) if html else {}
+    except (subprocess.SubprocessError, RuntimeError) as exc:
+        drop_links(slugs)
+        print(f"FAILED to measure the charts: {exc}")
+        return 1
+
+    def one(slug: str) -> str:
+        """Render one chart in its own folder; returns the error, or nothing when it worked."""
+        out = OUT_DIR / f"{slug}.png"
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                render(chrome, html[slug], heights[slug], out, Path(tmp))
+        except (subprocess.SubprocessError, RuntimeError, SystemExit) as exc:
+            out.unlink(missing_ok=True)
+            return str(exc) or type(exc).__name__
+        return ""
+
+    # More than a hundred pictures: several Chromes at once keep the run (paid by the minute) short.
+    with ThreadPoolExecutor(max_workers=max(2, os.cpu_count() or 2)) as pool:
+        for slug, error in zip(slugs, pool.map(one, slugs)):
+            if error:
                 failed.append(slug)
-                out.unlink(missing_ok=True)
-                print(f"FAILED {slug}: {exc}")
+                print(f"FAILED {slug}: {error}")
                 continue
+            out = OUT_DIR / f"{slug}.png"
             w, h = png_size(out)
             print(f"chart: {slug}.png  {w}x{h}  {out.stat().st_size // 1024} KB")
     drop_links(failed)

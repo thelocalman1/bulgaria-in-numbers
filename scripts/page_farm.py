@@ -176,11 +176,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("farm")}
   <h1>Farm productivity in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("farm-productivity-headline", PATH, "Farm income per worker in Bulgaria", f"""
       <span class="num">{change(cur['value'])}</span>
       <span class="num-label">Change in real farm income per full-time worker, {y}{est}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="farm-productivity")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -200,9 +200,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Change in {y} across the EU</h2>
     <p>Countries are listed from the largest rise to the largest fall. Bar length shows the size of the change.</p>
-    <ol class="ranking">
+    {embed.visual("farm-income-eu", PATH, f"Change in farm income across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(r, change, base=100.0)}
-    </ol>
+    </ol>""",
+                  legend=f"Real farm income per full-time worker, {y} compared with {int(y) - 1}{est}.",
+                  like="farm-productivity")}
     <p class="note">Change in real farm income per full-time worker, {y} compared with {int(y) - 1}{est}.{ranks.missing(r, y)}</p>
   </section>
 {money_block}
