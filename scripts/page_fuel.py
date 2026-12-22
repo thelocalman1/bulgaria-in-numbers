@@ -23,6 +23,7 @@ HICP_DIR = ROOT / "data" / "fuel-hicp"
 PATH = "/fuel-prices/"
 CHART_YEARS = 5
 TABLE_WEEKS = 12
+WORDS = dict(enumerate("two three four five six seven eight nine".split(), 2))
 NEIGHBORS = [("Greece", "EL"), ("Romania", "RO")]
 
 
@@ -78,7 +79,12 @@ def hicp_sentences(by: dict) -> tuple[str, list[str]]:
         rest.append(f"Across the EU, fuel prices {_moved(eu['value'])} over the same year.")
     d, q = (tp.at(by.get((k, "BG"), []), p) for k in ("diesel", "petrol"))
     if d and q:
-        rest.append(f"In Bulgaria, diesel {_moved(d['value'])} and petrol {_moved(q['value'])}.")
+        s = f"In Bulgaria, diesel {_moved(d['value'])} and petrol {_moved(q['value'])}"
+        if d["value"] > 0 < q["value"] and all(
+                r[0][0] == "BG" and len(r) > 5 and r[1][1] < r[0][1]
+                for r in (tp.ranked(by, k, p, high_first=True) for k in ("diesel", "petrol"))):
+            s += ", both the largest rises in the EU"
+        rest.append(s + ".")
     return lead, rest
 
 
@@ -95,7 +101,8 @@ def hicp_section(rank_p: list[dict], week: str, fmt_date) -> str:
     if bg_pos is not None:
         n = sum(1 for r in rank_p if r["value"] < rank_p[bg_pos]["value"])
         cheaper = ("no EU country with data had cheaper petrol" if n == 0 else
-                   "one EU country had cheaper petrol" if n == 1 else f"{n} EU countries had cheaper petrol")
+                   "one EU country had cheaper petrol" if n == 1 else
+                   f"{WORDS.get(n, n)} EU countries had cheaper petrol")
         level = (f"This compares how fast prices changed. In euros per liter, {cheaper} than Bulgaria "
                  f"in the week of {tf.day(week)}.")
     src = f"Eurostat, dataset prc_hicp_minr, retrieved {fmt_date(meta['retrieved'])}"
