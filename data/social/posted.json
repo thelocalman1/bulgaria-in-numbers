@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-21",
+ "last_post_day": "2026-12-22",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -111,10 +111,25 @@
    "label": "Average wholesale price per megawatt-hour, November 2026",
    "day": "2026-12-20",
    "figure": "\u20ac253"
+  },
+  "road-safety": {
+   "label": "People killed in road accidents in Bulgaria, 2025",
+   "day": "2026-12-22",
+   "figure": "456"
+  },
+  "crime": {
+   "label": "Crimes against people and property registered by the police, 2025",
+   "day": "2026-12-22",
+   "figure": "70,075"
+  },
+  "pensions": {
+   "label": "Average monthly pension per pensioner, September 2026",
+   "day": "2026-12-22",
+   "figure": "\u20ac558"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-20": 3
+  "2026-12-22": 3
  }
 }
