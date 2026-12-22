@@ -55,14 +55,17 @@ TILES = {
              ("vacancies", "Job vacancies", "clipboard-list")],
     "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
                ("poverty", "Poverty and inequality", "hand-heart")],
+    "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
+                ("elections", "Elections", "vote")],
     "economy": [("gdp", "GDP per person", "factory"),
                 ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
-                ("forecasts", "Economic forecasts", "telescope")],
+                ("tourism", "Tourism", "luggage"), ("forecasts", "Economic forecasts", "telescope")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale")],
     "energy": [("electricity", "Electricity prices", "plug")],
+    "regions": [("provinces", "Provinces compared", "map-pin")],
 }
 
 
@@ -150,6 +153,9 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "electricity":
         return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
                 "/electricity-prices/")
+    if key == "provinces":
+        return (f"{s['value']:.1f}×", f"GDP per person in {s['rich']} compared with {s['poor']}, {s['period']}",
+                "/provinces/")
     if key == "vacancies":
         from page_vacancies import q_long
         return f"{s['value']:.1f}%", f"Job vacancy rate, {q_long(s['period'])}", "/job-vacancies/"
@@ -184,6 +190,16 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from text_euro import signed
         return (signed(s["value"]), f"Change in real farm income per full-time worker, {s['period']}"
                 + (" (first estimate)" if "e" in s.get("status", "") else ""), "/farm-productivity/")
+    if key == "health":
+        return (f"{s['value']:.1f}", f"Life expectancy at birth in years, {s['period']}"
+                + (" (estimate)" if "e" in s.get("status", "") else ""), "/health/")
+    if key == "education":
+        return (f"{s['value']:.1f}%", f"Young people aged 18 to 24 who left school early, {s['period']}", "/education/")
+    if key == "elections":
+        return f"{s['value']:.1f}%", f"Turnout, {s['label']}", "/elections/"
+    if key == "tourism":
+        return (f"{s['value'] / 1e6:.1f}", f"Million nights spent at tourist accommodation, {month_name(s['period'])}",
+                "/tourism/")
     if key == "petrol":
         from text_fuel import day, eur
         return eur(s["value"]), f"Average price of a liter of petrol, week of {day(s['period'])}", "/fuel-prices/"

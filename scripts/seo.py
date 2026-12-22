@@ -31,6 +31,7 @@ BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https
 MVR = {"@type": "Organization", "name": "Ministry of Interior of Bulgaria", "url": "https://www.mvr.bg"}
 NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
 EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
+CIK = {"@type": "Organization", "name": "Central Election Commission (Bulgaria)", "url": "https://www.cik.bg"}
 ECFIN = {"@type": "Organization", "name": "European Commission", "url": "https://economy-finance.ec.europa.eu"}
 IMF = {"@type": "Organization", "name": "International Monetary Fund", "url": "https://www.imf.org"}
 WB = {"@type": "Organization", "name": "World Bank", "url": "https://www.worldbank.org"}
@@ -134,6 +135,18 @@ DATASETS = {
         "csv": ["job-vacancy-rate.csv", "job-vacancies-nsi.csv"],
         "chart": "job-vacancies",
     },
+    "/provinces/": {
+        "name": "Bulgaria's provinces compared: GDP per person, population and jobs",
+        "description": "GDP per person in euros and in purchasing power for each of Bulgaria's "
+                       "provinces, population and its change, births minus deaths and net migration, "
+                       "and unemployment and employment in the six planning regions, from Eurostat.",
+        "keywords": ["provinces", "regions", "regional GDP", "population", "Bulgaria"],
+        "sources": [(EUROSTAT, "nama_10r_3gdp"), (EUROSTAT, "demo_r_pjanaggr3"), (EUROSTAT, "demo_r_gind3"),
+                    (EUROSTAT, "lfst_r_lfu3rt"), (EUROSTAT, "lfst_r_lfe2emprt")],
+        "csv": ["provinces-population.csv", "provinces-population-change.csv", "provinces-gdp.csv",
+                "regions-labour.csv"],
+        "chart": "provinces-gdp",
+    },
     "/government-debt-and-budget/": {
         "name": "Bulgaria's government debt and budget deficit compared with the EU",
         "description": "Quarterly government debt and yearly budget balance for Bulgaria, the EU and "
@@ -203,6 +216,48 @@ DATASETS = {
         "sources": [(EUROSTAT, "aact_eaa06"), (EUROSTAT, "aact_eaa01")],
         "csv": ["farm-income-per-worker.csv", "farm-output-values.csv"],
         "chart": "farm-productivity",
+    },
+    "/health/": {
+        "name": "Life expectancy and health care in Bulgaria compared with the EU",
+        "description": "Life expectancy at birth in Bulgaria and every EU country, health spending and "
+                       "the share paid by households, infant mortality, unmet need for medical care and "
+                       "the number of doctors, from Eurostat.",
+        "keywords": ["health", "life expectancy", "health care", "infant mortality", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "demo_mlexpec"), (EUROSTAT, "hlth_sha11_hf"), (EUROSTAT, "demo_minfind"),
+                    (EUROSTAT, "hlth_silc_08"), (EUROSTAT, "hlth_rs_prs2")],
+        "csv": ["health.csv"],
+        "chart": "life-expectancy",
+    },
+    "/education/": {
+        "name": "Early school leavers and degree holders in Bulgaria compared with the EU",
+        "description": "Share of young people in Bulgaria who leave school early, young adults "
+                       "with a degree, adult learning and government spending on education, compared "
+                       "with every EU country, from Eurostat.",
+        "keywords": ["education", "early school leavers", "tertiary education", "schools", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "edat_lfse_14"), (EUROSTAT, "edat_lfse_03"), (EUROSTAT, "trng_lfse_01"), (EUROSTAT, "sdg_04_40"),
+                    (EUROSTAT, "gov_10a_exp")],
+        "csv": ["education.csv"],
+        "chart": "early-school-leavers",
+    },
+    "/tourism/": {
+        "name": "Tourist nights and arrivals in Bulgaria by month",
+        "description": "Nights spent and guests arriving at hotels and other tourist accommodation in "
+                       "Bulgaria each month, guests from abroad and from Bulgaria, and nights per "
+                       "resident compared with the EU, from Eurostat.",
+        "keywords": ["tourism", "tourist nights", "hotels", "travel", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "tour_occ_nim"), (EUROSTAT, "tour_occ_arm"), (EUROSTAT, "tour_occ_ninat"), (EUROSTAT, "tour_occ_arnat")],
+        "csv": ["tourism.csv"],
+        "chart": "tourist-nights",
+    },
+    "/elections/": {
+        "name": "Election results and turnout in Bulgaria",
+        "description": "Turnout and results of every election for Bulgaria's National Assembly, "
+                       "President and European Parliament, from the national results of "
+                       "the Central Election Commission.",
+        "keywords": ["elections", "turnout", "National Assembly", "president", "Bulgaria"],
+        "sources": [(CIK, "https://results.cik.bg/")],
+        "csv": ["election-turnout.csv", "election-results.csv"],
+        "chart": "election-turnout",
     },
     "/house-prices/": {
         "name": "House prices in Bulgaria compared with the EU",

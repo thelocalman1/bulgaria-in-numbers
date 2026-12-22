@@ -1,0 +1,84 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "nights_TOTAL": {
+      "dataset": "tour_occ_nim",
+      "dataset_label": "Nights spent at tourist accommodation establishments - monthly data",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), all guests, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?unit=NR&nace_r2=I551-I553&c_resid=TOTAL&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "nights_FOR": {
+      "dataset": "tour_occ_nim",
+      "dataset_label": "Nights spent at tourist accommodation establishments - monthly data",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), guests from abroad, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?unit=NR&nace_r2=I551-I553&c_resid=FOR&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "nights_DOM": {
+      "dataset": "tour_occ_nim",
+      "dataset_label": "Nights spent at tourist accommodation establishments - monthly data",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), guests from Bulgaria, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_nim?unit=NR&nace_r2=I551-I553&c_resid=DOM&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "arrivals_TOTAL": {
+      "dataset": "tour_occ_arm",
+      "dataset_label": "Arrivals at tourist accommodation establishments - monthly data",
+      "series": "Arrivals at tourist accommodation (NACE I551-I553), all guests, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_arm?unit=NR&nace_r2=I551-I553&c_resid=TOTAL&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "arrivals_FOR": {
+      "dataset": "tour_occ_arm",
+      "dataset_label": "Arrivals at tourist accommodation establishments - monthly data",
+      "series": "Arrivals at tourist accommodation (NACE I551-I553), guests from abroad, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_arm?unit=NR&nace_r2=I551-I553&c_resid=FOR&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "arrivals_DOM": {
+      "dataset": "tour_occ_arm",
+      "dataset_label": "Arrivals at tourist accommodation establishments - monthly data",
+      "series": "Arrivals at tourist accommodation (NACE I551-I553), guests from Bulgaria, number per month",
+      "eurostat_updated": "2026-11-30T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_arm?unit=NR&nace_r2=I551-I553&c_resid=DOM&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "nights_year_TOTAL": {
+      "dataset": "tour_occ_ninat",
+      "dataset_label": "Nights spent at tourist accommodation establishments",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), all guests, number per year",
+      "eurostat_updated": "2026-10-12T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?unit=NR&nace_r2=I551-I553&c_resid=TOTAL&sinceTimePeriod=2012&geo=BG&lang=EN"
+    },
+    "nights_year_FOR": {
+      "dataset": "tour_occ_ninat",
+      "dataset_label": "Nights spent at tourist accommodation establishments",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), guests from abroad, number per year",
+      "eurostat_updated": "2026-10-12T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?unit=NR&nace_r2=I551-I553&c_resid=FOR&sinceTimePeriod=2012&geo=BG&lang=EN"
+    },
+    "nights_year_DOM": {
+      "dataset": "tour_occ_ninat",
+      "dataset_label": "Nights spent at tourist accommodation establishments",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553), guests from Bulgaria, number per year",
+      "eurostat_updated": "2026-10-12T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?unit=NR&nace_r2=I551-I553&c_resid=DOM&sinceTimePeriod=2012&geo=BG&lang=EN"
+    },
+    "arrivals_year_TOTAL": {
+      "dataset": "tour_occ_arnat",
+      "dataset_label": "Arrivals at tourist accommodation establishments",
+      "series": "Arrivals at tourist accommodation (NACE I551-I553), all guests, number per year",
+      "eurostat_updated": "2026-10-12T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_arnat?unit=NR&nace_r2=I551-I553&c_resid=TOTAL&sinceTimePeriod=2012&geo=BG&lang=EN"
+    },
+    "nights_per_1000": {
+      "dataset": "tour_occ_ninat",
+      "dataset_label": "Nights spent at tourist accommodation establishments",
+      "series": "Nights spent at tourist accommodation (NACE I551-I553) per 1,000 inhabitants, yearly",
+      "eurostat_updated": "2026-10-12T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tour_occ_ninat?unit=P_THAB&nace_r2=I551-I553&c_resid=TOTAL&sinceTimePeriod=2012&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-11-30T23:00:00+0100",
+  "retrieved": "2026-12-22"
+}
