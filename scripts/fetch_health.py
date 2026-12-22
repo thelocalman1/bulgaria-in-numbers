@@ -11,6 +11,8 @@ Series (all EU countries and the EU unless noted):
 - unmet_need: hlth_silc_08, people 16 and over reporting an unmet need for a medical
   examination because it was too expensive, too far or the waiting list was too long
   (TXP_TFAR_WLIST), all incomes, % of the age group.
+- hospital_stays, hospital_days: hlth_rinpat2 and hlth_ralos1, in-patient discharges per 100,000
+  residents and average days in hospital, all diagnoses. New series that start in 2022.
 - doctors: hlth_rs_prs2, physicians (PHYS) per 100,000 inhabitants (P_HTHAB), Bulgaria only.
   Bulgaria reports professionally active physicians (PACT); practising (PRACT) is used if it
   ever appears. Countries count doctors differently, so no EU ranking is made from it.
@@ -47,6 +49,14 @@ SERIES = [
                                           ("age", "Y_GE16"), ("sex", "T")],
            "Self-reported unmet need for a medical examination: too expensive, too far or waiting list "
            "(TXP_TFAR_WLIST), people aged 16 and over, all incomes, %", (0.0, 50.0)),
+    Series("hospital_stays", "hlth_rinpat2", [("unit", "P_HTHAB"), ("icd10", "TOTAL"), ("sex", "T"),
+                                              ("age", "TOTAL"), ("hospcare", "INPAT")],
+           "Hospital discharges of resident in-patients, all diagnoses (TOTAL), per 100,000 inhabitants",
+           (1000.0, 60000.0), since="2022"),
+    Series("hospital_days", "hlth_ralos1", [("unit", "NR"), ("icd10", "TOTAL"), ("sex", "T"),
+                                            ("age", "TOTAL"), ("hospcare", "ALOS")],
+           "Average length of stay of resident in-patients, all diagnoses (TOTAL), days", (1.0, 60.0),
+           since="2022"),
     Series("doctors", "hlth_rs_prs2", [("unit", "P_HTHAB"), ("med_spec", "PHYS"), ("wstatus", "PRACT"),
                                        ("wstatus", "PACT")],
            "Physicians (PHYS), professionally active (PACT) or practising (PRACT), per 100,000 inhabitants",

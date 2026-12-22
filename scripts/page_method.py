@@ -23,6 +23,8 @@ import fetch_tourism
 import fetch_forecasts
 import fetch_house_prices
 import fetch_growth
+import fetch_taxes
+import fetch_waste
 import fetch_labor_costs
 import fetch_construction
 import fetch_poverty
@@ -284,8 +286,14 @@ def sources() -> list[dict]:
              "Quarterly, about 11 weeks after the quarter ends; the cost per hour once a year in spring."),
             ("Construction", "/construction/", fetch_construction, "construction",
              "Volume of production in construction", "Monthly, about seven weeks after the month ends."),
+            ("Taxes", "/taxes/", fetch_taxes, "taxes",
+             "Taxes and social security contributions, in total and by kind, as a share of GDP",
+             "Once a year, at the end of October."),
+            ("Waste and recycling", "/waste-and-recycling/", fetch_waste, "waste",
+             "Municipal waste, recycling and landfill, and the share of recycled materials in the economy",
+             "Once a year for each figure, in the autumn."),
             ("Health", "/health/", fetch_health, "health",
-             "Life expectancy, health spending, out-of-pocket payments, infant mortality, unmet need for "
+             "Life expectancy, health spending, out-of-pocket payments, infant mortality, hospital stays, unmet need for "
              "care and doctors per 100,000 people", "Once a year for each figure, at different times."),
             ("Education", "/education/", fetch_education, "education",
              "Early leavers from education and training, degree holders aged 25 to 34, adult learning "
@@ -464,6 +472,10 @@ def checks() -> list[tuple[str, str]]:
          f"(economic growth), {_num(fetch_labor_costs.MAX_REVISION)} points (labor costs) or "
          f"{_num(fetch_construction.MAX_REVISION)} points (construction), a stored figure that disappears, a "
          "value outside a plausible range, or a newest period that is older than expected."),
+        ("Taxes, waste and recycling",
+         f"A stored Bulgarian figure that is revised by more than {_num(fetch_taxes.MAX_REVISION)} points of GDP "
+         f"(taxes) or {_num(fetch_waste.MAX_REVISION)} points (recycling shares), a stored figure that disappears, "
+         "a value outside a plausible range, or a newest year that is older than expected."),
         ("Health, education and tourism",
          "A value outside the range set for each figure (for example life expectancy outside "
          f"{_num(fetch_health.LIFE_RANGE[0])} to {_num(fetch_health.LIFE_RANGE[1])} years), a Bulgarian "

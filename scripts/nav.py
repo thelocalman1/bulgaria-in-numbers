@@ -74,6 +74,9 @@ ICONS = {
     "chart-line": '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     "hammer": '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+    # taxes, waste and recycling (Lucide "receipt", "recycle")
+    "receipt": '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
+    "recycle": '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -127,6 +130,7 @@ TOPICS = [
               "loans cost and what the country owes abroad.",
      "pages": [
         ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
+        ("taxes", "Taxes", "/taxes/", "receipt"),
         ("pensions", "Pensions", "/pensions/", "piggy-bank"),
         ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
         ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),
@@ -142,11 +146,12 @@ TOPICS = [
     ]},
     {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
-              "in school, and how many of them vote.",
+              "in school, how many of them vote and how much of their waste is recycled.",
      "pages": [
         ("health", "Health", "/health/", "heart-pulse"),
         ("education", "Education", "/education/", "graduation-cap"),
         ("elections", "Elections", "/elections/", "vote"),
+        ("waste", "Waste and recycling", "/waste-and-recycling/", "recycle"),
     ]},
     {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",
      "intro": "How safe it is to travel and live in Bulgaria, measured by accidents and crime.",

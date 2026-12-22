@@ -925,7 +925,7 @@ def _status(r: dict) -> str:
 
 
 def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str, caption: str, source: str,
-                tick_fmt) -> dict | None:
+                tick_fmt, kicker: str = "Society") -> dict | None:
     import topic_page as tp
     if not mod.available():
         return None
@@ -938,7 +938,7 @@ def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str,
     if eu:
         series.append({"name": "EU", "color": OTHER, "points": _pts(eu)})
     return {
-        "slug": slug, "path": mod.PATH, "kicker": "Society", "question": question,
+        "slug": slug, "path": mod.PATH, "kicker": kicker, "question": question,
         "figure": figure_fmt(cur["value"]), "label": f"{label}, {cur['period']}{_status(cur)}",
         "sentence": rest[0] if rest else lead,
         "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None, figure_fmt, tick_fmt,
@@ -962,6 +962,21 @@ def card_education() -> dict | None:
                        lambda v: f"{v:.1f}%", "Young people aged 18 to 24 who left school early",
                        "Early leavers from education and training, aged 18 to 24, Bulgaria and EU",
                        "education statistics", lambda t: f"{t:g}%")
+
+
+def card_taxes() -> dict | None:
+    import page_taxes as m
+    return _bg_eu_card(m, m.TOTAL, "taxes", "How much of Bulgaria's economy goes to taxes?", m.pct,
+                       "Taxes and social contributions as a share of GDP",
+                       "Taxes and social contributions, % of GDP, Bulgaria and EU", "tax statistics",
+                       lambda t: f"{t:g}%", kicker="Money and debt")
+
+
+def card_waste() -> dict | None:
+    import page_waste as m
+    return _bg_eu_card(m, m.RATE, "waste-and-recycling", "How much of its waste does Bulgaria recycle?", m.pct,
+                       "Municipal waste recycled or composted", "Municipal waste recycled, Bulgaria and EU",
+                       "waste statistics", lambda t: f"{t:g}%")
 
 
 def card_tourism() -> dict | None:
@@ -1016,7 +1031,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
-         card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

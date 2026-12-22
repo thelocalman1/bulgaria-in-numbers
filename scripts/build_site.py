@@ -44,6 +44,8 @@ import page_tourism  # noqa: E402
 import page_elections  # noqa: E402
 import page_house_prices  # noqa: E402
 import page_growth  # noqa: E402
+import page_taxes  # noqa: E402
+import page_waste  # noqa: E402
 import page_labor_costs  # noqa: E402
 import page_construction  # noqa: E402
 import page_poverty  # noqa: E402
@@ -215,12 +217,14 @@ NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
              "electricity": page_electricity, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
-             "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
+             "taxes": page_taxes, "waste": page_waste, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
              "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt,
              "road": page_road, "crime": page_crime}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
+    "taxes": [("taxes.csv", "taxes.csv")],
+    "waste": [("waste.csv", "waste-and-recycling.csv")],
     "growth": [("growth.csv", "economic-growth.csv")],
     "laborcosts": [("labor-costs.csv", "labor-costs.csv")],
     "construction": [("construction.csv", "construction.csv")],

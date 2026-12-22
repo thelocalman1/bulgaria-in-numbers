@@ -62,13 +62,14 @@ TILES = {
     "business": [("industry", "Industrial production", "cog"), ("construction", "Construction", "hammer"),
                  ("farm", "Farm productivity", "wheat"),
                  ("tourism", "Tourism", "luggage"), ("ai", "Innovation and AI", "lightbulb")],
-    "money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank"),
+    "money": [("publicfinance", "Government debt", "scale"), ("taxes", "Taxes", "receipt"),
+              ("pensions", "Average pension", "piggy-bank"),
               ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
                ("poverty", "Poverty and inequality", "hand-heart"),
                ("provinces", "Provinces compared", "map-pin")],
     "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
-                ("elections", "Elections", "vote")],
+                ("elections", "Elections", "vote"), ("waste", "Waste and recycling", "recycle")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
 }
@@ -239,6 +240,10 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
                 + (" (estimate)" if "e" in s.get("status", "") else ""), "/health/")
     if key == "education":
         return (f"{s['value']:.1f}%", f"Young people aged 18 to 24 who left school early, {s['period']}", "/education/")
+    if key == "taxes":
+        return f"{s['value']:.1f}%", f"Taxes and social contributions as a share of GDP, {s['period']}", "/taxes/"
+    if key == "waste":
+        return f"{s['value']:.1f}%", f"Municipal waste recycled or composted, {s['period']}", "/waste-and-recycling/"
     if key == "elections":
         return f"{s['value']:.1f}%", f"Turnout, {s['label']}", "/elections/"
     if key == "tourism":

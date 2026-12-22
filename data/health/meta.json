@@ -50,6 +50,20 @@
       "eurostat_updated": "2026-12-16T23:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     },
+    "hospital_stays": {
+      "dataset": "hlth_rinpat2",
+      "dataset_label": "Hospital discharges of resident in-patients by diagnosis - per hundred thousand inhabitants",
+      "series": "Hospital discharges of resident in-patients, all diagnoses (TOTAL), per 100,000 inhabitants",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rinpat2?unit=P_HTHAB&icd10=TOTAL&sex=T&age=TOTAL&hospcare=INPAT&sinceTimePeriod=2022&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "hospital_days": {
+      "dataset": "hlth_ralos1",
+      "dataset_label": "In-patients average length of stay of residents in hospital",
+      "series": "Average length of stay of resident in-patients, all diagnoses (TOTAL), days",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_ralos1?unit=NR&icd10=TOTAL&sex=T&age=TOTAL&hospcare=ALOS&sinceTimePeriod=2022&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
     "doctors": {
       "dataset": "hlth_rs_prs2",
       "dataset_label": "Health personnel",

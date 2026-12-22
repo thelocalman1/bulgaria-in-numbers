@@ -252,11 +252,11 @@ DATASETS = {
     "/health/": {
         "name": "Life expectancy and health care in Bulgaria compared with the EU",
         "description": "Life expectancy at birth in Bulgaria and every EU country, health spending and "
-                       "the share paid by households, infant mortality, unmet need for medical care and "
+                       "the share paid by households, infant mortality, hospital stays, unmet need for medical care and "
                        "the number of doctors, from Eurostat.",
         "keywords": ["health", "life expectancy", "health care", "infant mortality", "Bulgaria", "EU"],
         "sources": [(EUROSTAT, "demo_mlexpec"), (EUROSTAT, "hlth_sha11_hf"), (EUROSTAT, "demo_minfind"),
-                    (EUROSTAT, "hlth_silc_08"), (EUROSTAT, "hlth_rs_prs2")],
+                    (EUROSTAT, "hlth_silc_08"), (EUROSTAT, "hlth_rinpat2"), (EUROSTAT, "hlth_ralos1"), (EUROSTAT, "hlth_rs_prs2")],
         "csv": ["health.csv"],
         "chart": "life-expectancy",
     },
@@ -317,6 +317,24 @@ DATASETS = {
         "sources": [(EUROSTAT, "sts_copr_m")],
         "csv": ["construction.csv"],
         "chart": "construction",
+    },
+    "/taxes/": {
+        "name": "Taxes in Bulgaria as a share of GDP, compared with the EU",
+        "description": "Taxes and social security contributions in Bulgaria and every EU country as a share of "
+                       "GDP, with VAT, income tax, excise duties and company tax, from Eurostat.",
+        "keywords": ["taxes", "tax revenue", "VAT", "social security", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "gov_10a_taxag")],
+        "csv": ["taxes.csv"],
+        "chart": "taxes",
+    },
+    "/waste-and-recycling/": {
+        "name": "Waste and recycling in Bulgaria compared with the EU",
+        "description": "Share of municipal waste recycled in Bulgaria and every EU country, waste and landfill "
+                       "per person, and recycled materials used by the economy, from Eurostat.",
+        "keywords": ["recycling", "waste", "landfill", "circular economy", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "cei_wm011"), (EUROSTAT, "env_ac_cur"), (EUROSTAT, "env_wasmun")],
+        "csv": ["waste-and-recycling.csv"],
+        "chart": "recycling",
     },
     "/house-prices/": {
         "name": "House prices in Bulgaria compared with the EU",

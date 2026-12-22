@@ -24,6 +24,7 @@ NAMES = {
     "arope": ("At risk of poverty or social exclusion", True),
     "deprivation": ("Severe material and social deprivation", True),
     "cold_home": ("Cannot keep the home warm enough", True),
+    "meal": ("Cannot afford a proper meal every second day", True),
     "poverty_child": ("Children under 18 at risk of poverty", True),
     "poverty_65": ("People 65 and over at risk of poverty", True),
     "gini": ("Gini coefficient of income (0 = equal, 100 = one person has all)", False),
@@ -35,6 +36,7 @@ SOURCE_NAMES = {"poverty": "At risk of poverty", "poverty_child": "Children at r
                 "arope": "At risk of poverty or social exclusion",
                 "deprivation": "Severe material and social deprivation", "gini": "Gini coefficient",
                 "s80s20": "Income quintile share ratio S80/S20", "cold_home": "Cannot keep the home warm",
+                "meal": "Cannot afford a proper meal",
                 "threshold_single": "Poverty line, single adult",
                 "threshold_family": "Poverty line, two adults and two children",
                 "median_income": "Median income"}
@@ -173,6 +175,47 @@ def build(page, fmt_date) -> tuple[str, dict]:
         f'<dd><a href="{BROWSER.format(v["dataset"])}">{e(v.get("dataset_label") or v["dataset"])}</a>, '
         f'code {e(v["dataset"])}. Updated by Eurostat {fmt_date(v.get("eurostat_updated", ""))}. '
         f'<a href="{e(v["query_url"])}">API query</a></dd>' for k, v in ds.items())
+    meal = ""
+    ms = by.get(("meal", "BG"))
+    if ms:
+        my = ms[-1]["period"]
+        me = by.get(("meal", "EU27_2020"), [])
+        mds = ds["meal"]["dataset"]
+        eu_now = at(me, my)
+        text = (f"In the {my} survey, {pct(ms[-1]['value'])} of people in Bulgaria lived in a household that could not "
+                f"afford a meal with meat, chicken, fish or a vegetarian equivalent every second day")
+        text += f", against {pct(eu_now['value'])} across the EU." if eu_now else "."
+        mr = ranked(by, "meal", my)
+        mph = ranks.phrase(mr, "highest")
+        if mph and not mph.startswith("number"):
+            text += f" Bulgaria's share was {mph}."
+        old = at(ms, str(int(my) - 10))
+        if old:
+            text += f" Ten years earlier it was {pct(old['value'])}."
+        mstart = max(ms[0]["period"], me[0]["period"] if me else ms[0]["period"])
+        mt = f"People who cannot afford a proper meal every second day, Bulgaria and EU, {mstart} to {my}"
+        mser = [{"name": "Bulgaria", "key": "bg", "points": [r_ for r_ in ms if r_["period"] >= mstart]},
+                {"name": "EU", "key": "ea", "points": [r_ for r_ in me if r_["period"] >= mstart]}]
+        mchart = (line_chart(mser, mt, 720, 340, "wide", **opts)
+                  + line_chart(mser, mt, 360, 280, "narrow",
+                               **{**opts, "x_label": lambda p: p if int(p) % 4 == 0 else ""}))
+        meal = f"""
+  <section class="block">
+    <h2>Who cannot afford a proper meal</h2>
+    <p>{e(text)}</p>
+    {embed.block("proper-meal", PATH, mt, '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU ' + viz.GAP_KEYS +
+                 '<span class="hint">Share of people who cannot afford a meal with meat, fish or a vegetarian equivalent every second day.</span>',
+                 mchart, f"Eurostat, EU-SILC, dataset {mds}, retrieved {fmt_date(meta['retrieved'])}", BROWSER.format(mds))}
+  </section>
+
+  <section class="block">
+    <h2>Unable to afford a proper meal across the EU, {e(my)}</h2>
+    <p>Countries are listed from the highest share to the lowest.</p>
+    {embed.visual("proper-meal-eu", PATH, f"People who cannot afford a proper meal every second day across the EU, {my}", f"""<ol class="ranking">
+{ranks.bars(mr, pct)}
+    </ol>""", legend=f"Share of people, {my} survey.", like="proper-meal")}
+  </section>
+"""
     body = f"""
 <article class="indicator">
   {nav.kicker("poverty")}
@@ -222,6 +265,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Share of people with income below 60% of the national median, {y} survey.{ranks.missing(r, y)}</p>
   </section>
 
+{meal}
   <section class="block two">
     <div>
       <h2>How these figures are measured</h2>

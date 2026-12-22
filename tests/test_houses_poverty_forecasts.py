@@ -48,7 +48,7 @@ class HousePrices(unittest.TestCase):
 
 def pov_rows(year="2025", poverty=21.2):
     vals = {"poverty": poverty, "poverty_child": 27, "poverty_65": 24.6, "arope": 29, "deprivation": 15,
-            "gini": 37.7, "s80s20": 6.9, "cold_home": 16.1, "threshold_single": 5317,
+            "gini": 37.7, "s80s20": 6.9, "cold_home": 16.1, "meal": 15.8, "threshold_single": 5317,
             "threshold_family": 11167, "median_income": 8862}
     out = []
     for name, v in vals.items():
