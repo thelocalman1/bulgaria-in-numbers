@@ -425,9 +425,11 @@ def build(page) -> tuple[str, dict]:
     <h2>Dairy really is expensive by EU standards</h2>
     <div class="prose"><p>{e(dairy_txt)}</p><p>{e(dairy_now)}</p></div>
     <p class="legend">Price level of milk, dairy products and eggs, {py}, EU average = 100</p>
-    <ol class="ranking">
+    {embed.visual("analysis-dairy-price-level", PATH, f"Price level of milk, dairy products and eggs, {py}", f"""<ol class="ranking">
 {rank_items}
-    </ol>
+    </ol>""",
+                  legend="EU average = 100.",
+                  source=f"Eurostat, dataset prc_ppp_ind_1, price level indices, retrieved {retrieved}", source_url="https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table?lang=en")}
     <p class="note">Source: Eurostat, dataset prc_ppp_ind_1, price level indices, retrieved {retrieved}.</p>
   </section>
 

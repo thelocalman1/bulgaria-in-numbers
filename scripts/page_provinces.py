@@ -264,11 +264,22 @@ def build(page, fmt_date) -> tuple[str, dict]:
                   lambda v: f"{v / 1000:,.0f}k", "level", f"Population on January 1, {py}"),
          f"Population on January 1, {py}, in thousands."),
     ]
+
+    def data_source(key: str) -> dict:
+        return {"source": f"Eurostat, dataset {ds[key]['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                "source_url": BROWSER.format(ds[key]["dataset"])}
+
+    def map_visual(k: str, m: str, c: str) -> str:
+        titles = {"gdp": f"GDP per person in Bulgaria's provinces, {gy}",
+                  "pop": f"Population change in Bulgaria's provinces since {f['base_year']}",
+                  "people": f"Population of Bulgaria's provinces, {py}"}
+        return embed.visual(f"provinces-map-{k}", PATH, titles[k], m, legend=c, noun="map",
+                            **data_source("gdp" if k == "gdp" else "population"))
     radios = "".join(
         f'<input type="radio" name="pmv" id="pmv-{k}" class="pm-radio"{" checked" if i == 0 else ""}>'
         for i, (k, _t, _m, _c) in enumerate(maps))
     labels = "".join(f'<label for="pmv-{k}" class="an-chip pm-tab">{e(t)}</label>' for k, t, _m, _c in maps)
-    panels = "".join(f'<div class="pm-panel pm-panel-{k}">{m}<p class="note">{e(c)}</p></div>'
+    panels = "".join(f'<div class="pm-panel pm-panel-{k}">{map_visual(k, m, c)}<p class="note">{e(c)}</p></div>'
                      for k, _t, m, c in maps)
 
     # GDP per person over time: Sofia city, Bulgaria and the province lowest in the latest year.
@@ -358,10 +369,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("provinces")}
   <h1>Bulgaria's 28 provinces compared</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("provinces-headline", PATH, "Bulgaria's richest and poorest provinces", f"""
       <span class="num">{ratio:.1f}×</span>
-      <span class="num-label">GDP per person in {e(n(f['rich']))} compared with {e(n(f['poor']))}, {gy}</span>
-    </div>
+      <span class="num-label">GDP per person in {e(n(f['rich']))} compared with {e(n(f['poor']))}, {gy}</span>""",
+                    like="provinces-gdp")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(rest[0])}</p>
@@ -382,9 +393,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Output per person in each province, {gy}</h2>
     <p>Gross domestic product per person, adjusted for differences in price levels across the EU
     (purchasing power standards) and shown as a share of the EU average.</p>
-    <ol class="ranking pm-ranking">
+    {embed.visual("provinces-gdp-ranking", PATH, f"Output per person in Bulgaria's provinces, {gy}", f"""<ol class="ranking pm-ranking">
 {rank_gdp}
-    </ol>
+    </ol>""",
+                  legend="GDP per person in purchasing power standards, % of the EU average.",
+                  like="provinces-gdp")}
     <p class="note">GDP is counted where people work, so a province whose residents commute to
     a neighbor, such as Sofia province around the capital, shows a lower figure than the income
     of its residents would suggest.</p>
@@ -400,7 +413,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Where the population grew and shrank since {f['base_year']}</h2>
     <p>{e(rest[1])}</p>
-    {div}
+    {embed.visual("provinces-population-change", PATH,
+                  f"Population change by province, {f['base_year']} to {py}", div,
+                  legend=f"Change from January 1, {f['base_year']} to January 1, {py}, %.", **data_source("population"))}
     <p class="note">Change in the population from January 1, {f['base_year']} to January 1, {py}.{e(break_note)}</p>
   </section>
 

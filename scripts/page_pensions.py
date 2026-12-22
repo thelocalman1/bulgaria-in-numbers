@@ -101,9 +101,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>What the country spends on pensions</h2>
     <p>In {sy}, pensions cost {spending['BG'][sy]:.1f}% of Bulgaria's GDP{f", against {eu:.1f}% across the EU" if eu else ""}.
     That was {e(ranks.phrase(rk, 'lowest'))}.</p>
-    <ol class="ranking">
+    {embed.visual("pension-spending-eu", PATH, f"Spending on pensions across the EU, {sy}", f"""<ol class="ranking">
 {ranks.bars(rk, lambda x: f"{x:.1f}%")}
-    </ol>
+    </ol>""",
+                  legend=f"All pensions, % of GDP, {sy}.",
+                  source=f"Eurostat, dataset {meta['spending']['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=BROWSER.format(meta["spending"]["dataset"]))}
     <p class="note">Spending on all pensions as a share of GDP, {sy}, from the lowest to the highest.{ranks.missing(rk, sy)}</p>
   </section>"""
 
@@ -130,11 +132,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("pensions")}
   <h1>Pensions in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("pensions-headline", PATH, "Average pension in Bulgaria", f"""
       <span class="num">{eur(cur['avg_eur'], 0)}</span>
       <span class="num-label">Average monthly pension per pensioner, {e(month_name(cur['period']))}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="average-pension")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

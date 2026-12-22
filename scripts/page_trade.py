@@ -267,9 +267,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     held {pct(eu_stock, world)} of the total. BNB records the country of the immediate investor, so money
     routed through holding companies in the Netherlands, Austria or Cyprus shows up under those countries
     even when the owner is elsewhere.</p>
-    <ol class="ranking">
+    {embed.visual("fdi-by-country", PATH, f"Who owns foreign investment in Bulgaria, end of {sy}", f"""<ol class="ranking">
 {_rank_list(ranked, lambda v: bn(v).replace(" billion", " bn"))}
-    </ol>
+    </ol>""",
+                  legend="Stock of foreign direct investment by country of the immediate investor, the ten largest.",
+                  like="trade-fdi")}
     <p class="note">Stock of foreign direct investment in Bulgaria by country of the immediate investor,
     the ten largest, EUR billion.</p>
   </section>"""
@@ -348,11 +350,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("trade")}
   <h1>Trade and investment: Bulgaria and the rest of the world</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("trade-and-investment-headline", PATH, "Bulgaria's current account balance", f"""
       <span class="num num-long" style="white-space:nowrap">{bn_signed(ca)}</span>
       <span class="num-label">Current account balance, 12 months to {month_name(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="trade-goods")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

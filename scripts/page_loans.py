@@ -114,11 +114,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("loans")}
   <h1>Interest rates and loans in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("interest-rates-headline", PATH, "Home loan interest rate in Bulgaria", f"""
       <span class="num">{r['housing']:.2f}%</span>
       <span class="num-label">Interest rate on new home loans, {e(month_name(r['period']))}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="interest-rates")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

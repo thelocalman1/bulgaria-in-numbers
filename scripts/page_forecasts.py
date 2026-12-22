@@ -144,10 +144,10 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
   {nav.kicker("forecasts")}
   <h1>Economic forecasts for Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("economic-forecasts-headline", PATH, "Economic forecast for Bulgaria", f"""
       <span class="num">{signed(ec_bg[y]['value'])}</span>
-      <span class="num-label">European Commission forecast for Bulgaria's economic growth in {y}</span>
-    </div>
+      <span class="num-label">European Commission forecast for Bulgaria's economic growth in {y}</span>""",
+                    like="economic-forecasts")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>

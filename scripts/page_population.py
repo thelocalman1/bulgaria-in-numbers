@@ -125,11 +125,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("population")}
   <h1>Population of Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("population-headline", "/population/", "Population of Bulgaria", f"""
       <span class="num num-long">{tp.num(cur["value"])}</span>
       <span class="num-label">Residents on January 1, {y}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="population")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>
@@ -194,9 +194,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Population change across the EU, {start} to {y}</h2>
     <p>Countries are listed from the largest fall to the largest rise between January 1, {start}
     and January 1, {y}.</p>
-    <ol class="ranking">
+    {embed.visual("population-change-eu", "/population/", f"Population change across the EU, {start} to {y}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Change in the number of residents, %. Our calculation from Eurostat's figures.",
+                  like="population")}
     <p class="note">Change in the number of residents, %. Our calculation from Eurostat's figures.{missing_note}</p>
   </section>
 

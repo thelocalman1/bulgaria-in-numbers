@@ -196,11 +196,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("vacancies")}
   <h1>Job vacancies in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("job-vacancies-headline", PATH, "Job vacancies in Bulgaria", f"""
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Job vacancy rate, {e(q_long(p))}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="job-vacancies")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -220,9 +220,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Job vacancy rates across the EU, {e(q_long(p))}</h2>
     <p>Countries are listed from the lowest rate to the highest.</p>
-    <ol class="ranking">
+    {embed.visual("job-vacancies-eu", PATH, f"Job vacancy rates across the EU, {q_long(p)}", f"""<ol class="ranking">
 {ranks.bars(eu_ranked, pct)}
-    </ol>
+    </ol>""",
+                  legend="Vacant posts as a share of all posts in industry, construction and services.",
+                  like="job-vacancies")}
     <p class="note">Industry, construction and services.{ranks.missing(eu_ranked, q_short(p))}</p>
   </section>
 {sec_block}

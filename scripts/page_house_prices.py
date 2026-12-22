@@ -138,11 +138,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("houseprices")}
   <h1>House prices in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("house-prices-headline", PATH, "House prices in Bulgaria", f"""
       <span class="num">{signed(cur['value'])}</span>
       <span class="num-label">Change in house prices from a year earlier, {q_short(p)}{prov(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="house-prices")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -161,9 +161,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Change in {q_short(p)} across the EU</h2>
     <p>Countries are listed from the fastest rise to the largest fall, for the quarter of Bulgaria's newest figure.</p>
-    <ol class="ranking">
+    {embed.visual("house-prices-eu", PATH, f"Change in house prices across the EU, {q_short(p)}", f"""<ol class="ranking">
 {ranks.bars(r, signed)}
-    </ol>
+    </ol>""",
+                  legend="Change from the same quarter a year earlier.",
+                  like="house-prices")}
     <p class="note">Change in house prices from the same quarter a year earlier.{ranks.missing(r, q_short(p))}</p>
   </section>
 {kinds}

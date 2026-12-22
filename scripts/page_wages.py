@@ -94,12 +94,12 @@ def parts(fmt_date, hicp_bg: list[dict]) -> dict:
         _chips.append(viz.chip(_d, f"{viz.signed(_d)}% on a year earlier"))
     _trend = viz.trend(_chips, [r["value"] for r in q],
                        caption=f"Quarterly, {tw.quarter_short(q[0]['period'])} to {tw.quarter_short(cur['period'])}")
-    figure = f"""<div class="figure">
+    figure = embed.headline("average-wage-headline", "/wages/", "Average wage in Bulgaria", f"""
       <span class="num">{tw.eur(cur['value'])}</span>
       <span class="num-label">Average monthly wage before tax, {tw.quarter_months(cur['period'])}</span>
-      {_trend}
-      <a class="fig-link" href="#average">Average wage figures</a>
-    </div>"""
+      {_trend}""",
+                            like="average-wage",
+                            after='\n      <a class="fig-link" href="#average">Average wage figures</a>')
     sections = f"""
   <section class="block">
     <h3>How the average monthly wage has grown since {q[0]['period'][:4]}</h3>
@@ -146,9 +146,11 @@ def parts(fmt_date, hicp_bg: list[dict]) -> dict:
     <p>These are amounts in euros. Prices in Bulgaria are lower than in most of the EU, so the gap in
     what a salary buys is smaller than the gap shown here. Eurostat's yearly figure is calculated
     differently from NSI's monthly average, which is why the two do not match exactly.</p>
-    <ol class="ranking">
+    {embed.visual("salaries-eu", "/wages/", f"Full-time pay across the EU, {year}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Average yearly salary per employee, adjusted to a full-time job, euros.",
+                  source=f"Eurostat, dataset {es['dataset']}, retrieved {fmt_date(es['retrieved'])}", source_url=EUROSTAT_BROWSER)}
     <p class="note">Average yearly salary per employee, adjusted to a full-time job, euros.{missing_note}</p>
     <p class="download"><a href="/data/eu-salary-full-time.csv" download>Download the EU figures as CSV</a> (from {min(r['period'] for r in eu)})</p>
   </section>

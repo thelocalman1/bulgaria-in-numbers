@@ -251,11 +251,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("electricity")}
   <h1>Electricity prices in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("electricity-prices-headline", PATH, "Wholesale electricity price in Bulgaria", f"""
       <span class="num">€{v:,.0f}</span>
       <span class="num-label">Average wholesale price per megawatt-hour, {e(month_name(m))}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    like="electricity-wholesale")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -292,9 +292,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  '<span class="hint">EUR per kWh, all taxes included, 2,500 to 5,000 kWh a year.</span>',
                  hchart, f"Eurostat, dataset {hm['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
                  BROWSER.format(hm["dataset"]))}
-    <ol class="ranking">
+    {embed.visual("electricity-households-eu", PATH, f"Household electricity prices in the EU, {half(hp)}", f"""<ol class="ranking">
 {ranks.bars(hrank, lambda x: f"{x * 100:.1f}c")}
-    </ol>
+    </ol>""",
+                  legend="Cents per kWh, all taxes included, 2,500 to 5,000 kWh a year.",
+                  like="electricity-households")}
     <p class="note">Cents per kWh, {e(half(hp))}, from the lowest price to the highest.{ranks.missing(hrank, half_short(hp))}</p>
   </section>
 

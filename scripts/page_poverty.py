@@ -178,11 +178,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("poverty")}
   <h1>Poverty and inequality in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("poverty-headline", PATH, "Risk of poverty in Bulgaria", f"""
       <span class="num">{pct(cur['value'])}</span>
       <span class="num-label">Share of people at risk of poverty, {y} survey</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="poverty")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -214,9 +214,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Share at risk of poverty in {y} across the EU</h2>
-    <ol class="ranking">
+    {embed.visual("poverty-eu", PATH, f"Share of people at risk of poverty across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(r, pct)}
-    </ol>
+    </ol>""",
+                  legend=f"Income below 60% of the national median, {y} survey.",
+                  like="poverty")}
     <p class="note">Share of people with income below 60% of the national median, {y} survey.{ranks.missing(r, y)}</p>
   </section>
 

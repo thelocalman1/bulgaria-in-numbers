@@ -301,6 +301,20 @@ body.embed.png, .png .embed-card { height: auto; }
 .png .embed-foot { font-size: 14px; margin-top: 16px; display: flex; justify-content: space-between; gap: 24px; }
 .png .embed-url { display: inline; font-weight: 600; color: var(--ink); white-space: nowrap; }
 .png .embed-foot a { color: inherit; text-decoration: none; }
+/* Rankings, maps and headline figures on their own page: natural height instead of filling the frame. */
+.embed-static, .embed-headline { height: auto; min-height: 100%; }
+.embed-static .chart-wrap > :first-child, .embed-headline .chart-wrap > :first-child { margin-top: 0; }
+.embed-static .chart-wrap, .embed-headline .chart-wrap { min-height: 0; }
+.embed-static .chart { height: auto; }
+@media (max-width: 600px) { .embed .diverging { font-size: 12px; } .embed .dv-v { font-size: 11px; }
+  .embed .diverging li { grid-template-columns: minmax(0, 10em) minmax(0, 1fr); gap: 8px; } }
+.embed-static .ranking, .embed-static .diverging, .embed-static .heatmap { max-width: none; }
+.embed-headline .spark { max-width: none; height: 72px; }
+.png .ranking, .png .diverging { font-size: 16px; }
+.png .ranking li { grid-template-columns: 190px 1fr 160px; }
+.png .multiples { grid-template-columns: repeat(3, 1fr); }
+/* Share, PNG and embed under the headline figure. */
+.figure .chart-tools { margin-top: 18px; }
 
 /* Prices since the euro: a third chart series for Croatia (flag red, softer in dark mode). */
 :root { --series-hr: #C0392B; }

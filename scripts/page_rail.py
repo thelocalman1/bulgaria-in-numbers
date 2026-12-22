@@ -255,11 +255,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("rail")}
   <h1>Rail safety in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("rail-safety-headline", PATH, "Rail accident rate in Bulgaria", f"""
       <span class="num">{r2(bg['rate'])}</span>
       <span class="num-label">Significant rail accidents per million train-kilometers, {y}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="rail-safety")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -276,9 +276,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Accident rates across the EU, {y}</h2>
     <p>Countries are listed from the highest rate to the lowest.</p>
-    <ol class="ranking">
+    {embed.visual("rail-accidents-eu", PATH, f"Rail accident rates across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(rate_ranked, r2)}
-    </ol>
+    </ol>""",
+                  legend=f"Significant accidents per million train-kilometers, {y}.",
+                  like="rail-safety")}
     <p class="note">Significant accidents per million train-km, {y}.{e(miss)}</p>
   </section>
 {detail}

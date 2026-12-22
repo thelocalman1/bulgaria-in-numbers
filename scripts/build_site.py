@@ -410,12 +410,12 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
   {nav.kicker("inflation")}
   <h1>Inflation in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("inflation-headline", "/inflation/", "Annual inflation in Bulgaria", f"""
       <span class="num">{tt.fmt_pct(cur['value'])}</span>
       <span class="num-label">Annual inflation, {month_name(cur['period'])}</span>
       {trend}
-      {flash_note}
-    </div>
+      {flash_note}""",
+                    source=f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=DATABROWSER)}
     <div class="explain">
       {''.join(f'<p>{e(p)}</p>' for p in paras)}
     </div>
@@ -463,7 +463,9 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     <h2>Every month since {bg[0]['period'][:4]} at a glance</h2>
     <p>Each square is one month's annual inflation rate. Green means prices were lower than a year
     earlier, and the deeper the red, the faster they were rising.</p>
-    {heat}
+    {embed.visual("inflation-heatmap", "/inflation/", heat_title, heat, legend="HICP, annual rate of change, %.",
+                  source=f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                  source_url=DATABROWSER)}
     <p class="note">Bulgaria, HICP, annual rate of change, %. Eurostat, dataset {e(meta['dataset'])}.{' <span class="flag">*</span> Flash estimate.' if flash else ''}</p>
   </section>
 {calc}
@@ -574,13 +576,19 @@ def countries_section(bg: list[dict], ea: list[dict]) -> str:
     return f"""  <section class="block">
     <h2>How Bulgaria compares with other EU countries</h2>
     <p>{e(lead)} The list runs from the highest rate to the lowest.</p>
-    <ol class="ranking">
+    {embed.visual("inflation-eu", "/inflation/", f"Annual inflation across the EU, {month_name(p)}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Annual rate of change, %, HICP." + (" Some figures are flash estimates." if star else ""),
+                  source=f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}", source_url=DATABROWSER)}
     <p class="note">Annual rate of change, %, {month_name(p)}, HICP.{" Some figures are flash estimates." if star else ""}{e(ranks.missing(ranked, month_name(p)))} Eurostat, dataset {e(meta['dataset'])}, retrieved {fmt_date(meta['retrieved'])}.</p>
     <h3 class="multiples-title">Bulgaria beside its neighbors</h3>
-    <p class="legend"><span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Neighbor {viz.GAP_KEYS}<span class="hint">Annual inflation, %, on one scale so the charts can be compared.</span></p>
-    <div class="multiples">{"".join(multiples)}</div>
+    {embed.visual("inflation-neighbors", "/inflation/",
+                  f"Annual inflation, Bulgaria and its neighbors, {month_name(start)} to {month_name(bg_pts[-1]['period'])}",
+                  f"""<p class="legend"><span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Neighbor {viz.GAP_KEYS}<span class="hint">Annual inflation, %, on one scale so the charts can be compared.</span></p>
+    <div class="multiples">{"".join(multiples)}</div>""",
+                  source=f"Eurostat, dataset {meta['dataset']}, retrieved {fmt_date(meta['retrieved'])}",
+                  source_url=DATABROWSER, noun="charts")}
     <p class="download"><a href="/data/inflation-eu-countries.csv" download>Download all EU countries as CSV</a> (from {month_name(min(r['period'] for r in rows))})</p>
   </section>
 """

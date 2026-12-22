@@ -220,6 +220,8 @@ SPACE = re.compile(r"\s+")
 
 def _text(fragment: str) -> str:
     fragment = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    # Share, PNG and embed controls repeat on every chart and say nothing about the page.
+    fragment = re.sub(r'<div class="chart-tools">.*?</details>\s*</div>(?=\s*(<|$))', " ", fragment, flags=re.S)
     return SPACE.sub(" ", html.unescape(TAG.sub(" ", fragment))).strip()
 
 

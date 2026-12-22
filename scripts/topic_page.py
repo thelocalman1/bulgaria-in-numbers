@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 
+import embed
 import ranks
 from chart import line_chart
 from eurostat import COUNTRY, EU_MEMBERS
@@ -45,7 +46,7 @@ def rank_phrase(by: dict, key: str, period: str, word: str) -> str:
 
 
 def ranking_block(by: dict, key: str, period: str, heading: str, intro: str, fmt, note: str,
-                  high_first: bool = True) -> str:
+                  high_first: bool = True, *, slug: str, path: str, title: str, source: str) -> str:
     r = ranked(by, key, period, high_first)
     if len(r) < 5:
         return ""
@@ -53,9 +54,9 @@ def ranking_block(by: dict, key: str, period: str, heading: str, intro: str, fmt
   <section class="block">
     <h2>{html.escape(heading)}</h2>
     <p>{html.escape(intro)}</p>
-    <ol class="ranking">
+    {embed.visual(slug, path, title, f"""<ol class="ranking">
 {ranks.bars(r, fmt)}
-    </ol>
+    </ol>""", legend=note, source=source, source_url=BROWSER.format(source.split("dataset ")[1].split(",")[0]))}
     <p class="note">{html.escape(note)}{ranks.missing(r, period)}</p>
   </section>"""
 

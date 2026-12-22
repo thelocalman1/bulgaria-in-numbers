@@ -103,11 +103,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("unemployment")}
   <h1>Unemployment in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("unemployment-headline", "/unemployment/", "Unemployment in Bulgaria", f"""
       <span class="num">{fmt_pct(cur['value'])}</span>
       <span class="num-label">Unemployment rate, {month_name(p)}, seasonally adjusted</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="unemployment")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>
@@ -158,9 +158,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Unemployment across the EU in {month_name(p)}</h2>
     <p>Countries are listed from the lowest rate to the highest. Rates are seasonally adjusted, so
     a country with many summer jobs does not look better in July than in January.</p>
-    <ol class="ranking">
+    {embed.visual("unemployment-eu", "/unemployment/", f"Unemployment across the EU, {month_name(p)}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Unemployed as a share of the labour force, ages 15 to 74, seasonally adjusted.",
+                  like="unemployment")}
     <p class="note">Unemployed as a share of the labour force, ages 15 to 74, %.{missing_note}</p>
   </section>
 

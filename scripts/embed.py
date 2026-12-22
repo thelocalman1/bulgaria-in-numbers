@@ -5,6 +5,10 @@ chart and a small tools row (PNG download, embed code), and remembers the chart 
 build_site.py can write a standalone page for it at /embed/<slug>/. That page is what the
 embed code loads in an iframe, and scripts/chart_png.py photographs it for the PNG.
 
+Everything else a reader can look at (country rankings, split bars, heat maps, tile maps, the
+headline figure with its small trend line) gets the same tools from visual() and headline().
+tests/test_embed.py fails if a page shows a visual without them.
+
 The credit line (source, Bulgaria in Numbers, CC BY 4.0) is part of the embedded page and
 of the PNG, so it travels with the chart wherever it is reused.
 """
@@ -25,9 +29,26 @@ def png_path(slug: str) -> str:
     return f"/charts/{slug}.png"
 
 
-def embed_code(slug: str, title: str) -> str:
+def embed_height(inner: str, headline: bool = False) -> int:
+    """Height for the embed code. Line charts fit any height; lists and maps have their own."""
+    if headline:
+        return 510
+    if 'class="heatmap"' in inner:
+        return 170 + 42 * inner.count('class="hm-y"')
+    if 'class="pmap"' in inner:
+        return 640
+    if 'class="multiples"' in inner:
+        return 1030  # stacks in one column on phones
+    rows = inner.count("<li")
+    if not rows:
+        return EMBED_HEIGHT
+    extra = 270 if " seats</span>" in inner else 20  # long party names wrap
+    return max(320, 150 + extra + (32 if 'class="diverging"' in inner else 25) * rows)
+
+
+def embed_code(slug: str, title: str, height: int = EMBED_HEIGHT) -> str:
     return (f'<iframe src="{SITE_URL}/embed/{slug}/" title="{html.escape(title)}" width="100%" '
-            f'height="{EMBED_HEIGHT}" style="border:0;max-width:800px" loading="lazy"></iframe>')
+            f'height="{height}" style="border:0;max-width:800px" loading="lazy"></iframe>')
 
 
 X_HANDLE = "BGinNumbers"
@@ -60,6 +81,23 @@ def share(page_path: str, title: str = PAGE_TITLE, png: str = "", label: str = "
       </details>"""
 
 
+def tools(slug: str, page_path: str, title: str, share_title: str = PAGE_TITLE, noun: str = "chart",
+          height: int = EMBED_HEIGHT) -> str:
+    """The row under a visual: Share, PNG download and embed code."""
+    e = html.escape
+    return f"""<div class="chart-tools">
+      {share(page_path, share_title, png_path(slug))}
+      <!--png:{slug}--><a class="png-link" href="{png_path(slug)}" download="bulgaria-in-numbers-{slug}.png">Download {noun} as PNG</a><!--/png:{slug}-->
+      <details class="embed-box">
+        <summary>Embed this {noun}</summary>
+        <p>Paste this code into your web page. The {noun} stays up to date and carries its source
+        and our credit. It is free to reuse under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>
+        <textarea readonly rows="4" aria-label="Embed code for this {noun}" spellcheck="false">{e(embed_code(slug, title, height))}</textarea>
+        <button type="button" class="copy" hidden>Copy code</button>
+      </details>
+    </div>"""
+
+
 def block(slug: str, page_path: str, title: str, legend: str, chart: str, source: str,
           source_url: str = "") -> str:
     """Legend, interactive chart and tools for one chart.
@@ -71,24 +109,48 @@ def block(slug: str, page_path: str, title: str, legend: str, chart: str, source
     # A rebuild (tests build pages more than once) simply replaces the entry.
     CHARTS[slug] = {"slug": slug, "page": page_path, "title": title, "legend": legend,
                     "chart": chart, "source": source, "source_url": source_url}
-    e = html.escape
     return f"""<p class="legend">{legend}</p>
     <div class="chart-wrap">{chart}<div class="tip" role="status" hidden></div></div>
-    <div class="chart-tools">
-      {share(page_path, PAGE_TITLE, png_path(slug))}
-      <!--png:{slug}--><a class="png-link" href="{png_path(slug)}" download="bulgaria-in-numbers-{slug}.png">Download chart as PNG</a><!--/png:{slug}-->
-      <details class="embed-box">
-        <summary>Embed this chart</summary>
-        <p>Paste this code into your web page. The chart stays up to date and carries its source
-        and our credit. It is free to reuse under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>
-        <textarea readonly rows="4" aria-label="Embed code for this chart" spellcheck="false">{e(embed_code(slug, title))}</textarea>
-        <button type="button" class="copy" hidden>Copy code</button>
-      </details>
+    {tools(slug, page_path, title, height=embed_height(chart))}"""
+
+
+def _register(slug: str, page_path: str, title: str, inner: str, legend: str, like: str,
+              source: str, source_url: str, headline: bool = False) -> None:
+    if bool(like) == bool(source):
+        raise ValueError(f"{slug}: give either like= or source=")
+    CHARTS[slug] = {"slug": slug, "page": page_path, "title": title, "legend": legend, "chart": inner,
+                    "like": like, "source": source, "source_url": source_url, "static": True,
+                    "headline": headline}
+
+
+def visual(slug: str, page_path: str, title: str, inner: str, *, legend: str = "", like: str = "",
+           source: str = "", source_url: str = "", noun: str = "chart") -> str:
+    """A ranking, split bars, heat map or map, followed by the same tools as a chart.
+
+    title and legend (plain text: unit, period) are shown on the embed page and the PNG, where
+    the text around the visual is missing, so the title must make sense on its own.
+    like: slug of a chart whose source also covers this visual; otherwise give source.
+    """
+    _register(slug, page_path, title, inner, html.escape(legend), like, source, source_url)
+    return (f'<div class="visual">{inner}</div>\n    '
+            + tools(slug, page_path, title, title, noun, embed_height(inner)))
+
+
+def headline(slug: str, page_path: str, title: str, inner: str, *, after: str = "", like: str = "",
+             source: str = "", source_url: str = "") -> str:
+    """The big figure at the top of a page with its small trend line, and the tools under it."""
+    inner = inner.strip()
+    _register(slug, page_path, title, f'<div class="figure">{inner}</div>', "", like, source, source_url, True)
+    return f"""<div class="figure">
+      {inner}
+      {tools(slug, page_path, title, PAGE_TITLE, "figure", embed_height(inner, True))}{after}
     </div>"""
 
 
 def credit_html(c: dict) -> str:
     e = html.escape
+    if c.get("like"):
+        c = {**c, **{k: CHARTS[c["like"]][k] for k in ("source", "source_url")}}
     src = (f'<a href="{e(c["source_url"])}" target="_blank" rel="noopener">{e(c["source"])}</a>'
            if c["source_url"] else e(c["source"]))
     page = SITE_URL + c["page"]
@@ -100,6 +162,9 @@ def credit_html(c: dict) -> str:
 def embed_page(c: dict, head: str, scripts: str) -> str:
     """Standalone page for the iframe. head/scripts come from build_site (fonts, CSS, JS)."""
     e = html.escape
+    kind = " embed-headline" if c.get("headline") else " embed-static" if c.get("static") else ""
+    legend = f'\n  <p class="legend">{c["legend"]}</p>' if c["legend"] else ""
+    tip = "" if c.get("static") else '<div class="tip" role="status" hidden></div>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -111,10 +176,9 @@ def embed_page(c: dict, head: str, scripts: str) -> str:
 {head}
 </head>
 <body class="embed">
-<div class="embed-card">
-  <h1 class="embed-title"><a href="{SITE_URL}{c['page']}" target="_blank" rel="noopener">{e(c['title'])}</a></h1>
-  <p class="legend">{c['legend']}</p>
-  <div class="chart-wrap">{c['chart']}<div class="tip" role="status" hidden></div></div>
+<div class="embed-card{kind}">
+  <h1 class="embed-title"><a href="{SITE_URL}{c['page']}" target="_blank" rel="noopener">{e(c['title'])}</a></h1>{legend}
+  <div class="chart-wrap">{c['chart']}{tip}</div>
   <p class="embed-foot">{credit_html(c)}</p>
 </div>
 {scripts}

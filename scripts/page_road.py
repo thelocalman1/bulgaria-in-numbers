@@ -252,6 +252,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     if y in eu_rt:
         d = bg_rt[y]["value"] - eu_rt[y]["value"]
         chips.append(viz.chip(d, f"{viz.signed(d)} vs EU in {y}"))
+    rate_source = f"Eurostat, dataset {dm['dataset']}, retrieved {fmt_date(meta['retrieved'])}"
+    hero_source = rate_source
+    if src == "mvr":  # the big figure is the ministry's, the small trend line Eurostat's
+        when = fmt_date(meta["mvr"].get("retrieved", meta["retrieved"]))
+        hero_source = f"Ministry of Interior (MVR), road accident report, retrieved {when}; trend: {rate_source}"
     trend = viz.trend(chips, [p["value"] for p in rate_pts], caption=f"Deaths per 100,000, {years[0]} to {y}")
     pm = meta["people"]
     mv = meta.get("mvr", {})
@@ -266,11 +271,12 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("road")}
   <h1>Road safety in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("road-safety-headline", PATH, "Road deaths in Bulgaria", f"""
       <span class="num">{whole(killed)}</span>
       <span class="num-label">People killed in road accidents in Bulgaria, {year}</span>
-      {trend}
-    </div>
+      {trend}""",
+                    source=hero_source,
+                    source_url=meta["mvr"].get("page", "") if src == "mvr" else BROWSER.format(dm["dataset"]))}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -286,9 +292,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Road death rates across the EU, {y}</h2>
     <p>Countries are listed from the highest rate to the lowest.</p>
-    <ol class="ranking">
+    {embed.visual("road-deaths-eu", PATH, f"Road death rates across the EU, {y}", f"""<ol class="ranking">
 {ranks.bars(rate_ranked, r1)}
-    </ol>
+    </ol>""",
+                  legend=f"People killed per 100,000 inhabitants, {y}.",
+                  like="road-deaths")}
     <p class="note">People killed per 100,000 inhabitants, {y}.{e(miss)}</p>
   </section>
 {who_block}

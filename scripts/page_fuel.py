@@ -162,11 +162,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("fuel")}
   <h1>Fuel prices in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("fuel-prices-headline", PATH, "Petrol price in Bulgaria", f"""
       <span class="num">{tf.eur(cur['value'])}</span>
       <span class="num-label">Average price of a liter of Euro-super 95 petrol, week of {tf.day(p)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="petrol-prices")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>
@@ -232,9 +232,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Petrol prices across the EU in the week of {tf.day(p)}</h2>
     <p>Countries are listed from the cheapest petrol to the most expensive.</p>
-    <ol class="ranking">
+    {embed.visual("petrol-eu", PATH, f"Petrol prices across the EU, week of {tf.day(p)}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="Euro-super 95, euros per liter including taxes.",
+                  like="petrol-prices")}
     <p class="note">Euro-super 95, euros per liter including taxes.{missing_note}</p>
   </section>
 

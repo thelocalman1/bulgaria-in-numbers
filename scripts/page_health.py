@@ -98,7 +98,10 @@ def build(page, fmt_date) -> tuple[str, dict]:
             by, "out_of_pocket", by[("out_of_pocket", "BG")][-1]["period"],
             "Share paid directly by households, across the EU",
             "Countries are listed from the highest share to the lowest.",
-            lambda v: f"{v:.0f}%", "Household out-of-pocket payments as a share of current health spending."))
+            lambda v: f"{v:.0f}%", "Household out-of-pocket payments as a share of current health spending.",
+            slug="health-out-of-pocket-eu", path=PATH,
+            title=f"Health costs paid directly by households across the EU, {by[('out_of_pocket', 'BG')][-1]['period']}",
+            source=f"Eurostat, dataset {meta['series']['out_of_pocket']['dataset']}, retrieved {fmt_date(meta['retrieved'])}"))
 
     inf = by.get(("infant_mortality", "BG"))
     if inf:
@@ -161,11 +164,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("health")}
   <h1>Health in Bulgaria</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("health-headline", PATH, "Life expectancy in Bulgaria", f"""
       <span class="num">{cur['value']:.1f}</span>
       <span class="num-label">Life expectancy at birth in years, {y}{tp.est(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="life-expectancy")}
     <div class="explain">
       <p>{e(lead)}</p>
       <p>{e(" ".join(rest))}</p>
@@ -179,7 +182,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  tp.BROWSER.format(m_le["dataset"]))}
     <p class="note">The dip in 2020 and 2021 shows the deaths from COVID-19, which hit Bulgaria harder than most EU countries.</p>
   </section>
-{tp.ranking_block(by, LE, y, f"Life expectancy in {y} across the EU", "Countries are listed from the longest life expectancy to the shortest.", yrs, f"Life expectancy at birth, {y}.")}
+{tp.ranking_block(by, LE, y, f"Life expectancy in {y} across the EU", "Countries are listed from the longest life expectancy to the shortest.", yrs, f"Life expectancy at birth, {y}.",
+                  slug="life-expectancy-eu", path=PATH, title=f"Life expectancy across the EU, {y}",
+                  source=f"Eurostat, dataset {m_le['dataset']}, retrieved {fmt_date(meta['retrieved'])}")}
 {"".join(blocks)}
 
   <section class="block two">

@@ -240,11 +240,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("basket")}
   <h1>The daily shopping basket</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("shopping-basket-headline", "/shopping-basket/", "The daily shopping basket in Bulgaria", f"""
       <span class="num">{tb.eur(cur['total'])}</span>
       <span class="num-label">Typical cost of {len(BASKET)} staple foods, shop prices filed on {tb.day(d)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    source=f"Commission for Consumer Protection (KZP), Kolko struva open data, retrieved {fmt_date(meta['retrieved'])}", source_url=meta["listing_url"])}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>

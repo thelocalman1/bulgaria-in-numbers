@@ -106,11 +106,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
   {nav.kicker("gdp")}
   <h1>GDP per person in Bulgaria compared with the EU</h1>
   <section class="hero">
-    <div class="figure">
+    {embed.headline("gdp-per-person-headline", "/gdp-per-person/", "GDP per person in Bulgaria", f"""
       <span class="num">{tg.idx(cur['value'])}</span>
       <span class="num-label">GDP per person as a share of the EU average, adjusted for prices, {y}{tg.prov(cur)}</span>
-      {_trend}
-    </div>
+      {_trend}""",
+                    like="gdp-per-person")}
     <div class="explain">
       {''.join(f'<p>{e(x)}</p>' for x in paras)}
     </div>
@@ -165,9 +165,11 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p>Countries are listed from the lowest figure to the highest. Luxembourg and Ireland stand
     out because many people who work in Luxembourg live in neighboring countries, and because the
     profits of large multinational companies are booked in Ireland.</p>
-    <ol class="ranking">
+    {embed.visual("gdp-eu", "/gdp-per-person/", f"GDP per person across the EU, {y}", f"""<ol class="ranking">
 {bars}
-    </ol>
+    </ol>""",
+                  legend="In purchasing power standards, EU average = 100.",
+                  like="gdp-per-person")}
     <p class="note">GDP per person in purchasing power standards, EU average = 100.{missing_note}</p>
   </section>
 
