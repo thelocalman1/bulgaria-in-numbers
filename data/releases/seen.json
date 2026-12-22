@@ -22,7 +22,10 @@
   "https://ec.europa.eu/eurostat/product?code=wdn-20261218-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261218-2",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261221-2",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261221-1"
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261221-1",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261222-3",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261222-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261222-1"
  ],
  "Euro indicators": [
   "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
@@ -52,7 +55,17 @@
   "Trade in goods with third countries - Extrastat - preliminary data - October 2026 https://www.nsi.bg/en/press-release/trade-in-goods-with-third-countries-extrastat-preliminary-data-october-2026-9250",
   "Trade in goods with the EU Member States - Intrastat, and foreign trade turnover of Bulgaria - preliminary data - September 2026 https://www.nsi.bg/en/press-release/trade-in-goods-with-the-eu-member-states-intrastat-and-foreign-trade-turnover-of-bulgaria-preliminary-data-september-2026-9251",
   "Inflation and Consumer Price Indices - November 2026 https://www.nsi.bg/en/press-release/inflation-and-consumer-price-indices-november-2026-9252",
-  "Trips of Bulgarian residents abroad and arrivals of visitors from abroad to Bulgaria - August 2026 - final data https://www.nsi.bg/en/announcement/trips-of-bulgarian-residents-abroad-and-arrivals-of-visitors-from-abroad-to-bulgaria-august-2026-final-data-9627"
+  "Trips of Bulgarian residents abroad and arrivals of visitors from abroad to Bulgaria - August 2026 - final data https://www.nsi.bg/en/announcement/trips-of-bulgarian-residents-abroad-and-arrivals-of-visitors-from-abroad-to-bulgaria-august-2026-final-data-9627",
+  "Consumption per capita in purchasing power standards in the EU - 2025 https://www.nsi.bg/en/press-release/consumption-per-capita-in-purchasing-power-standards-in-the-eu-2025-9253",
+  "Air emission accounts - 2024 https://www.nsi.bg/en/announcement/air-emission-accounts-2024-9254",
+  "Physical energy flow accounts - 2024 https://www.nsi.bg/en/announcement/physical-energy-flow-accounts-2024-9255",
+  "Characteristics of the condition of the regions - 2025 https://www.nsi.bg/en/announcement/characteristics-of-the-condition-of-the-regions-2025-9256",
+  "Combined heat and power units (CHP units) - 2025 https://www.nsi.bg/en/announcement/combined-heat-and-power-units-chp-units-2025-9257",
+  "District heating and cooling systems - 2025 https://www.nsi.bg/en/announcement/district-heating-and-cooling-systems-2025-9258",
+  "Tourism Satellite Accounts - 2024 https://www.nsi.bg/en/announcement/tourism-satellite-accounts-2024-9259",
+  "Employees under labour contract in non-financial enterprises - Third quarter of 2026 https://www.nsi.bg/en/announcement/employees-under-labour-contract-in-non-financial-enterprises-third-quarter-of-2026-9947",
+  "Number of employees in the administration of executive power - Third quarter of 2026 https://www.nsi.bg/en/announcement/number-of-employees-in-the-administration-of-executive-power-third-quarter-of-2026-9948",
+  "Job vacancies and job vacancy rate at the end of the third quarter of 2026 https://www.nsi.bg/en/announcement/job-vacancies-and-job-vacancy-rate-at-the-end-of-the-third-quarter-of-2026-9949"
  ],
  "BNB statistics": [
   "Insurance Statistics • September 2026 http://www.bnb.bg/AboutUs/PressOffice/POStatisticalPressReleases/POPRSInsuranceCompanies/index.htm",
@@ -520,5 +533,10 @@
  ],
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
+ ],
+ "x_mailed": [
+  "road-safety-2026-12-22",
+  "crime-2026-12-22",
+  "pensions-2026-12-22"
  ]
 }
