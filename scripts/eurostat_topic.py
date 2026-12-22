@@ -33,7 +33,7 @@ class Series:
     value_range: tuple            # allowed range for every value
     geos: list = field(default_factory=lambda: list(ALL_GEOS))
     since: str = "2005"
-    max_age: int = 3              # years (or months / 12 for monthly data) the BG data may lag
+    max_age: float = 3            # years the BG data may lag (months or quarters count as fractions)
     max_revision: float | None = None   # largest allowed change to a stored BG value
     pick: dict | None = None      # dimension -> codes in order of preference, one row per geo/period
 
@@ -67,7 +67,9 @@ def rows_for(s: Series, doc: dict) -> list[dict]:
 
 
 def _age(period: str, now: datetime) -> float:
-    """Years between a period ('2025', '2026-08') and now."""
+    """Years between a period ('2025', '2026-08', or the last month of '2026-Q3') and now."""
+    if "-Q" in period:
+        return now.year - int(period[:4]) + (now.month - 3 * int(period[-1])) / 12
     if len(period) == 7:
         return now.year - int(period[:4]) + (now.month - int(period[5:])) / 12
     return now.year - int(period[:4])
