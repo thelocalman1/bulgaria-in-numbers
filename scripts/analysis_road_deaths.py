@@ -43,7 +43,7 @@ TITLES = [
     "Bulgaria's road deaths were falling for years, and in 2026 they are up 12%",
     "Average speed cameras came to Bulgaria's roads in 2025, but deaths rose in 2026",
 ]
-TITLE = TITLES[0]
+TITLE = TITLES[1]
 DEK = "Nearly all of the increase is among passengers and pedestrians."
 TOPIC = "Road safety"
 
