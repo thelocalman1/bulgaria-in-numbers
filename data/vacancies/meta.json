@@ -7,13 +7,13 @@
   "eurostat_updated": "2026-12-16T11:00:00+0100",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/jvs_q_r21?indic_em=JVR&nace_r2_1=B-T&sizeclas=TOTAL&s_adj=NSA&sinceTimePeriod=2010-Q1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&geo=EA21&lang=EN",
   "sector_query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/jvs_q_r21?indic_em=JVR&sizeclas=TOTAL&s_adj=NSA&geo=BG&lastTimePeriod=1&lang=EN",
-  "retrieved": "2026-12-21",
+  "retrieved": "2026-12-22",
   "nsi": {
     "institution": "National Statistical Institute (NSI)",
     "file": "Labour_1.1.3_EN.xlsx",
     "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_1.1.3_EN.xlsx",
     "page": "https://www.nsi.bg/en/statistical-data/177/568",
     "file_last_modified": "Thu, 15 Oct 2026 07:30:32 GMT",
-    "retrieved": "2026-12-18"
+    "retrieved": "2026-12-22"
   }
 }
