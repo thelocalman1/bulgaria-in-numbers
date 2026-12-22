@@ -1,8 +1,12 @@
 """Tests for the release watcher. All feed and page content here is SYNTHETIC."""
+import json
+import os
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import watch_releases as w  # noqa: E402
@@ -91,6 +95,20 @@ class WatchTest(unittest.TestCase):
         self.assertEqual(new["NSI"], ["kept"])  # NSI items are still reported once it is back
         lines2, _ = w.collect(new, now=now, getter=getter, pause=0)
         self.assertNotIn("due per NSI's release calendar", "\n".join(lines2))  # once only
+
+    def test_x_posts_are_mailed_once_with_the_text_in_the_link(self):
+        text = "Prices rose 6.0% & more.\n\n#Bulgaria #Euro\n\nhttps://bulgariainnumbers.eu/inflation/"
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "x_drafts.json")
+            self.assertEqual(w.x_posts({}, path), [])
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump([{"id": "old", "text": "Old."}, {"id": "new", "text": text}], f)
+            state = {"x_mailed": ["old"]}
+            md = "\n".join(w.x_posts(state, path))
+            url = md.split("[Post on X](")[1].split(")**")[0]
+            self.assertEqual(parse_qs(urlsplit(url).query)["text"], [text])
+            self.assertNotIn("Old.", md)
+            self.assertEqual(w.x_posts(state, path), [])
 
 
 if __name__ == "__main__":
