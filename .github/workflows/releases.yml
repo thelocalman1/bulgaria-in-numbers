@@ -44,15 +44,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for n in $(gh issue list --state open --search "Releases about Bulgaria in:title" --json number --jq '.[].number'); do
-            gh issue close "$n" --comment "Superseded by a newer list."
-          done
+          # Older emails' issues stay open on purpose: closing one makes GitHub send the owner
+          # two more emails about it.
           # The @mention makes GitHub send the owner an email even if they only get
           # emails for things they take part in.
-          printf '\n\n@%s' "${{ github.repository_owner }}" >> alert.md
-          title="Releases about Bulgaria"
-          if grep -q '^### Ready to post on X' alert.md; then title="$title and posts for X"; fi
-          gh issue create --title "$title, $(date -u '+%-d %b %Y')" --body-file alert.md
+          printf '\n\nFor @%s' "${{ github.repository_owner }}" >> alert.md
+          gh issue create --title "$(cat alert.md.title)" --body-file alert.md
 
       - name: Remember what was seen
         if: github.event_name != 'push'

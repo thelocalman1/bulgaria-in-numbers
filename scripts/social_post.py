@@ -11,6 +11,7 @@ from its public address on bulgariainnumbers.eu.
 What gets posted or drafted, everything due on each run:
 1. An editorial post from social/queue.json whose date has come (articles, news hooks).
    These are written with Pesho and agreed before they go in the queue.
+   An article on the site that nobody queued is added by itself, with its headline.
 2. Otherwise one data card, automatically, when
    - its page is new (a card that has never been seen before),
    - its figure is new: the card's label names the reference period, so a new label means a
@@ -52,6 +53,7 @@ QUEUE = ROOT / "social" / "queue.json"
 X_DRAFTS = ROOT / "data" / "social" / "x_drafts.json"
 KEEP_DRAFTS = 40
 CARDS = SITE_DIR / "social" / "cards.json"
+ARTICLES = SITE_DIR / "social" / "articles.json"
 GRAPH = "https://graph.facebook.com/v24.0"
 UA = "bulgaria-in-numbers-poster/1.0"
 
@@ -153,10 +155,24 @@ def reason(c: dict, last: dict | None, today: str) -> str:
     return "new figure" if gap >= MIN_DAYS.get(c["slug"], DEFAULT_MIN_DAYS) else ""
 
 
+def article_items(articles: list[dict], queue: list[dict], state: dict, today: str) -> list[dict]:
+    """Queue entries for published articles that are not in the queue and were never announced.
+    On the first run every article already on the site counts as announced."""
+    if "articles_done" not in state:
+        state["articles_done"] = [a["path"] for a in articles]
+    known = set(state["articles_done"]) | {q.get("link", "").replace(SITE_URL, "") for q in queue}
+    return [{"id": "article:" + a["path"], "date": today, "title": a["title"], "link": SITE_URL + a["path"],
+             "image": f"/charts/{a['chart']}.png" if a.get("chart") else None}
+            for a in articles if a["path"] not in known]
+
+
 def record(state: dict, post: dict, today: str) -> None:
     state["last_post_day"] = today
     if post["kind"] == "queue":
-        state.setdefault("queue_done", []).append(post["id"])
+        if post["id"].startswith("article:"):
+            state.setdefault("articles_done", []).append(post["id"].removeprefix("article:"))
+        else:
+            state.setdefault("queue_done", []).append(post["id"])
     else:
         state.setdefault("cards", {})[post["id"]] = {"label": post["label"], "day": today,
                                                      "figure": post.get("figure", "")}
@@ -514,7 +530,7 @@ def save_x_draft(p: dict, today: str) -> None:
     """Keep a ready X post, with its link (free when posted by hand, and X shows the page's
     preview picture), for the next release email."""
     drafts = load_json(X_DRAFTS, [])
-    drafts.append({"id": f"{p['id']}-{today}", "day": today,
+    drafts.append({"id": f"{p['id'].strip('/')}-{today}", "day": today,
                    "text": text_short(p, 280, x_len, link=True)})
     X_DRAFTS.parent.mkdir(parents=True, exist_ok=True)
     X_DRAFTS.write_text(json.dumps(drafts[-KEEP_DRAFTS:], indent=1, ensure_ascii=False) + "\n")
@@ -546,6 +562,7 @@ def main() -> int:
     cards = load_json(CARDS, [])
     queue = load_json(QUEUE, [])
     state = load_json(STATE, {})
+    queue = queue + article_items(load_json(ARTICLES, []), queue, state, today)
     if not cards:
         print("No site/social/cards.json, so no data cards to post.")
     if "auto_since" not in state and cards:

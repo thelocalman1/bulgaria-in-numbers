@@ -118,6 +118,20 @@ class WatchTest(unittest.TestCase):
             self.assertNotIn("Old.", md)
             self.assertEqual(w.x_posts(state, path), [])
 
+    def test_email_puts_tasks_first_in_plain_words(self):
+        lines = w.collect({"NSI": ["Seen before https://nsi/seen"]}, now=datetime(2026, 12, 15, 12, tzinfo=timezone.utc),
+                          getter=self.getter, pause=0)[0]
+        subject, body = w.write_email(["> Hi.", "", "**[Post on X](https://x.com/x)**", ""],
+                                      ["**IBEX:** add the file."], [], lines, "Dec 22")
+        self.assertTrue(subject.startswith("Bulgaria in Numbers, Dec 22: 1 X post to publish, 1 file task"))
+        self.assertLess(body.index("## Publish on X"), body.index("## News on topics"))
+        self.assertIn("[/unemployment/](https://bulgariainnumbers.eu/unemployment/)", body)
+        for jargon in ("une_rt_m", "Could not read", "pipeline", "related page"):
+            self.assertNotIn(jargon, body)
+        subject, body = w.write_email([], [], [], [x for x in lines if "/unemployment/" in x], "Dec 22")
+        self.assertIn("nothing to do", subject)
+        self.assertIn("**To do today:** nothing.", body)
+
 
 if __name__ == "__main__":
     unittest.main()

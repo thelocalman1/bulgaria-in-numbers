@@ -126,10 +126,91 @@
    "label": "Average monthly pension per pensioner, September 2026",
    "day": "2026-12-22",
    "figure": "\u20ac558"
+  },
+  "interest-rates": {
+   "label": "Interest rate on new home loans, October 2026",
+   "day": "2026-12-22",
+   "figure": "2.43%"
+  },
+  "external-debt": {
+   "label": "Gross external debt, end of September 2026",
+   "day": "2026-12-22",
+   "figure": "\u20ac71.8bn"
+  },
+  "economic-growth": {
+   "label": "Change in GDP from a year earlier, Q3 2026",
+   "day": "2026-12-22",
+   "figure": "+2.5%"
+  },
+  "labor-costs": {
+   "label": "Change in hourly labor costs from a year earlier, Q3 2026",
+   "day": "2026-12-22",
+   "figure": "+10.3%"
+  },
+  "construction": {
+   "label": "Change in construction output from a year earlier, October 2026",
+   "day": "2026-12-22",
+   "figure": "+1.4%"
+  },
+  "house-prices": {
+   "label": "Change in house prices from a year earlier, Q2 2026",
+   "day": "2026-12-22",
+   "figure": "+15.5%"
+  },
+  "poverty": {
+   "label": "Share of people at risk of poverty, 2025 survey",
+   "day": "2026-12-22",
+   "figure": "21.2%"
+  },
+  "economic-forecasts": {
+   "label": "European Commission growth forecast for 2027",
+   "day": "2026-12-22",
+   "figure": "+2.1%"
+  },
+  "taxes": {
+   "label": "Taxes and social contributions as a share of GDP, 2025",
+   "day": "2026-12-22",
+   "figure": "30.6%"
+  },
+  "waste-and-recycling": {
+   "label": "Municipal waste recycled or composted, 2024",
+   "day": "2026-12-22",
+   "figure": "21.8%"
+  },
+  "health": {
+   "label": "Life expectancy at birth in years, 2024",
+   "day": "2026-12-22",
+   "figure": "75.8"
+  },
+  "education": {
+   "label": "Young people aged 18 to 24 who left school early, 2025",
+   "day": "2026-12-22",
+   "figure": "8.6%"
+  },
+  "tourism": {
+   "label": "Nights spent at tourist accommodation, September 2026",
+   "day": "2026-12-22",
+   "figure": "3.2 million"
+  },
+  "elections": {
+   "label": "Turnout, President, 1 November 2026, round 2",
+   "day": "2026-12-22",
+   "figure": "28.1%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
   "2026-12-22": 3
- }
+ },
+ "articles_done": [
+  "/analysis/road-deaths-2026/",
+  "/analysis/home-prices-wages-2026/",
+  "/analysis/electricity-prices-autumn-2026/",
+  "/analysis/budget-deficit-debt-2026/",
+  "/analysis/current-account-deficit-2026/",
+  "/analysis/inflation-november-2026-euro-area/",
+  "/analysis/rail-accidents-bulgaria/",
+  "/analysis/food-prices-markups-bulgaria/",
+  "/analysis/plant-explosions-bulgaria/"
+ ]
 }

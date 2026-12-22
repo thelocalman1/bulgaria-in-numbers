@@ -7,9 +7,9 @@ summary names Bulgaria), and the news or bulletin pages of the Employment Agency
 and the energy regulator KEVR (pages without a feed: new links are reported).
 
 Usage: watch_releases.py OUT.md STATE.json
-Writes a Markdown list to OUT.md (nothing when there is nothing new) and the keys
+Writes the email to OUT.md and its subject to OUT.md.title (nothing when there is nothing new), and the keys
 of every item seen to STATE.json, so a release is reported once. A source that
-fails is named at the end of the list and does not stop the others; it is tried again
+fails is named in the run's log and does not stop the others; it is tried again
 on the next run (three a day). If NSI's site is down, the NSI releases that the official
 calendar listed as due are reported instead, marked as not confirmed. No figures
 are published from here; this only alerts. The same email carries the ready-made X posts that
@@ -504,13 +504,74 @@ def x_posts(state, path=X_DRAFTS):
     state["x_mailed"] = [d["id"] for d in drafts]
     if not new:
         return []
-    lines = ["### Ready to post on X", "",
-             "Tap a link, check the text in X and press Post. X adds the page's picture by itself.", ""]
+    lines = []
     for d in new:
         url = "https://x.com/intent/post?text=" + urllib.parse.quote(d["text"], safe="")
         lines += ["\n".join(f"> {row}".rstrip() for row in d["text"].split("\n")), "",
                   f"**[Post on X]({url})**", ""]
     return lines
+
+
+SITE = "https://bulgariainnumbers.eu"
+
+
+def split_news(lines):
+    """Turn collect()'s lines into (new, covered): short plain entries for releases the site has
+    no page for, and for those whose data a page already follows. Dataset codes and notes about
+    sources that could not be read stay in the run's log."""
+    new, covered, feed = [], [], ""
+    for line in lines:
+        if line.startswith("### "):
+            feed = line[4:].replace(" (BG)", " (in Bulgarian)")
+        if not line.startswith("- "):
+            continue
+        head, *quotes = line.split("\n")
+        m = re.match(r"- (?:\d\d \w{3}: )?(\[.*?\]\([^)\s]+\))", head)
+        what = m.group(1) if m else re.sub(r"^- (\d\d \w{3}: )?", "", head).split(" · ")[0]
+        if feed == "NSI calendar":
+            what += " (due by now, but NSI's website is down, so this is not confirmed)"
+        pages = head.split(RELATED, 1)[1].split("(updates", 1)[0].strip().split(", ") if RELATED in head else []
+        entry = f"- **{what}**, {'NSI' if feed == 'NSI calendar' else feed}"
+        if pages:
+            entry += ". On our page " + ", ".join(f"[{x}]({SITE}{x})" for x in pages)
+        elif feed == "NSI calendar":
+            pages = [""]
+        if quotes and "only in the release's tables" not in quotes[0]:
+            entry += "\n" + quotes[0]
+        (covered if pages else new).append(entry)
+    return new, covered
+
+
+def count(n, one, many):
+    return f"{n} {one if n == 1 else many}"
+
+
+def write_email(posts, tasks, behind, lines, day):
+    """(subject, text) of the email: what Pesho has to do first, then what is only news."""
+    n_posts = sum("[Post on X](" in x for x in posts)
+    new, covered = split_news(lines)
+    todo = ([count(n_posts, "X post to publish", "X posts to publish")] if n_posts else []) + \
+           ([count(len(tasks), "file task", "file tasks")] if tasks else [])
+    info = ([count(len(new), "new topic", "new topics")] if new else []) + \
+           ([count(len(behind), "page to check", "pages to check")] if behind else [])
+    subject = f"Bulgaria in Numbers, {day}: " + (", ".join(todo + info) or "nothing to do, just news")
+    out = ["**To do today:** " + (" and ".join(todo) + "." if todo else "nothing."), ""]
+    if posts:
+        out += ["## Publish on X", "", "Tap the link under a post, check the text in X and press Post.", ""] + posts
+    if tasks:
+        out += ["## Files to add", ""] + [x for t in tasks for x in (t, "")]
+    if new:
+        out += ["## Official news the site has no page for yet", "",
+                "No action needed. If one looks interesting, tell Claude in the project chat and it can "
+                "become a page or an article.", ""] + new + [""]
+    if behind:
+        out += ["## Pages that may be out of date", "",
+                "The site noticed this by itself. Copy it to Claude in the project chat to have it checked.",
+                ""] + behind + [""]
+    if covered:
+        out += ["## News on topics the site already follows", "",
+                "Nothing to do. These pages update by themselves.", ""] + covered + [""]
+    return subject, "\n".join(out)
 
 
 def main():
@@ -524,8 +585,7 @@ def main():
     for key in ("minfin_reminded", "ibex_reminded", "x_mailed", "page_check"):
         if key in state:
             new_state[key] = state[key]
-    lines += minfin_reminder(new_state)
-    lines += ibex_reminder(new_state)
+    tasks = [x for x in minfin_reminder(new_state) + ibex_reminder(new_state) if x]
     try:
         toc = run_plan.fetch_toc()
     except Exception as e:  # noqa: BLE001
@@ -533,7 +593,6 @@ def main():
         toc = None
     behind = page_check.report(new_state, run_plan.sofia_now().date(), toc)
     print("Page check: " + ("problems found" if behind else "nothing new to report"))
-    lines = behind + lines
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     hits_path = os.path.join(os.path.dirname(state_path) or ".", "hits.json")
     try:
@@ -547,19 +606,17 @@ def main():
     posts = x_posts(new_state)
     with open(state_path, "w", encoding="utf-8") as f:
         json.dump(new_state, f, ensure_ascii=False, indent=1)
-    if not lines and not posts:
-        print("Nothing new about Bulgaria.")
+    print("\n".join(lines))  # the full list, with dataset codes and unreadable sources
+    news = [x for x in lines if x.startswith("- ")]
+    if not (news or posts or tasks or behind):
+        print("Nothing to send.")
         return
-    body = posts
-    if lines:
-        body += ["New official releases that mention Bulgaria. \"Related page\" means the site already "
-                 "reads the same dataset every day, though the exact figure in the news may not be "
-                 "shown there. \"Not on the site yet\" means it "
-                 "could become a new page, a line on an existing page or an article. Nothing here "
-                 "is published automatically.", ""] + lines
-    text = "\n".join(body)
+    now = datetime.now(timezone(timedelta(hours=2)))
+    subject, text = write_email(posts, tasks, [x for x in behind if x.startswith("- ")], lines,
+                                f"{now:%b} {now.day}")
     open(out, "w", encoding="utf-8").write(text)
-    print(text)
+    open(out + ".title", "w", encoding="utf-8").write(subject)
+    print(f"\n=== Email: {subject} ===\n{text}")
 
 
 if __name__ == "__main__":

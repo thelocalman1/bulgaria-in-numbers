@@ -609,7 +609,7 @@ jobs:
           url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           num=$(gh issue list --state open --search "Data pipeline alert in:title" --json number --jq '.[0].number')
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body "Failed again on $(date -u +%Y-%m-%d). Nothing was published. Log: $url"
+            gh issue comment "$num" --body "Another automatic update had a problem on $(date -u +%Y-%m-%d). Nothing to do today: the site keeps its last good numbers and tries again. If this email comes several days in a row, tell Claude in the project chat. Details: $url"
           else
-            gh issue create --title "Data pipeline alert" --body "The daily update failed on $(date -u +%Y-%m-%d), so nothing was published. Check the log: $url"
+            gh issue create --title "Data pipeline alert" --body "An automatic update had a problem on $(date -u +%Y-%m-%d). Nothing to do today: the site keeps its last good numbers and tries again. If this email comes several days in a row, tell Claude in the project chat. Details: $url"
           fi

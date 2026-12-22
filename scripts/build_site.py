@@ -915,6 +915,11 @@ def main() -> int:
         shutil.copy(page_basket.DATA_DIR / "hicp_food_annual_rate.csv", SITE_DIR / "data" / "food-inflation-hicp.csv")
     if euro_html:
         shutil.copy(page_euro.DATA_DIR / "hicp_index.csv", SITE_DIR / "data" / "hicp-index-since-euro.csv")
+    # Published articles, for the ready-made X posts (scripts/social_post.py).
+    (SITE_DIR / "social").mkdir(exist_ok=True)
+    (SITE_DIR / "social" / "articles.json").write_text(json.dumps(
+        [{"path": p, "title": a["title"], "chart": a.get("chart", "")} for p, a in seo.ARTICLES.items()],
+        indent=1, ensure_ascii=False), encoding="utf-8")
     # Written last, from the finished pages, so every page and article is searchable.
     (SITE_DIR / "search-index.json").write_text(hubs.search_index(SITE_DIR, figure_rows), encoding="utf-8")
     print(f"Built site at {SITE_DIR} ({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
