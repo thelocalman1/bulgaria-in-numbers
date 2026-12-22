@@ -65,6 +65,8 @@ PAGES = [
     ("prc_hicp", "/inflation/"), ("teicp", "/inflation/"),
     ("une_", "/unemployment/"), ("ei_lmhr", "/unemployment/"),
     ("earn_mw", "/wages/"), ("nama_10_fte", "/wages/"), ("earn_", "/wages/"),
+    ("demo_mlexp", "/health/"), ("demo_minf", "/health/"), ("hlth_", "/health/"),
+    ("edat_", "/education/"), ("trng_", "/education/"), ("sdg_04_40", "/education/"), ("tour_", "/tourism/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
     ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"), ("rail_", "/rail-safety/"),
@@ -85,6 +87,8 @@ NSI_PAGES = [
     ("industrial production", "/industrial-production/"),
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
     ("agricultur", "/farm-productivity/"),
+    ("tourism", "/tourism/"), ("accommodation", "/tourism/"),
+    ("health", "/health/"), ("education", "/education/"),
     ("house price", "/house-prices/"), ("dwelling", "/house-prices/"),
     ("poverty", "/poverty-and-inequality/"), ("income and living", "/poverty-and-inequality/"),
 ]

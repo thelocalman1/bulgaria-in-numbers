@@ -363,6 +363,8 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "farm": "Real farm income per worker", "trade": "Current account balance",
                 "rail": "Rail accident rate", "euro": "Price rise since the euro", "inflation": "Annual inflation",
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
+                "health": "Life expectancy at birth", "education": "Early school leavers",
+                "elections": "Election turnout", "tourism": "Tourist nights",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",
                 "forecasts": "EC growth forecast",
                 "provinces": "Gap in GDP per person between provinces"}

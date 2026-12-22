@@ -40,6 +40,12 @@ ICONS = {
     "coins": '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
     "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
     "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    # society hub and its pages, tourism
+    "book-open": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    "heart-pulse": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+    "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+    "vote": '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
+    "luggage": '<path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14"/><path d="M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/>',
     # site structure: topics menu, all numbers, search
     "layout-grid": '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
     "table": '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
@@ -96,16 +102,25 @@ TOPICS = [
         ("migration", "Migration", "/migration/", "plane"),
         ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
     ]},
+    {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
+     "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
+              "in school, and how many of them vote.",
+     "pages": [
+        ("health", "Health", "/health/", "heart-pulse"),
+        ("education", "Education", "/education/", "graduation-cap"),
+        ("elections", "Elections", "/elections/", "vote"),
+    ]},
     {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
      "intro": "The size of Bulgaria's economy per person, what its factories and farms produce, how "
-              "companies use new technology, how the country trades with the world and where forecasters "
-              "expect the economy to go.",
+              "companies use new technology, how the country trades with the world, how many tourists it "
+              "draws and where forecasters expect the economy to go.",
      "pages": [
         ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
         ("industry", "Industrial production", "/industrial-production/", "cog"),
         ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),
         ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
+        ("tourism", "Tourism", "/tourism/", "luggage"),
         ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
         ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
         ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),

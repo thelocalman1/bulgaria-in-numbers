@@ -1,0 +1,14 @@
+election,date,kind,round,registered,added,voted,turnout,invalid,none_of_the_above,none_share,valid_for_parties,url
+pi2021,2021-04-04,parliament,1,6789605,0,3334283,49.11,86527,47749,0.0,3199721,https://results.cik.bg/pi2021/rezultati/index.html
+pi2021_07,2021-07-11,parliament,1,6668540,205244,2775754,40.38,9342,35201,0.0,2731652,https://results.cik.bg/pi2021_07/rezultati/index.html
+pvrns2021/tur1,2021-11-14,parliament,1,6665534,281318,2669260,38.42,11315,35745,0.0,2622803,https://results.cik.bg/pvrns2021/tur1/rezultati/index.html
+pvrns2021/tur1,2021-11-14,president,1,6667895,282043,2687307,38.67,9487,60786,2.27,2615149,https://results.cik.bg/pvrns2021/tur1/rezultati/index.html
+pvrns2021/tur2,2021-11-21,president,2,6672935,195802,2310903,33.64,3909,34169,1.48,2273441,https://results.cik.bg/pvrns2021/tur2/rezultati/index.html
+ns2022,2022-10-02,parliament,1,6620820,230149,2601900,37.98,9042,87635,0.0,2505271,https://results.cik.bg/ns2022/rezultati/index.html
+ns2023,2023-04-02,parliament,1,6622013,240396,2682338,39.09,44617,109095,0.0,2529129,https://results.cik.bg/ns2023/rezultati/index.html
+europe2024,2024-06-09,europe,1,6170472,121556,2073730,32.96,61238,63810,3.17,1949250,https://results.cik.bg/europe2024/rezultati/index.html
+europe2024,2024-06-09,parliament,1,6594076,203622,2268849,33.38,58496,63913,0.0,2147735,https://results.cik.bg/europe2024/rezultati/index.html
+pe202410_ks,2024-10-27,parliament,1,6619877,214008,2570629,37.62,51791,82414,0.0,2434761,https://results.cik.bg/pe202410_ks/rezultati/index.html
+pe202604,2026-04-19,parliament,1,6627747,267045,3360330,48.74,69222,50733,0.0,3240156,https://results.cik.bg/pe202604/rezultati/index.html
+pvr202610/tur1,2026-10-25,president,1,6584025,132022,1525034,22.71,3278,67353,4.426,1454357,https://results.cik.bg/pvr202610/tur1/rezultati/index.html
+pvr202610/tur2,2026-11-01,president,2,6591952,171497,1902933,28.14,2612,56080,2.951,1844103,https://results.cik.bg/pvr202610/tur2/rezultati/index.html

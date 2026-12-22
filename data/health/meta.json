@@ -1,0 +1,63 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "life_expectancy_T": {
+      "dataset": "demo_mlexpec",
+      "dataset_label": "Life expectancy by age and sex",
+      "series": "Life expectancy at birth (Y_LT1), total, years",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?unit=YR&age=Y_LT1&sex=T&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "life_expectancy_M": {
+      "dataset": "demo_mlexpec",
+      "dataset_label": "Life expectancy by age and sex",
+      "series": "Life expectancy at birth (Y_LT1), men, years",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?unit=YR&age=Y_LT1&sex=M&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "life_expectancy_F": {
+      "dataset": "demo_mlexpec",
+      "dataset_label": "Life expectancy by age and sex",
+      "series": "Life expectancy at birth (Y_LT1), women, years",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?unit=YR&age=Y_LT1&sex=F&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "health_spending_gdp": {
+      "dataset": "hlth_sha11_hf",
+      "dataset_label": "Health care expenditure by financing scheme",
+      "series": "Current health expenditure, all financing schemes (TOT_HF), % of GDP",
+      "eurostat_updated": "2026-11-04T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?unit=PC_GDP&icha11_hf=TOT_HF&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "out_of_pocket": {
+      "dataset": "hlth_sha11_hf",
+      "dataset_label": "Health care expenditure by financing scheme",
+      "series": "Household out-of-pocket payments (HF3), % of current health expenditure",
+      "eurostat_updated": "2026-11-04T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_sha11_hf?unit=PC_CHE&icha11_hf=HF3&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "infant_mortality": {
+      "dataset": "demo_minfind",
+      "dataset_label": "Infant mortality rates",
+      "series": "Infant mortality rate (INFMORRT), deaths under one year per 1,000 live births",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_minfind?unit=RT&indic_de=INFMORRT&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "unmet_need": {
+      "dataset": "hlth_silc_08",
+      "dataset_label": "Self-reported unmet needs for medical examination by sex, age, main reason declared and income quintile",
+      "series": "Self-reported unmet need for a medical examination: too expensive, too far or waiting list (TXP_TFAR_WLIST), people aged 16 and over, all incomes, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_silc_08?unit=PC&quant_inc=TOTAL&reason=TXP_TFAR_WLIST&age=Y_GE16&sex=T&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "doctors": {
+      "dataset": "hlth_rs_prs2",
+      "dataset_label": "Health personnel",
+      "series": "Physicians (PHYS), professionally active (PACT) or practising (PRACT), per 100,000 inhabitants",
+      "eurostat_updated": "2026-07-13T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?unit=P_HTHAB&med_spec=PHYS&wstatus=PRACT&wstatus=PACT&sinceTimePeriod=2000&geo=BG&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-16T23:00:00+0100",
+  "retrieved": "2026-12-22"
+}
