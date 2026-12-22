@@ -482,6 +482,12 @@ def head(title: str, description: str, path: str) -> str:
         f'<meta property="og:image:alt" content="{e(alt)}">',
         '<meta property="og:locale" content="en_US">',
         '<meta name="twitter:card" content="summary_large_image">',
+        # X falls back to the og: tags, but showed no picture for a post on Dec 22, 2026, so
+        # its own tags are spelled out too.
+        '<meta name="twitter:site" content="@BGinNumbers">',
+        f'<meta name="twitter:title" content="{e(title)}">',
+        f'<meta name="twitter:description" content="{e(description)}">',
+        f'<meta name="twitter:image" content="{SITE_URL}{image}">',
     ]
     blocks = json_ld(path, title, description)
     if blocks:
@@ -509,7 +515,7 @@ def fix_images(text: str, site: Path) -> str:
     def swap(m):
         local = site / m.group(2).lstrip("/")
         return m.group(0) if local.is_file() else f'{m.group(1)}{DEFAULT_IMAGE}"'
-    text = re.sub(r'(<meta property="og:image" content="' + re.escape(SITE_URL) + r')(/[^"]+)"', swap, text)
+    text = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content="' + re.escape(SITE_URL) + r')(/[^"]+)"', swap, text)
     if f'content="{SITE_URL}{DEFAULT_IMAGE}"' in text:
         text = re.sub(r'<meta property="og:image:alt" content="[^"]*">',
                       f'<meta property="og:image:alt" content="{html.escape(DEFAULT_IMAGE_ALT)}">', text)

@@ -106,8 +106,8 @@ class XDraftTest(unittest.TestCase):
             raise AssertionError("nothing may be sent")
 
         with tempfile.TemporaryDirectory() as d:
-            files = {n: Path(d) / f"{n}.json" for n in ("CARDS", "QUEUE", "STATE", "X_DRAFTS")}
-            for n, v in (("CARDS", cards), ("QUEUE", queue), ("STATE", state)):
+            files = {n: Path(d) / f"{n}.json" for n in ("CARDS", "QUEUE", "STATE", "X_DRAFTS", "ARTICLES")}
+            for n, v in (("CARDS", cards), ("QUEUE", queue), ("STATE", state), ("ARTICLES", [])):
                 files[n].write_text(json.dumps(v))
             env = {"SOCIAL_POSTING": "on", "X_DRAFTS": "on", "SOCIAL_TODAY": "2026-12-30"}
             with mock.patch.multiple(sp, http=no_send, reachable=lambda u: not u.endswith("/b/"), **files), \
@@ -120,6 +120,13 @@ class XDraftTest(unittest.TestCase):
                 for x in drafts:
                     self.assertIn(sp.SITE_URL, x["text"])
                     self.assertLessEqual(sp.x_len(x["text"]), 280)
+                # A new article nobody queued is drafted once by itself.
+                state = json.loads(files["STATE"].read_text())
+                self.assertEqual(state["articles_done"], [])
+                files["ARTICLES"].write_text(json.dumps([{"path": "/analysis/z/", "title": "New one", "chart": ""}]))
+                sp.main()
+                drafts = json.loads(files["X_DRAFTS"].read_text())
+                self.assertTrue(drafts[-1]["text"].startswith("New one\n\n#Bulgaria"))
                 sp.main()  # a second run the same day adds nothing
                 self.assertEqual(json.loads(files["X_DRAFTS"].read_text()), drafts)
                 self.assertNotIn("art2", json.loads(files["STATE"].read_text())["queue_done"])
