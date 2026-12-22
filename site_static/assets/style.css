@@ -407,12 +407,10 @@ table { max-width: none; }
 @media (min-width: 900px) { .signup { grid-template-columns: 5fr 7fr; padding: 32px; } }
 
 /* Footer band. */
-.site-foot { margin-top: 88px; padding: 48px 0 32px; background: var(--field); border-top: 2px solid var(--rule);
+.site-foot { margin-top: 88px; padding: 24px 0; background: var(--field); border-top: 2px solid var(--rule);
   font: 14px/1.6 var(--sans); color: var(--ink-2); }
 .site-foot a { color: var(--ink-2); text-decoration: none; }
 .site-foot a:hover { color: var(--accent); text-decoration: underline; }
-.foot-grid { display: grid; gap: 32px; }
-.foot-about p { margin: 14px 0 0; max-width: 26em; }
 .social-icons { display: flex; gap: 18px; align-items: center; margin-left: auto; }
 .social-icons a, .social-icons .soon { display: inline-flex; color: var(--ink-2); }
 .social-icons a:hover { color: var(--accent); }
@@ -421,16 +419,11 @@ table { max-width: none; }
 @media (max-width: 759px) { .foot-links .social-icons { margin: 10px 0 0; flex-basis: 100%; } }
 .social-icons.large svg { width: 24px; height: 24px; }
 .follow-label { margin: 28px 0 0; font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
-.foot-about .brand { color: var(--ink); }
-.foot-about .brand b, .foot-about .brand span { font-size: 16px; }
-.foot-grid h2 { font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--ink);
-  margin: 6px 0 14px; }
-.foot-grid ul { list-style: none; margin: 0; padding: 0; }
-.foot-grid li { margin: 0 0 6px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 40px 0 0; padding-top: 18px;
-  border-top: 1px solid var(--grid); }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 0; }
+/* One row on desktop, with the social icons at its right end. */
+@media (min-width: 1080px) { .foot-links { flex-wrap: nowrap; gap: 0 18px; white-space: nowrap; }
+  .foot-links .social-icons { gap: 14px; } }
 .site-foot .cookie-settings { color: var(--ink-2); text-decoration: none; font-size: 14px; }
-@media (min-width: 760px) { .foot-grid { grid-template-columns: 2fr repeat(4, 1fr); } }
 
 /* Homepage: intro, then the latest figure for every page grouped by topic. */
 /* Homepage band: cobalt, with a field of figures and symbols in flag white, green and red that
@@ -882,10 +875,11 @@ table.claims th:last-child { text-align: left; }
 .mega-panel a.mega-hub { font: 600 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em;
   padding: 8px 10px 10px; border-bottom: 2px solid var(--rule); margin-bottom: 6px; }
 .mega-panel a { padding: 8px 10px; white-space: normal; }
-/* All numbers and Latest sit right after the Topics menu; the search glass goes to the right end. */
+/* All numbers and Latest sit right after the Topics menu; the search glass follows them (at the right end on narrow screens). */
 a.nav-link.plain { margin-left: 0; padding-left: 12px; }
 a.nav-link.plain::before { display: none; }
-.hsearch { display: flex; margin-left: auto; }
+.hsearch { display: flex; }
+@media (max-width: 900px) { .hsearch { margin-left: auto; } }
 .search-btn { padding: 0 10px; color: var(--ink-2); }
 .search-btn:hover, .search-btn[aria-expanded="true"] { color: var(--accent); }
 .search-btn[aria-expanded="true"] { border-bottom-color: var(--accent); }
@@ -904,11 +898,6 @@ a.nav-link.plain::before { display: none; }
   .mega-panel a { font-size: 14px; padding: 7px 8px; gap: 8px; }
   .menu.mega .chev { display: inline-block; }
   .search-inner { padding: 0 12px; }
-}
-.foot-grid h2 a { color: var(--ink); }
-@media (min-width: 760px) {
-  .foot-grid { grid-template-columns: repeat(4, 1fr); }
-  .foot-about { grid-column: 1 / -1; }
 }
 
 .hub-intro { font: 400 clamp(19px, 2.2vw, 22px)/1.55 var(--serif); max-width: 36em; margin: 0 0 32px; color: var(--ink-2); }

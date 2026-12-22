@@ -2,7 +2,7 @@
 
 Every page belongs to one topic, and every topic has a hub page (/prices/, /people/ ...) that
 leads with its main figure and folds the others below it. The header's Topics menu, the label
-above each page title ("Prices / Inflation"), the hubs, the homepage sections and the footer all
+above each page title ("Prices / Inflation"), the hubs, and the homepage sections all
 read from TOPICS, so a new page only needs one entry here to show up everywhere with the same
 name and icon. A topic with no built page yet stays out of the menus and gets no hub page.
 
@@ -223,11 +223,3 @@ def menus(available: set[str] | None = None) -> str:
             '<input type="search" id="hq" name="q" placeholder="Search figures, topics and articles" autocomplete="off">'
             '</form><p class="search-status" aria-live="polite"></p><ol class="search-results"></ol>'
             '</div></div></div>')
-
-
-def footer_topics(available: set[str] | None = None) -> str:
-    cols = []
-    for t, pages in built_topics(available):
-        links = "".join(f'<li><a href="{path}">{html.escape(name)}</a></li>' for _, name, path, _ in pages)
-        cols.append(f'<div><h2><a href="{t["path"]}">{html.escape(t["name"])}</a></h2><ul>{links}</ul></div>')
-    return "".join(cols)
