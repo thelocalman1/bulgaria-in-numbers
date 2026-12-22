@@ -226,7 +226,7 @@ def gdp_euros():
 def industry_annual():
     r = _monthly_final(_rows("industry/industrial_production.csv"), geo="BG", s_adj="CA", unit="PCH_SM")
     m = _meta("industry/meta.json")
-    return ("economy", "Industrial output, annual change", signed_pct(float(r["value"])),
+    return ("business", "Industrial output, annual change", signed_pct(float(r["value"])),
             f"Change in industrial output on the same month a year earlier, {month_name(r['period'])}",
             eurostat_src(m["dataset"], m["retrieved"]), "/industrial-production/")
 
@@ -235,7 +235,7 @@ def innovation_active():
     r = _last(_rows("innovation/innovation_active.csv"), geo="BG")
     m = _meta("innovation/meta.json")
     ds = m["innovation"][0]["dataset"] if isinstance(m.get("innovation"), list) else "inn_cis14_bas"
-    return ("economy", "Innovative companies", pct(float(r["value"])),
+    return ("business", "Innovative companies", pct(float(r["value"])),
             f"Companies with 10 or more employees that were innovation-active, {int(r['period']) - 2} to {r['period']}",
             eurostat_src(ds, m["retrieved"]), "/innovation-and-ai/")
 
@@ -333,7 +333,7 @@ def _regions_src(key: str) -> dict:
 
 def sofia_city_population():
     r = _last(_rows("regions/province_population.csv"), geo="BG411")
-    return ("regions", "Population of Sofia city", whole(float(r["value"])),
+    return ("people", "Population of Sofia city", whole(float(r["value"])),
             f"People living in Sofia city on January 1, {r['period']}", _regions_src("population"), "/provinces/")
 
 
@@ -344,7 +344,7 @@ def _region_unemployment(highest: bool):
     y = max(r["period"] for r in rows)
     pick = (max if highest else min)((r for r in rows if r["period"] == y), key=lambda r: float(r["value"]))
     word = "Highest" if highest else "Lowest"
-    return ("regions", f"{word} regional unemployment rate", pct(float(pick["value"])),
+    return ("people", f"{word} regional unemployment rate", pct(float(pick["value"])),
             f"Unemployment rate in the {pp.REGION_EN[pick['geo']]} region, the {word.lower()} of six, {y}",
             _regions_src("unemployment"), "/provinces/")
 

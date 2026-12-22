@@ -19,6 +19,7 @@ ICONS = {
     "briefcase": '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
     "people": '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
     "landmark": '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
+    "building": '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
     # pages
     "trending-up": '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
     "euro": '<path d="M15 9.4a4 4 0 1 0 0 5.2"/><path d="M7 12h5"/><circle cx="12" cy="12" r="10"/>',
@@ -78,15 +79,16 @@ ICONS = {
 # Topics without pages are kept here so that a new source has
 # a place to go; they appear once their first page is built.
 TOPICS = [
-    {"id": "prices", "name": "Prices", "icon": "tag", "path": "/prices/",
-     "intro": "How fast prices are rising in Bulgaria, what fuel and a basket of staple foods cost, "
-              "how prices have moved since the switch to the euro and how fast home prices are rising.",
+    {"id": "prices", "name": "Prices and energy", "icon": "tag", "path": "/prices/",
+     "intro": "How fast prices are rising in Bulgaria, how they have moved since the switch to the euro, "
+              "and what fuel, electricity, homes and a basket of staple foods cost.",
      "pages": [
         ("inflation", "Inflation", "/inflation/", "trending-up"),
         ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
         ("fuel", "Fuel prices", "/fuel-prices/", "fuel"),
         ("basket", "Shopping basket", "/shopping-basket/", "basket"),
         ("houseprices", "House prices", "/house-prices/", "home"),
+        ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
     ]},
     {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
      "intro": "What people in Bulgaria earn, how many are out of work and how many jobs employers "
@@ -96,13 +98,40 @@ TOPICS = [
         ("unemployment", "Unemployment", "/unemployment/", "job-search"),
         ("vacancies", "Job vacancies", "/job-vacancies/", "clipboard-list"),
     ]},
+    {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
+     "intro": "The size of Bulgaria's economy per person, how the country trades with the world and "
+              "where forecasters expect the economy to go.",
+     "pages": [
+        ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
+        ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
+        ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
+    ]},
+    {"id": "business", "name": "Business", "icon": "building", "path": "/business/",
+     "intro": "What Bulgaria's factories and farms produce, how many tourists stay in the country and "
+              "how companies use new technology.",
+     "pages": [
+        ("industry", "Industrial production", "/industrial-production/", "cog"),
+        ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
+        ("tourism", "Tourism", "/tourism/", "luggage"),
+        ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),
+    ]},
+    {"id": "money", "name": "Money and debt", "icon": "coins", "path": "/money-and-debt/",
+     "intro": "What the Bulgarian state collects, spends and owes, what it pays out in pensions, what "
+              "loans cost and what the country owes abroad.",
+     "pages": [
+        ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
+        ("pensions", "Pensions", "/pensions/", "piggy-bank"),
+        ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
+        ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),
+    ]},
     {"id": "people", "name": "People", "icon": "people", "path": "/people/",
-     "intro": "How many people live in Bulgaria, how many are born and die each year, and who moves "
-              "to and from the country, and how many live below the poverty line.",
+     "intro": "How many people live in Bulgaria, who moves to and from the country, how many live below "
+              "the poverty line and how the provinces compare.",
      "pages": [
         ("population", "Population", "/population/", "population"),
         ("migration", "Migration", "/migration/", "plane"),
         ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
+        ("provinces", "Provinces compared", "/provinces/", "map-pin"),
     ]},
     {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
@@ -112,32 +141,6 @@ TOPICS = [
         ("education", "Education", "/education/", "graduation-cap"),
         ("elections", "Elections", "/elections/", "vote"),
     ]},
-    {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
-     "intro": "The size of Bulgaria's economy per person, what its factories and farms produce, how "
-              "companies use new technology, how the country trades with the world, how many tourists it "
-              "draws and where forecasters expect the economy to go.",
-     "pages": [
-        ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
-        ("industry", "Industrial production", "/industrial-production/", "cog"),
-        ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),
-        ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
-        ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
-        ("tourism", "Tourism", "/tourism/", "luggage"),
-        ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
-        ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
-        ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),
-    ]},
-    {"id": "public-money", "name": "Public money", "icon": "coins", "path": "/public-money/",
-     "intro": "What the Bulgarian state collects and spends, what it owes and what it pays out in pensions.",
-     "pages": [
-        ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
-        ("pensions", "Pensions", "/pensions/", "piggy-bank"),
-    ]},
-    {"id": "energy", "name": "Energy", "icon": "zap", "path": "/energy/",
-     "intro": "What electricity costs on Bulgaria's power exchange and where the country's energy comes from.",
-     "pages": [
-        ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
-    ]},
     {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",
      "intro": "How safe it is to travel and live in Bulgaria, measured by accidents and crime.",
      "pages": [
@@ -145,12 +148,10 @@ TOPICS = [
         ("crime", "Crime", "/crime/", "siren"),
         ("rail", "Rail safety", "/rail-safety/", "train-front"),
     ]},
-    {"id": "regions", "name": "Regions", "icon": "map-pin", "path": "/regions/",
-     "intro": "How Bulgaria's provinces and planning regions compare in output, population and jobs.",
-     "pages": [
-        ("provinces", "Provinces compared", "/provinces/", "map-pin"),
-    ]},
 ]
+# Topic pages that were merged into another topic on December 22, 2026: old path -> new path.
+# build_site.py writes a small redirect page at each old address.
+MOVED_HUBS = {"/public-money/": "/money-and-debt/", "/energy/": "/prices/", "/regions/": "/people/"}
 PAGES = {p[0]: {"topic": t, "name": p[1], "path": p[2], "icon": p[3]} for t in TOPICS for p in t["pages"]}
 HUBS = {t["id"]: t for t in TOPICS}
 
@@ -181,8 +182,8 @@ def kicker(page_id: str) -> str:
 
 
 def menus(available: set[str] | None = None) -> str:
-    """The header: one Topics menu that opens a panel with every hub and its pages, then the
-    All numbers index and Latest as plain links. One menu instead of one per topic, so the header
+    """The header: one Topics menu that opens a panel with every hub and its pages, then
+    Articles and the All numbers index as plain links. One menu instead of one per topic, so the header
     stays the same size however many hubs there are. Pages not built yet are left out."""
     e = html.escape
     cols, paths = [], []
@@ -197,9 +198,9 @@ def menus(available: set[str] | None = None) -> str:
             f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-topics">'
             f'Topics{icon("chevron", "chev", 14)}</button>'
             f'<div class="menu-list mega-panel" id="m-topics"><div class="mega-grid">{"".join(cols)}</div></div></div>'
+            # Articles opens the article list; its tabs lead on to the Latest feed of new figures.
+            '<a class="menu-btn nav-link plain" href="/analysis/" data-prefix="/analysis/ /latest/">Articles</a>'
             '<a class="menu-btn nav-link plain" href="/all-numbers/" data-prefix="/all-numbers/">All numbers</a>'
-            # Latest (articles plus new figures) is a plain link, not a menu of its own.
-            '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>'
             # Search: a magnifying glass that opens a search box under the header, with results as
             # you type (assets/search.js). Without JavaScript it is a link to the /search/ page.
             f'<div class="hsearch"><a class="menu-btn search-btn" href="/search/" role="button" aria-expanded="false" '

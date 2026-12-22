@@ -32,10 +32,16 @@ class HubTests(unittest.TestCase):
     def test_empty_topics_stay_out_of_menus(self):
         html = nav.menus({"inflation"})
         self.assertIn("/prices/", html)
-        self.assertNotIn("/public-money/", html)
+        self.assertNotIn("/money-and-debt/", html)
         self.assertNotIn("/people/", html)
         self.assertIn("/all-numbers/", html)
         self.assertIn("/search/", html)
+
+    def test_moved_topics_point_to_a_topic(self):
+        paths = {t["path"] for t in nav.TOPICS}
+        for old, new in nav.MOVED_HUBS.items():
+            self.assertNotIn(old, paths)
+            self.assertIn(new, paths)
 
     def test_kicker_links_to_hub(self):
         self.assertIn('href="/prices/"', nav.kicker("inflation"))

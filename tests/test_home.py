@@ -73,13 +73,33 @@ class Build(unittest.TestCase):
 
     def test_every_available_figure_by_topic(self):
         h = self.build()
-        self.assertEqual(h.count('class="home-num"'), 4)
+        self.assertEqual(h.count('class="tc-name"'), 4)
+        self.assertEqual(h.count('class="home-num"'), 3)  # key figures; GDP has no data here
         self.assertIn('id="prices"', h)
         self.assertIn('id="work"', h)
         self.assertNotIn('id="people"', h)
         self.assertLess(h.index('id="prices"'), h.index("Question of the month"))
         self.assertIn("6.0%", h)
         self.assertIn("€1,438", h)
+
+    def test_every_figure_names_its_source(self):
+        h = self.build()
+        self.assertEqual(h.count('class="tc-src"><a href="https://example.org/x">Eurostat</a>'), 4)
+
+    def test_rows_of_cards_are_always_full(self):
+        for counts in ([6, 4, 3, 4, 4, 4, 3, 3], [4, 4, 4], [3, 3], [1], [5, 4, 2, 2, 2, 1], [2, 4]):
+            widths = [w for w, _ in home.card_rows([(n, str(i)) for i, n in enumerate(counts)])]
+            self.assertEqual(len(widths), len(counts))
+            row = 0
+            for w in widths:
+                row += w
+                self.assertLessEqual(row, 6)
+                row %= 6
+            self.assertEqual(row, 0, counts)
+
+    def test_every_menu_topic_has_figures(self):
+        import nav
+        self.assertEqual(set(home.TILES), set(nav.HUBS))
 
     def test_reader_questions_skip_missing_pages(self):
         h = self.build()
