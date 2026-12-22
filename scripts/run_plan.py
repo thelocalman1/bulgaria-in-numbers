@@ -138,6 +138,8 @@ SOURCES = [
     # The Weekly Oil Bulletin usually comes out on Monday or Tuesday, sometimes later in a
     # holiday week; a check is four seconds and builds nothing unless a new week appeared.
     Source("fuel", "fetch_fuel.py", weekdays=(0, 1, 2, 3)),
+    Source("fuelhicp", "fetch_fuel_hicp.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation",
+           watch=r"^(Eurostat|Euro indicators).*/fuel-prices/", paths=("scripts/eurostat_topic.py",)),
     Source("food", "fetch_food_inflation.py", ("prc_hicp_minr",), calendar=r"^Eurostat: HICP inflation"),
     Source("foodspend", "fetch_food_spending.py", ("nama_10_cp18",)),
     # KZP publishes one file a day. The daily full run is now at night, possibly before

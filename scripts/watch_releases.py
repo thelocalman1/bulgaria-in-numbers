@@ -29,6 +29,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+import page_check
+import run_plan
+
 UA = {"User-Agent": "bulgaria-in-numbers/1.0 (+https://bulgariainnumbers.eu)"}
 DAYS_BACK = 4
 
@@ -70,6 +73,7 @@ PAGES = [
     ("edat_", "/education/"), ("trng_", "/education/"), ("sdg_04_40", "/education/"), ("tour_", "/tourism/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
+    ("isoc_e", "/innovation-and-ai/"), ("inn_cis", "/innovation-and-ai/"),
     ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"),
     ("tran_sf_road", "/road-safety/"), ("sdg_11_40", "/road-safety/"), ("crim_", "/crime/"), ("rail_", "/rail-safety/"),
     ("aact_", "/farm-productivity/"),
@@ -185,8 +189,16 @@ def page_facts(page_html):
     return sentences, in_table, datasets
 
 
-def fits(datasets):
-    pages = []
+# Consumer price news about one group of goods belongs on that group's page.
+HICP_TITLES = [(re.compile(r"\bfuels?\b|petrol|diesel", re.I), "/fuel-prices/"),
+               (re.compile(r"\bfood\b", re.I), "/shopping-basket/")]
+
+
+def fits(datasets, title=""):
+    pages = [p for rx, p in HICP_TITLES if rx.search(title)
+             and any(d.startswith("prc_hicp") for d in datasets)]
+    if pages:
+        return pages
     for code in datasets:
         for prefix, page in PAGES:
             if code.startswith(prefix) and page not in pages:
@@ -200,9 +212,12 @@ def nsi_fits(title, pages=None):
     return [p for k, p in (pages or NSI_PAGES) if k in t][:1]
 
 
+RELATED = " · **related page:**"
+
+
 def status(pages):
     if pages:
-        return " · **on the site:** " + ", ".join(pages) + " (updates automatically)"
+        return RELATED + " " + ", ".join(pages) + " (updates daily; check that this figure is on it)"
     return " · **not on the site yet**"
 
 
@@ -253,7 +268,7 @@ def eurostat_source(url, seen, since, getter, pause):
             continue
         extra = " · data: " + ", ".join(f"`{d}`" for d in datasets) if datasets else ""
         quotes = sentences[:2] or ["Bulgaria appears only in the release's tables."]
-        found.append(item_line(it["date"], it["title"], it["link"], fits(datasets), quotes, extra))
+        found.append(item_line(it["date"], it["title"], it["link"], fits(datasets, it["title"]), quotes, extra))
     return keys, found
 
 
@@ -358,7 +373,7 @@ HITS_KEEP_DAYS = 14
 def hit_record(feed, line, now):
     """{day, feed, title, pages} for one found line."""
     title = re.search(r"\[(.*?)\]\(", line)
-    on_site = line.split("**on the site:**", 1)[1].split("(updates", 1)[0] if "**on the site:**" in line else ""
+    on_site = line.split(RELATED, 1)[1].split("(updates", 1)[0] if RELATED in line else ""
     return {"day": now.astimezone(timezone(timedelta(hours=2))).date().isoformat(), "feed": feed,
             "title": title.group(1) if title else line[:120],
             "pages": re.findall(r"/[a-z0-9/-]*?/(?=[,\s]|$)", on_site.strip())}
@@ -506,11 +521,19 @@ def main():
         state = {}
     lines, new_state = collect(state)
     # collect() returns only the sources' keys; keep what the reminders and X posts remember.
-    for key in ("minfin_reminded", "ibex_reminded", "x_mailed"):
+    for key in ("minfin_reminded", "ibex_reminded", "x_mailed", "page_check"):
         if key in state:
             new_state[key] = state[key]
     lines += minfin_reminder(new_state)
     lines += ibex_reminder(new_state)
+    try:
+        toc = run_plan.fetch_toc()
+    except Exception as e:  # noqa: BLE001
+        print(f"Eurostat table of contents failed: {e}")
+        toc = None
+    behind = page_check.report(new_state, run_plan.sofia_now().date(), toc)
+    print("Page check: " + ("problems found" if behind else "nothing new to report"))
+    lines = behind + lines
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
     hits_path = os.path.join(os.path.dirname(state_path) or ".", "hits.json")
     try:
@@ -529,8 +552,9 @@ def main():
         return
     body = posts
     if lines:
-        body += ["New official releases that mention Bulgaria. \"On the site\" means the daily "
-                 "pipeline already picks this data up by itself. \"Not on the site yet\" means it "
+        body += ["New official releases that mention Bulgaria. \"Related page\" means the site already "
+                 "reads the same dataset every day, though the exact figure in the news may not be "
+                 "shown there. \"Not on the site yet\" means it "
                  "could become a new page, a line on an existing page or an article. Nothing here "
                  "is published automatically.", ""] + lines
     text = "\n".join(body)

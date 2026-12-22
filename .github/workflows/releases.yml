@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["scripts/watch_releases.py", ".github/workflows/releases.yml"]
+    paths: ["scripts/watch_releases.py", "scripts/page_check.py", ".github/workflows/releases.yml"]
 
 permissions:
   contents: write

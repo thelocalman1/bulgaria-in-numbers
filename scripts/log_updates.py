@@ -133,6 +133,8 @@ RELEASED = {
     "tourism": ("Tourism", "luggage", lambda: _iso(_meta("tourism")["series"]["nights_TOTAL"]["eurostat_updated"])),
     "elections": ("Elections", "vote", lambda: _meta("elections")["retrieved"]),
     "fuel-prices": ("Fuel prices", "fuel", lambda: _meta("fuel")["latest_bulletin"]),
+    "fuel-price-change": ("Fuel prices", "fuel",
+                          lambda: _iso(_meta("fuel-hicp")["series"]["fuels"]["eurostat_updated"])),
     "shopping-basket": ("Shopping basket", "basket", lambda: _meta("basket")["latest_archive"]),
 }
 

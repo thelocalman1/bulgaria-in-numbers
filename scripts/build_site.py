@@ -907,6 +907,8 @@ def main() -> int:
     if has_fuel:
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_weekly.csv", SITE_DIR / "data" / "fuel-prices-weekly.csv")
         shutil.copy(page_fuel.DATA_DIR / "fuel_prices_latest_eu.csv", SITE_DIR / "data" / "fuel-prices-eu-latest.csv")
+        if page_fuel.hicp_available():
+            shutil.copy(page_fuel.HICP_DIR / "fuel-hicp.csv", SITE_DIR / "data" / "fuel-price-changes-eu.csv")
     if basket_html:
         shutil.copy(page_basket.DATA_DIR / "basket_daily.csv", SITE_DIR / "data" / "shopping-basket-daily.csv")
     if (page_basket.DATA_DIR / "hicp_food_annual_rate.csv").exists():
