@@ -29,6 +29,7 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}
 BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https://www.bnb.bg"}
 MVR = {"@type": "Organization", "name": "Ministry of Interior of Bulgaria", "url": "https://www.mvr.bg"}
+NOI = {"@type": "Organization", "name": "National Social Security Institute of Bulgaria", "url": "https://www.nssi.bg"}
 NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
 EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
 CIK = {"@type": "Organization", "name": "Central Election Commission (Bulgaria)", "url": "https://www.cik.bg"}
@@ -157,6 +158,37 @@ DATASETS = {
                     (EUROSTAT, "gov_10a_main"), (EUROSTAT, "gov_10a_exp")],
         "csv": ["government-debt-quarterly.csv", "government-deficit-debt-yearly.csv"],
         "chart": "government-debt",
+    },
+    "/pensions/": {
+        "name": "Average pension in Bulgaria, by month and by kind of pension",
+        "description": "Monthly average pension and number of pensioners in Bulgaria, pensions by kind, "
+                       "men and women, from the National Social Security Institute, and pension spending "
+                       "compared with the EU, from Eurostat.",
+        "keywords": ["pensions", "average pension", "pensioners", "NOI", "Bulgaria", "EU"],
+        "sources": [(NOI, "https://www.nssi.bg/publikacii/statistika/pensii-statistika/"),
+                    (EUROSTAT, "spr_exp_pens")],
+        "csv": ["pensions-monthly.csv", "pensions-by-type.csv", "pension-spending-eu.csv"],
+        "chart": "average-pension",
+    },
+    "/interest-rates-and-loans/": {
+        "name": "Interest rates on loans and deposits and bank lending in Bulgaria",
+        "description": "Monthly interest rates on new home loans, consumer loans, loans to companies and "
+                       "savings deposits in Bulgaria, and loans outstanding, from the Bulgarian National Bank.",
+        "keywords": ["interest rates", "mortgage rates", "home loans", "consumer loans", "deposits", "Bulgaria"],
+        "sources": [(BNB, "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StInterestRate/StIRInterestRate/index.htm"),
+                    (BNB, "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StMonetaryStatistics/index.htm")],
+        "csv": ["bnb-interest-rates.csv", "bnb-loans-outstanding.csv"],
+        "chart": "interest-rates",
+    },
+    "/external-debt-and-reserves/": {
+        "name": "Bulgaria's gross external debt and official reserves",
+        "description": "Monthly gross external debt of Bulgaria by sector and as a share of GDP, and the "
+                       "Bulgarian National Bank's official reserve assets, from the Bulgarian National Bank.",
+        "keywords": ["external debt", "foreign debt", "reserves", "BNB", "Bulgaria"],
+        "sources": [(BNB, "https://www.bnb.bg/Statistics/StExternalSector/StGrossExternalDebt/index.htm"),
+                    (BNB, "https://www.bnb.bg/Statistics/StExternalSector/StTemplateInternationalReserves/index.htm")],
+        "csv": ["bnb-external-debt.csv", "bnb-reserves.csv"],
+        "chart": "external-debt",
     },
     "/electricity-prices/": {
         "name": "Electricity prices in Bulgaria: wholesale, household and business",

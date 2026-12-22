@@ -107,6 +107,10 @@ RELEASED = {
     "electricity-prices": ("Electricity prices", "plug", _electricity_date),
     "road-safety": ("Road safety", "car", lambda: _meta("road").get("mvr", {}).get("retrieved") or _meta("road")["retrieved"]),
     "crime": ("Crime", "siren", lambda: _meta("crime").get("mvr_yearly", {}).get("retrieved") or _meta("crime")["retrieved"]),
+    # NOI and BNB files carry no release date we can read; the day we first read the new month is used.
+    "pensions": ("Pensions", "piggy-bank", lambda: _meta("pensions")["retrieved"]),
+    "interest-rates": ("Interest rates and loans", "percent", lambda: _meta("bnb-money")["retrieved"]),
+    "external-debt": ("External debt and reserves", "globe", lambda: _meta("bnb-money")["retrieved"]),
     "rail-safety": ("Rail safety", "train-front", lambda: _iso(_meta("rail")["eurostat_updated"])),
     "farm-productivity": ("Farm productivity", "wheat", lambda: _iso(_meta("farm")["eurostat_updated"])),
     "house-prices": ("House prices", "home", lambda: _iso(_meta("house-prices")["eurostat_updated"])),

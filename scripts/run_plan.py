@@ -99,6 +99,10 @@ SOURCES = [
     Source("migration", "fetch_migration.py", calendar=r"^NSI: Population and demographic",
            watch=r"^NSI \|.*/(migration|population)/"),
     Source("trade", "fetch_trade.py", watch=r"^BNB.*/trade-and-investment/"),
+    # NOI posts its quarterly pensions bulletin without a feed; the daily full check finds it.
+    Source("pensions", "fetch_pensions.py", ("spr_exp_pens",)),
+    Source("bnbmoney", "fetch_bnb_money.py",
+           watch=r"^BNB.*/(interest-rates-and-loans|external-debt-and-reserves)/"),
     Source("rail", "fetch_rail.py", ("tran_sf_railac", "tran_sf_railvi", "rail_tf_trainmv"),
            watch=r"/rail-safety/"),
     # MVR posts its monthly road and crime reports on no fixed day and has no feed; the daily

@@ -450,6 +450,82 @@ def card_electricity() -> dict | None:
     }
 
 
+def card_pensions() -> dict | None:
+    import page_pensions as pp
+    if not pp.available():
+        return None
+    monthly, types, _spending, meta = pp.load()
+    cur = monthly[-1]
+    lead, rest = pp.sentences(monthly, meta)
+    names = {"old_age": "Old-age", "disability": "Disability", "social_old_age": "Social old-age",
+             "social_disability": "Social disability", "work_accident": "Work accident"}
+    bars = sorted([{"name": names[t["key"]], "value": t["avg_eur"], "accent": t["key"] == "old_age"}
+                   for t in types if t["key"] in names], key=lambda b: b["value"])
+    fmt = lambda v: f"€{v:,.0f}"  # noqa: E731
+    return {
+        "slug": "pensions", "path": pp.PATH, "kicker": "Public money",
+        "question": "How big is the average pension in Bulgaria?",
+        "figure": pp.eur(cur["avg_eur"], 0),
+        "label": f"Average monthly pension per pensioner, {month_name(cur['period'])}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, fmt),
+        "caption": f"Average pension by kind, EUR a month, {meta['period_so_far']}",
+        "source": "National Social Security Institute (NOI), statistical bulletin Pensions",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_loans() -> dict | None:
+    import page_loans as pl
+    if not pl.available():
+        return None
+    rates, loans, _meta = pl.load()
+    r = rates[-1]
+    lead, rest = pl.sentences(rates, loans)
+    bars = sorted([{"name": n, "value": r[k], "accent": k == "housing"}
+                   for k, n in (("consumer", "Consumer"), ("business", "Companies"),
+                                ("housing", "Home loans"), ("deposits", "Deposits")) if r[k] != ""],
+                  key=lambda b: b["value"])
+    fmt = lambda v: f"{v:.2f}%"  # noqa: E731
+    return {
+        "slug": "interest-rates", "path": pl.PATH, "kicker": "Economy",
+        "question": "What do banks in Bulgaria charge for a home loan?",
+        "figure": fmt(r["housing"]),
+        "label": f"Interest rate on new home loans, {month_name(r['period'])}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, fmt),
+        "caption": f"Annual effective rate on new business, %, {month_name(r['period'])}",
+        "source": "Bulgarian National Bank, interest rate statistics",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_extdebt() -> dict | None:
+    import page_extdebt as pe
+    if not pe.available():
+        return None
+    debt, gdp, _res, _meta = pe.load()
+    d = debt[-1]
+    lead, rest = pe.sentences(debt, gdp)
+    names = {"government": "Government", "central_bank": "Central bank", "banks": "Banks",
+             "other_sectors": "Companies", "intercompany": "Group loans"}
+    bars = sorted([{"name": n, "value": d[k] / 1000, "accent": k == "government"} for k, n in names.items()
+                   if d.get(k) not in ("", None)], key=lambda b: b["value"])
+    fmt = lambda v: f"€{v:,.1f}bn"  # noqa: E731
+    return {
+        "slug": "external-debt", "path": pe.PATH, "kicker": "Economy",
+        "question": "How much does Bulgaria owe abroad?",
+        "figure": fmt(d["total"] / 1000),
+        "label": f"Gross external debt, end of {month_name(d['period'])}",
+        "sentence": (f"Without the euro area's technical payment balances, it is "
+                     f"{pe.bn(pe.without_eurosystem(d))}." if d["eurosystem"] else lead),
+        "visual": svg_bars(bars, fmt),
+        "caption": f"External debt by who owes it, EUR billion, {month_name(d['period'])}",
+        "source": "Bulgarian National Bank, gross external debt",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_state_budget() -> dict | None:
     import page_public_finances as pf
     mf = pf.load_minfin()
@@ -883,7 +959,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_electricity, card_fuel,
+         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel,
          card_basket, card_euro, card_house_prices, card_poverty, card_forecasts,
          card_health, card_education, card_tourism, card_elections]
 

@@ -48,6 +48,9 @@ import page_forecasts  # noqa: E402
 import page_fuel  # noqa: E402
 import page_basket  # noqa: E402
 import page_euro  # noqa: E402
+import page_pensions  # noqa: E402
+import page_loans  # noqa: E402
+import page_extdebt  # noqa: E402
 import page_nsi  # noqa: E402
 import page_method  # noqa: E402
 import page_newsletter  # noqa: E402
@@ -210,6 +213,7 @@ NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "electricity": page_electricity, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
+             "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt,
              "road": page_road, "crime": page_crime}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
@@ -233,6 +237,11 @@ NEW_CSV = {
     "crime": [("mvr_crimes_by_year.csv", "crime-mvr-by-year.csv"), ("mvr_crimes_by_kind.csv", "crime-mvr-by-kind.csv"),
               ("mvr_crimes_by_province.csv", "crime-mvr-by-province.csv"),
               ("mvr_crimes_monthly.csv", "crime-mvr-monthly.csv"), ("recorded_offences_eu.csv", "crime-eu.csv")],
+    "pensions": [("monthly.csv", "pensions-monthly.csv"), ("by_type.csv", "pensions-by-type.csv"),
+                 ("pension_spending_eu.csv", "pension-spending-eu.csv")],
+    "loans": [("interest_rates.csv", "bnb-interest-rates.csv"), ("loans_outstanding.csv", "bnb-loans-outstanding.csv")],
+    "extdebt": [("external_debt.csv", "bnb-external-debt.csv"), ("external_debt_gdp.csv", "bnb-external-debt-gdp.csv"),
+                ("reserves.csv", "bnb-reserves.csv")],
     "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
                     ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),
