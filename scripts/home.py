@@ -62,7 +62,8 @@ TILES = {
                 ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
                 ("tourism", "Tourism", "luggage"), ("forecasts", "Economic forecasts", "telescope"),
                 ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
-    "safety": [("rail", "Rail safety", "train-front")],
+    "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
+               ("rail", "Rail safety", "train-front")],
     "public-money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank")],
     "energy": [("electricity", "Electricity prices", "plug")],
     "regions": [("provinces", "Provinces compared", "map-pin")],
@@ -171,6 +172,11 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from page_migration import signed
         return (signed(s["value"]), f"Net migration: people who moved to Bulgaria minus people who left, {s['period']}",
                 "/migration/")
+    if key == "road":
+        return (f"{s['value']:,.0f}", f"People killed in road accidents, {s['period']}", "/road-safety/")
+    if key == "crime":
+        return (f"{s['value']:,.0f}", f"Crimes against people and property registered by the police, {s['period']}",
+                "/crime/")
     if key == "rail":
         return (f"{s['value']:.2f}", f"Significant rail accidents per million train-kilometers, {s['period']}",
                 "/rail-safety/")

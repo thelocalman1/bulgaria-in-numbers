@@ -212,6 +212,22 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_trade.py
 
+      - name: Fetch and validate road safety (Eurostat sdg_11_40, tran_sf_roadus, Ministry of Interior road reports)
+        id: road
+        if: contains(steps.plan.outputs.due, ' road ')
+        continue-on-error: true
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          python scripts/fetch_road.py
+
+      - name: Fetch and validate crime (Ministry of Interior police statistics and monthly bulletins, Eurostat crim_off_cat)
+        id: crime
+        if: contains(steps.plan.outputs.due, ' crime ')
+        continue-on-error: true
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+          python scripts/fetch_crime.py
+
       - name: Fetch and validate pensions (NOI quarterly bulletin, Eurostat spr_exp_pens)
         id: pensions
         if: contains(steps.plan.outputs.due, ' pensions ')
@@ -482,7 +498,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
         run: |
           sleep 5
-          for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies provinces government-debt-and-budget rail-safety farm-productivity house-prices poverty-and-inequality economic-forecasts fuel-prices shopping-basket prices-since-euro; do
+          for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies provinces government-debt-and-budget road-safety crime rail-safety farm-productivity house-prices poverty-and-inequality economic-forecasts fuel-prices shopping-basket prices-since-euro; do
             # A page whose first fetch has not succeeded yet is not built; its own step flags that.
             [ -f site/$page/index.html ] || { echo "$page not built, skipped"; continue; }
             want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
@@ -558,9 +574,9 @@ jobs:
           fi
 
       - name: Fail the run if a secondary update failed
-        if: steps.inflationeu.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.industry.outcome == 'failure' || steps.industrynsi.outcome == 'failure' || steps.vacancies.outcome == 'failure' || steps.regions.outcome == 'failure' || steps.publicfinance.outcome == 'failure' || steps.minfin.outcome == 'failure' || steps.electricity.outcome == 'failure' || steps.ibex.outcome == 'failure' || steps.migration.outcome == 'failure' || steps.trade.outcome == 'failure' || steps.pensions.outcome == 'failure' || steps.bnbmoney.outcome == 'failure' || steps.rail.outcome == 'failure' || steps.farm.outcome == 'failure' || steps.houseprices.outcome == 'failure' || steps.poverty.outcome == 'failure' || steps.forecasts.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.foodspend.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.rawarchive.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
+        if: steps.inflationeu.outcome == 'failure' || steps.cpi.outcome == 'failure' || steps.cpiitems.outcome == 'failure' || steps.wages.outcome == 'failure' || steps.unemployment.outcome == 'failure' || steps.minwage.outcome == 'failure' || steps.population.outcome == 'failure' || steps.gdp.outcome == 'failure' || steps.innovation.outcome == 'failure' || steps.industry.outcome == 'failure' || steps.industrynsi.outcome == 'failure' || steps.vacancies.outcome == 'failure' || steps.regions.outcome == 'failure' || steps.publicfinance.outcome == 'failure' || steps.minfin.outcome == 'failure' || steps.electricity.outcome == 'failure' || steps.ibex.outcome == 'failure' || steps.migration.outcome == 'failure' || steps.trade.outcome == 'failure' || steps.pensions.outcome == 'failure' || steps.bnbmoney.outcome == 'failure' || steps.road.outcome == 'failure' || steps.crime.outcome == 'failure' || steps.rail.outcome == 'failure' || steps.farm.outcome == 'failure' || steps.houseprices.outcome == 'failure' || steps.poverty.outcome == 'failure' || steps.forecasts.outcome == 'failure' || steps.fuel.outcome == 'failure' || steps.food.outcome == 'failure' || steps.foodspend.outcome == 'failure' || steps.basket.outcome == 'failure' || steps.euro.outcome == 'failure' || steps.accidents.outcome == 'failure' || steps.foodprices.outcome == 'failure' || steps.photos.outcome == 'failure' || steps.rawarchive.outcome == 'failure' || steps.latest.outcome == 'failure' || steps.cards.outcome == 'failure' || steps.chartpngs.outcome == 'failure' || steps.social.outcome == 'failure'
         run: |
-          echo "EU countries inflation: ${{ steps.inflationeu.outcome }}, national CPI: ${{ steps.cpi.outcome }}, NSI items PDF: ${{ steps.cpiitems.outcome }}, wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, AI and innovation: ${{ steps.innovation.outcome }}, industry: ${{ steps.industry.outcome }}, industry NSI: ${{ steps.industrynsi.outcome }}, job vacancies: ${{ steps.vacancies.outcome }}, provinces and regions: ${{ steps.regions.outcome }}, government debt: ${{ steps.publicfinance.outcome }}, MinFin inbox: ${{ steps.minfin.outcome }}, electricity: ${{ steps.electricity.outcome }}, IBEX inbox: ${{ steps.ibex.outcome }}, migration: ${{ steps.migration.outcome }}, trade and investment: ${{ steps.trade.outcome }}, pensions: ${{ steps.pensions.outcome }}, BNB money: ${{ steps.bnbmoney.outcome }}, rail safety: ${{ steps.rail.outcome }}, farm productivity: ${{ steps.farm.outcome }}, house prices: ${{ steps.houseprices.outcome }}, poverty: ${{ steps.poverty.outcome }}, forecasts: ${{ steps.forecasts.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}, social posts: ${{ steps.social.outcome }}, source archive: ${{ steps.rawarchive.outcome }}"
+          echo "EU countries inflation: ${{ steps.inflationeu.outcome }}, national CPI: ${{ steps.cpi.outcome }}, NSI items PDF: ${{ steps.cpiitems.outcome }}, wages: ${{ steps.wages.outcome }}, unemployment: ${{ steps.unemployment.outcome }}, minimum wage: ${{ steps.minwage.outcome }}, population: ${{ steps.population.outcome }}, GDP: ${{ steps.gdp.outcome }}, AI and innovation: ${{ steps.innovation.outcome }}, industry: ${{ steps.industry.outcome }}, industry NSI: ${{ steps.industrynsi.outcome }}, job vacancies: ${{ steps.vacancies.outcome }}, provinces and regions: ${{ steps.regions.outcome }}, government debt: ${{ steps.publicfinance.outcome }}, MinFin inbox: ${{ steps.minfin.outcome }}, electricity: ${{ steps.electricity.outcome }}, IBEX inbox: ${{ steps.ibex.outcome }}, migration: ${{ steps.migration.outcome }}, trade and investment: ${{ steps.trade.outcome }}, pensions: ${{ steps.pensions.outcome }}, BNB money: ${{ steps.bnbmoney.outcome }}, road safety: ${{ steps.road.outcome }}, crime: ${{ steps.crime.outcome }}, rail safety: ${{ steps.rail.outcome }}, farm productivity: ${{ steps.farm.outcome }}, house prices: ${{ steps.houseprices.outcome }}, poverty: ${{ steps.poverty.outcome }}, forecasts: ${{ steps.forecasts.outcome }}, fuel: ${{ steps.fuel.outcome }}, food inflation: ${{ steps.food.outcome }}, shop prices: ${{ steps.basket.outcome }}, prices since the euro: ${{ steps.euro.outcome }}, social cards: ${{ steps.cards.outcome }}, chart PNGs: ${{ steps.chartpngs.outcome }}, social posts: ${{ steps.social.outcome }}, source archive: ${{ steps.rawarchive.outcome }}"
           echo "The site kept the last good data for anything that failed."
           exit 1
 

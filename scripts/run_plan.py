@@ -105,6 +105,11 @@ SOURCES = [
            watch=r"^BNB.*/(interest-rates-and-loans|external-debt-and-reserves)/"),
     Source("rail", "fetch_rail.py", ("tran_sf_railac", "tran_sf_railvi", "rail_tf_trainmv"),
            watch=r"/rail-safety/"),
+    # MVR posts its monthly road and crime reports on no fixed day and has no feed; the daily
+    # full check picks up a new report within a day.
+    Source("road", "fetch_road.py", ("sdg_11_40", "tran_sf_roadus"), watch=r"/road-safety/",
+           paths=("scripts/mvr.py",)),
+    Source("crime", "fetch_crime.py", ("crim_off_cat",), watch=r"/crime/", paths=("scripts/mvr.py",)),
     Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
     Source("health", "fetch_health.py", ("demo_mlexpec", "hlth_sha11_hf", "demo_minfind", "hlth_silc_08",
                                          "hlth_rs_prs2"), watch=r"/health/", paths=("scripts/eurostat_topic.py",)),

@@ -1,0 +1,32 @@
+year,kind,name,registered,rate,solved,solved_pct
+2024,burglary,Break-in theft,2970,42.94,649,21.85
+2024,car_parts,Theft of car parts and items from cars,1428,20.65,309,21.64
+2024,farm_theft,Theft of farm produce and animals,2925,42.29,2221,75.93
+2024,fraud,Fraud,1489,21.53,205,13.77
+2024,home_theft,Theft from homes,3343,48.33,1149,34.37
+2024,injury,Bodily harm,5300,76.63,2081,39.26
+2024,murder,Murder,76,1.1,55,72.37
+2024,murder_attempt,Attempted murder,33,0.48,24,72.73
+2024,person,Crimes against the person,8510,123.04,3447,40.51
+2024,property,Crimes against property,32321,467.3,13413,41.5
+2024,rape,Rape,101,1.46,46,45.54
+2024,robbery,Robbery,913,13.2,519,56.85
+2024,shop_theft,Shoplifting,6729,97.29,5003,74.35
+2024,theft,Theft,24610,355.81,10888,44.24
+2024,total,All crimes against people and property,74709,1080.15,36944,49.45
+2025,burglary,Break-in theft,2675,38.68,604,22.58
+2025,car_parts,Theft of car parts and items from cars,1405,20.31,322,22.92
+2025,damage,Damage to property,3279,47.41,1161,35.41
+2025,farm_theft,Theft of farm produce and animals,2967,42.9,2325,78.36
+2025,fraud,Fraud,1731,25.03,275,15.89
+2025,home_theft,Theft from homes,2980,43.09,1131,37.95
+2025,injury,Bodily harm,5145,74.39,2432,47.27
+2025,murder,Murder,67,0.97,58,86.57
+2025,murder_attempt,Attempted murder,37,0.53,25,67.57
+2025,person,Crimes against the person,7933,114.7,3847,48.49
+2025,property,Crimes against property,31298,452.51,13943,44.55
+2025,rape,Rape,85,1.23,41,48.24
+2025,robbery,Robbery,774,11.19,488,63.05
+2025,shop_theft,Shoplifting,6706,96.96,5083,75.8
+2025,theft,Theft,24091,348.31,11506,47.76
+2025,total,All crimes against people and property,70075,1013.15,37966,54.18

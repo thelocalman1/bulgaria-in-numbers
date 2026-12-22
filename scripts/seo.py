@@ -28,6 +28,7 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 
 EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}
 BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https://www.bnb.bg"}
+MVR = {"@type": "Organization", "name": "Ministry of Interior of Bulgaria", "url": "https://www.mvr.bg"}
 NOI = {"@type": "Organization", "name": "National Social Security Institute of Bulgaria", "url": "https://www.nssi.bg"}
 NSI = {"@type": "Organization", "name": "National Statistical Institute of Bulgaria", "url": "https://www.nsi.bg/en"}
 EC = {"@type": "Organization", "name": "European Commission", "url": "https://energy.ec.europa.eu"}
@@ -202,6 +203,30 @@ DATASETS = {
                     (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205")],
         "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv"],
         "chart": "electricity-wholesale",
+    },
+    "/road-safety/": {
+        "name": "Road deaths in Bulgaria compared with the EU",
+        "description": "People killed on Bulgaria's roads each year and relative to population compared "
+                       "with every EU country, who died by road user and age, and this year's "
+                       "accidents, deaths and injuries month by month, from Eurostat and the "
+                       "Ministry of Interior.",
+        "keywords": ["road safety", "road deaths", "traffic accidents", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "sdg_11_40"), (EUROSTAT, "tran_sf_roadus"),
+                    (MVR, "https://www.mvr.bg/opp/")],
+        "csv": ["road-deaths.csv", "road-deaths-bulgaria-by-person.csv", "road-accidents-mvr-monthly.csv"],
+        "chart": "road-deaths",
+    },
+    "/crime/": {
+        "name": "Recorded crime in Bulgaria by kind, province and month",
+        "description": "Crimes registered and solved by the police in Bulgaria since 2000, by kind of "
+                       "crime and by province, the monthly police bulletin, and murder, robbery and "
+                       "theft rates compared with other EU countries, from the Ministry of Interior "
+                       "and Eurostat.",
+        "keywords": ["crime", "police statistics", "murder rate", "theft", "Bulgaria", "EU"],
+        "sources": [(MVR, "https://www.mvr.bg/dkiad/"), (EUROSTAT, "crim_off_cat")],
+        "csv": ["crime-mvr-by-year.csv", "crime-mvr-by-kind.csv", "crime-mvr-by-province.csv",
+                "crime-mvr-monthly.csv", "crime-eu.csv"],
+        "chart": "crime-registered",
     },
     "/rail-safety/": {
         "name": "Rail accidents in Bulgaria compared with the EU",

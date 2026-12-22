@@ -35,6 +35,8 @@ import page_electricity  # noqa: E402
 import page_migration  # noqa: E402
 import page_trade  # noqa: E402
 import page_rail  # noqa: E402
+import page_road  # noqa: E402
+import page_crime  # noqa: E402
 import page_farm  # noqa: E402
 import page_health  # noqa: E402
 import page_education  # noqa: E402
@@ -211,7 +213,8 @@ NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "electricity": page_electricity, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
-             "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt}
+             "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt,
+             "road": page_road, "crime": page_crime}
 # Files copied to /data/ for download: page id -> [(file in the page's DATA_DIR, public name)]
 NEW_CSV = {
     "health": [("health.csv", "health.csv")],
@@ -227,6 +230,13 @@ NEW_CSV = {
     "houseprices": [("house_price_index.csv", "house-price-index.csv")],
     "poverty": [("poverty_living_standards.csv", "poverty-living-standards.csv")],
     "forecasts": [("forecasts.csv", "economic-forecasts.csv")],
+    "road": [("road_deaths.csv", "road-deaths.csv"),
+             ("road_deaths_bulgaria_by_person.csv", "road-deaths-bulgaria-by-person.csv"),
+             ("mvr_road_monthly.csv", "road-accidents-mvr-monthly.csv"),
+             ("mvr_road_year_to_date.csv", "road-accidents-mvr-year-to-date.csv")],
+    "crime": [("mvr_crimes_by_year.csv", "crime-mvr-by-year.csv"), ("mvr_crimes_by_kind.csv", "crime-mvr-by-kind.csv"),
+              ("mvr_crimes_by_province.csv", "crime-mvr-by-province.csv"),
+              ("mvr_crimes_monthly.csv", "crime-mvr-monthly.csv"), ("recorded_offences_eu.csv", "crime-eu.csv")],
     "pensions": [("monthly.csv", "pensions-monthly.csv"), ("by_type.csv", "pensions-by-type.csv"),
                  ("pension_spending_eu.csv", "pension-spending-eu.csv")],
     "loans": [("interest_rates.csv", "bnb-interest-rates.csv"), ("loans_outstanding.csv", "bnb-loans-outstanding.csv")],
