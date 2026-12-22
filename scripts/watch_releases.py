@@ -507,8 +507,11 @@ def x_posts(state, path=X_DRAFTS):
     lines = []
     for d in new:
         url = "https://x.com/intent/post?text=" + urllib.parse.quote(d["text"], safe="")
+        graph = d.get("graph")
         lines += ["\n".join(f"> {row}".rstrip() for row in d["text"].split("\n")), "",
-                  f"**[Post on X]({url})**", ""]
+                  f"**[Post on X]({url})**" + (f" · **[Open the graph]({graph})**" if graph else ""), ""]
+        if graph:
+            lines += [f'<a href="{graph}"><img src="{graph}" width="420"></a>', ""]
     return lines
 
 
@@ -557,7 +560,8 @@ def write_email(posts, tasks, behind, lines, day):
     subject = f"Bulgaria in Numbers, {day}: " + (", ".join(todo + info) or "nothing to do, just news")
     out = ["**To do today:** " + (" and ".join(todo) + "." if todo else "nothing."), ""]
     if posts:
-        out += ["## Publish on X", "", "Tap the link under a post, check the text in X and press Post.", ""] + posts
+        out += ["## Publish on X", "", "Open the graph and save or copy it. Then tap Post on X, where the text is filled in, "
+                "add the graph and press Post.", ""] + posts
     if tasks:
         out += ["## Files to add", ""] + [x for t in tasks for x in (t, "")]
     if new:

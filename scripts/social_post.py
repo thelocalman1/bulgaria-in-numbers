@@ -526,12 +526,23 @@ def check_x() -> int:
     return 0
 
 
+def graph_url(p: dict) -> str:
+    """The chart picture of the post's page (its link preview image), for adding to the post by
+    hand: an X link can fill in text only. Falls back to the post's own image."""
+    path = p.get("link", "").replace(SITE_URL, "").split("#")[0].strip("/")
+    page = SITE_DIR / path / "index.html"
+    m = re.search(r'property="og:image" content="([^"]+)"', page.read_text(encoding="utf-8")) \
+        if path and page.exists() else None
+    return m.group(1) if m else (image_url(p) or "")
+
+
 def save_x_draft(p: dict, today: str) -> None:
-    """Keep a ready X post, with its link (free when posted by hand, and X shows the page's
-    preview picture), for the next release email."""
+    """Keep a ready X post, with its link (free when posted by hand) and its graph, for the
+    next release email."""
     drafts = load_json(X_DRAFTS, [])
     drafts.append({"id": f"{p['id'].strip('/')}-{today}", "day": today,
-                   "text": text_short(p, 280, x_len, link=True)})
+                   "text": text_short(p, 280, x_len, link=True),
+                   "graph": graph_url(p)})
     X_DRAFTS.parent.mkdir(parents=True, exist_ok=True)
     X_DRAFTS.write_text(json.dumps(drafts[-KEEP_DRAFTS:], indent=1, ensure_ascii=False) + "\n")
 
