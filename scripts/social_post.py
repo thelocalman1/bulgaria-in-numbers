@@ -1,9 +1,14 @@
-"""Post to Bluesky, Facebook, Instagram and X from the daily run.
+"""Post to Bluesky, Facebook and Instagram from the daily run, and write ready-made X posts.
+
+X charges for every post sent through its API, so since Dec 22, 2026 the workflow passes no X
+keys and nothing goes out on X by itself. Each X post is saved to data/social/x_drafts.json
+instead, and the release email (watch_releases.py) lists it with a "Post on X" link that opens
+X with the text filled in. The X API code below runs only if the X keys are passed again.
 
 Run after the site is deployed, because Instagram and Facebook fetch the card image
 from its public address on bulgariainnumbers.eu.
 
-What gets posted, one post per run:
+What gets posted or drafted, everything due on each run:
 1. An editorial post from social/queue.json whose date has come (articles, news hooks).
    These are written with Pesho and agreed before they go in the queue.
 2. Otherwise one data card, automatically, when
@@ -12,15 +17,14 @@ What gets posted, one post per run:
      new release (each card waits MIN_DAYS so weekly fuel or daily shop prices do not fill
      the feed), or
    - the source revised the headline figure of the same period (not for fuel or shop prices).
-   At most MAX_DATA_POSTS_PER_DAY data posts go out in a day. On X they carry no link (the
-   card image shows the page address); queued posts do.
+   At most MAX_DATA_POSTS_PER_DAY data posts go out in a day; the rest wait for the next day.
 
 Every word of a data post comes from site/social/cards.json, written by social_cards.py from
 the stored data. Nothing is typed here.
 
 Modes (env SOCIAL_POSTING, set by the workflow): "off" does nothing, "dry" (default) prints
-what would go out on each platform, "on" posts. The workflow passes "on" only for a manual run
-with "social_post" ticked, or for any run when the repository variable is "auto". A platform is used only when its keys are set as secrets.
+what would go out on each platform, "on" posts. A platform is used only when its keys are set
+as secrets. X drafts are separate: X_DRAFTS=on (any run on main) saves them in every mode.
 State lives in data/social/posted.json so a post never goes out twice.
 """
 from __future__ import annotations
@@ -45,6 +49,8 @@ from common import ROOT, SITE_DIR  # noqa: E402
 SITE_URL = "https://bulgariainnumbers.eu"
 STATE = ROOT / "data" / "social" / "posted.json"
 QUEUE = ROOT / "social" / "queue.json"
+X_DRAFTS = ROOT / "data" / "social" / "x_drafts.json"
+KEEP_DRAFTS = 40
 CARDS = SITE_DIR / "social" / "cards.json"
 GRAPH = "https://graph.facebook.com/v24.0"
 UA = "bulgaria-in-numbers-poster/1.0"
@@ -80,6 +86,7 @@ TOPIC_TAGS = {
     "poverty": ["#Poverty", "#Inequality"], "economic-forecasts": ["#Economy", "#Forecast"],
     "pensions": ["#Pensions", "#SocialSecurity"], "interest-rates": ["#InterestRates", "#Mortgages"],
     "external-debt": ["#ExternalDebt", "#Economy"],
+    "road-safety": ["#RoadSafety"], "crime": ["#Crime", "#Police"],
 }
 PLATFORMS = ["bluesky", "facebook", "instagram", "x"]
 
@@ -499,11 +506,36 @@ def check_x() -> int:
     return 0
 
 
+def save_x_draft(p: dict, today: str) -> None:
+    """Keep a ready X post, with its link (free when posted by hand, and X shows the page's
+    preview picture), for the next release email."""
+    drafts = load_json(X_DRAFTS, [])
+    drafts.append({"id": f"{p['id']}-{today}", "day": today,
+                   "text": text_short(p, 280, x_len, link=True)})
+    X_DRAFTS.parent.mkdir(parents=True, exist_ok=True)
+    X_DRAFTS.write_text(json.dumps(drafts[-KEEP_DRAFTS:], indent=1, ensure_ascii=False) + "\n")
+
+
+def due_posts(cards: list[dict], queue: list[dict], state: dict, today: str):
+    """Yield everything due now, one by one. The caller records each post that went out; one
+    that was held is not offered again on this run."""
+    tried: set[str] = set()
+    while True:
+        posts = pick([c for c in cards if c["slug"] not in tried],
+                     [q for q in queue if q["id"] not in tried], state, today)
+        if not posts:
+            return
+        tried.add(posts[0]["id"])
+        yield posts[0]
+
+
 def main() -> int:
     if "--check-x" in sys.argv:
         return check_x()
     mode = os.environ.get("SOCIAL_POSTING", "dry").strip().lower() or "dry"
-    if mode == "off":
+    drafting = os.environ.get("X_DRAFTS", "").strip().lower() == "on"
+    live = mode == "on" or drafting
+    if mode == "off" and not drafting:
         print("Social posting is off.")
         return 0
     today = os.environ.get("SOCIAL_TODAY") or datetime.now(timezone.utc).date().isoformat()
@@ -515,20 +547,17 @@ def main() -> int:
     if "auto_since" not in state and cards:
         seed(state, cards, today)
         print(f"First automatic run: marked {len(cards)} current cards as already posted.")
-        if mode == "on":
+        if live:
             STATE.parent.mkdir(parents=True, exist_ok=True)
             STATE.write_text(json.dumps(state, indent=1) + "\n")
-    posts = pick(cards, queue, state, today)
-    if not posts:
-        print("Nothing new to post today.")
-        return 0
     env = os.environ
     x_links = env.get("X_LINKS", "").lower() in ("1", "true", "yes", "on")
-    failed = []
-    for p in posts:
+    failed, found = [], False
+    for p in due_posts(cards, queue, state, today):
+        found = True
         words = texts(p, x_links)
         print(f"\n=== {p['kind']} post: {p['id']} (image {image_url(p) or 'none'}) ===")
-        missing = [u for u in (p["link"], image_url(p)) if mode == "on" and u and not reachable(u)]
+        missing = [u for u in (p["link"], image_url(p)) if live and u and not reachable(u)]
         if missing:  # e.g. the article is not published yet: hold the post, try again next run
             print(f"::warning::Not posting {p['id']} yet, these addresses do not load: {', '.join(missing)}")
             failed.append(f"{p['id']}: not live yet")
@@ -538,6 +567,11 @@ def main() -> int:
             send, keys = SENDERS[name]
             ready = all(env.get(k) for k in keys)
             print(f"\n--- {name} ({'ready' if ready else 'no keys'}) ---\n{words[name]}")
+            if name == "x" and drafting and not ready:
+                save_x_draft(p, today)
+                print("saved for the release email")
+                sent += 1
+                continue
             if mode != "on" or not ready:
                 continue
             try:
@@ -546,9 +580,12 @@ def main() -> int:
             except Exception as exc:  # one platform failing must not stop the others
                 failed.append(f"{name}: {exc}")
                 print(f"FAILED {name}: {exc}")
-        if mode == "on" and sent:  # a post that went nowhere is tried again next time
+        if live and sent:  # a post that went nowhere is tried again next time
             record(state, p, today)
-    if mode == "on":
+    if not found:
+        print("Nothing new to post today.")
+        return 0
+    if live:
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, indent=1) + "\n")
     else:

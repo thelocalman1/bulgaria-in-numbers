@@ -1,7 +1,10 @@
 """Auto-posting: picks one new post a day, fits each platform, signs X requests correctly."""
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import social_cards as sc  # noqa: E402
@@ -88,6 +91,38 @@ class PickTest(unittest.TestCase):
     def test_future_queue_item_waits(self):
         queue = [{"id": "later", "date": "2027-01-01", "text": "Hi."}]
         self.assertEqual(sp.pick(self.cards, queue, self.state, "2026-12-20"), [])
+
+
+class XDraftTest(unittest.TestCase):
+    def test_drafts_are_saved_for_the_email_and_nothing_is_sent(self):
+        cards = manifest()
+        state = {}
+        sp.seed(state, cards, "2026-12-01")
+        cards = [dict(c, label=c["label"] + " new") for c in cards]
+        queue = [{"id": "art", "date": "2026-12-22", "title": "A headline", "link": sp.SITE_URL + "/a/"},
+                 {"id": "art2", "date": "2026-12-22", "title": "Not live", "link": sp.SITE_URL + "/b/"}]
+
+        def no_send(*a):
+            raise AssertionError("nothing may be sent")
+
+        with tempfile.TemporaryDirectory() as d:
+            files = {n: Path(d) / f"{n}.json" for n in ("CARDS", "QUEUE", "STATE", "X_DRAFTS")}
+            for n, v in (("CARDS", cards), ("QUEUE", queue), ("STATE", state)):
+                files[n].write_text(json.dumps(v))
+            env = {"SOCIAL_POSTING": "on", "X_DRAFTS": "on", "SOCIAL_TODAY": "2026-12-30"}
+            with mock.patch.multiple(sp, http=no_send, reachable=lambda u: not u.endswith("/b/"), **files), \
+                    mock.patch.dict("os.environ", env, clear=True):
+                sp.main()
+                drafts = json.loads(files["X_DRAFTS"].read_text())
+                # The article that is live, then data posts up to the daily cap, all with links.
+                self.assertEqual(drafts[0]["id"], "art-2026-12-30")
+                self.assertEqual(len(drafts), 1 + sp.MAX_DATA_POSTS_PER_DAY)
+                for x in drafts:
+                    self.assertIn(sp.SITE_URL, x["text"])
+                    self.assertLessEqual(sp.x_len(x["text"]), 280)
+                sp.main()  # a second run the same day adds nothing
+                self.assertEqual(json.loads(files["X_DRAFTS"].read_text()), drafts)
+                self.assertNotIn("art2", json.loads(files["STATE"].read_text())["queue_done"])
 
 
 class TextTest(unittest.TestCase):

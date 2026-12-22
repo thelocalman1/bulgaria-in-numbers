@@ -12,7 +12,8 @@ of every item seen to STATE.json, so a release is reported once. A source that
 fails is named at the end of the list and does not stop the others; it is tried again
 on the next run (three a day). If NSI's site is down, the NSI releases that the official
 calendar listed as due are reported instead, marked as not confirmed. No figures
-are published from here; this only alerts.
+are published from here; this only alerts. The same email carries the ready-made X posts that
+social_post.py saved (data/social/x_drafts.json).
 """
 import csv
 import json
@@ -469,6 +470,30 @@ def ibex_reminder(state, now=None, csv_path=IBEX_CSV):
                 f"and drop the file into inbox/ibex/ on github.com. IBEX keeps only the last three months."]
 
 
+X_DRAFTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "social", "x_drafts.json")
+
+
+def x_posts(state, path=X_DRAFTS):
+    """Ready-made X posts saved by social_post.py that no email has carried yet. Each has a link
+    that opens X with the text filled in; posting by hand costs nothing."""
+    try:
+        drafts = json.load(open(path, encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    mailed = set(state.get("x_mailed", []))
+    new = [d for d in drafts if d["id"] not in mailed]
+    state["x_mailed"] = [d["id"] for d in drafts]
+    if not new:
+        return []
+    lines = ["### Ready to post on X", "",
+             "Tap a link, check the text in X and press Post. X adds the page's picture by itself.", ""]
+    for d in new:
+        url = "https://x.com/intent/post?text=" + urllib.parse.quote(d["text"], safe="")
+        lines += ["\n".join(f"> {row}".rstrip() for row in d["text"].split("\n")), "",
+                  f"**[Post on X]({url})**", ""]
+    return lines
+
+
 def main():
     out, state_path = sys.argv[1], sys.argv[2]
     try:
@@ -476,11 +501,13 @@ def main():
     except FileNotFoundError:
         state = {}
     lines, new_state = collect(state)
+    # collect() returns only the sources' keys; keep what the reminders and X posts remember.
+    for key in ("minfin_reminded", "ibex_reminded", "x_mailed"):
+        if key in state:
+            new_state[key] = state[key]
     lines += minfin_reminder(new_state)
     lines += ibex_reminder(new_state)
     os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
-    with open(state_path, "w", encoding="utf-8") as f:
-        json.dump(new_state, f, ensure_ascii=False, indent=1)
     hits_path = os.path.join(os.path.dirname(state_path) or ".", "hits.json")
     try:
         old_hits = json.load(open(hits_path, encoding="utf-8"))
@@ -490,14 +517,18 @@ def main():
     if hits != old_hits:
         with open(hits_path, "w", encoding="utf-8") as f:
             json.dump(hits, f, ensure_ascii=False, indent=1)
-    if not lines:
+    posts = x_posts(new_state)
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(new_state, f, ensure_ascii=False, indent=1)
+    if not lines and not posts:
         print("Nothing new about Bulgaria.")
         return
-    body = ["New official releases that mention Bulgaria. \"On the site\" means the daily "
-            "pipeline already picks this data up by itself. \"Not on the site yet\" means it "
-            "could become a new page, a line on an existing page or an article. Nothing here "
-            "is published automatically.", ""]
-    body += lines
+    body = posts
+    if lines:
+        body += ["New official releases that mention Bulgaria. \"On the site\" means the daily "
+                 "pipeline already picks this data up by itself. \"Not on the site yet\" means it "
+                 "could become a new page, a line on an existing page or an article. Nothing here "
+                 "is published automatically.", ""] + lines
     text = "\n".join(body)
     open(out, "w", encoding="utf-8").write(text)
     print(text)

@@ -2,7 +2,7 @@ name: Release watch
 
 # Three times a day, list new official releases that mention Bulgaria (Eurostat, NSI, BNB,
 # ECB, European Commission, Employment Agency, KEVR) and open an issue with them, so
-# GitHub emails the list. Nothing on the site changes here.
+# GitHub emails the list, together with ready-made X posts. Nothing on the site changes here.
 on:
   schedule:
     # GitHub starts scheduled runs late, often by 1 to 1.5 hours, so the first run is set
@@ -50,7 +50,9 @@ jobs:
           # The @mention makes GitHub send the owner an email even if they only get
           # emails for things they take part in.
           printf '\n\n@%s' "${{ github.repository_owner }}" >> alert.md
-          gh issue create --title "Releases about Bulgaria, $(date -u '+%-d %b %Y')" --body-file alert.md
+          title="Releases about Bulgaria"
+          if grep -q '^### Ready to post on X' alert.md; then title="$title and posts for X"; fi
+          gh issue create --title "$title, $(date -u '+%-d %b %Y')" --body-file alert.md
 
       - name: Remember what was seen
         if: github.event_name != 'push'
