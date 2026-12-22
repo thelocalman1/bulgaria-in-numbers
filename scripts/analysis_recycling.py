@@ -45,7 +45,7 @@ TITLES = [
     "Bulgaria recycles 21.8% of its trash, and nearly a third has no recorded destination",
     "The EU's 50% recycling target was due in 2020, and Bulgaria has moved further away from it",
 ]
-TITLE = TITLES[1]
+TITLE = TITLES[0]
 DEK = "No other EU country with data has seen its recycling rate fall as much since 2020."
 TOPIC = "Waste and recycling"
 
