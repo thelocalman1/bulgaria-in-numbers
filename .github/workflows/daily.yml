@@ -438,7 +438,13 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A data/ inbox/
             git commit -m "Update data ($(date -u +%Y-%m-%d))"
-            git push
+            # Another merge or the release watch may have pushed to the branch during this run
+            # (Dec 22, 2026: the run stopped here and two articles went live without photos).
+            for i in 1 2 3; do
+              git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q && exit 0
+              sleep 5
+            done
+            exit 1
           fi
 
       - name: Commit the run plan state
