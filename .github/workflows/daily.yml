@@ -375,8 +375,7 @@ jobs:
         # Rebuild on the daily full run, on a push or manual run, or when a data file changed.
         # Otherwise the site on the server is already up to date and the run ends here.
         run: |
-          # The 11:20 Sofia run always rebuilds too, so social posts from the night's full
-          # check go out in the daytime (the night run does not post).
+          # The 11:20 Sofia run always rebuilds too, as a daytime catch-up for the night run.
           if [ "${{ steps.plan.outputs.full }}" = "true" ] || [ "${{ steps.plan.outputs.event }}" != "schedule" ] \
              || [ "${{ github.event.schedule }}" = "20 9 * * *" ] \
              || [ -n "$(git status --porcelain --untracked-files=all -- data ':!data/raw-archive' | grep -E '\.csv$|data/analysis/')" ]; then
@@ -521,45 +520,25 @@ jobs:
             curl -fsSL https://bulgariainnumbers.eu/$old/ | grep -q 'Wages in Bulgaria'
           done
 
-      - name: Check the X sign-in without posting (commit message contains [check-x])
-        if: contains(github.event.head_commit.message, '[check-x]')
-        env:
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
-          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: python scripts/social_post.py --check-x
-
-      - name: Post to social media (one post per run)
+      - name: Post to social media and save ready-made X posts
         id: social
-        # Not from the night run (02:17 Sofia); the 11:20 run rebuilds and posts instead.
-        if: github.event.schedule != '17 0 * * *'
         # A platform that refuses a post must not undo the site update; the run is marked
         # failed at the end so an issue is opened.
         continue-on-error: true
         env:
-          # Repository variable SOCIAL_POSTING:
-          #   on / auto  every run on main posts by itself (Pesho, Dec 17, 2026: new pages, new
-          #              figures and revisions go out automatically; articles are queued with him)
-          #   off / dry (default)  never posts; dry prints what would go out
-          # Branches other than main only ever print. The post is skipped if the deploy failed,
-          # and held if its page or image does not load yet.
+          # X charges per post, so no X keys are passed here and nothing is sent to X (Pesho,
+          # Dec 22, 2026). On main, each X post is saved to data/social/x_drafts.json and the
+          # release email carries it with a "Post on X" link.
+          X_DRAFTS: ${{ github.ref == 'refs/heads/main' && 'on' || '' }}
+          # Repository variable SOCIAL_POSTING, for Bluesky, Facebook and Instagram once their
+          # keys exist: on / auto posts from every run on main; off / dry (default) does not.
+          # Posts are skipped if the deploy failed, and held if the page does not load yet.
           SOCIAL_POSTING: ${{ github.ref == 'refs/heads/main' && (vars.SOCIAL_POSTING == 'auto' || vars.SOCIAL_POSTING == 'on') && 'on' || (vars.SOCIAL_POSTING == 'off' && 'off' || 'dry') }}
-          X_LINKS: ${{ vars.X_LINKS }}
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
-          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
-          # X refresh tokens work once; the newest is kept on the web host, reached over FTPS.
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: python scripts/social_post.py
 
       - name: Remember what was posted

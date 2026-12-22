@@ -1,11 +1,13 @@
 # Social posting
 
-`scripts/social_post.py` runs at the end of the daily workflow and posts at most once a day
-to Bluesky, Facebook, Instagram and X.
+`scripts/social_post.py` runs at the end of the daily workflow and posts to
+Bluesky, Facebook and Instagram once their keys are set. X charges per post, so X posts are only
+written, never sent: they are saved in `data/social/x_drafts.json` and the release email lists them
+with a "Post on X" link that opens X with the text filled in.
 
 - Data posts: when a card's figure is new (new reference period), its card and caption go out.
   The words come from `site/social/cards.json`, written by `social_cards.py` from the data.
-- Editorial posts: add an entry to `queue.json`. Entries go out first, one a day, on or after
+- Editorial posts: add an entry to `queue.json`. Entries go out first, on or after
   their date. Text is agreed with Pesho before it goes in. An article post sets "title" to the
   article headline, which is then used instead of "text". Posts carry hashtags (#Bulgaria plus
   the entry's "hashtags" or the topic's) and no "Source:" line; the linked page names the source.
@@ -24,13 +26,9 @@ to Bluesky, Facebook, Instagram and X.
 ]
 ```
 
-Repository variable `SOCIAL_POSTING`: `on` posts only from a manual run of the workflow with
-"social_post" ticked; `auto` lets the daily run post by itself; `off` or `dry` (default) never post. Set `X_LINKS` to `on` to put links in X posts (X charges $0.20 per post with a link,
-$0.015 without). What has been posted is kept in `data/social/posted.json`.
+Repository variable `SOCIAL_POSTING`: `on` or `auto` lets runs on main post by themselves; `off` or
+`dry` (default) never post. It does not affect the X texts. What has been posted or drafted is kept in
+`data/social/posted.json`.
 
-Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, `IG_USER_ID`,
-`X_CLIENT_ID`, `X_CLIENT_SECRET` (OAuth 2.0). Connect the account once at
-https://bulgariainnumbers.eu/x-connect/ (needs that URL as a callback in the X app); that is the only way
-to get image permission. The rotating refresh token is kept in `social-data/x-token.json` in the FTP home
-folder, outside public_html. An optional `X_REFRESH_TOKEN` secret (console token, no images) is used only
-until the page has been used.
+Secrets: `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, `META_PAGE_ID`, `META_PAGE_TOKEN`, `IG_USER_ID`. The X
+secrets are no longer passed to the posting step, so nothing can be charged.
