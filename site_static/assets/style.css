@@ -1049,3 +1049,11 @@ tr.total th, tr.total td { font-weight: 600; }
 @media (min-width: 561px) and (max-width: 900px) { .mega-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 440px) { .key-figures { gap: 10px; } .key-figures .home-num { padding: 16px 14px 14px; } }
 @media (min-width: 561px) { .mega-panel a.mega-hub, .mega-panel a { padding-left: 0; } }
+
+/* Desktop header (Dec 22, 2026): logo on the left, everything else together on the right: topics,
+   pages and search, then a thin line and the quieter Newsletter, Contact and theme switch. */
+@media (min-width: 901px) {
+  .head-row { gap: 14px; }
+  .topics { flex: 0 1 auto; margin-left: auto; }
+  .search-inner { max-width: 1080px; padding: 0 32px; }
+}
