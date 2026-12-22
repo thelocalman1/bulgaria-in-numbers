@@ -1,0 +1,29 @@
+{
+ "period": "2026-11",
+ "eu_year": "2024",
+ "sources": {
+  "road": {
+   "institution": "Eurostat",
+   "deaths": {
+    "dataset": "sdg_11_40",
+    "dataset_label": "Road traffic deaths, by type of roads",
+    "eurostat_updated": "2026-11-26T11:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_40?tra_infr=TOTAL&unit=NR&unit=RT&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+   },
+   "people": {
+    "dataset": "tran_sf_roadus",
+    "dataset_label": "Persons killed in road accidents by age, sex and category of persons involved",
+    "eurostat_updated": "2026-11-05T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tran_sf_roadus?geo=BG&sex=T&unit=NR&sinceTimePeriod=2005&lang=EN"
+   },
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "retrieved": "2026-12-22",
+   "mvr": {
+    "institution": "Ministry of Interior (MVR), Road Police",
+    "page": "https://www.mvr.bg/opp/полезна-информация1/безопасност-на-пътя/статистика/обща-статистика",
+    "latest_period": "2026-11",
+    "retrieved": "2026-12-22"
+   }
+  }
+ }
+}

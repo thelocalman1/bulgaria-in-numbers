@@ -1,0 +1,58 @@
+{
+ "period": "2026-Q2",
+ "loans_period": "2026-10",
+ "base": "2020-Q2",
+ "sources": {
+  "hpi": {
+   "institution": "Eurostat",
+   "dataset": "prc_hpi_q",
+   "dataset_label": "House price index - quarterly data",
+   "series": "House price index, all dwellings (TOTAL), new dwellings (DW_NEW) and existing dwellings (DW_EXST): annual rate of change (RCH_A), quarterly rate of change (RCH_Q) and index 2015 = 100 (I15_Q)",
+   "eurostat_updated": "2026-10-01T11:00:00+0200",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?sinceTimePeriod=2010-Q1&unit=RCH_A&unit=RCH_Q&unit=I15_Q&purchase=TOTAL&purchase=DW_NEW&purchase=DW_EXST&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&geo=EA20&lang=EN",
+   "retrieved": "2026-12-22"
+  },
+  "wages": {
+   "nsi": {
+    "institution": "National Statistical Institute (NSI)",
+    "table": "Average monthly wages and salaries of employees under labour contract, by economic activity (quarterly, EUR)",
+    "file": "Labour_1.1.2.1_EUR_EN.xlsx",
+    "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_1.1.2.1_EUR_EN.xlsx",
+    "page_url": "https://www.nsi.bg/en/statistical-data/179/570",
+    "file_last_modified": "Thu, 12 Nov 2026 11:19:40 GMT",
+    "retrieved": "2026-12-17"
+   },
+   "eurostat": {
+    "institution": "Eurostat",
+    "dataset": "nama_10_fte",
+    "dataset_label": "Average full time adjusted salary per employee",
+    "unit": "EUR per year",
+    "eurostat_updated": "2026-11-06T11:00:00+0100",
+    "retrieved": "2026-12-17",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_fte?unit=EUR&sinceTimePeriod=2015&lang=EN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK"
+   }
+  },
+  "bnb": {
+   "institution": "Bulgarian National Bank (BNB)",
+   "retrieved": "2026-12-22",
+   "files": {
+    "rates": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ir_all_tables_en.xlsx",
+    "loans": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_cred_ms_en.xlsx",
+    "debt": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ged_stock_sec_m_n_en.xlsx",
+    "debt_gdp": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ged_total_m_n_en.xlsx"
+   },
+   "pages": {
+    "rates": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StInterestRate/StIRInterestRate/index.htm",
+    "loans": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StMonetaryStatistics/index.htm",
+    "debt": "https://www.bnb.bg/Statistics/StExternalSector/StGrossExternalDebt/index.htm",
+    "reserves": "https://www.bnb.bg/Statistics/StExternalSector/StTemplateInternationalReserves/index.htm"
+   },
+   "latest": {
+    "rates": "2026-10",
+    "loans": "2026-10",
+    "debt": "2026-09",
+    "reserves": "2026-11"
+   }
+  }
+ }
+}
