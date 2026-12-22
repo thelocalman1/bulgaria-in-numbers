@@ -737,6 +737,36 @@ def card_fuel() -> dict | None:
     }
 
 
+def card_fuel_change() -> dict | None:
+    import page_fuel as pf
+    if not pf.hicp_available():
+        return None
+    by, _meta_ = pf.load_hicp()
+    cur = by[("fuels", "BG")][-1]
+    lead, rest = pf.hicp_sentences(by)
+    top = [g for g, _v in pf.tp.ranked(by, "fuels", cur["period"], high_first=True)][:4]
+    geos = top + [g for g in ("BG", "RO", "EL", pf.tp.EU) if g not in top]
+    bars = [{"name": "EU" if g == pf.tp.EU else COUNTRY_NAMES[g], "value": r["value"], "accent": g == "BG"}
+            for g in geos for r in by.get(("fuels", g), []) if r["period"] == cur["period"]]
+    if any(b["value"] < 0 for b in bars):  # the bar drawing starts at zero
+        bars = [b for b in bars if b["value"] >= 0]
+    bars.sort(key=lambda r: -r["value"])
+    if not bars:
+        return None
+    when = pf.month_name(cur["period"])
+    return {
+        "slug": "fuel-price-change", "path": "/fuel-prices/", "kicker": "Prices",
+        "question": "How fast are fuel prices changing in Bulgaria?",
+        "figure": pf.signed(cur["value"]),
+        "label": f"Change in car fuel prices from a year earlier, {when}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_bars(bars, pf.signed),
+        "caption": f"Car fuel prices, change from a year earlier, {when}",
+        "source": "Eurostat (prc_hicp_minr)",
+        "post": [lead] + rest[:1],
+    }
+
+
 def card_basket() -> dict | None:
     import page_basket as pb
     import text_basket as tb
@@ -1029,7 +1059,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel,
+         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
          card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
 

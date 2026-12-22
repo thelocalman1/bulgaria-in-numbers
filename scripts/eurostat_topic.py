@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import eurostat as es
+from common import drop_flash
 
 FIELDS = ["series", "geo", "period", "value", "status"]
 ALL_GEOS = es.EU_MEMBERS + ["EU27_2020"]
@@ -35,6 +36,7 @@ class Series:
     since: str = "2005"
     max_age: float = 3            # years the BG data may lag (months or quarters count as fractions)
     max_revision: float | None = None   # largest allowed change to a stored BG value
+    final_only: bool = False      # leave out flash estimates (newest months with status e)
     pick: dict | None = None      # dimension -> codes in order of preference, one row per geo/period
 
     def query(self) -> str:
@@ -63,7 +65,8 @@ def rows_for(s: Series, doc: dict) -> list[dict]:
         if k in seen:
             raise ValidationError(f"{s.key}: more than one value for {k}; the query is not specific enough.")
         seen.add(k)
-    return sorted(out, key=lambda r: (r["geo"], r["period"]))
+    out.sort(key=lambda r: (r["geo"], r["period"]))
+    return drop_flash(out) if s.final_only else out
 
 
 def _age(period: str, now: datetime) -> float:

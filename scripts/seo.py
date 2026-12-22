@@ -382,8 +382,9 @@ DATASETS = {
         "description": "Weekly retail prices of Euro-super 95 petrol and diesel in Bulgaria and the EU, "
                        "taxes included, from the European Commission Weekly Oil Bulletin.",
         "keywords": ["fuel prices", "petrol", "diesel", "gasoline", "Bulgaria", "EU"],
-        "sources": [(EC, "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en")],
-        "csv": ["fuel-prices-weekly.csv", "fuel-prices-eu-latest.csv"],
+        "sources": [(EC, "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en"),
+                    (EUROSTAT, "prc_hicp_minr")],
+        "csv": ["fuel-prices-weekly.csv", "fuel-prices-eu-latest.csv", "fuel-price-changes-eu.csv"],
         "chart": "petrol-prices",
     },
     "/shopping-basket/": {

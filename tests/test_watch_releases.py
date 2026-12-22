@@ -59,12 +59,12 @@ class WatchTest(unittest.TestCase):
     def test_collect(self):
         state = {"NSI": ["Seen before https://nsi/seen"]}
         text, new = self.run_once(state)
-        self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · **on the site:** /unemployment/", text)
+        self.assertIn("[Test news A](https://ex/a) · data: `une_rt_m` · **related page:** /unemployment/", text)
         self.assertIn("> Lowest in Romania (1.0%) and Bulgaria (2.0%).", text)
         self.assertIn("only in the release's tables", text)
         self.assertNotIn("Old news", text)
         self.assertNotIn("Estonia", text)
-        self.assertIn("**on the site:** /inflation/", text)
+        self.assertIn("**related page:** /inflation/", text)
         self.assertIn("**not on the site yet**", text)
         self.assertNotIn("Seen before", text)
         self.assertIn("Could not read on this run: KEVR", text)
@@ -76,6 +76,14 @@ class WatchTest(unittest.TestCase):
         self.assertIn("[Monthly bulletin: Февруари](https://www.az.government.bg/bg/stats/view/2/2/)", text2)
         self.assertNotIn("Януари", text2)
         self.assertNotIn("Test news A", text2)  # reported once
+
+    def test_news_on_one_group_of_goods_goes_to_its_page(self):
+        self.assertEqual(w.fits(["prc_hicp_minr"], "Evolution of fuel prices in November 2026"), ["/fuel-prices/"])
+        self.assertEqual(w.fits(["prc_hicp_minr"], "Annual inflation up to 2.4%"), ["/inflation/"])
+        self.assertEqual(w.fits(["nrg_pc_204"], "Fuel mix"), ["/electricity-prices/"])
+        line = w.item_line(None, "T", "https://ex/a", ["/fuel-prices/"])
+        rec = w.hit_record("Eurostat news", line, datetime(2026, 12, 22, tzinfo=timezone.utc))
+        self.assertEqual(rec["pages"], ["/fuel-prices/"])
 
     def test_nothing_new(self):
         text, _ = self.run_once({}, now=datetime(2027, 3, 1, tzinfo=timezone.utc))

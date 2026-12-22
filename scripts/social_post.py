@@ -72,6 +72,7 @@ TOPIC_TAGS = {
     "average-wage": ["#Wages", "#Salaries"], "minimum-wage": ["#MinimumWage", "#Wages"],
     "unemployment": ["#Unemployment", "#Jobs"], "gdp-per-person": ["#GDP", "#EU"],
     "population": ["#Population", "#Demographics"], "fuel-prices": ["#FuelPrices", "#Petrol"],
+    "fuel-price-change": ["#FuelPrices", "#Inflation"],
     "shopping-basket": ["#FoodPrices", "#Prices"],
     "industrial-production": ["#Industry", "#Economy"], "job-vacancies": ["#Jobs", "#LabourMarket"],
     "rail-safety": ["#Rail", "#Safety"], "farm-productivity": ["#Farming", "#Agriculture"],

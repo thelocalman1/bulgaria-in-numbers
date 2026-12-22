@@ -9,14 +9,17 @@ import html
 import json
 from datetime import date, timedelta
 
-from common import ROOT
+from common import ROOT, month_name, month_short
 from chart import line_chart
 import embed
 import page_nsi
 from eurostat import COUNTRY, EU_MEMBERS
 import text_fuel as tf
+import topic_page as tp
+from page_house_prices import signed
 
 DATA_DIR = ROOT / "data" / "fuel"
+HICP_DIR = ROOT / "data" / "fuel-hicp"
 PATH = "/fuel-prices/"
 CHART_YEARS = 5
 TABLE_WEEKS = 12
@@ -42,6 +45,84 @@ def load():
     for s in by.values():
         s.sort(key=lambda r: r["period"])
     return by, snap, meta
+
+
+def hicp_available() -> bool:
+    return (HICP_DIR / "meta.json").exists()
+
+
+def load_hicp():
+    return tp.read(HICP_DIR)
+
+
+def _moved(v: float) -> str:
+    v = round(v, 1)
+    return f"rose {v:.1f}%" if v > 0 else f"fell {-v:.1f}%" if v < 0 else "did not change"
+
+
+def hicp_sentences(by: dict) -> tuple[str, list[str]]:
+    """How much fuel prices changed in a year, and Bulgaria's place among the EU countries."""
+    cur = by[("fuels", "BG")][-1]
+    p, v = cur["period"], round(cur["value"], 1)
+    lead = "Fuel for cars in Bulgaria "
+    lead += (f"cost {abs(v):.1f}% {'more' if v > 0 else 'less'} in {month_name(p)} than a year earlier"
+             if v else f"cost the same in {month_name(p)} as a year earlier")
+    place = tp.rank_phrase(by, "fuels", p, "highest") if v > 0 else tp.rank_phrase(by, "fuels", p, "lowest") if v < 0 else ""
+    if place:
+        place = place.replace("highest", "largest", 1).replace("lowest", "largest", 1)
+        lead += f", {place.replace('largest of', f'largest {'rise' if v > 0 else 'fall'} of', 1)}"
+    lead += "."
+    rest = []
+    eu = tp.at(by.get(("fuels", tp.EU), []), p)
+    if eu:
+        rest.append(f"Across the EU, fuel prices {_moved(eu['value'])} over the same year.")
+    d, q = (tp.at(by.get((k, "BG"), []), p) for k in ("diesel", "petrol"))
+    if d and q:
+        rest.append(f"In Bulgaria, diesel {_moved(d['value'])} and petrol {_moved(q['value'])}.")
+    return lead, rest
+
+
+def hicp_section(rank_p: list[dict], week: str, fmt_date) -> str:
+    """The yearly change in fuel prices across the EU, from Eurostat's consumer price index."""
+    if not hicp_available():
+        return ""
+    by, meta = load_hicp()
+    e = html.escape
+    p = by[("fuels", "BG")][-1]["period"]
+    lead, rest = hicp_sentences(by)
+    bg_pos = next((i for i, r in enumerate(rank_p) if r["geo"] == "BG"), None)
+    level = ""
+    if bg_pos is not None:
+        n = sum(1 for r in rank_p if r["value"] < rank_p[bg_pos]["value"])
+        cheaper = ("no EU country with data had cheaper petrol" if n == 0 else
+                   "one EU country had cheaper petrol" if n == 1 else f"{n} EU countries had cheaper petrol")
+        level = (f"This compares how fast prices changed. In euros per liter, {cheaper} than Bulgaria "
+                 f"in the week of {tf.day(week)}.")
+    src = f"Eurostat, dataset prc_hicp_minr, retrieved {fmt_date(meta['retrieved'])}"
+    start = by[("fuels", "BG")][0]["period"]
+    title = f"Car fuel prices, change from a year earlier, Bulgaria and EU, {month_short(start)} to {month_short(p)}"
+    return f"""
+  <section class="block">
+    <h2>How much fuel prices changed in a year, Bulgaria and the EU</h2>
+    <p>{e(" ".join([lead] + rest))}</p>
+    {f"<p>{e(level)}</p>" if level else ""}
+    {embed.block("fuel-price-change", PATH, title, tp.legend(hint="Petrol, diesel and other car fuels, change from the same month a year earlier."),
+                 tp.bg_eu_chart(by, "fuels", title, signed, tick_fmt=lambda v: f"{v:g}%", every=2, hover_label=month_name),
+                 src, tp.BROWSER.format("prc_hicp_minr"))}
+  </section>
+{tp.ranking_block(by, "fuels", p, f"Fuel price changes across the EU in {month_name(p)}", "Countries are listed from the largest rise down.", signed, f"Car fuel prices, change from {month_name(str(int(p[:4]) - 1) + p[4:])} to {month_name(p)}.",
+                  slug="fuel-price-change-eu", path=PATH, title=f"Change in car fuel prices across the EU in a year, {month_name(p)}", source=src, when=month_name(p),
+                  both_ways=any(r["value"] < 0 for g in EU_MEMBERS for r in by.get(("fuels", g), []) if r["period"] == p))}
+    <p class="download"><a href="/data/fuel-price-changes-eu.csv" download>Download the yearly changes as CSV</a> (all EU countries, with petrol and diesel separately)</p>
+"""
+
+
+def hicp_source(fmt_date) -> str:
+    if not hicp_available():
+        return ""
+    _by, meta = load_hicp()
+    return tp.source_rows(meta, fmt_date, {"fuels": "Yearly change, all car fuels", "diesel": "Yearly change, diesel",
+                                           "petrol": "Yearly change, petrol"})
 
 
 def ranking(snap: list[dict], product: str) -> list[dict]:
@@ -240,13 +321,14 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Euro-super 95, euros per liter including taxes.{missing_note}</p>
   </section>
 
-{page_nsi.fuel_section(fmt_date)}  <section class="block source">
+{hicp_section(rank_p, p, fmt_date)}{page_nsi.fuel_section(fmt_date)}  <section class="block source">
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>European Commission, Directorate-General for Energy, from prices reported by each EU member state</dd>
       <dt>Dataset</dt><dd><a href="{e(meta['page_url'])}">Weekly Oil Bulletin</a>, <a href="{e(meta['file_url'])}">price history workbook</a>, sheets "Prices with taxes" and "Prices wo taxes"</dd>
       <dt>Series</dt><dd>Euro-super 95 petrol, automotive diesel and LPG motor fuel, consumer prices with and without duties and taxes. The bulletin gives euros per 1,000 liters; this page divides by 1,000 and rounds to the cent. Prices before 2026 were reported in leva and converted to euros by the Commission.</dd>
       <dt>Latest period</dt><dd>Bulletin dated {tf.day(p)}</dd>
+      {hicp_source(fmt_date)}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. The {tf.TANK_LITERS}-liter tank is an example size
