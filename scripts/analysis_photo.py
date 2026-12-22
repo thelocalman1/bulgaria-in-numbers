@@ -5,6 +5,7 @@ author and license exactly as Wikimedia Commons gives them.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import shutil
@@ -38,7 +39,9 @@ def photo_entry(folder: Path, page_path: str) -> dict | None:
     out = SITE_DIR / page_path.strip("/") / "photo.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(jpg, out)
-    return {"src": page_path + "photo.jpg", "alt": want.get("alt", ""), "w": m.get("width"), "h": m.get("height")}
+    # The file name stays photo.jpg, so a version from its content makes browsers fetch a new photo.
+    ver = hashlib.sha1(jpg.read_bytes()).hexdigest()[:8]
+    return {"src": f"{page_path}photo.jpg?v={ver}", "alt": want.get("alt", ""), "w": m.get("width"), "h": m.get("height")}
 
 
 def photo_html(folder: Path, page_path: str) -> str:
