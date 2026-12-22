@@ -1049,3 +1049,20 @@ tr.total th, tr.total td { font-weight: 600; }
 @media (min-width: 561px) and (max-width: 900px) { .mega-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 440px) { .key-figures { gap: 10px; } .key-figures .home-num { padding: 16px 14px 14px; } }
 @media (min-width: 561px) { .mega-panel a.mega-hub, .mega-panel a { padding-left: 0; } }
+
+/* Desktop header (Dec 22, 2026): logo on the left, everything else in one evenly spaced group on
+   the right: topics, pages, search, theme switch. No divider and no gap inside the menu. */
+@media (min-width: 901px) {
+  .head-row { gap: 0; }
+  .head-row .brand { margin-right: auto; }
+  .topics, .util { display: contents; }
+  .head-row .menu { align-self: stretch; }
+  .head-row .menu-btn { align-self: stretch; }
+  .head-row .menu-btn, .head-row .util > a { padding: 0 13px; }
+  .head-row .util > a { padding-bottom: 1px; }
+  .head-row .util > a { font: 500 15px/1 var(--sans); color: var(--ink); order: 1; }
+  .head-row .util > a:hover { color: var(--accent); }
+  .head-row .hsearch { order: 2; align-self: stretch; }
+  .head-row .theme-toggle { order: 3; margin: 0 -8px 0 0; }
+  .search-inner { max-width: 1080px; padding: 0 32px; }
+}
