@@ -183,7 +183,7 @@ def kicker(page_id: str) -> str:
 
 def menus(available: set[str] | None = None) -> str:
     """The header: one Topics menu that opens a panel with every hub and its pages, then
-    Articles and the All numbers index as plain links. One menu instead of one per topic, so the header
+    Latest and the All numbers index as plain links. One menu instead of one per topic, so the header
     stays the same size however many hubs there are. Pages not built yet are left out."""
     e = html.escape
     cols, paths = [], []
@@ -198,8 +198,8 @@ def menus(available: set[str] | None = None) -> str:
             f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-topics">'
             f'Topics{icon("chevron", "chev", 14)}</button>'
             f'<div class="menu-list mega-panel" id="m-topics"><div class="mega-grid">{"".join(cols)}</div></div></div>'
-            # Articles opens the article list; its tabs lead on to the Latest feed of new figures.
-            '<a class="menu-btn nav-link plain" href="/analysis/" data-prefix="/analysis/ /latest/">Articles</a>'
+            # Latest is the feed of articles and new figures; its tabs lead on to articles only.
+            '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>'
             '<a class="menu-btn nav-link plain" href="/all-numbers/" data-prefix="/all-numbers/">All numbers</a>'
             # Search: a magnifying glass that opens a search box under the header, with results as
             # you type (assets/search.js). Without JavaScript it is a link to the /search/ page.
