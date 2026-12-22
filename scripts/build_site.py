@@ -323,14 +323,6 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="/"><img src="/assets/logo.svg?v={ASSET_V}" width="24" height="24" alt=""><b>Bulgaria</b> <span>in Numbers</span></a>
-        <p>Bulgaria explained through official statistics. Every figure is pulled by code from the
-        source named beside it.</p>
-      </div>
-      {nav.footer_topics(available_pages())}
-    </div>
     <p class="foot-links"><a href="/method/">How we get the numbers</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
   </div>
 </footer>{support_pop}
