@@ -76,6 +76,7 @@ PAGES = [
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
     ("nrg_pc_", "/electricity-prices/"),
     ("prc_hpi", "/house-prices/"), ("ilc_", "/poverty-and-inequality/"),
+    ("nrg_pc_", "/electricity-prices/"), ("spr_exp_pens", "/pensions/"),
 ]
 NSI_PAGES = [
     ("inflation and consumer price", "/inflation/"),
@@ -94,6 +95,9 @@ NSI_PAGES = [
 BNB_PAGES = [
     ("balance of payments", "/trade-and-investment/"), ("direct investment", "/trade-and-investment/"),
     ("foreign trade", "/trade-and-investment/"),
+    ("interest rate", "/interest-rates-and-loans/"), ("monetary statistics", "/interest-rates-and-loans/"),
+    ("credit", "/interest-rates-and-loans/"), ("external debt", "/external-debt-and-reserves/"),
+    ("reserve", "/external-debt-and-reserves/"),
 ]
 
 ATOM = "{http://www.w3.org/2005/Atom}"
