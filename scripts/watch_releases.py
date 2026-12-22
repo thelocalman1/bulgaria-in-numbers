@@ -73,6 +73,7 @@ PAGES = [
     ("edat_", "/education/"), ("trng_", "/education/"), ("sdg_04_40", "/education/"), ("tour_", "/tourism/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
     ("sts_inpr", "/industrial-production/"),
+    ("isoc_e", "/innovation-and-ai/"), ("inn_cis", "/innovation-and-ai/"),
     ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"),
     ("tran_sf_road", "/road-safety/"), ("sdg_11_40", "/road-safety/"), ("crim_", "/crime/"), ("rail_", "/rail-safety/"),
     ("aact_", "/farm-productivity/"),
