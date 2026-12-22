@@ -10,6 +10,8 @@ Indicators (dataset: fixed dimensions):
 - gini         ilc_di12: Gini coefficient of disposable income (0 to 100)
 - s80s20       ilc_di11: income quintile share ratio S80/S20
 - cold_home    ilc_mdes01: share of people who cannot keep their home adequately warm, %
+- meal         ilc_mdes03: share of people who cannot afford a meal with meat, chicken, fish or a
+               vegetarian equivalent every second day, %
 - threshold_single, threshold_family  ilc_li01: poverty line in euros a year for one adult,
                and for two adults with two children under 14 (Bulgaria only)
 - median_income  ilc_di03: median equivalised net income, euros a year (Bulgaria and the EU)
@@ -46,6 +48,7 @@ SPECS = {
     "gini": ("ilc_di12", {"age": "TOTAL", "statinfo": "GINI_HND"}, True, (15, 50)),
     "s80s20": ("ilc_di11", {"unit": "RAT", "sex": "T", "age": "TOTAL"}, True, (2, 12)),
     "cold_home": ("ilc_mdes01", {"unit": "PC", "hhcomp": "TOTAL", "rskpovth": "TOTAL"}, True, (0, 80)),
+    "meal": ("ilc_mdes03", {"unit": "PC", "hhcomp": "TOTAL", "rskpovth": "TOTAL"}, True, (0, 80)),
     "threshold_single": ("ilc_li01", {"unit": "EUR", "hhcomp": "A1", "statinfo": "MED_EI"}, False, (500, 40000)),
     "threshold_family": ("ilc_li01", {"unit": "EUR", "hhcomp": "A2_CH2_LT14", "statinfo": "MED_EI"}, False, (1000, 90000)),
     "median_income": ("ilc_di03", {"unit": "EUR", "statinfo": "MED_EI", "sex": "T", "age": "TOTAL"}, None, (500, 60000)),

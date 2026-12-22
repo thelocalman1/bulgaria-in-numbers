@@ -77,6 +77,8 @@ PAGES = [
     ("lc_lci", "/labor-costs/"), ("sts_copr", "/construction/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/analysis/plant-explosions-bulgaria/"),
+    ("gov_10a_taxag", "/taxes/"), ("cei_wm", "/waste-and-recycling/"), ("env_ac_cur", "/waste-and-recycling/"),
+    ("env_wasmun", "/waste-and-recycling/"),
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
     ("nrg_pc_", "/electricity-prices/"),
     ("prc_hpi", "/house-prices/"), ("ilc_", "/poverty-and-inequality/"),
