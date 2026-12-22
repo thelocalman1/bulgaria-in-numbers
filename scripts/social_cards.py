@@ -793,6 +793,61 @@ def card_euro() -> dict | None:
     }
 
 
+def _change_card(mod, key: str, slug: str, kicker: str, question: str, label: str, line_key: str,
+                 line_fmt, line_tick, line_caption: str, when, when_short, since: str, first: str) -> dict | None:
+    """Growth, labor costs and construction: change from a year earlier as the figure, and a
+    Bulgaria and EU line (line_key) below it."""
+    import topic_page as tp
+    from page_house_prices import signed
+    if not mod.available():
+        return None
+    by, meta = mod.load()
+    cur = by[(key, "BG")][-1]
+    p = cur["period"]
+    lead, rest = mod.sentences(by)
+    bg = [r for r in by[(line_key, "BG")] if r["period"] >= since]
+    eu = [r for r in by.get((line_key, tp.EU), []) if r["period"] >= bg[0]["period"]]
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)},
+              {"name": "EU", "color": OTHER, "points": _pts(eu)}]
+    return {
+        "slug": slug, "path": mod.PATH, "kicker": kicker, "question": question,
+        "figure": signed(cur["value"]),
+        "label": f"{label}, {when(p)}" + (", provisional" if "p" in cur["status"] else ""),
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda q: q[:4] if q.endswith(first) and int(q[:4]) % 2 == 0 else None,
+                            line_fmt, line_tick),
+        "caption": f"{line_caption}, {when_short(bg[0]['period'])} to {when_short(bg[-1]['period'])}",
+        "source": f"Eurostat ({meta['series'][key]['dataset']})",
+        "post": [lead] + rest[:2],
+    }
+
+
+def card_growth() -> dict | None:
+    import page_growth as m
+    from page_house_prices import q_short
+    return _change_card(m, m.YOY, "economic-growth", "Economy", "How fast is Bulgaria's economy growing?",
+                        "Change in GDP from a year earlier", m.YOY, lambda v: f"{v:.1f}%", lambda t: f"{t:g}%",
+                        "Change in GDP from a year earlier", q_short, q_short, "2016-Q1", "Q1")
+
+
+def card_labor_costs() -> dict | None:
+    import page_labor_costs as m
+    from page_house_prices import q_short
+    return _change_card(m, m.TOTAL, "labor-costs", "Work and pay", "How fast is work getting more expensive for employers?",
+                        "Change in hourly labor costs from a year earlier", m.TOTAL, lambda v: f"{v:.1f}%",
+                        lambda t: f"{t:g}%", "Hourly labor costs, change from a year earlier", q_short, q_short,
+                        "2016-Q1", "Q1")
+
+
+def card_construction() -> dict | None:
+    import page_construction as m
+    from common import month_name, month_short
+    return _change_card(m, m.YOY, "construction", "Business", "Is Bulgaria building more?",
+                        "Change in construction output from a year earlier", m.INDEX, lambda v: f"{v:.0f}",
+                        lambda t: f"{t:g}", "Construction output, 2021 = 100", month_name, month_short,
+                        "2016-01", "-01")
+
+
 def card_house_prices() -> dict | None:
     import page_house_prices as ph
     if not ph.available():
@@ -960,7 +1015,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel,
-         card_basket, card_euro, card_house_prices, card_poverty, card_forecasts,
+         card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
          card_health, card_education, card_tourism, card_elections]
 
 

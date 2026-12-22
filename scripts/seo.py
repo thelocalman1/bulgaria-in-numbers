@@ -291,6 +291,33 @@ DATASETS = {
         "csv": ["election-turnout.csv", "election-results.csv"],
         "chart": "election-turnout",
     },
+    "/economic-growth/": {
+        "name": "Economic growth in Bulgaria compared with the EU",
+        "description": "Quarterly GDP growth in Bulgaria and every EU country, on a year earlier and on the "
+                       "previous quarter, with employment, from Eurostat's national accounts.",
+        "keywords": ["GDP", "economic growth", "employment", "economy", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "namq_10_gdp"), (EUROSTAT, "namq_10_pe")],
+        "csv": ["economic-growth.csv"],
+        "chart": "economic-growth",
+    },
+    "/labor-costs/": {
+        "name": "Hourly labor costs in Bulgaria compared with the EU",
+        "description": "How fast the cost of an hour of work is rising in Bulgaria and every EU country, "
+                       "and what an hour costs employers in euros, from Eurostat.",
+        "keywords": ["labor costs", "labour costs", "wages", "employers", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "lc_lci_r2_q"), (EUROSTAT, "lc_lci_lev")],
+        "csv": ["labor-costs.csv"],
+        "chart": "labor-costs",
+    },
+    "/construction/": {
+        "name": "Construction output in Bulgaria compared with the EU",
+        "description": "Monthly volume of construction work in Bulgaria and the EU countries, with changes "
+                       "on the previous month and the previous year, from Eurostat.",
+        "keywords": ["construction", "building", "construction output", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "sts_copr_m")],
+        "csv": ["construction.csv"],
+        "chart": "construction",
+    },
     "/house-prices/": {
         "name": "House prices in Bulgaria compared with the EU",
         "description": "How fast home prices are rising in Bulgaria and every EU country, quarter by "
