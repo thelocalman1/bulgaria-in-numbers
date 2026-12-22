@@ -1,6 +1,6 @@
 {
   "institution": "Bulgarian National Bank (BNB)",
-  "retrieved": "2026-12-20",
+  "retrieved": "2026-12-22",
   "files": {
     "rates": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_ir_all_tables_en.xlsx",
     "loans": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_download/s_cred_ms_en.xlsx",
