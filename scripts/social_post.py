@@ -79,6 +79,8 @@ TOPIC_TAGS = {
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
     "state-budget": ["#Budget", "#PublicFinance"],
     "electricity-prices": ["#Electricity", "#Energy"],
+    "economic-growth": ["#Economy", "#GDP"], "labor-costs": ["#Jobs", "#LabourMarket"],
+    "construction": ["#Construction", "#Economy"],
     "health": ["#Health", "#LifeExpectancy"], "education": ["#Education", "#Schools"],
     "tourism": ["#Tourism", "#Travel"], "elections": ["#Elections", "#Turnout"],
     "provinces": ["#Regions", "#Provinces"],

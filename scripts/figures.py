@@ -390,6 +390,61 @@ def _fc(src: str, ind: str, name: str):
              "url": s["page"], "retrieved": s.get("retrieved", meta["retrieved"])}, "/economic-forecasts/")
 
 
+def _topic(folder: str, key: str, topic: str, name: str, label: str, path: str, fmt, when):
+    """Newest Bulgarian figure of one series in a topic CSV (scripts/eurostat_topic.py)."""
+    r = max((r for r in _rows(f"{folder}/{folder}.csv") if r["series"] == key and r["geo"] == "BG"),
+            key=lambda r: r["period"])
+    m = _meta(f"{folder}/meta.json")
+    prov = " (provisional)" if "p" in r["status"] else ""
+    return (topic, name, fmt(float(r["value"])), f"{label}, {when(r['period'])}{prov}",
+            eurostat_src(m["series"][key]["dataset"], m["retrieved"]), path)
+
+
+def _change(v: float) -> str:
+    from page_house_prices import signed
+    return signed(v)
+
+
+def _quarter(p: str) -> str:
+    from page_house_prices import q_short
+    return q_short(p)
+
+
+def growth_quarter():
+    return _topic("growth", "gdp_qoq", "economy", "Economic growth, quarterly", "Change in GDP on the previous quarter",
+                  "/economic-growth/", _change, _quarter)
+
+
+def gdp_quarter_euros():
+    return _topic("growth", "gdp_meur", "economy", "Gross domestic product", "GDP in current prices",
+                  "/economic-growth/", lambda v: f"€{v / 1000:.1f}bn", _quarter)
+
+
+def employment():
+    return _topic("growth", "employment_ths", "work", "People employed", "People working in Bulgaria, seasonally adjusted",
+                  "/economic-growth/", lambda v: f"{v / 1000:.2f} million", _quarter)
+
+
+def hourly_labor_cost():
+    return _topic("labor-costs", "hourly_cost", "work", "Labor cost per hour", "Average cost of an hour of work to employers",
+                  "/labor-costs/", lambda v: f"€{v:.2f}", str)
+
+
+def construction_month():
+    from common import month_name
+    return _topic("construction", "output_mom", "business", "Construction output, monthly change",
+                  "Change in construction output on the previous month", "/construction/", _change, month_name)
+
+
+def consumption_per_person():
+    r = max((r for r in _rows("gdp/gdp_aic_pps_index.csv") if r["geo"] == "BG" and r["ppp_cat"] == "A01"),
+            key=lambda r: r["period"])
+    m = _meta("gdp/meta.json")
+    return ("economy", "Consumption per person", f"{float(r['value']):.0f}%",
+            f"Goods and services used per person as a share of the EU average, adjusted for prices, {r['period']}",
+            eurostat_src(m["index"]["dataset"], m["retrieved"]), "/gdp-per-person/")
+
+
 def imf_growth():
     return _fc("imf", "gdp_growth", "IMF growth forecast")
 
@@ -405,7 +460,8 @@ def ec_inflation():
 EXTRAS = [nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants,
-          gdp_euros, industry_annual, innovation_active, fdi_flow, fdi_stock,
+          gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
+          consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
           road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, gini, poverty_line, imf_growth, wb_growth, ec_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
@@ -418,6 +474,8 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
+                "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
+                "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",
                 "forecasts": "EC growth forecast",
                 "provinces": "Gap in GDP per person between provinces"}

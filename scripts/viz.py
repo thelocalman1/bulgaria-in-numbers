@@ -158,9 +158,11 @@ def heatmap(points: list[dict], title: str) -> str:
             f'<div class="hm-legend">{legend}</div>')
 
 
-def diverging(rows: list[tuple[str, float]], fmt=None, total: tuple[str, float] | None = None) -> str:
+def diverging(rows: list[tuple[str, float]], fmt=None, total: tuple[str, float] | None = None,
+              bold: str = "") -> str:
     """Horizontal bars from a zero line: rises grow right in red, falls grow left in green.
-    rows are (label, value) already in display order; total, if given, goes first in bold."""
+    rows are (label, value) already in display order; total, if given, goes first in bold.
+    bold is the label of one row to set in bold (Bulgaria in a country list)."""
     fmt = fmt or (lambda v: signed(v) + "%")
     allv = [v for _l, v in rows] + ([total[1]] if total else [])
     pos = max([0.0] + [v for v in allv if v > 0])
@@ -183,7 +185,7 @@ def diverging(rows: list[tuple[str, float]], fmt=None, total: tuple[str, float] 
                 f'<span class="dv-t" style="--z:{z:.1f}%"><i class="dv-b {k}" style="{bar}"></i>'
                 f'<span class="dv-v" style="{lab}"><span aria-hidden="true">{arrow}</span> {html.escape(fmt(v))}</span></span></li>')
 
-    items = ([row(*total, "dv-total")] if total else []) + [row(lab, v) for lab, v in rows]
+    items = ([row(*total, "dv-total")] if total else []) + [row(lab, v, "dv-me" if lab == bold else "") for lab, v in rows]
     return '<ul class="diverging">' + "".join(items) + "</ul>"
 
 

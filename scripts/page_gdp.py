@@ -10,6 +10,7 @@ import json
 from common import ROOT
 from chart import line_chart
 import embed
+import ranks
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 import text_gdp as tg
 
@@ -94,6 +95,25 @@ def build(page, fmt_date) -> tuple[str, dict]:
     missing_note = (f" Eurostat has no figure for {y} yet for " + ", ".join(missing) + "." if missing else "")
     im, mm = meta["index"], meta["money"]
 
+    consumption = ""
+    if aic:
+        ay = aic[-1]["period"]
+        ar = ranks.order({g: r["value"] for g in EU_MEMBERS for r in by.get((g, "A01"), []) if r["period"] == ay})
+        if len(ar) >= 5:
+            consumption = f"""
+  <section class="block">
+    <h2>Consumption per person across the EU in {ay}</h2>
+    <p>{e(f"What people in Bulgaria use came to {tg.idx(aic[-1]['value'])} of the EU average, {ranks.phrase(ar, 'lowest')}. ")}This
+    ranking says more about living standards than GDP does. Countries are listed from the lowest figure to the highest.</p>
+    {embed.visual("consumption-eu", "/gdp-per-person/", f"Consumption per person across the EU, {ay}", f"""<ol class="ranking">
+{ranks.bars(ar, lambda v: f"{v:.0f}")}
+    </ol>""",
+                  legend="Actual individual consumption in purchasing power standards, EU average = 100.",
+                  like="gdp-per-person")}
+    <p class="note">Actual individual consumption per person in purchasing power standards, EU average = 100.{ranks.missing(ar, ay)}</p>
+  </section>
+"""
+
     _chips = []
     if len(gdp) > 1:
         _d = cur["value"] - gdp[-2]["value"]
@@ -172,7 +192,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
                   like="gdp-per-person")}
     <p class="note">GDP per person in purchasing power standards, EU average = 100.{missing_note}</p>
   </section>
-
+{consumption}
   <section class="block source">
     <h2>Source and method</h2>
     <dl>

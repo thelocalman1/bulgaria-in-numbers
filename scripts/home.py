@@ -54,11 +54,13 @@ TILES = {
                ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
                ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
-             ("unemployment", "Unemployment", "job-search"),
+             ("laborcosts", "Labor costs", "clock"), ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
-    "economy": [("gdp", "GDP per person", "factory"), ("forecasts", "Economic forecasts", "telescope"),
+    "economy": [("gdp", "GDP per person", "factory"), ("growth", "Economic growth", "chart-line"),
+                ("forecasts", "Economic forecasts", "telescope"),
                 ("trade", "Trade and investment", "ship")],
-    "business": [("industry", "Industrial production", "cog"), ("farm", "Farm productivity", "wheat"),
+    "business": [("industry", "Industrial production", "cog"), ("construction", "Construction", "hammer"),
+                 ("farm", "Farm productivity", "wheat"),
                  ("tourism", "Tourism", "luggage"), ("ai", "Innovation and AI", "lightbulb")],
     "money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank"),
               ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
@@ -213,6 +215,14 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         from page_house_prices import q_short, signed
         return (signed(s["value"]), f"Change in house prices from a year earlier, {q_short(s['period'])}"
                 + (" (provisional)" if "p" in s.get("status", "") else ""), "/house-prices/")
+    if key in ("growth", "laborcosts", "construction"):
+        from page_house_prices import q_short, signed
+        what, path = {"growth": ("Change in GDP", "/economic-growth/"),
+                      "laborcosts": ("Change in hourly labor costs", "/labor-costs/"),
+                      "construction": ("Change in construction output", "/construction/")}[key]
+        when = month_name(s["period"]) if key == "construction" else q_short(s["period"])
+        return (signed(s["value"]), f"{what} from a year earlier, {when}"
+                + (" (provisional)" if "p" in s.get("status", "") else ""), path)
     if key == "poverty":
         return (f"{s['value']:.1f}%", f"Share of people at risk of poverty, {s['period']} survey",
                 "/poverty-and-inequality/")

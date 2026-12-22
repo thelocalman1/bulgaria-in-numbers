@@ -70,6 +70,10 @@ ICONS = {
     "piggy-bank": '<path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/>',
     "percent": '<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
     "globe": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    # economic growth, labor costs, construction (Lucide "chart-line", "clock", "hammer")
+    "chart-line": '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    "hammer": '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -91,26 +95,29 @@ TOPICS = [
         ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
     ]},
     {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
-     "intro": "What people in Bulgaria earn, how many are out of work and how many jobs employers "
+     "intro": "What people in Bulgaria earn, what an hour of work costs employers, how many are out of work and how many jobs employers "
               "are trying to fill.",
      "pages": [
         ("wages", "Wages", "/wages/", "wallet"),
+        ("laborcosts", "Labor costs", "/labor-costs/", "clock"),
         ("unemployment", "Unemployment", "/unemployment/", "job-search"),
         ("vacancies", "Job vacancies", "/job-vacancies/", "clipboard-list"),
     ]},
     {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
-     "intro": "The size of Bulgaria's economy per person, how the country trades with the world and "
+     "intro": "How fast Bulgaria's economy is growing, its size per person, how the country trades with the world and "
               "where forecasters expect the economy to go.",
      "pages": [
         ("gdp", "GDP per person", "/gdp-per-person/", "factory"),
+        ("growth", "Economic growth", "/economic-growth/", "chart-line"),
         ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
     ]},
     {"id": "business", "name": "Business", "icon": "building", "path": "/business/",
-     "intro": "What Bulgaria's factories and farms produce, how many tourists stay in the country and "
+     "intro": "What Bulgaria's factories, builders and farms produce, how many tourists stay in the country and "
               "how companies use new technology.",
      "pages": [
         ("industry", "Industrial production", "/industrial-production/", "cog"),
+        ("construction", "Construction", "/construction/", "hammer"),
         ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
         ("tourism", "Tourism", "/tourism/", "luggage"),
         ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),

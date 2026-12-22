@@ -7,6 +7,7 @@ import json
 
 import embed
 import ranks
+import viz
 from chart import line_chart
 from eurostat import COUNTRY, EU_MEMBERS
 from eurostat_topic import by_series, load
@@ -23,6 +24,18 @@ def read(data_dir) -> tuple[dict, dict]:
 
 def at(series: list[dict], period: str) -> dict | None:
     return next((r for r in series if r["period"] == period), None)
+
+
+def place(by: dict, key: str, period: str) -> str:
+    """Bulgaria's place among EU countries, from whichever end is closer."""
+    hi, lo = (ranked(by, key, period, high_first=h) for h in (True, False))
+    pos = next((i for i, (g, _v) in enumerate(hi) if g == "BG"), None)
+    if pos is None or len(hi) < 5:
+        return ""
+    ph = ranks.phrase(hi, "highest") if pos < len(hi) / 2 else ranks.phrase(lo, "lowest")
+    # Far from both ends, a plain position reads better than "number 12 from the highest end".
+    above = sum(1 for _g, v in hi if v > hi[pos][1])
+    return f"number {above + 1} among the {len(hi)} EU countries with data, counted from the highest" if ph.startswith("number") else ph
 
 
 def est(r: dict | None) -> str:
@@ -46,7 +59,10 @@ def rank_phrase(by: dict, key: str, period: str, word: str) -> str:
 
 
 def ranking_block(by: dict, key: str, period: str, heading: str, intro: str, fmt, note: str,
-                  high_first: bool = True, *, slug: str, path: str, title: str, source: str) -> str:
+                  high_first: bool = True, *, slug: str, path: str, title: str, source: str,
+                  when: str = "", both_ways: bool = False) -> str:
+    """when: the period in words, for periods that do not read well as stored ('2026-Q3').
+    both_ways: draw falls to the left of a zero line, for figures where many countries are below zero."""
     r = ranked(by, key, period, high_first)
     if len(r) < 5:
         return ""
@@ -54,31 +70,34 @@ def ranking_block(by: dict, key: str, period: str, heading: str, intro: str, fmt
   <section class="block">
     <h2>{html.escape(heading)}</h2>
     <p>{html.escape(intro)}</p>
-    {embed.visual(slug, path, title, f"""<ol class="ranking">
+    {embed.visual(slug, path, title, viz.diverging([(COUNTRY[g], v) for g, v in r], fmt, bold="Bulgaria") if both_ways else f"""<ol class="ranking">
 {ranks.bars(r, fmt)}
     </ol>""", legend=note, source=source, source_url=BROWSER.format(source.split("dataset ")[1].split(",")[0]))}
-    <p class="note">{html.escape(note)}{ranks.missing(r, period)}</p>
+    <p class="note">{html.escape(note)}{ranks.missing(r, when or period)}</p>
   </section>"""
 
 
 def bg_eu_chart(by: dict, key: str, title: str, fmt, tick_fmt=None, floor_zero: bool = False,
-                every: int = 5) -> str:
-    bg = by[(key, "BG")]
+                every: int = 5, since: str = "", hover_label=str) -> str:
+    """Yearly, quarterly or monthly data; the axis shows a year at its first period."""
+    bg = [r for r in by[(key, "BG")] if r["period"] >= since]
     eu = [r for r in by.get((key, EU), []) if r["period"] >= bg[0]["period"]]
     series = [{"name": "Bulgaria", "key": "bg", "points": bg}]
     if eu:
         series.append({"name": "EU", "key": "ea", "points": eu})
     tick_fmt = tick_fmt or (lambda v: f"{v:g}")
-    opts = dict(tick_fmt=tick_fmt, value_fmt=fmt, hover_label=str, floor_zero=floor_zero,
-                x_label=lambda p: p if int(p[:4]) % every == 0 else "",
+
+    def years(step):
+        return lambda p: p[:4] if p[4:] in ("", "-Q1", "-01") and int(p[:4]) % step == 0 else ""
+    opts = dict(tick_fmt=tick_fmt, value_fmt=fmt, hover_label=hover_label, floor_zero=floor_zero,
+                x_label=years(every),
                 gap=("bg", "ea") if eu else None)
     return (line_chart(series, title, 720, 340, "wide", **opts)
             + line_chart(series, title, 360, 280, "narrow",
-                         **{**opts, "x_label": lambda p: p if int(p[:4]) % (every * 2) == 0 else ""}))
+                         **{**opts, "x_label": years(every * 2)}))
 
 
 def legend(eu: bool = True, hint: str = "") -> str:
-    import viz
     out = '<span class="key s-bg"></span>Bulgaria '
     if eu:
         out += '<span class="key s-ea"></span>EU ' + viz.GAP_KEYS

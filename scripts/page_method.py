@@ -22,6 +22,9 @@ import fetch_health
 import fetch_tourism
 import fetch_forecasts
 import fetch_house_prices
+import fetch_growth
+import fetch_labor_costs
+import fetch_construction
 import fetch_poverty
 import fetch_food_inflation
 import fetch_fuel
@@ -273,6 +276,14 @@ def sources() -> list[dict]:
            "code": ", ".join(sorted({x.dataset for x in mod.SERIES})), "when": when,
            "meta": _meta(f"{folder}/meta.json")}
           for name, path, mod, folder, what, when in (
+            ("Economic growth", "/economic-growth/", fetch_growth, "growth",
+             "GDP growth, GDP in current prices and the number of people employed",
+             "Quarterly, about ten weeks after the quarter ends, with later revisions."),
+            ("Labor costs", "/labor-costs/", fetch_labor_costs, "labor-costs",
+             "Labor cost index, and labor cost per hour worked in euros",
+             "Quarterly, about 11 weeks after the quarter ends; the cost per hour once a year in spring."),
+            ("Construction", "/construction/", fetch_construction, "construction",
+             "Volume of production in construction", "Monthly, about seven weeks after the month ends."),
             ("Health", "/health/", fetch_health, "health",
              "Life expectancy, health spending, out-of-pocket payments, infant mortality, unmet need for "
              "care and doctors per 100,000 people", "Once a year for each figure, at different times."),
@@ -448,6 +459,11 @@ def checks() -> list[tuple[str, str]]:
          f"(2015 = 100), a yearly change outside {_num(fetch_farm.CHANGE_RANGE[0] - 100)}% to "
          f"+{_num(fetch_farm.CHANGE_RANGE[1] - 100)}%, or a revision of more than "
          f"{_num(fetch_farm.MAX_REVISION)} index points."),
+        ("Economic growth, labor costs and construction",
+         f"A stored Bulgarian figure that is revised by more than {_num(fetch_growth.MAX_REVISION)} points "
+         f"(economic growth), {_num(fetch_labor_costs.MAX_REVISION)} points (labor costs) or "
+         f"{_num(fetch_construction.MAX_REVISION)} points (construction), a stored figure that disappears, a "
+         "value outside a plausible range, or a newest period that is older than expected."),
         ("Health, education and tourism",
          "A value outside the range set for each figure (for example life expectancy outside "
          f"{_num(fetch_health.LIFE_RANGE[0])} to {_num(fetch_health.LIFE_RANGE[1])} years), a Bulgarian "
