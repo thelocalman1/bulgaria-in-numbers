@@ -97,30 +97,23 @@ def tabs(active: str) -> str:
     return f'<nav class="l-tabs" aria-label="Show">{links}</nav>'
 
 
-def home_block(page, n: int = 3) -> str:
-    """The newest articles for the homepage (the figures are already there), with a link to Latest."""
+def lead_article(page) -> str:
+    """The newest article for the top of the homepage, with links to all articles and to Latest."""
     e = html.escape
-    cards = []
-    for x in [x for x in entries(page) if x["kind"] == "article"][:n]:
-        d = date.fromisoformat(x["date"])
-        p = x.get("photo")
-        img = (f'<img src="{p["src"]}" alt="" width="300" height="169" loading="lazy">' if p else "")
-        cards.append(f"""
-      <li class="hl-item"><a href="{x['path']}">{img}
-        <span class="l-meta"><time datetime="{x['date']}">{d:%B} {d.day}, {d.year}</time><span>{e(x['topic'])}</span></span>
-        <span class="hl-title">{e(x['title'])}</span>
-        <span class="hl-dek">{e(x['dek'])}</span></a></li>""")
-    if not cards:
+    x = next((x for x in entries(page) if x["kind"] == "article"), None)
+    if not x:
         return ""
+    d = date.fromisoformat(x["date"])
+    p = x.get("photo")
+    img = (f'<img src="{p["src"]}" alt="" width="640" height="360">' if p else "")
     return f"""
-<section class="home-topic home-latest" id="latest">
-  <div class="hl-head">
-    <h2 class="topic-head">{nav.icon("newspaper", "ico", 22)}Latest articles</h2>
+  <div class="front-lead" id="latest">
+    <a class="fl-card" href="{x['path']}">{img}
+      <span class="l-meta"><time datetime="{x['date']}">{d:%B} {d.day}, {d.year}</time><span>{e(x['topic'])}</span></span>
+      <span class="hl-title">{e(x['title'])}</span>
+      <span class="hl-dek">{e(x['dek'])}</span></a>
     <p class="more"><a href="/analysis/">All articles</a><a href="/latest/">Everything new</a></p>
-  </div>
-  <ol class="hl-list n{len(cards)}">{''.join(cards)}
-  </ol>
-</section>"""
+  </div>"""
 
 
 def build(page) -> dict[str, str]:

@@ -1,5 +1,5 @@
-"""The homepage: the latest figure from every page, grouped by topic, then the question of the
-month beside the questions readers ask.
+"""The homepage: the newest article beside four key figures, then the latest figure from every page
+in one card per topic, then the question of the month beside the questions readers ask.
 
 Which question appears is set in homepage.txt at the top of the repository, so the choice can
 be changed on GitHub without touching code. Every answer and figure comes
@@ -45,28 +45,30 @@ READER_QUESTIONS = ["prices", "euro", "wages", "minimum-wage", "jobs", "populati
 
 NUMBERS = ["inflation", "average-wage", "minimum-wage", "unemployment", "population", "gdp", "petrol", "basket", "euro"]
 
-# Homepage tiles under each topic (topic ids from nav.TOPICS): number id, tile name, icon.
+# The four key figures beside the newest article: number ids from TILES.
+KEY_FIGURES = ["inflation", "average-wage", "unemployment", "gdp"]
+
+# Homepage figures under each topic (topic ids from nav.TOPICS): number id, name, icon.
 TILES = {
     "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
                ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
-               ("houseprices", "House prices", "home")],
+               ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
+    "economy": [("gdp", "GDP per person", "factory"), ("forecasts", "Economic forecasts", "telescope"),
+                ("trade", "Trade and investment", "ship")],
+    "business": [("industry", "Industrial production", "cog"), ("farm", "Farm productivity", "wheat"),
+                 ("tourism", "Tourism", "luggage"), ("ai", "Innovation and AI", "lightbulb")],
+    "money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank"),
+              ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
-               ("poverty", "Poverty and inequality", "hand-heart")],
+               ("poverty", "Poverty and inequality", "hand-heart"),
+               ("provinces", "Provinces compared", "map-pin")],
     "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
                 ("elections", "Elections", "vote")],
-    "economy": [("gdp", "GDP per person", "factory"),
-                ("industry", "Industrial production", "cog"), ("ai", "Innovation and AI", "lightbulb"),
-                ("farm", "Farm productivity", "wheat"), ("trade", "Trade and investment", "ship"),
-                ("tourism", "Tourism", "luggage"), ("forecasts", "Economic forecasts", "telescope"),
-                ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
-    "public-money": [("publicfinance", "Government debt", "scale"), ("pensions", "Average pension", "piggy-bank")],
-    "energy": [("electricity", "Electricity prices", "plug")],
-    "regions": [("provinces", "Provinces compared", "map-pin")],
 }
 
 
@@ -113,6 +115,29 @@ def source_line(src: dict | list | None, fmt_date) -> str:
             s += f", retrieved {fmt_date(x['retrieved'])}"
         items.append(s)
     return ("Sources: " if len(items) > 1 else "Source: ") + "; ".join(items) + "."
+
+
+def short_sources(src: dict | list | None) -> str:
+    """Linked institution names for one figure ('Eurostat'), each once. The full dataset name and
+    retrieval date are on the figure's page and in All numbers."""
+    seen = {}
+    for x in ([src] if isinstance(src, dict) else list(src or [])):
+        name = x["label"].split(",")[0].split(" Decree No.")[0]
+        seen.setdefault(name, x["url"])
+    return ", ".join(f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in seen.items())
+
+
+def card_rows(cards: list[tuple[int, str]]) -> list[tuple[int, str]]:
+    """Give every topic card a width so that each row of the six-column grid is full, whatever the
+    number of topics and figures. cards: (number of figures, id) in menu order; returns (width, id)
+    in display order. Topics with five or more figures take a whole row, those with four go two to
+    a row and shorter ones three to a row; what is left over shares its row evenly."""
+    out = [(6, i) for n, i in cards if n >= 5]
+    for group, per_row in (([i for n, i in cards if n == 4], 2), ([i for n, i in cards if n < 4], 3)):
+        for k in range(0, len(group), per_row):
+            row = group[k:k + per_row]
+            out += [(6 // len(row), i) for i in row]
+    return out
 
 
 def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
@@ -225,7 +250,7 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
 
 
 def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date | None = None,
-          latest_html: str = "") -> str:
+          lead_html: str = "") -> str:
     """summaries: number id -> the summary dict that page's builder returned (or None)."""
     cfg = cfg or read_config()
     today = today or date.today()
@@ -242,40 +267,50 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
     answer = (f'<p class="answer">{e(paras[0])}</p>'
               + "".join(f"<p>{e(p)}</p>" for p in paras[1:]))
 
-    sections = []
+    figs = {}
     for t in nav.TOPICS:
-        tiles = []
         for key, name, ic in TILES.get(t["id"], []):
             ts = summaries.get(key)
             parts = tile_parts(key, ts) if ts else None
-            if not parts:
-                continue
-            fig, label, href = parts
-            tiles.append(f"""
+            if parts:
+                figs[key] = (name, ic, *parts, short_sources(ts.get("source")))
+
+    tiles = "".join(f"""
       <li class="home-num">
         <a href="{href}"><span class="tile-name">{nav.icon(ic, "ico", 20)}{e(name)}</span>
         <span class="num">{e(fig)}</span><span class="num-label">{e(label)}</span></a>
-        <p class="home-src">{source_line(ts.get('source'), fmt_date)}</p>
-      </li>""")
-        if tiles:
-            sections.append((len(tiles), f"""
-  <section class="home-topic" id="{t['id']}">
-    <h2 class="topic-head">{nav.icon(t['icon'], "ico", 22)}{e(t['name'])}</h2>
-    <ul class="tiles n{min(len(tiles), 4)}">{''.join(tiles)}
+        <p class="home-src">Source: {src}</p>
+      </li>""" for name, ic, fig, label, href, src in (figs[k] for k in KEY_FIGURES if k in figs))
+    front = f"""
+<section class="home-front{'' if lead_html else ' no-lead'}">{lead_html}
+    <ul class="key-figures">{tiles}
     </ul>
-  </section>"""))
-    # Topics with a single figure share a row, so every row spans the page.
-    rows, single = [], []
-    for n, h in sections:
-        if n == 1:
-            single.append(h)
-            if len(single) == 2:
-                rows.append('\n<div class="topic-pair">' + "".join(single) + "\n</div>")
-                single = []
-        else:
-            rows.append(h)
-    if single:
-        rows.append("".join(single))
+</section>"""
+
+    cards = {}
+    for t in nav.TOPICS:
+        keys = [k for k, _, _ in TILES.get(t["id"], []) if k in figs]
+        if not keys:
+            continue
+        items = "".join(f"""
+        <li><a class="tc-name" href="{href}">{e(name)}</a>
+          <span class="tc-label">{e(label)}. <span class="tc-src">{src}</span></span>
+          <a class="tc-num" href="{href}" tabindex="-1" aria-label="{e(name)}: {e(fig)}">{e(fig)}</a></li>"""
+                        for name, ic, fig, label, href, src in (figs[k] for k in keys))
+        cards[t["id"]] = (len(keys), f"""
+    <section class="topic-card w{{w}}" id="{t['id']}">
+      <h3 class="topic-head"><a href="{t['path']}">{nav.icon(t['icon'], "ico", 22)}{e(t['name'])}</a></h3>
+      <ul>{items}
+      </ul>
+    </section>""")
+    by_topic = "".join(cards[i][1].replace("{w}", str(w), 1)
+                       for w, i in card_rows([(n, i) for i, (n, _) in cards.items()]))
+    numbers = f"""
+<section class="home-topic home-all">
+  <h2 class="topic-head">{nav.icon("layout-grid", "ico", 22)}Every topic in numbers</h2>
+  <div class="topic-cards">{by_topic}
+  </div>
+</section>"""
 
     asked = "".join(
         f'\n    <li><a href="{QUESTIONS[k]["href"]}">{e(QUESTIONS[k]["q"])}</a></li>'
@@ -290,8 +325,8 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
   </div>
   <div class="figure-field" aria-hidden="true"></div>
 </section>
-{''.join(rows)}
-{latest_html}
+{front}
+{numbers}
 
 <section class="block home-feature">
   <div class="qotm">

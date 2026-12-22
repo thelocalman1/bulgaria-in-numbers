@@ -629,6 +629,23 @@ def price_calculator() -> str:
 <script src="/assets/calc.js?v={ASSET_V}" defer></script>"""
 
 
+def moved_hubs() -> dict[str, str]:
+    """A redirect (301 rule for Apache, HTML fallback) at the address of every topic that was merged into another (nav.MOVED_HUBS)."""
+    out = {}
+    for old, new in nav.MOVED_HUBS.items():
+        out[old.strip("/") + "/.htaccess"] = (
+            "# This topic moved in December 2026.\n<IfModule mod_rewrite.c>\nRewriteEngine On\n"
+            f"RewriteRule ^ {SITE_URL}{new} [R=301,L]\n</IfModule>\n")
+        name = html.escape(next(t["name"] for t in nav.TOPICS if t["path"] == new))
+        out[old.strip("/") + "/index.html"] = (
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="robots" content="noindex">\n<title>{name} | Bulgaria in Numbers</title>\n'
+            f'<link rel="canonical" href="{SITE_URL}{new}">\n'
+            f'<meta http-equiv="refresh" content="0; url={new}">\n</head>\n'
+            f'<body><p>This topic is now part of <a href="{new}">{name}</a>.</p></body>\n</html>\n')
+    return out
+
+
 def corrections_page() -> str:
     body = """
 <article class="indicator">
@@ -815,7 +832,8 @@ def main() -> int:
                           *([("shopping-basket/index.html", basket_html)] if basket_html else []),
                           *([("prices-since-euro/index.html", euro_html)] if euro_html else []),
                           ("index.html", home.build(page, fmt_date, summaries,
-                                                    latest_html=latest.home_block(page))),
+                                                    lead_html=latest.lead_article(page))),
+                          *moved_hubs().items(),
                           *hub_files.items(),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
