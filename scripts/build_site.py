@@ -342,6 +342,12 @@ def page(title: str, description: str, path: str, body: str) -> str:
 """
 
 
+# NSI's announcement of November 18, 2026 on using retail chains' price data from January 2027.
+NSI_SCANNER_NEWS = ("https://www.nsi.bg/en/news/the-national-statistical-institute-has-successfully-completed-a-"
+                    "project-on-the-experimental-calculation-of-price-dynamics-for-food-and-beverages-from-"
+                    "retail-chains-9901")
+
+
 def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
     bg, ea, eu = by_geo["BG"], by_geo.get("EA", []), by_geo.get("EU27_2020", [])
     cur = bg[-1]
@@ -457,6 +463,10 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
       <p class="cpi-figure"><span class="num">{tt.fmt_pct(cpi_cur['value'])}</span>
       <span class="num-label">National CPI (NSI), {month_name(cpi_cur['period'])}{', flash estimate' if cpi_cur['status'] == 'p' else ''}</span></p>
       <p>{e(cpi_text)}</p>""" if cpi_cur else ""}
+      <p>Starting with the January 2027 figures, NSI's consumer price indices also use the prices of
+      food and drinks sold in Bulgaria's largest supermarket chains, which the chains send to NSI
+      directly. <a href="{NSI_SCANNER_NEWS}">NSI says</a> the method makes the indices more accurate,
+      and it tested it throughout 2026 alongside the official figures.</p>
     </div>
     <div>
       <h2>What the inflation rate measures</h2>
