@@ -450,6 +450,30 @@ def card_electricity() -> dict | None:
     }
 
 
+def card_household_energy() -> dict | None:
+    import page_household_energy as m
+    from build_site import fmt_date
+    if not m.available():
+        return None
+    c = m.current()
+    lead, rest = m.sentences(c, fmt_date)
+    shown = ("sofia", "plovdiv", "varna", "ruse", "pleven", "burgas")
+    bars = sorted([{"name": m.COMPANIES[k][0], "value": m.heat_price(c["heat"][k]), "accent": k == "sofia"}
+                   for k in shown if k in c["heat"]], key=lambda b: b["value"])
+    r = c["power"][m.MAIN]
+    return {
+        "slug": "household-energy", "path": m.PATH, "kicker": "Prices and energy",
+        "question": "What do homes in Bulgaria pay for electricity and heating?",
+        "figure": m.cents(m.with_vat(m.total(r))),
+        "label": f"Household electricity per kWh by day, VAT included, from {fmt_date(c['start'])}",
+        "sentence": rest[-1],
+        "visual": svg_bars(bars, lambda v: f"€{v:.0f}"),
+        "caption": "District heating, EUR per MWh before VAT",
+        "source": f"KEVR (energy regulator), Decision {r['decision']}",
+        "post": [lead, rest[-1]],
+    }
+
+
 def card_pensions() -> dict | None:
     import page_pensions as pp
     if not pp.available():
@@ -1059,7 +1083,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_fuel, card_fuel_change,
+         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
          card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
 

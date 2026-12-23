@@ -52,7 +52,8 @@ KEY_FIGURES = ["inflation", "average-wage", "unemployment", "gdp"]
 TILES = {
     "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
                ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
-               ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug")],
+               ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug"),
+               ("householdenergy", "Household energy prices", "flame")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("laborcosts", "Labor costs", "clock"), ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
@@ -187,6 +188,9 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "extdebt":
         return (f"€{s['value'] / 1000:,.1f}bn", f"Gross external debt, end of {month_name(s['period'])}",
                 "/external-debt-and-reserves/")
+    if key == "householdenergy":
+        return (f"{s['value']:.1f}c", "Household electricity per kWh by day, VAT included, western Bulgaria",
+                "/household-energy-prices/")
     if key == "electricity":
         return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
                 "/electricity-prices/")

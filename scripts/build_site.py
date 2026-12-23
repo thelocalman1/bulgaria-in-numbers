@@ -32,6 +32,7 @@ import page_vacancies  # noqa: E402
 import page_provinces  # noqa: E402
 import page_public_finances  # noqa: E402
 import page_electricity  # noqa: E402
+import page_household_energy  # noqa: E402
 import page_migration  # noqa: E402
 import page_trade  # noqa: E402
 import page_rail  # noqa: E402
@@ -215,7 +216,7 @@ def available_pages() -> set[str]:
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
-             "electricity": page_electricity, "health": page_health, "education": page_education,
+             "electricity": page_electricity, "householdenergy": page_household_energy, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
              "taxes": page_taxes, "waste": page_waste, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
@@ -253,6 +254,9 @@ NEW_CSV = {
     "loans": [("interest_rates.csv", "bnb-interest-rates.csv"), ("loans_outstanding.csv", "bnb-loans-outstanding.csv")],
     "extdebt": [("external_debt.csv", "bnb-external-debt.csv"), ("external_debt_gdp.csv", "bnb-external-debt-gdp.csv"),
                 ("reserves.csv", "bnb-reserves.csv")],
+    "householdenergy": [("electricity.csv", "household-electricity-tariffs.csv"),
+                        ("heating.csv", "district-heating-prices.csv"),
+                        ("household-energy.csv", "household-energy-eurostat.csv")],
     "electricity": [("household_prices.csv", "electricity-household-prices.csv"),
                     ("business_prices.csv", "electricity-business-prices.csv")],
     "publicfinance": [("debt_quarterly.csv", "government-debt-quarterly.csv"),

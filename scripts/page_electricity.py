@@ -287,6 +287,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>What households and businesses pay</h2>
     <p>{e(house_text)}</p>
+    <p>Current prices by supplier, and what heating costs in each city, are on the <a href="/household-energy-prices/">household energy prices</a> page.</p>
     {embed.block("electricity-households", PATH, htitle,
                  '<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU ' + viz.GAP_KEYS +
                  '<span class="hint">EUR per kWh, all taxes included, 2,500 to 5,000 kWh a year.</span>',

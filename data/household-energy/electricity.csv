@@ -1,0 +1,9 @@
+effective_from,supplier,energy_day,energy_night,energy_single,transmission_access,transmission,distribution_access,distribution,decision,decision_date,url
+2025-07-01,electrohold,0.08955,0.03858,0.08955,0.00018,0.00760,0.00371,0.02374,Ц-25,2025-07-01,https://www.dker.bg/uploads/reshenia/2025/res-c-25-2025.pdf
+2025-07-01,evn,0.08955,0.03858,0.08955,0.00018,0.00760,0.00419,0.02337,Ц-25,2025-07-01,https://www.dker.bg/uploads/reshenia/2025/res-c-25-2025.pdf
+2025-07-01,energo-pro,0.08955,0.03858,0.08955,0.00018,0.00760,0.00500,0.02383,Ц-25,2025-07-01,https://www.dker.bg/uploads/reshenia/2025/res-c-25-2025.pdf
+2025-07-01,golden-sands,0.08955,0.03858,0.08955,0.00018,0.00760,0.00366,0.01834,Ц-25,2025-07-01,https://www.dker.bg/uploads/reshenia/2025/res-c-25-2025.pdf
+2026-07-01,electrohold,0.09297,0.04103,0.09297,0.00018,0.00801,0.00347,0.02391,Ц-13,2026-07-01,https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf
+2026-07-01,evn,0.09297,0.04103,0.09297,0.00018,0.00801,0.00419,0.02347,Ц-13,2026-07-01,https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf
+2026-07-01,energo-pro,0.09297,0.04103,0.09297,0.00018,0.00801,0.00499,0.02312,Ц-13,2026-07-01,https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf
+2026-07-01,golden-sands,0.09297,0.04103,0.09297,0.00018,0.00801,0.00415,0.02041,Ц-13,2026-07-01,https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf
