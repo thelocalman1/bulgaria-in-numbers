@@ -528,14 +528,15 @@
  "KEVR energy regulator news (BG)": [
   "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html",
   "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html",
+  "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html",
+  "https://www.dker.bg/news/1413/65/kevr-potvrdi-angazhimenta-si-za-zapazvane-na-dejstvaschite-tseni-na-elektricheskata-i-na-toplinnata-energiya-za-domakinstvata-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1412/65/spravka-na-kevr-pokazva-potreblenieto-na-elektroenergiya-v-domakinstvata-narastva-s-60-65-protsenta-prez-m-dekemvri-v-sravnenie-s-predhodniya-mesets.html",
   "https://www.dker.bg/news/1411/65/kevr-opredeli-kompensatsii-za-mesets-noemvri-za-pokrivane-na-chast-ot-razhodite-na-bitovite-krajni-klienti-za-elektricheska-energiya.html",
   "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
-  "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
-  "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html"
+  "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html"
  ],
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
@@ -543,6 +544,8 @@
  "x_mailed": [
   "road-safety-2026-12-22",
   "crime-2026-12-22",
-  "pensions-2026-12-22"
- ]
+  "pensions-2026-12-22",
+  "fuel-price-change-2026-12-23"
+ ],
+ "page_check": []
 }
