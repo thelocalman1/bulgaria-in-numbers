@@ -694,8 +694,8 @@ def about_page() -> str:
   moves in a way that looks implausible, the old figures stay up until the change has been checked
   by hand. Only two kinds of figure are entered by hand: the minimum wage amounts, copied from the
   decrees published in the State Gazette, and one estimate from the European Central Bank on the
-  prices since the euro page. Both are marked as such where they appear. Every source, dataset
-  code and check is listed on <a href="/method/">How we get the numbers</a>.</p>
+  prices since the euro page. Both are marked as such where they appear. The institutions
+  behind the figures are listed on <a href="/method/">How we get the numbers</a>.</p>
   <h2>How we use AI</h2>
   <p>We use an AI assistant, Claude by Anthropic, to help write the code that runs the site and to
   draft the sentence templates that turn the data into plain English. The AI does not supply any
@@ -852,7 +852,7 @@ def main() -> int:
                           *hub_files.items(),
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
-                          *page_method.build(page, fmt_date).items(),
+                          *page_method.build(page).items(),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
