@@ -34,7 +34,10 @@ OUT = DATA_DIR / "nsi_items.json"
 NAMES = DATA_DIR / "nsi_item_names.csv"
 SITE = "https://www.nsi.bg"
 LIST_PAGE = SITE + "/statistical-data/117"
+# In March one release carries the final January data and February, titled "януари <year> година -
+# окончателни данни и февруари <year> година"; its item lists are for February.
 RELEASE_LINK = re.compile(r'href="(/press-release/inflaciya-i-indeksi-na-potrebitelskite-ceni-'
+                          r'(?:yanuari-\d{4}-godina-okonchatelni-danni-i-)?'
                           r'([a-z]+)-(\d{4})-godina-(\d+))"')
 MONTHS_BG = ["yanuari", "fevruari", "mart", "april", "may", "yuni", "yuli", "avgust",
              "septemvri", "oktomvri", "noemvri", "dekemvri"]
