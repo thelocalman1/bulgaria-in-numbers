@@ -9,8 +9,9 @@ published (ISO date) and sources.
 from __future__ import annotations
 
 import html
+import os
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 
 import analysis_budget_debt
 import analysis_current_account
@@ -21,6 +22,7 @@ import analysis_inflation_nov
 import analysis_food_prices
 import analysis_rail
 import analysis_recycling
+import analysis_renewables
 import analysis_road_deaths
 import embed
 import seo
@@ -28,6 +30,17 @@ import nav
 
 ARTICLES = [analysis_recycling, analysis_road_deaths, analysis_home_prices, analysis_electricity, analysis_budget_debt, analysis_current_account, analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
 
+# Finished articles waiting for their date. The first build on or after PUBLISHED (UTC) adds them, so
+# they go live without a merge that day. SHOW_SCHEDULED=1 shows them early in a local preview.
+SCHEDULED = [analysis_renewables]
+
+
+def due(published: str, today: date | None = None) -> bool:
+    today = today or datetime.now(timezone.utc).date()
+    return bool(os.environ.get("SHOW_SCHEDULED")) or published <= today.isoformat()
+
+
+ARTICLES += [m for m in SCHEDULED if due(m.PUBLISHED)]
 
 
 def _date(iso: str) -> str:

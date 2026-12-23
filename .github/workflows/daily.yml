@@ -193,6 +193,12 @@ jobs:
         continue-on-error: true
         run: python scripts/fetch_electricity.py
 
+      - name: Fetch and validate electricity generation by source (Eurostat nrg_cb_pem)
+        id: powermix
+        if: contains(steps.plan.outputs.due, ' powermix ')
+        continue-on-error: true
+        run: python scripts/fetch_power_mix.py
+
       - name: Fetch and validate household energy prices (KEVR decisions; Eurostat prc_hicp_minr, nrg_pc_204)
         id: householdenergy
         if: contains(steps.plan.outputs.due, ' householdenergy ')

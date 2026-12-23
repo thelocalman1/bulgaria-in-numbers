@@ -39,8 +39,9 @@ BASKET_GAP_DAYS = 7
 # A figure already on Latest gets one more row when the source revises it (the headline figure
 # as shown changes) or when a flash, provisional or first estimate becomes final. Daily shop
 # prices and weekly fuel prices are left out: their newest figure is replaced too often.
+# renewable-electricity: Eurostat revises some months of its generation file with every update.
 # electricity-prices: a month switches from Ember to our IBEX file, which is not a revision.
-NO_REVISIONS = {"shopping-basket", "fuel-prices", "electricity-prices"}
+NO_REVISIONS = {"shopping-basket", "fuel-prices", "electricity-prices", "renewable-electricity"}
 PRELIMINARY = (", flash estimate", ", provisional", ", first estimate")
 REVISED, FINAL = " (revised)", " (final)"
 
@@ -111,6 +112,7 @@ RELEASED = {
                         lambda: _iso(_meta("public-finances")["debt_quarterly"]["eurostat_updated"])),
     "state-budget": ("Government debt and budget", "scale", lambda: _minfin_published()),
     "electricity-prices": ("Electricity prices", "plug", _electricity_date),
+    "renewable-electricity": ("Electricity prices", "plug", lambda: _iso(_meta("power-mix")["eurostat_updated"])),
     "household-energy": ("Household energy prices", "flame",
                          lambda: _household_energy()["decision_date"]),
     "road-safety": ("Road safety", "car", lambda: _meta("road").get("mvr", {}).get("retrieved") or _meta("road")["retrieved"]),

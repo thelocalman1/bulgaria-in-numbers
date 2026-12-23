@@ -1,0 +1,100 @@
+{
+ "quarter": "2026-Q3",
+ "retrieved": "2026-12-23",
+ "power_mix": {
+  "institution": "Eurostat",
+  "series": {
+   "total": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "All sources (TOTAL), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=TOTAL&sinceTimePeriod=2017-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+   },
+   "renewables": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Renewables and biofuels, without pumped storage (RA000), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA000&sinceTimePeriod=2017-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+   },
+   "solar": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Solar (RA400), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA400&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "wind": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Wind (RA300), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA300&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "hydro_all": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Hydro, with pumped storage (RA100), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA100&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "pumped": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Pumped storage (RA130), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA130&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "biofuels": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Renewable combustible fuels (CF_R), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=CF_R&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "nuclear": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Nuclear (N9000), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=N9000&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   },
+   "fossil": {
+    "dataset": "nrg_cb_pem",
+    "dataset_label": "Net electricity generation by type of fuel - monthly data",
+    "series": "Fossil fuels (FE), net electricity generation, GWh a month",
+    "eurostat_updated": "2026-12-22T23:00:00+0100",
+    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=FE&sinceTimePeriod=2017-01&geo=BG&geo=EU27_2020&lang=EN"
+   }
+  },
+  "eurostat_updated": "2026-12-22T23:00:00+0100",
+  "retrieved": "2026-12-23"
+ },
+ "extra": {
+  "generation": {
+   "dataset": "nrg_cb_pem",
+   "label": "Net electricity generation by type of fuel - monthly data",
+   "eurostat_updated": "2026-12-22T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=C0000&siec=N9000&geo=BG&geo=RO&time=2022-07&time=2022-08&time=2022-09&time=2025-07&time=2025-08&time=2025-09&time=2026-07&time=2026-08&time=2026-09&lang=EN"
+  },
+  "wind": {
+   "dataset": "nrg_cb_pem",
+   "label": "Net electricity generation by type of fuel - monthly data",
+   "eurostat_updated": "2026-12-22T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_pem?unit=GWH&siec=RA300&time=2026-07&time=2026-08&time=2026-09&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&lang=EN"
+  },
+  "trade": {
+   "dataset": "nrg_cb_em",
+   "label": "Electricity supply, transformation and consumption - monthly data",
+   "eurostat_updated": "2026-12-22T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_em?unit=GWH&siec=E7000&nrg_bal=IMP&nrg_bal=EXP&geo=BG&time=2022-07&time=2022-08&time=2022-09&time=2025-07&time=2025-08&time=2025-09&time=2026-07&time=2026-08&time=2026-09&lang=EN"
+  },
+  "capacity": {
+   "dataset": "nrg_inf_epcrw",
+   "label": "Renewables and wastes' electricity production capacities",
+   "eurostat_updated": "2026-10-09T23:00:00+0200",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_inf_epcrw?unit=MW&plant_tec=CAP_NET_ELC&siec=RA300&siec=RA400&geo=BG&sinceTimePeriod=2010&lang=EN"
+  }
+ }
+}

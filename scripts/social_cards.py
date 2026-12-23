@@ -450,6 +450,30 @@ def card_electricity() -> dict | None:
     }
 
 
+def card_power_mix() -> dict | None:
+    import page_electricity as pe
+    import power_mix as pm
+    from eurostat import COUNTRY
+    if not pm.available():
+        return None
+    q = pm.load()
+    p = pm.latest(q)
+    lead, rest = pm.sentences(q)
+    bars = [{"name": "EU" if g == pm.EU else COUNTRY[g], "value": pm.share(q, "renewables", g, p), "accent": g == "BG"}
+            for g in ("BG", pm.EU, "RO", "EL", "HU", "HR") if ("renewables", g, p) in q and ("total", g, p) in q]
+    return {
+        "slug": "renewable-electricity", "path": pe.PATH, "kicker": "Energy",
+        "question": "How much of Bulgaria's electricity is renewable?",
+        "figure": pm.pct(pm.share(q, "renewables", "BG", p)),
+        "label": f"Renewable share of electricity generation, {pm.q_short(p)}",
+        "sentence": rest[-1] if rest else lead,
+        "visual": svg_bars(sorted(bars, key=lambda b: -b["value"]), lambda v: f"{v:.0f}%"),
+        "caption": f"Renewable share of electricity generation, {pm.q_short(p)}",
+        "source": f"Eurostat, electricity generation by source ({pm.DATASET})",
+        "post": [lead] + rest[:2],
+    }
+
+
 def card_household_energy() -> dict | None:
     import page_household_energy as m
     from build_site import fmt_date
@@ -1083,7 +1107,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_household_energy, card_fuel, card_fuel_change,
+         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
          card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
 

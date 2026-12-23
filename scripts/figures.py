@@ -481,6 +481,17 @@ def ec_inflation():
     return _fc("ec", "inflation", "EC inflation forecast")
 
 
+def renewable_electricity():
+    import power_mix as pm
+    if not pm.available():
+        return None
+    q = pm.load()
+    p = pm.latest(q)
+    return ("prices", "Renewable electricity", pct(pm.share(q, "renewables", "BG", p)),
+            f"Share of electricity generation from renewable sources, {pm.q_short(p)}",
+            eurostat_src(pm.DATASET, pm.meta()["retrieved"]), "/electricity-prices/")
+
+
 def heating_sofia():
     import page_household_energy as m
     if not m.available():
@@ -491,7 +502,7 @@ def heating_sofia():
             "One megawatt-hour of heat, before VAT", {"label": f"KEVR, Decision {r['decision']}", "url": r["url"], "retrieved": c["kevr"]["retrieved"]}, m.PATH)
 
 
-EXTRAS = [heating_sofia, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
+EXTRAS = [heating_sofia, renewable_electricity, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
