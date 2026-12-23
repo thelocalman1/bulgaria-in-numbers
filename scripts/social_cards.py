@@ -457,19 +457,19 @@ def card_household_energy() -> dict | None:
         return None
     c = m.current()
     lead, rest = m.sentences(c, fmt_date)
-    shown = ("sofia", "plovdiv", "varna", "ruse", "pleven", "burgas")
+    shown = ("sofia", "varna", "plovdiv", "ruse", "burgas")
     bars = sorted([{"name": m.COMPANIES[k][0], "value": m.heat_price(c["heat"][k]), "accent": k == "sofia"}
                    for k in shown if k in c["heat"]], key=lambda b: b["value"])
     r = c["power"][m.MAIN]
     return {
         "slug": "household-energy", "path": m.PATH, "kicker": "Prices and energy",
-        "question": "What do homes in Bulgaria pay for electricity and heating?",
+        "question": "What do homes in Bulgaria pay for energy?",
         "figure": m.cents(m.with_vat(m.total(r))),
-        "label": f"Household electricity per kWh by day, VAT included, from {fmt_date(c['start'])}",
+        "label": f"Day rate per kWh with VAT, Sofia and the west, from {fmt_date(c['start'])}",
         "sentence": rest[-1],
         "visual": svg_bars(bars, lambda v: f"€{v:.0f}"),
         "caption": "District heating, EUR per MWh before VAT",
-        "source": f"KEVR (energy regulator), Decision {r['decision']}",
+        "source": f"Energy regulator KEVR, {r['decision']}",
         "post": [lead, rest[-1]],
     }
 
