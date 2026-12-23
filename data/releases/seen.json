@@ -25,7 +25,10 @@
   "https://ec.europa.eu/eurostat/product?code=ddn-20261221-1",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261222-3",
   "https://ec.europa.eu/eurostat/product?code=ddn-20261222-2",
-  "https://ec.europa.eu/eurostat/product?code=ddn-20261222-1"
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261222-1",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261223-3",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261223-2",
+  "https://ec.europa.eu/eurostat/product?code=ddn-20261223-1"
  ],
  "Euro indicators": [
   "https://ec.europa.eu/eurostat/product?code=6-13112026-bp",
@@ -296,7 +299,15 @@
   "Commission partially registers a European Citizens' Initiative on the extension of the scope of the European Disability Card https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2886",
   "Entry into force or application of EU legislation - Key milestones (1 - 31 January 2027) https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2909",
   "Daily News 22 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2910",
-  "Read-out from delegation trip to Israel* https://ec.europa.eu/commission/presscorner/detail/en/read_26_2914"
+  "Commission reports on partner countries' compliance with visa-free travel requirements https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2911",
+  "Read-out from delegation trip to Israel* https://ec.europa.eu/commission/presscorner/detail/en/read_26_2914",
+  "Factsheet: EU support to European farmers https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2915",
+  "Factsheet: A safe, fair and sovereign digital Europe https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2916",
+  "Factsheet: EU Solidarity in action in 2026 https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2917",
+  "Factsheet: A strong Europe in a volatile world https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2918",
+  "Factsheet: Europe chooses science - 2026 in review https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2919",
+  "Commission disburses more than €38 billion to Bulgaria, Croatia, Greece, Hungary, the Netherlands and Poland under NextGenerationEU* https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2920",
+  "Daily News 23 / 12 / 2026 https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2921"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
@@ -530,14 +541,15 @@
   "https://www.dker.bg/news/1403/65/obobschenite-danni-na-trite-elektrosnabditelni-druzhestva-otchitat-seriozen-rst-na-zakupenata-elektroenergiya-za-bitovi-klienti-v-nachaloto-na-otoplitelniya-sezon.html",
   "https://www.dker.bg/news/1404/65/prvata-nalozhena-ot-kevr-sanktsiya-za-trgoviya-s-vtreshna-informatsiya-po-chl-3-ot-REMIT-e-okonchatelno-potvrdena-ot-vrhovniya-administrativen-sd.html",
   "https://www.dker.bg/news/1405/65/pokana-za-obschestveno-obszhdane-ss-zainteresovanite-litsa-na-proekt-na-reshenie-za-utvrzhdavane-na-tseni-na-svilengrad-gaz-ad-za-regulatoren-period-2027-2029-g.html",
+  "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1414/65/kevr-zadlzhi-toplofikatsiya-sofiya-da-izplascha-neustojki-i-da-otchita-ezhemesechno-izplnenieto-pred-regulatora.html",
   "https://www.dker.bg/news/1413/65/kevr-potvrdi-angazhimenta-si-za-zapazvane-na-dejstvaschite-tseni-na-elektricheskata-i-na-toplinnata-energiya-za-domakinstvata-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1412/65/spravka-na-kevr-pokazva-potreblenieto-na-elektroenergiya-v-domakinstvata-narastva-s-60-65-protsenta-prez-m-dekemvri-v-sravnenie-s-predhodniya-mesets.html",
   "https://www.dker.bg/news/1411/65/kevr-opredeli-kompensatsii-za-mesets-noemvri-za-pokrivane-na-chast-ot-razhodite-na-bitovite-krajni-klienti-za-elektricheska-energiya.html",
   "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
-  "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
-  "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html"
+  "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html"
  ],
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
