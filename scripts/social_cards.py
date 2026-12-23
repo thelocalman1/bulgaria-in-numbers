@@ -469,7 +469,7 @@ def card_household_energy() -> dict | None:
         "sentence": rest[-1],
         "visual": svg_bars(bars, lambda v: f"€{v:.0f}"),
         "caption": "District heating, EUR per MWh before VAT",
-        "source": f"Energy regulator KEVR, {c['heat']['sofia']['decision']} and {r['decision']}",
+        "source": f"Regulator KEVR, {c['heat']['sofia']['decision']} and {r['decision']}",
         "post": [lead, rest[-1]],
     }
 
