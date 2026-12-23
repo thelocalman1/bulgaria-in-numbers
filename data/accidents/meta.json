@@ -15,6 +15,6 @@
     "DEV_9": "Other deviations not listed above in this classification"
   },
   "eurostat_updated": "2026-10-21T23:00:00+0200",
-  "retrieved": "2026-12-22",
+  "retrieved": "2026-12-23",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hsw_ph3_06?geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&severity=FAT&sex=T&age=TOTAL&nace_r2=TOTAL&nace_r2=C&unit=NR&unit=RT_INC&lang=EN"
 }
