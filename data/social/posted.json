@@ -206,11 +206,16 @@
    "label": "Day rate per kWh with VAT, Sofia and the west, from July 1, 2026",
    "day": "2026-12-23",
    "figure": "15.4 cents"
+  },
+  "renewable-electricity": {
+   "label": "Renewable share of electricity generation, Q3 2026",
+   "day": "2026-12-23",
+   "figure": "40.4%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-23": 2
+  "2026-12-23": 3
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
