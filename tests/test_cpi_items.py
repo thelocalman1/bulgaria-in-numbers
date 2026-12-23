@@ -33,6 +33,13 @@ class ItemsTest(unittest.TestCase):
                 '<a href="/press-release/inflaciya-i-indeksi-na-potrebitelskite-ceni-oktomvri-2026-godina-9216">')
         self.assertEqual(fi.latest_release(html)[1], "2026-11")
 
+    def test_january_release_steps(self):
+        base = '<a href="/press-release/inflaciya-i-indeksi-na-potrebitelskite-ceni-'
+        html = (base + 'dekemvri-2026-godina-9300">' + base + 'yanuari-2027-godina-predvaritelni-danni-9330">')
+        self.assertEqual(fi.latest_release(html)[1], "2026-12")
+        html += base + 'yanuari-2027-godina-okonchatelni-danni-i-fevruari-2027-godina-9360">'
+        self.assertEqual(fi.latest_release(html)[1], "2027-02")
+
 
 if __name__ == "__main__":
     unittest.main()
