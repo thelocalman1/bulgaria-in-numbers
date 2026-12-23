@@ -41,8 +41,8 @@ TITLES = [
     "Bulgaria makes more of its electricity from the sun than the EU does, but trails on renewables overall",
     "Renewables reach 40% of Bulgaria's electricity in a summer when coal output also grew",
 ]
-TITLE = TITLES[0]
-DEK = "Renewables made 40.4% of the country's electricity in the third quarter, against 50.7% in the EU."
+TITLE = TITLES[2]
+DEK = "The EU average was 50.7%, and the difference comes from wind power."
 TOPIC = "Energy"
 
 
