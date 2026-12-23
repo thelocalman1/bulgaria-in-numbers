@@ -102,6 +102,8 @@ SOURCES = [
            ("gov_10q_ggdebt", "gov_10dd_edpt1", "gov_10a_main", "gov_10a_exp"), watch=r"/government-debt-and-budget/"),
     # Ember's monthly wholesale file has no feed; the daily full check picks up a new month.
     Source("electricity", "fetch_electricity.py", ("nrg_pc_204", "nrg_pc_205"), watch=r"/electricity-prices/"),
+    Source("powermix", "fetch_power_mix.py", ("nrg_cb_pem",), watch=r"/electricity-prices/",
+           paths=("scripts/eurostat_topic.py",)),
     # KEVR's yearly price decisions; the daily full check finds a new one on its list.
     Source("householdenergy", "fetch_household_energy.py", ("prc_hicp_minr", "nrg_pc_204"),
            calendar=r"^Eurostat: HICP inflation", watch=r"^KEVR", paths=("scripts/eurostat_topic.py", "data/household-energy/notices.csv")),

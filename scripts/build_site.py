@@ -32,6 +32,7 @@ import page_vacancies  # noqa: E402
 import page_provinces  # noqa: E402
 import page_public_finances  # noqa: E402
 import page_electricity  # noqa: E402
+import power_mix  # noqa: E402
 import page_household_energy  # noqa: E402
 import page_migration  # noqa: E402
 import page_trade  # noqa: E402
@@ -900,6 +901,8 @@ def main() -> int:
     if "electricity" in new_built:
         page_electricity.write_downloads(SITE_DIR / "data")
         page_electricity.copy_files(SITE_DIR / "data")
+        if power_mix.available():
+            shutil.copy(power_mix.DATA_DIR / "power-mix.csv", SITE_DIR / "data" / "electricity-by-source.csv")
     # Ministry of Finance bulletins dropped into inbox/minfin/: the figures and the archived PDFs.
     if (page_public_finances.MINFIN_DIR / "budget_monthly.csv").exists():
         shutil.copy(page_public_finances.MINFIN_DIR / "budget_monthly.csv", SITE_DIR / "data" / "minfin-budget-monthly.csv")

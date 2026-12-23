@@ -1,6 +1,7 @@
 """The electricity prices page. build_site passes in its shared page() wrapper.
 
-No figures are typed here; every number comes from data/ibex/ and data/electricity/."""
+No figures are typed here; every number comes from data/ibex/, data/electricity/ and
+data/power-mix/ (the renewables section, built by power_mix.py)."""
 from __future__ import annotations
 
 import csv
@@ -11,6 +12,7 @@ from collections import defaultdict
 
 import embed
 import nav
+import power_mix
 import ranks
 import viz
 from chart import line_chart
@@ -244,6 +246,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
         chips.append(viz.chip(c, f"{viz.signed(c, 0)}% on a year earlier", 0))
     trend = viz.trend(chips, [bg[k] for k in months[-24:]],
                       caption=f"Last two years, {month_short(months[-24:][0])} to {month_short(m)}")
+    mix_csv = (' &middot; <a href="/data/electricity-by-source.csv" download>Download electricity by source as CSV</a>'
+               if power_mix.available() else "")
     em, ib_files = meta.get("ember", {}), sorted({d["file"] for d in daily})
     hm, bm = meta["household"], meta["business"]
     body = f"""
@@ -300,6 +304,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
                   like="electricity-households")}
     <p class="note">Cents per kWh, {e(half(hp))}, from the lowest price to the highest.{ranks.missing(hrank, half_short(hp))}</p>
   </section>
+{power_mix.section(PATH, fmt_date) if power_mix.available() else ""}
 
   <section class="block two">
     <div>
@@ -327,7 +332,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </table>
     </div>
     <p class="note">Monthly average day-ahead price, EUR per MWh.</p>
-    <p class="download"><a href="/data/electricity-wholesale-monthly.csv" download>Download monthly wholesale prices as CSV</a>{' &middot; <a href="/data/electricity-ibex-daily.csv" download>Download IBEX daily prices as CSV</a>' if daily else ''} &middot; <a href="/data/electricity-household-prices.csv" download>Download household prices as CSV</a> (all EU countries)</p>
+    <p class="download"><a href="/data/electricity-wholesale-monthly.csv" download>Download monthly wholesale prices as CSV</a>{' &middot; <a href="/data/electricity-ibex-daily.csv" download>Download IBEX daily prices as CSV</a>' if daily else ''} &middot; <a href="/data/electricity-household-prices.csv" download>Download household prices as CSV</a> (all EU countries){mix_csv}</p>
   </section>
 
   <section class="block source">
@@ -337,6 +342,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Earlier months and neighbors</dt><dd>{e(em.get('institution', 'Ember'))}, <a href="{e(em.get('page', ''))}">{e(em.get('dataset', 'European wholesale electricity price data'))}</a>, {e(em.get('license', 'CC BY 4.0'))}, compiled from ENTSO-E transparency platform data. Ember is an independent energy think tank, not an official statistics body; for months covered by both, its averages match IBEX's to within a few cents. Retrieved {fmt_date(em.get('retrieved', meta['retrieved']))}.</dd>
       <dt>Household prices</dt><dd>Eurostat, <a href="{BROWSER.format(hm['dataset'])}">{e(hm.get('dataset_label') or hm['dataset'])}</a>, code {e(hm['dataset'])}, band DC (2,500 to 4,999 kWh), all taxes and levies included, EUR. Updated by Eurostat {fmt_date(hm.get('eurostat_updated', ''))}. <a href="{e(hm['query_url'])}">API query</a></dd>
       <dt>Business prices</dt><dd>Eurostat, <a href="{BROWSER.format(bm['dataset'])}">{e(bm.get('dataset_label') or bm['dataset'])}</a>, code {e(bm['dataset'])}, band IC (500 to 1,999 MWh), excluding VAT and other recoverable taxes, EUR. <a href="{e(bm['query_url'])}">API query</a></dd>
+      {power_mix.source_row(fmt_date) if power_mix.available() else ""}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Monthly IBEX averages, percentage changes and rankings are our calculation.</p>
@@ -347,7 +353,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p>The text and charts on this page are licensed under
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit Bulgaria in Numbers with a
     link to this page. Exchange prices from IBEX; wholesale data from Ember under CC BY 4.0; household and business
-    prices &copy; European Union, published by Eurostat under its
+    prices and electricity by source &copy; European Union, published by Eurostat under its
     <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
   </section>
 </article>

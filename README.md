@@ -50,6 +50,8 @@ step. The steps, in order:
    bulletin older than 24 days, a weekly move of more than 12% for petrol or diesel (25% for
    LPG) in a new week, or a revision of more than 5% to a stored Bulgarian price. Failures
    behave like the wage step.
+   `scripts/fetch_power_mix.py` downloads monthly electricity generation by source (Eurostat
+   `nrg_cb_pem`) for the renewables part of `/electricity-prices/`. Failures behave the same way.
 6. `scripts/build_site.py` builds static HTML pages with an SVG chart into `site/`.
    The average and minimum wage share one page, `/wages/` (`scripts/page_pay.py`), with each
    half built from its own data by `page_wages.py` and `page_minwage.py`. The old addresses

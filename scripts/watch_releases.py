@@ -84,7 +84,7 @@ PAGES = [
     ("gov_10a_taxag", "/taxes/"), ("cei_wm", "/waste-and-recycling/"), ("env_ac_cur", "/waste-and-recycling/"),
     ("env_wasmun", "/waste-and-recycling/"),
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
-    ("nrg_pc_", "/electricity-prices/"),
+    ("nrg_pc_", "/electricity-prices/"), ("nrg_cb_pem", "/electricity-prices/"),
     ("prc_hpi", "/house-prices/"), ("ilc_", "/poverty-and-inequality/"),
     ("nrg_pc_", "/electricity-prices/"), ("spr_exp_pens", "/pensions/"),
 ]

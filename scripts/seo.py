@@ -194,14 +194,15 @@ DATASETS = {
         "name": "Electricity prices in Bulgaria: wholesale, household and business",
         "description": "Monthly and daily day-ahead electricity prices on Bulgaria's power exchange (IBEX), "
                        "prices in neighboring countries, and household and business electricity prices "
-                       "compared with the EU, from Eurostat.",
-        "keywords": ["electricity prices", "IBEX", "power exchange", "energy", "Bulgaria", "EU"],
+                       "and the share of renewables compared with the EU, from Eurostat.",
+        "keywords": ["electricity prices", "IBEX", "power exchange", "renewables", "solar", "energy", "Bulgaria", "EU"],
         "sources": [({"@type": "Organization", "name": "Independent Bulgarian Energy Exchange",
                       "url": "https://ibex.bg"}, "https://ibex.bg/"),
                     ({"@type": "Organization", "name": "Ember", "url": "https://ember-energy.org"},
                      "https://ember-energy.org/data/european-wholesale-electricity-price-data"),
-                    (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205")],
-        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv"],
+                    (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205"),
+                    (EUROSTAT, "nrg_cb_pem")],
+        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv", "electricity-by-source.csv"],
         "chart": "electricity-wholesale",
     },
     "/household-energy-prices/": {
