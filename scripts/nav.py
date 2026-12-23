@@ -61,6 +61,7 @@ ICONS = {
     "credit-card": '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
     "share": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
     "plug": '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
     "scale": '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
     # house prices, poverty, forecasts (Lucide "house", "hand-heart", "telescope")
@@ -96,6 +97,7 @@ TOPICS = [
         ("basket", "Shopping basket", "/shopping-basket/", "basket"),
         ("houseprices", "House prices", "/house-prices/", "home"),
         ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
+        ("householdenergy", "Household energy prices", "/household-energy-prices/", "flame"),
     ]},
     {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
      "intro": "What people in Bulgaria earn, what an hour of work costs employers, how many are out of work and how many jobs employers "

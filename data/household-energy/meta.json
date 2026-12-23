@@ -1,0 +1,35 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "cpi_all": {
+      "dataset": "prc_hicp_minr",
+      "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+      "series": "All items, index, 2025 = 100",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&coicop18=TOTAL&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "cpi_electricity": {
+      "dataset": "prc_hicp_minr",
+      "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+      "series": "Electricity, index, 2025 = 100",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&coicop18=CP0451&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "cpi_heating": {
+      "dataset": "prc_hicp_minr",
+      "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+      "series": "Other energy for heating and cooling, index, 2025 = 100",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&coicop18=CP0455&sinceTimePeriod=2015-01&geo=BG&lang=EN"
+    },
+    "price_pps": {
+      "dataset": "nrg_pc_204",
+      "dataset_label": "Electricity prices for household consumers - half-yearly data",
+      "series": "Households using 2,500 to 4,999 kWh a year, all taxes included, PPS per kWh",
+      "eurostat_updated": "2026-10-19T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?siec=E7000&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=PPS&sinceTimePeriod=2015-S1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-17T11:00:00+0100",
+  "retrieved": "2026-12-23"
+}

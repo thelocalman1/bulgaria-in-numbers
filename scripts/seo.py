@@ -204,6 +204,17 @@ DATASETS = {
         "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv"],
         "chart": "electricity-wholesale",
     },
+    "/household-energy-prices/": {
+        "name": "Household electricity and district heating prices in Bulgaria",
+        "description": "What homes in Bulgaria pay for electricity by day and night and for district heating in "
+                       "each city, set by the energy regulator KEVR, with the price history and an EU comparison from Eurostat.",
+        "keywords": ["electricity prices", "heating prices", "KEVR", "district heating", "households", "Bulgaria"],
+        "sources": [({"@type": "GovernmentOrganization", "name": "Energy and Water Regulatory Commission",
+                      "url": "https://www.dker.bg"}, "https://www.dker.bg/"),
+                    (EUROSTAT, "prc_hicp_minr"), (EUROSTAT, "nrg_pc_204")],
+        "csv": ["household-electricity-tariffs.csv", "district-heating-prices.csv", "household-energy-eurostat.csv"],
+        "chart": "household-energy-index",
+    },
     "/road-safety/": {
         "name": "Road deaths in Bulgaria compared with the EU",
         "description": "People killed on Bulgaria's roads each year and relative to population compared "

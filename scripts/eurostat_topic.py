@@ -73,6 +73,8 @@ def _age(period: str, now: datetime) -> float:
     """Years between a period ('2025', '2026-08', or the last month of '2026-Q3') and now."""
     if "-Q" in period:
         return now.year - int(period[:4]) + (now.month - 3 * int(period[-1])) / 12
+    if "-S" in period:
+        return now.year - int(period[:4]) + (now.month - 6 * int(period[-1])) / 12
     if len(period) == 7:
         return now.year - int(period[:4]) + (now.month - int(period[5:])) / 12
     return now.year - int(period[:4])

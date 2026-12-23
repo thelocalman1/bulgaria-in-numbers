@@ -81,7 +81,7 @@ TOPIC_TAGS = {
     "ai-use": ["#AI", "#Innovation"], "migration": ["#Migration", "#Population"],
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
     "state-budget": ["#Budget", "#PublicFinance"],
-    "electricity-prices": ["#Electricity", "#Energy"],
+    "electricity-prices": ["#Electricity", "#Energy"], "household-energy": ["#Electricity", "#Energy"],
     "economic-growth": ["#Economy", "#GDP"], "labor-costs": ["#Jobs", "#LabourMarket"],
     "construction": ["#Construction", "#Economy"],
     "taxes": ["#Taxes", "#Economy"], "waste-and-recycling": ["#Recycling", "#Environment"],
