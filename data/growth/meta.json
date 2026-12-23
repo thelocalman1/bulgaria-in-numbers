@@ -5,21 +5,21 @@
       "dataset": "namq_10_gdp",
       "dataset_label": "Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data",
       "series": "Gross domestic product at market prices (B1GQ), chain linked volumes, percentage change on the same quarter of the previous year, seasonally and calendar adjusted",
-      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?na_item=B1GQ&unit=CLV_PCH_SM&s_adj=SCA&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     },
     "gdp_qoq": {
       "dataset": "namq_10_gdp",
       "dataset_label": "Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data",
       "series": "Gross domestic product at market prices (B1GQ), chain linked volumes, percentage change on the previous quarter, seasonally and calendar adjusted",
-      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     },
     "gdp_meur": {
       "dataset": "namq_10_gdp",
       "dataset_label": "Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data",
       "series": "Gross domestic product at market prices (B1GQ), current prices, million euro, unadjusted",
-      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?na_item=B1GQ&unit=CP_MEUR&s_adj=NSA&sinceTimePeriod=2005&geo=BG&lang=EN"
     },
     "employment_yoy": {
@@ -37,6 +37,6 @@
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_pe?na_item=EMP_DC&s_adj=SCA&unit=THS_PER&sinceTimePeriod=2005&geo=BG&lang=EN"
     }
   },
-  "eurostat_updated": "2026-12-18T11:00:00+0100",
+  "eurostat_updated": "2026-12-23T11:00:00+0100",
   "retrieved": "2026-12-23"
 }

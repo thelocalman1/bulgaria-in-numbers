@@ -2880,6 +2880,7 @@ output_yoy,HR,2026-06,3.9,p
 output_yoy,HR,2026-07,2.7,p
 output_yoy,HR,2026-08,2.6,p
 output_yoy,HR,2026-09,1.5,p
+output_yoy,HR,2026-10,0.9,p
 output_yoy,HU,2005-01,5.4,
 output_yoy,HU,2005-02,20.8,
 output_yoy,HU,2005-03,0.5,
@@ -8381,6 +8382,7 @@ output_mom,HR,2026-06,0.7,p
 output_mom,HR,2026-07,-0.1,p
 output_mom,HR,2026-08,0.1,p
 output_mom,HR,2026-09,-0.1,p
+output_mom,HR,2026-10,-0.4,p
 output_mom,HU,2005-01,2.9,
 output_mom,HU,2005-02,5.5,
 output_mom,HU,2005-03,-10.8,
@@ -13882,6 +13884,7 @@ output_index,HR,2026-06,137.9,p
 output_index,HR,2026-07,137.7,p
 output_index,HR,2026-08,137.9,p
 output_index,HR,2026-09,137.7,p
+output_index,HR,2026-10,137.1,p
 output_index,HU,2005-01,78.7,
 output_index,HU,2005-02,83,
 output_index,HU,2005-03,74,
