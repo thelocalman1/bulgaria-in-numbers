@@ -20,6 +20,7 @@ import analysis_explosions
 import analysis_home_prices
 import analysis_inflation_nov
 import analysis_food_prices
+import analysis_labor_costs
 import analysis_rail
 import analysis_recycling
 import analysis_renewables
@@ -28,7 +29,7 @@ import embed
 import seo
 import nav
 
-ARTICLES = [analysis_recycling, analysis_road_deaths, analysis_home_prices, analysis_electricity, analysis_budget_debt, analysis_current_account, analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
+ARTICLES = [analysis_labor_costs, analysis_recycling, analysis_road_deaths, analysis_home_prices, analysis_electricity, analysis_budget_debt, analysis_current_account, analysis_inflation_nov, analysis_rail, analysis_food_prices, analysis_explosions]
 
 # Finished articles waiting for their date. The first build on or after PUBLISHED (UTC) adds them, so
 # they go live without a merge that day. SHOW_SCHEDULED=1 shows them early in a local preview.
