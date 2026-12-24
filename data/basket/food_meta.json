@@ -4,6 +4,6 @@
   "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
   "series": "CP01 Food and non-alcoholic beverages, annual rate of change (RCH_A)",
   "eurostat_updated": "2026-12-17T11:00:00+0100",
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=RCH_A&coicop18=CP01&sinceTimePeriod=2015-01&lang=EN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EA&geo=EU27_2020"
 }

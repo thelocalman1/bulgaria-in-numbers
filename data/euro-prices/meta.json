@@ -31,6 +31,6 @@
     }
   },
   "eurostat_updated": "2026-12-17T11:00:00+0100",
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&sinceTimePeriod=2022-01&lang=EN&geo=BG&geo=EA&geo=HR"
 }

@@ -1,7 +1,7 @@
 {
   "institution": "Eurostat",
   "euro_area_code": "EA21",
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "debt_quarterly": {
     "dataset": "gov_10q_ggdebt",
     "dataset_label": "Quarterly government debt",
@@ -35,7 +35,7 @@
     ],
     "query_url": "https://api.imf.org/external/sdmx/2.1/data/IMF.RES,WEO/BGR.GGXWDG_NGDP+GGXCNL_NGDP.A",
     "page": "https://data.imf.org/en/datasets/IMF.RES:WEO",
-    "retrieved": "2026-12-23",
+    "retrieved": "2026-12-24",
     "latest_actual": {
       "balance": "2025",
       "debt": "2025"

@@ -19,7 +19,7 @@
     "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/rail_tf_trainmv?unit=THS_TRKM&train=TOTAL&sinceTimePeriod=2010&lang=EN"
   },
   "eurostat_updated": "2026-12-16T11:00:00+0100",
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "nsi": {
     "institution": "National Statistical Institute (NSI)",
     "files": [
@@ -35,6 +35,6 @@
       "https://www.nsi.bg/en/statistical-data/367/1044"
     ],
     "file_last_modified": "Wed, 27 May 2026 07:12:12 GMT",
-    "retrieved": "2026-12-23"
+    "retrieved": "2026-12-24"
   }
 }
