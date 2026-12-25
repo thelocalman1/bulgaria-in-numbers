@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-24",
+ "last_post_day": "2026-12-25",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -228,6 +228,7 @@
   "/analysis/food-prices-markups-bulgaria/",
   "/analysis/plant-explosions-bulgaria/",
   "/analysis/recycling-2024/",
-  "/analysis/labor-costs-2026/"
+  "/analysis/labor-costs-2026/",
+  "/analysis/renewables-q3-2026/"
  ]
 }
