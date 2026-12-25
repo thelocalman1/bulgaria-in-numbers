@@ -1,6 +1,6 @@
 {
   "institution": "Eurostat",
-  "retrieved": "2026-12-24",
+  "retrieved": "2026-12-25",
   "household": {
     "dataset": "nrg_pc_204",
     "dataset_label": "Electricity prices for household consumers - bi-annual data",
@@ -19,7 +19,7 @@
     "url": "https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_monthly.csv",
     "page": "https://ember-energy.org/data/european-wholesale-electricity-price-data",
     "license": "CC BY 4.0",
-    "retrieved": "2026-12-24"
+    "retrieved": "2026-12-25"
   },
   "eurostat_updated": "2026-10-19T23:00:00+0200"
 }

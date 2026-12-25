@@ -4,6 +4,6 @@
   "dataset_label": "Population change - Demographic balance and crude rates at national level",
   "series": "JAN, LBIRTH, DEATH, NATGROW, CNMIGRAT, NATGROWRT, CNMIGRATRT",
   "eurostat_updated": "2026-11-26T11:00:00+0100",
-  "retrieved": "2026-12-24",
+  "retrieved": "2026-12-25",
   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=JAN&indic_de=LBIRTH&indic_de=DEATH&indic_de=NATGROW&indic_de=CNMIGRAT&indic_de=NATGROWRT&indic_de=CNMIGRATRT&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&sinceTimePeriod=1960&lang=EN"
 }
