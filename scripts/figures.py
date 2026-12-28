@@ -551,7 +551,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
-                "taxes": "Taxes as a share of GDP", "waste": "Municipal waste recycled",
+                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

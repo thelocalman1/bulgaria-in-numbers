@@ -128,6 +128,8 @@ SOURCES = [
     Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
     Source("taxes", "fetch_taxes.py", ("gov_10a_taxag",), watch=r"/taxes/",
            paths=("scripts/eurostat_topic.py",)),
+    # The Commission replaces its yearly file each autumn, without a feed; the daily full check finds it.
+    Source("eumoney", "fetch_eu_money.py", daily_only=True),
     Source("waste", "fetch_waste.py", ("cei_wm011", "env_ac_cur", "env_wasmun"), watch=r"/waste-and-recycling/",
            paths=("scripts/eurostat_topic.py",)),
     Source("health", "fetch_health.py", ("demo_mlexpec", "hlth_sha11_hf", "demo_minfind", "hlth_silc_08",

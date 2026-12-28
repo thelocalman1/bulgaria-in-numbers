@@ -131,6 +131,7 @@ RELEASED = {
     "construction": ("Construction", "hammer",
                      lambda: _iso(_meta("construction")["series"]["output_yoy"]["eurostat_updated"])),
     "taxes": ("Taxes", "receipt", lambda: _iso(_meta("taxes")["series"]["total"]["eurostat_updated"])),
+    "eu-money": ("EU money", "arrows", lambda: _meta("eu-money").get("file_date") or _meta("eu-money")["retrieved"]),
     "waste-and-recycling": ("Waste and recycling", "recycle",
                             lambda: _iso(_meta("waste")["series"]["municipal_recycling"]["eurostat_updated"])),
     "house-prices": ("House prices", "home", lambda: _iso(_meta("house-prices")["eurostat_updated"])),
