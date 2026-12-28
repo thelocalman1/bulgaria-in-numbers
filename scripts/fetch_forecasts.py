@@ -19,6 +19,11 @@ copy and the run prints a warning):
 3. World Bank Global Economic Prospects (API source 27): NYGDPMKTPKDZ (real GDP growth);
    observations with status "F" are forecasts.
 
+4. Bulgarian National Bank, "Macroeconomic Forecast" (PDF, four editions a year, Bulgarian file
+   because the English one comes weeks later): the table of main indicators, for real GDP
+   growth, HICP inflation (average and end of year), unemployment and the current account
+   (% of GDP). The first year in the table is the last actual one.
+
 Exit codes: 0 = data OK, 1 = every source failed, 2 = validation failed.
 On a non-zero exit nothing is written, so nothing gets published.
 """
@@ -27,11 +32,16 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
+import subprocess
 import sys
+import tempfile
 import time
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -66,7 +76,18 @@ IMF_PAGE = "https://data.imf.org/en/datasets/IMF.RES:WEO"
 WB_URL = "https://api.worldbank.org/v2/country/BGR/indicator/NYGDPMKTPKDZ?source=27&format=json&per_page=100"
 WB_PAGE = "https://www.worldbank.org/en/publication/global-economic-prospects"
 
-RANGES = {"gdp_growth": (-15.0, 15.0), "inflation": (-5.0, 40.0), "unemployment": (1.0, 25.0),
+# The "e" of "forecast" in BNB's file names is a Cyrillic letter (%D0%B5).
+BNB_URL = ("https://www.bnb.bg/bnbweb/groups/public/documents/bnb_publication/"
+           "pub_mac_for%D0%B5cast_{year}_{no:02d}_bg.pdf")
+BNB_PAGE = ("https://www.bnb.bg/AboutUs/ResearchAndPublications/PubPeriodical/"
+            "PubP_MacroeconomicForecast/index.htm?toLang=_EN")
+BNB_ROWS = {"gdp_growth": r"БВП по постоянни цени", "inflation": r"ХИПЦ \(?средно за периода",
+            "inflation_end": r"ХИПЦ \(?в края на периода", "unemployment": r"Равнище на безработица",
+            "current_account": r"Текуща сметка на платежния баланс"}
+BNB_MONTHS = ["януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември",
+              "октомври", "ноември", "декември"]
+
+RANGES = {"gdp_growth": (-15.0, 15.0), "inflation": (-5.0, 40.0), "inflation_end": (-5.0, 40.0), "unemployment": (1.0, 25.0),
           "balance": (-20.0, 10.0), "debt": (5.0, 200.0), "current_account": (-30.0, 20.0)}
 MAX_VINTAGE_DAYS = 400   # every source must have published a forecast within this many days
 
@@ -166,13 +187,86 @@ def parse_wb(blob: bytes) -> tuple[list[dict], dict]:
     return rows, {"last_updated": doc[0].get("lastupdated", ""), "indicator_name": doc[1][0]["indicator"]["value"]}
 
 
+def pdf_text(blob: bytes) -> str:
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(blob)
+        f.flush()
+        return subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", f.name, "-"], capture_output=True,
+                              check=True).stdout.decode("utf-8")
+
+
+def parse_bnb(text: str) -> tuple[list[dict], dict]:
+    m = re.search(r"\b(" + "|".join(BNB_MONTHS) + r")\s+(20\d\d)\b", text, re.I)
+    if not m:
+        raise ValidationError("BNB: no edition date on the title page.")
+    edition = f"{m[2]}-{BNB_MONTHS.index(m[1].lower()) + 1:02d}"
+    as_of = re.search(r"изготвена\s+към\s+(\d{1,2})\s+(" + "|".join(BNB_MONTHS) + r")\s+(20\d\d)", text, re.I)
+    pages = [p for p in text.split("\f") if all(re.search(rx, p) for rx in BNB_ROWS.values())
+             and len(re.findall(r"\d\.\d", p)) > 60]
+    if len(pages) != 1:
+        raise ValidationError(f"BNB: {len(pages)} pages look like the table of main indicators.")
+    lines = [ln for ln in pages[0].splitlines() if ln.strip()]
+    years = next((y for y in (re.findall(r"(20\d\d) г\.", ln) for ln in lines) if len(y) >= 3), None)
+    if not years or [int(y) for y in years] != list(range(int(years[0]), int(years[0]) + len(years))):
+        raise ValidationError(f"BNB: unexpected years in the table: {years}.")
+    rows = []
+    for ind, rx in BNB_ROWS.items():
+        at = [i for i, ln in enumerate(lines) if re.search(rx, ln)]
+        if len(at) != 1:
+            raise ValidationError(f"BNB: {len(at)} rows for {ind}.")
+        # A raised footnote mark can push the figures to the line below the name.
+        for ln in lines[at[0]: at[0] + 2]:
+            vals = re.findall(r"[-−–]?\d+\.\d", ln)
+            if vals:
+                break
+        if len(vals) != len(years):
+            raise ValidationError(f"BNB: {len(vals)} figures for {ind}, {len(years)} years.")
+        rows += [{"source": "bnb", "geo": "BG", "indicator": ind, "period": y,
+                  "value": float(re.sub("[−–]", "-", v)), "projection": "1" if i else ""}
+                 for i, (y, v) in enumerate(zip(years, vals))]
+    if years[1] != edition[:4]:
+        raise ValidationError(f"BNB: edition of {edition}, but the first forecast year is {years[1]}.")
+    info = {"edition": edition}
+    if as_of:
+        info["prepared"] = f"{as_of[3]}-{BNB_MONTHS.index(as_of[2].lower()) + 1:02d}-{int(as_of[1]):02d}"
+    return rows, info
+
+
+def newest_bnb(today: date) -> tuple[bytes, dict]:
+    """The newest edition: they are numbered 01 to 04 within a year."""
+    for year in (today.year, today.year - 1):
+        for no in (4, 3, 2, 1):
+            url = BNB_URL.format(year=year, no=no)
+            for i in range(3):
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": "bulgaria-in-numbers/1.0"})
+                    with urllib.request.urlopen(req, timeout=60) as r:
+                        stamp = parsedate_to_datetime(r.headers["Last-Modified"]).date().isoformat()
+                        return r.read(), {"file_date": stamp, "query_url": url}
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:
+                        break
+                    if i == 2:
+                        raise
+                    time.sleep(10)
+    raise ValidationError("BNB: no edition found for this year or last year.")
+
+
+def read_bnb(today: date) -> tuple[list[dict], dict]:
+    blob, where = newest_bnb(today)
+    rows, info = parse_bnb(pdf_text(blob))
+    return rows, {**info, **where}
+
+
 def vintage(src: str, info: dict) -> str:
-    return {"ec": info.get("files_dated", ""), "imf": info.get("publication_date", ""),
+    return {"bnb": info.get("file_date", ""), "ec": info.get("files_dated", ""), "imf": info.get("publication_date", ""),
             "wb": info.get("last_updated", "")}[src]
 
 
 def validate(rows: list[dict], infos: dict, today: date) -> None:
-    for src in ("ec", "imf", "wb"):
+    # The BNB forecast was added later; a run that has never read it goes on without it.
+    have_bnb = any(r["source"] == "bnb" for r in rows)
+    for src in ("ec", "imf", "wb") + (("bnb",) if have_bnb else ()):
         sub = [r for r in rows if r["source"] == src]
         if not sub:
             raise ValidationError(f"No rows from {src}.")
@@ -205,6 +299,7 @@ def main() -> int:
     old_rows, old_meta = load_old()
     rows, infos, failed = [], {}, []
     readers = [("ec", lambda: parse_ameco(download(AMECO_URL)), AMECO_URL),
+               ("bnb", lambda: read_bnb(now.date()), BNB_PAGE),
                ("imf", lambda: parse_imf(download(IMF_URL, "application/vnd.sdmx.data+csv").decode("utf-8")), IMF_URL),
                ("wb", lambda: parse_wb(download(WB_URL)), WB_URL)]
     for src, read, url in readers:
@@ -235,11 +330,13 @@ def main() -> int:
     pages = {"ec": (AMECO_URL, AMECO_PAGE), "imf": (IMF_URL, IMF_PAGE), "wb": (WB_URL, WB_PAGE)}
     for src, (q, p) in pages.items():
         infos[src] = {**infos.get(src, {}), "query_url": q, "page": p}
+    if "bnb" in infos:
+        infos["bnb"]["page"] = BNB_PAGE
     meta = {"sources": infos, "retrieved": now.strftime("%Y-%m-%d")}
     META_PATH.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
     for src in failed:
         print(f"::warning::{src} forecasts could not be read; kept the last stored copy.")
-    for src in ("ec", "imf", "wb"):
+    for src in infos:
         nxt = [r for r in rows if r["source"] == src and r["geo"] == "BG" and r["indicator"] == "gdp_growth"
                and r["period"] == str(now.year + 1)]
         print(f"{src} GDP growth forecast {now.year + 1}: {nxt[0]['value'] if nxt else 'n/a'} "

@@ -1,0 +1,28 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "people": {
+      "dataset": "migr_asytpsm",
+      "dataset_label": "Beneficiaries of temporary protection at the end of the month by citizenship, age and sex - monthly data",
+      "series": "people under temporary protection at the end of the month, all citizenships",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asytpsm?unit=PER&citizen=TOTAL&sex=T&age=TOTAL&sinceTimePeriod=2024-02&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "ukrainians": {
+      "dataset": "migr_asytpsm",
+      "dataset_label": "Beneficiaries of temporary protection at the end of the month by citizenship, age and sex - monthly data",
+      "series": "people under temporary protection at the end of the month, citizens of Ukraine",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asytpsm?unit=PER&citizen=UA&sex=T&age=TOTAL&sinceTimePeriod=2024-02&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "rate": {
+      "dataset": "migr_asytpspop",
+      "dataset_label": "Beneficiaries of temporary protection by citizenship - per thousand persons",
+      "series": "people under temporary protection per 1,000 residents, all citizenships",
+      "eurostat_updated": "2026-12-22T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/migr_asytpspop?citizen=TOTAL&sinceTimePeriod=2024-02&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-23T11:00:00+0100",
+  "retrieved": "2026-12-28"
+}

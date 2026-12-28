@@ -386,7 +386,7 @@ def _fc(src: str, ind: str, name: str):
         raise ValueError(f"no {src} {ind} for {y}")
     s = meta["sources"][src]
     return ("economy", name, pf.show(ind, d[y]["value"]), f"{pf.SOURCES[src]} forecast for {y}",
-            {"label": f"{pf.SOURCES[src]}, {'AMECO' if src == 'ec' else 'World Economic Outlook' if src == 'imf' else 'Global Economic Prospects'}",
+            {"label": f"{pf.SOURCES[src]}, {'AMECO' if src == 'ec' else 'Macroeconomic Forecast' if src == 'bnb' else 'World Economic Outlook' if src == 'imf' else 'Global Economic Prospects'}",
              "url": s["page"], "retrieved": s.get("retrieved", meta["retrieved"])}, "/economic-forecasts/")
 
 
@@ -502,12 +502,43 @@ def heating_sofia():
             "One megawatt-hour of heat, before VAT", {"label": f"KEVR, Decision {r['decision']}", "url": r["url"], "retrieved": c["kevr"]["retrieved"]}, m.PATH)
 
 
-EXTRAS = [heating_sofia, renewable_electricity, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
+def bnb_growth():
+    return _fc("bnb", "gdp_growth", "BNB growth forecast")
+
+
+def bnb_inflation():
+    return _fc("bnb", "inflation", "BNB inflation forecast")
+
+
+def temporary_protection():
+    import protection as m
+    if not m.available():
+        return None
+    by, meta = m.load()
+    p = m.latest(by)
+    v = next(r["value"] for r in by[("people", "BG")] if r["period"] == p)
+    return ("people", "People under temporary protection", whole(v),
+            f"People under temporary protection in Bulgaria, nearly all from Ukraine, {month_name(p)}",
+            eurostat_src("migr_asytpsm", meta["retrieved"]), "/migration/#temporary-protection")
+
+
+def renewable_all_energy():
+    import renewable_energy as m
+    if not m.available():
+        return None
+    by, meta = m.load()
+    y = m.latest(by)
+    v = next(r["value"] for r in by[("overall", "BG")] if r["period"] == y)
+    return ("prices", "Renewables in all energy", pct(v), f"Share of all energy used that came from renewable sources, {y}",
+            eurostat_src(m.DATASET, meta["retrieved"]), "/electricity-prices/#all-energy")
+
+
+EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
-          births, deaths, natural_change, immigrants, emigrants,
+          births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, recycled_materials, municipal_waste, imf_growth, wb_growth, ec_inflation,
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 

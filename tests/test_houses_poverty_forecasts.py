@@ -117,6 +117,23 @@ class Forecasts(unittest.TestCase):
         with self.assertRaises(ff.ValidationError):
             ff.validate(rows, infos, date(2027, 9, 1))
 
+    def test_bnb_table(self):
+        # SYNTHETIC figures; one row has its numbers on the next line, as in the real PDFs.
+        filler = "\n".join("  Друг показател  1.0  2.0  3.0  4.0" for _ in range(12))
+        text = ("Макроикономическа\nпрогноза\nДЕКЕМВРИ\n\n2026\nизготвена към 2 декември 2026 г.\f"
+                "Годишен темп (%)  2025 г.  2026 г. п  2027 г. п  2028 г. п\n"
+                "БВП по постоянни цени1  1.1  1.2  1.3  -1.4\nХИПЦ средно за периода  2.1  2.2  2.3  2.4\n"
+                "ХИПЦ в края на периода  3.1  3.2  3.3  3.4\nРавнище на безработица (в %)  1\n   4.1  4.2  4.3  4.4\n"
+                "Текуща сметка на платежния баланс  -5.1  -5.2  -5.3  -5.4\n" + filler)
+        rows, info = ff.parse_bnb(text)
+        self.assertEqual(info, {"edition": "2026-12", "prepared": "2026-12-02"})
+        got = {(r["indicator"], r["period"]): (r["value"], r["projection"]) for r in rows}
+        self.assertEqual(got[("gdp_growth", "2028")], (-1.4, "1"))
+        self.assertEqual(got[("inflation", "2025")], (2.1, ""))
+        self.assertEqual(got[("unemployment", "2026")], (4.2, "1"))
+        with self.assertRaises(ff.ValidationError):
+            ff.parse_bnb(text.replace("  2.4", ""))
+
     def test_headline_year(self):
         by = {("ec", "BG", "gdp_growth"): {"2026": {}, "2027": {}, "2028": {}}}
         self.assertEqual(page_forecasts.headline_year(by, date(2026, 12, 20)), "2027")

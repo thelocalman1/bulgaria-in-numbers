@@ -13,6 +13,7 @@ from collections import defaultdict
 import embed
 import nav
 import power_mix
+import renewable_energy
 import ranks
 import viz
 from chart import line_chart
@@ -305,6 +306,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Cents per kWh, {e(half(hp))}, from the lowest price to the highest.{ranks.missing(hrank, half_short(hp))}</p>
   </section>
 {power_mix.section(PATH, fmt_date) if power_mix.available() else ""}
+{renewable_energy.section(PATH, fmt_date) if renewable_energy.available() else ""}
 
   <section class="block two">
     <div>
@@ -343,6 +345,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Household prices</dt><dd>Eurostat, <a href="{BROWSER.format(hm['dataset'])}">{e(hm.get('dataset_label') or hm['dataset'])}</a>, code {e(hm['dataset'])}, band DC (2,500 to 4,999 kWh), all taxes and levies included, EUR. Updated by Eurostat {fmt_date(hm.get('eurostat_updated', ''))}. <a href="{e(hm['query_url'])}">API query</a></dd>
       <dt>Business prices</dt><dd>Eurostat, <a href="{BROWSER.format(bm['dataset'])}">{e(bm.get('dataset_label') or bm['dataset'])}</a>, code {e(bm['dataset'])}, band IC (500 to 1,999 MWh), excluding VAT and other recoverable taxes, EUR. <a href="{e(bm['query_url'])}">API query</a></dd>
       {power_mix.source_row(fmt_date) if power_mix.available() else ""}
+      {renewable_energy.source_row(fmt_date) if renewable_energy.available() else ""}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Monthly IBEX averages, percentage changes and rankings are our calculation.</p>

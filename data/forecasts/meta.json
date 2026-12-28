@@ -21,6 +21,14 @@
       "query_url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
       "page": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en"
     },
+    "bnb": {
+      "edition": "2026-12",
+      "prepared": "2026-12-02",
+      "file_date": "2026-12-23",
+      "query_url": "https://www.bnb.bg/bnbweb/groups/public/documents/bnb_publication/pub_mac_for%D0%B5cast_2026_04_bg.pdf",
+      "retrieved": "2026-12-28",
+      "page": "https://www.bnb.bg/AboutUs/ResearchAndPublications/PubPeriodical/PubP_MacroeconomicForecast/index.htm?toLang=_EN"
+    },
     "imf": {
       "latest_actual": {
         "current_account": "2025",

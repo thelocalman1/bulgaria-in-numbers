@@ -104,6 +104,7 @@ RELEASED = {
                       lambda: _iso(_meta("vacancies")["eurostat_updated"])),
     "migration": ("Migration", "plane",
                   lambda: parsedate_to_datetime(_meta("migration")["age"]["file_last_modified"]).date().isoformat()),
+    "temporary-protection": ("Migration", "plane", lambda: _iso(_meta("protection")["eurostat_updated"])),
     # BNB's file stamp can be a day before the release, so the "data as of" date in its footnote wins.
     "trade": ("Trade and investment", "ship",
               lambda: (datetime.strptime(_meta("trade")["bop"]["as_of"], "%d %B %Y").date().isoformat()
@@ -136,6 +137,8 @@ RELEASED = {
     "poverty": ("Poverty and inequality", "hand-heart",
                 lambda: _iso(_meta("poverty")["datasets"]["poverty"]["eurostat_updated"])),
     "economic-forecasts": ("Economic forecasts", "telescope", lambda: _meta("forecasts")["sources"]["ec"]["files_dated"]),
+    "bnb-forecast": ("Economic forecasts", "telescope",
+                     lambda: _meta("forecasts")["sources"]["bnb"]["file_date"]),
     "ai-use": ("Innovation and AI", "lightbulb", lambda: _iso(_meta("innovation")["ai"]["eurostat_updated"])),
     "health": ("Health", "heart-pulse", lambda: _iso(_meta("health")["series"]["life_expectancy_T"]["eurostat_updated"])),
     "education": ("Education", "graduation-cap",

@@ -1,0 +1,35 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "overall": {
+      "dataset": "nrg_ind_ren",
+      "dataset_label": "Renewable energy share",
+      "series": "Renewables in gross final energy consumption (REN), percent",
+      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?unit=PC&nrg_bal=REN&sinceTimePeriod=2004&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "electricity": {
+      "dataset": "nrg_ind_ren",
+      "dataset_label": "Renewable energy share",
+      "series": "Renewables in electricity consumption (REN_ELC), percent",
+      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?unit=PC&nrg_bal=REN_ELC&sinceTimePeriod=2004&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "heating": {
+      "dataset": "nrg_ind_ren",
+      "dataset_label": "Renewable energy share",
+      "series": "Renewables in heating and cooling (REN_HEAT_CL), percent",
+      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?unit=PC&nrg_bal=REN_HEAT_CL&sinceTimePeriod=2004&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "transport": {
+      "dataset": "nrg_ind_ren",
+      "dataset_label": "Renewable energy share",
+      "series": "Renewables in transport (REN_TRA), percent",
+      "eurostat_updated": "2026-12-18T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ind_ren?unit=PC&nrg_bal=REN_TRA&sinceTimePeriod=2004&geo=BG&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-18T11:00:00+0100",
+  "retrieved": "2026-12-28"
+}
