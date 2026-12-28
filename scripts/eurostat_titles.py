@@ -68,4 +68,7 @@ TITLES = {
     "tran_sf_roadus": "Persons killed in road accidents by age, sex and category of persons involved",
     "trng_lfse_01": "Participation rate in education and training (last 4 weeks)",
     "une_rt_m": "Unemployment by sex and age - monthly data",
+    "migr_asytpsm": "Beneficiaries of temporary protection at the end of the month by citizenship, age and sex - monthly data",
+    "migr_asytpspop": "Beneficiaries of temporary protection by citizenship - per thousand persons",
+    "nrg_ind_ren": "Renewable energy share",
 }
