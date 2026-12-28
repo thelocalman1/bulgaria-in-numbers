@@ -212,11 +212,21 @@
    "label": "Renewable share of electricity generation, Q3 2026",
    "day": "2026-12-23",
    "figure": "40.4%"
+  },
+  "temporary-protection": {
+   "label": "People under temporary protection in Bulgaria, October 2026",
+   "day": "2026-12-28",
+   "figure": "82,765"
+  },
+  "bnb-forecast": {
+   "label": "Bulgarian National Bank growth forecast for 2027, December 2026 edition",
+   "day": "2026-12-28",
+   "figure": "+2.3%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-28": 1
+  "2026-12-28": 3
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
