@@ -1031,7 +1031,7 @@ def card_forecasts() -> dict | None:
     by, meta = pf.load()
     y = pf.headline_year(by)
     lead, rest = pf.sentences(by, meta, y)
-    bars = [{"name": {"ec": "EU Commission", "bnb": "Bulgarian National Bank"}.get(s, pf.SOURCES[s]), "value": by[(s, "BG", "gdp_growth")][y]["value"], "accent": s == "ec"}
+    bars = [{"name": {"ec": "EU Commission", "bnb": "BNB (Bulgaria)"}.get(s, pf.SOURCES[s]), "value": by[(s, "BG", "gdp_growth")][y]["value"], "accent": s == "ec"}
             for s in pf.SOURCES if y in by.get((s, "BG", "gdp_growth"), {})]
     return {
         "slug": "economic-forecasts", "path": pf.PATH, "kicker": "Economy",
@@ -1098,6 +1098,27 @@ def card_taxes() -> dict | None:
                        lambda t: f"{t:g}%", kicker="Money and debt")
 
 
+def card_eu_money() -> dict | None:
+    import page_eu_money as m
+    if not m.available():
+        return None
+    v, years, _meta = m.load()
+    t = m.totals(v, years)
+    lead, rest = m.sentences(v, years)
+    series = [{"name": "Received", "color": ACCENT, "points": [(y, m.received(v, y)) for y in years]},
+              {"name": "Paid in", "color": OTHER, "points": [(y, v[("BG", y, "paid")]) for y in years]}]
+    return {
+        "slug": "eu-money", "path": m.PATH, "kicker": "Money and debt",
+        "question": "How much money has Bulgaria received from the EU?",
+        "figure": f"€{t['received'] / 1000:.1f}bn", "label": f"Received from the EU, {years[0]} to {years[-1]}",
+        "sentence": rest[0],
+        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None, m.short, lambda x: f"€{x / 1000:g}bn"),
+        "caption": f"Received from the EU and paid in, per year, {years[0]} to {years[-1]}",
+        "source": "European Commission, EU spending and revenue",
+        "post": [lead] + rest[:1],
+    }
+
+
 def card_waste() -> dict | None:
     import page_waste as m
     return _bg_eu_card(m, m.RATE, "waste-and-recycling", "How much of its waste does Bulgaria recycle?", m.pct,
@@ -1157,7 +1178,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
-         card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_eu_money, card_waste, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

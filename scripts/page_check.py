@@ -41,6 +41,7 @@ PERIODS = [
     ("Interior Ministry road accidents", "/road-safety/", "road/mvr_road_monthly.csv", "period", 60),
     ("Interior Ministry crime bulletin", "/crime/", "crime/mvr_crimes_monthly.csv", "period", 95),
     ("Ember wholesale electricity", "/electricity-prices/", "electricity/wholesale_monthly_ember.csv", "period", 50),
+    ("European Commission EU spending and revenue", "/eu-money/", "eu-money/eu-money.csv", "period", 670),
     ("EC Weekly Oil Bulletin", "/fuel-prices/", "fuel/fuel_prices_weekly.csv", "period", 21),
     ("KZP shop prices", "/shopping-basket/", "basket/basket_daily.csv", "date", 5),
 ]

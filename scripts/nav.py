@@ -78,6 +78,8 @@ ICONS = {
     # taxes, waste and recycling (Lucide "receipt", "recycle")
     "receipt": '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
     "recycle": '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
+    # EU money (Lucide "arrow-left-right")
+    "arrows": '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -129,10 +131,11 @@ TOPICS = [
     ]},
     {"id": "money", "name": "Money and debt", "icon": "coins", "path": "/money-and-debt/",
      "intro": "What the Bulgarian state collects, spends and owes, what it pays out in pensions, what "
-              "loans cost and what the country owes abroad.",
+              "it gets from the EU, what loans cost and what the country owes abroad.",
      "pages": [
         ("publicfinance", "Government debt and budget", "/government-debt-and-budget/", "scale"),
         ("taxes", "Taxes", "/taxes/", "receipt"),
+        ("eumoney", "EU money", "/eu-money/", "arrows"),
         ("pensions", "Pensions", "/pensions/", "piggy-bank"),
         ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
         ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),

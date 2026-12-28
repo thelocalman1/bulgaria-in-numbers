@@ -346,6 +346,16 @@ DATASETS = {
         "csv": ["taxes.csv"],
         "chart": "taxes",
     },
+    "/eu-money/": {
+        "name": "EU money received and paid in by Bulgaria since 2007",
+        "description": "What Bulgaria has received from the EU budget and NextGenerationEU and what it has paid in, "
+                       "year by year since 2007, with a comparison of the EU countries, from the European Commission.",
+        "keywords": ["EU funds", "EU budget", "NextGenerationEU", "cohesion policy", "Bulgaria", "EU"],
+        "sources": [(EC, "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/"
+                         "2021-2027/spending-and-revenue_en")],
+        "csv": ["eu-money.csv"],
+        "chart": "eu-money",
+    },
     "/waste-and-recycling/": {
         "name": "Waste and recycling in Bulgaria compared with the EU",
         "description": "Share of municipal waste recycled in Bulgaria and every EU country, waste and landfill "

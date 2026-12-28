@@ -63,7 +63,7 @@ TILES = {
     "business": [("industry", "Industrial production", "cog"), ("construction", "Construction", "hammer"),
                  ("farm", "Farm productivity", "wheat"),
                  ("tourism", "Tourism", "luggage"), ("ai", "Innovation and AI", "lightbulb")],
-    "money": [("publicfinance", "Government debt", "scale"), ("taxes", "Taxes", "receipt"),
+    "money": [("publicfinance", "Government debt", "scale"), ("taxes", "Taxes", "receipt"), ("eumoney", "EU money", "arrows"),
               ("pensions", "Average pension", "piggy-bank"),
               ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
@@ -246,6 +246,8 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return (f"{s['value']:.1f}%", f"Young people aged 18 to 24 who left school early, {s['period']}", "/education/")
     if key == "taxes":
         return f"{s['value']:.1f}%", f"Taxes and social contributions as a share of GDP, {s['period']}", "/taxes/"
+    if key == "eumoney":
+        return f"€{s['value'] / 1000:.1f}bn", f"Received from the EU, {s['since']} to {s['period']}", "/eu-money/"
     if key == "waste":
         return f"{s['value']:.1f}%", f"Municipal waste recycled or composted, {s['period']}", "/waste-and-recycling/"
     if key == "elections":
