@@ -1,0 +1,61 @@
+{
+ "retrieved": "2026-12-28",
+ "series": {
+  "gdp_pps": {
+   "dataset": "prc_ppp_ind_1",
+   "label": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
+   "what": "GDP per person adjusted for prices, EU = 100",
+   "eurostat_updated": "2026-12-17T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=VI_PPS_EU27_2020_HAB&ppp_cat18=GDP&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "consumption_pps": {
+   "dataset": "prc_ppp_ind_1",
+   "label": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
+   "what": "Consumption per person adjusted for prices, EU = 100",
+   "eurostat_updated": "2026-12-17T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=VI_PPS_EU27_2020_HAB&ppp_cat18=A01&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "price_level": {
+   "dataset": "prc_ppp_ind_1",
+   "label": "Purchasing power parities, price level indices, nominal and real expenditures by analytical categories - based on COICOP 2018",
+   "what": "Price level of household consumption, EU = 100",
+   "eurostat_updated": "2026-12-17T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_ppp_ind_1?indic_ppp=PLI_EU27_2020&ppp_cat18=A01&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "gdp_real": {
+   "dataset": "nama_10_gdp",
+   "label": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
+   "what": "GDP in 2020 prices, million euros",
+   "eurostat_updated": "2026-12-23T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?na_item=B1GQ&unit=CLV20_MEUR&sinceTimePeriod=2006&geo=BG&geo=RO&geo=EU27_2020&lang=EN"
+  },
+  "exports": {
+   "dataset": "nama_10_gdp",
+   "label": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
+   "what": "Exports of goods and services, percent of GDP",
+   "eurostat_updated": "2026-12-23T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?na_item=P6&unit=PC_GDP&sinceTimePeriod=2006&geo=BG&geo=RO&geo=EU27_2020&lang=EN"
+  },
+  "life": {
+   "dataset": "demo_mlexpec",
+   "label": "Life expectancy by age and sex",
+   "what": "Life expectancy at birth, years",
+   "eurostat_updated": "2026-12-10T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_mlexpec?unit=YR&age=Y_LT1&sex=T&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "population": {
+   "dataset": "demo_gind",
+   "label": "Population change - Demographic balance and crude rates at national level",
+   "what": "Population on January 1",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=JAN&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "natural": {
+   "dataset": "demo_gind",
+   "label": "Population change - Demographic balance and crude rates at national level",
+   "what": "Births minus deaths",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=NATGROW&sinceTimePeriod=2007&geo=BG&lang=EN"
+  }
+ }
+}
