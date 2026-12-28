@@ -526,22 +526,10 @@ jobs:
       - name: Check HTTPS redirects
         id: https
         if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
-        run: |
-          sleep 3
-          check() {  # url, expected status, expected Location (or empty)
-            out=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$1")
-            echo "$1 -> $out"
-            [ "${out%% *}" = "$2" ] || return 1
-            [ -z "$3" ] || [ "${out#* }" = "$3" ]
-          }
-          check http://bulgariainnumbers.eu/inflation/ 301 https://bulgariainnumbers.eu/inflation/
-          check http://www.bulgariainnumbers.eu/ 301 https://bulgariainnumbers.eu/ || echo "::warning::www over http did not redirect as expected"
-          check https://bulgariainnumbers.eu/inflation/ 200 ""
-          check https://bulgariainnumbers.eu/google3ae8fc2304a2c6dd.html 200 ""
-          curl -sSI https://bulgariainnumbers.eu/ | grep -qi '^strict-transport-security' || echo "::warning::No HSTS header"
+        run: bash scripts/check_https.sh
 
       - name: Take the HTTPS rules out again if the site broke
-        if: always() && steps.https.outcome == 'failure'
+        if: always() && steps.https.outputs.broken == 'true'
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}

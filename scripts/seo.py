@@ -19,12 +19,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import SITE_DIR  # noqa: E402
+from eurostat_titles import TITLES  # noqa: E402
 
 SITE_URL = "https://bulgariainnumbers.eu"
 SITE_NAME = "Bulgaria in Numbers"
 DEFAULT_IMAGE = "/assets/og-default.png"   # 1200x630, in site_static
 DEFAULT_IMAGE_ALT = "Bulgaria in Numbers logo: three bars in white, green and red on blue"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+# Eurostat's own reuse terms: free reuse with the source acknowledged, with a few exceptions.
+EUROSTAT_LICENSE = "https://ec.europa.eu/eurostat/help/copyright-notice"
 
 EUROSTAT = {"@type": "Organization", "name": "Eurostat", "url": "https://ec.europa.eu/eurostat"}
 BNB = {"@type": "Organization", "name": "Bulgarian National Bank", "url": "https://www.bnb.bg"}
@@ -432,8 +435,13 @@ except ImportError:
 def _source(org: dict, ref: str) -> dict:
     if ref.startswith("http"):
         return {"@type": "CreativeWork", "url": ref, "creator": org}
-    return {"@type": "Dataset", "name": f"Eurostat dataset {ref}", "identifier": ref,
-            "url": databrowser(ref), "creator": org}
+    # Google reads this as a dataset of its own, so it needs a description of 50+ characters.
+    title = TITLES[ref]
+    return {"@type": "Dataset", "name": f"{title} ({ref})",
+            "description": f"Eurostat dataset {ref}: {title}. Official statistics published by Eurostat, "
+                           "the statistical office of the European Union.",
+            "identifier": ref, "url": databrowser(ref), "license": EUROSTAT_LICENSE,
+            "isAccessibleForFree": True, "creator": org}
 
 
 # Analysis articles: path -> chart slug for the preview image, headline and publication date.
