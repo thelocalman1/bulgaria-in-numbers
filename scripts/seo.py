@@ -92,10 +92,13 @@ DATASETS = {
         "name": "International migration to and from Bulgaria",
         "description": "People who moved to Bulgaria from abroad and people who moved away each year "
                        "by citizenship and age, from the National Statistical Institute, "
-                       "with net migration per thousand residents in every EU country from Eurostat.",
-        "keywords": ["migration", "emigration", "immigration", "net migration", "Bulgaria", "EU"],
-        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/208"), (EUROSTAT, "demo_gind")],
-        "csv": ["migration-international.csv", "migration-by-citizenship.csv", "migration-by-age.csv"],
+                       "with net migration per thousand residents in every EU country and people under "
+                       "temporary protection from Eurostat.",
+        "keywords": ["migration", "emigration", "immigration", "net migration", "Ukraine", "temporary protection", "Bulgaria", "EU"],
+        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/208"), (EUROSTAT, "demo_gind"),
+                    (EUROSTAT, "migr_asytpsm"), (EUROSTAT, "migr_asytpspop")],
+        "csv": ["migration-international.csv", "migration-by-citizenship.csv", "migration-by-age.csv",
+                "temporary-protection.csv"],
         "chart": "migration",
     },
     "/gdp-per-person/": {
@@ -204,8 +207,9 @@ DATASETS = {
                     ({"@type": "Organization", "name": "Ember", "url": "https://ember-energy.org"},
                      "https://ember-energy.org/data/european-wholesale-electricity-price-data"),
                     (EUROSTAT, "nrg_pc_204"), (EUROSTAT, "nrg_pc_205"),
-                    (EUROSTAT, "nrg_cb_pem")],
-        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv", "electricity-by-source.csv"],
+                    (EUROSTAT, "nrg_cb_pem"), (EUROSTAT, "nrg_ind_ren")],
+        "csv": ["electricity-wholesale-monthly.csv", "electricity-household-prices.csv", "electricity-by-source.csv",
+                "renewable-energy.csv"],
         "chart": "electricity-wholesale",
     },
     "/household-energy-prices/": {
@@ -372,11 +376,12 @@ DATASETS = {
         "chart": "poverty",
     },
     "/economic-forecasts/": {
-        "name": "Economic forecasts for Bulgaria from the European Commission, IMF and World Bank",
+        "name": "Economic forecasts for Bulgaria from the European Commission, central bank, IMF and World Bank",
         "description": "Forecasts of growth, inflation, unemployment, the budget and government debt in "
-                       "Bulgaria from the European Commission, the IMF and the World Bank, side by side.",
+                       "Bulgaria from the European Commission, the Bulgarian National Bank, the IMF and the World Bank, side by side.",
         "keywords": ["economic forecast", "GDP growth", "outlook", "IMF", "European Commission", "Bulgaria"],
         "sources": [(ECFIN, "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en"),
+                    (BNB, "https://www.bnb.bg/AboutUs/ResearchAndPublications/PubPeriodical/PubP_MacroeconomicForecast/index.htm?toLang=_EN"),
                     (IMF, "https://data.imf.org/en/datasets/IMF.RES:WEO"),
                     (WB, "https://www.worldbank.org/en/publication/global-economic-prospects")],
         "csv": ["economic-forecasts.csv"],

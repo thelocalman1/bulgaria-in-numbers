@@ -703,6 +703,54 @@ def card_migration() -> dict | None:
     }
 
 
+def card_protection() -> dict | None:
+    import page_migration as pm
+    import protection as m
+    if not pm.available() or not m.available():
+        return None
+    by, _meta = m.load()
+    p = m.latest(by)
+    lead, rest = m.sentences(by)
+    rows = [r for r in by[("people", "BG")] if r["period"] <= p]
+    return {
+        "slug": "temporary-protection", "path": pm.PATH, "kicker": "People",
+        "question": "How many people from Ukraine have protection in Bulgaria?",
+        "figure": m.num(rows[-1]["value"]),
+        "label": f"People under temporary protection in Bulgaria, {month_name(p)}",
+        "sentence": rest[1],
+        "visual": svg_lines([{"name": "Bulgaria", "color": ACCENT, "points": [(r["period"], r["value"]) for r in rows]}],
+                            lambda q: q[:4] if q.endswith("-01") else None, m.num, lambda t: f"{t / 1000:g}k" if t else "0"),
+        "caption": f"People under temporary protection, {month_name(rows[0]['period'])} to {month_name(p)}",
+        "source": "Eurostat, temporary protection (migr_asytpsm)",
+        "post": [lead] + rest[1:2],
+    }
+
+
+def card_bnb_forecast() -> dict | None:
+    import page_forecasts as pf
+    if not pf.available():
+        return None
+    by, meta = pf.load()
+    # The year after the edition's own, so the turn of the year does not make an old edition look new.
+    y = str(int(meta["sources"].get("bnb", {}).get("edition", "0000")[:4]) + 1)
+    g, i = (by.get(("bnb", "BG", k), {}) for k in ("gdp_growth", "inflation"))
+    if y not in g or y not in i:
+        return None
+    lead = (f"The Bulgarian National Bank expects the economy to grow {g[y]['value']:.1f}% in {y} and inflation to "
+            f"average {pf.pct(i[y]['value'])}, according to its {pf.vintage(meta, 'bnb')} forecast.")
+    return {
+        "slug": "bnb-forecast", "path": pf.PATH, "kicker": "Economy",
+        "question": f"What does Bulgaria's central bank expect for {y}?",
+        "figure": pf.signed(g[y]["value"]),
+        "label": f"Bulgarian National Bank growth forecast for {y}, {pf.vintage(meta, 'bnb')} edition",
+        "sentence": lead,
+        "visual": svg_bars([{"name": k, "value": v["value"], "accent": k == y} for k, v in sorted(g.items())], pf.signed),
+        "caption": "Real GDP growth, with the central bank's forecasts",
+        "source": f"Bulgarian National Bank, Macroeconomic Forecast, {pf.vintage(meta, 'bnb')}",
+        "post": [lead],
+    }
+
+
 def card_trade() -> dict | None:
     import page_trade as pt
     if not pt.available():
@@ -983,8 +1031,8 @@ def card_forecasts() -> dict | None:
     by, meta = pf.load()
     y = pf.headline_year(by)
     lead, rest = pf.sentences(by, meta, y)
-    bars = [{"name": {"ec": "EU Commission"}.get(s, pf.SOURCES[s]), "value": by[(s, "BG", "gdp_growth")][y]["value"], "accent": s == "ec"}
-            for s in ("ec", "imf", "wb") if y in by.get((s, "BG", "gdp_growth"), {})]
+    bars = [{"name": {"ec": "EU Commission", "bnb": "Bulgarian National Bank"}.get(s, pf.SOURCES[s]), "value": by[(s, "BG", "gdp_growth")][y]["value"], "accent": s == "ec"}
+            for s in pf.SOURCES if y in by.get((s, "BG", "gdp_growth"), {})]
     return {
         "slug": "economic-forecasts", "path": pf.PATH, "kicker": "Economy",
         "question": f"How fast will Bulgaria's economy grow in {y}?",
@@ -993,7 +1041,7 @@ def card_forecasts() -> dict | None:
         "sentence": rest[0] if rest else lead,
         "visual": svg_bars(bars, pf.signed),
         "caption": f"Forecasts for Bulgaria's real GDP growth in {y}",
-        "source": "European Commission (AMECO), IMF, World Bank",
+        "source": "European Commission (AMECO), Bulgarian National Bank, IMF, World Bank",
         "post": [lead] + rest[:2],
     }
 
@@ -1107,8 +1155,8 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
          "oil": "Sunflower oil", "flour": "Flour", "eggs": "Eggs (10)"}
 
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
-         card_population, card_migration, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
-         card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts,
+         card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
+         card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
          card_taxes, card_waste, card_health, card_education, card_tourism, card_elections]
 
 

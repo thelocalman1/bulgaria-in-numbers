@@ -16,10 +16,11 @@ from common import ROOT, month_name
 
 DATA_DIR = ROOT / "data" / "forecasts"
 PATH = "/economic-forecasts/"
-SOURCES = {"ec": "European Commission", "imf": "IMF", "wb": "World Bank"}
+SOURCES = {"ec": "European Commission", "bnb": "Bulgarian National Bank", "imf": "IMF", "wb": "World Bank"}
 INDICATORS = {
     "gdp_growth": "Economic growth (real GDP)",
-    "inflation": "Inflation",
+    "inflation": "Inflation, yearly average",
+    "inflation_end": "Inflation at the end of the year",
     "unemployment": "Unemployment rate",
     "balance": "Government budget balance, % of GDP",
     "debt": "Government debt, % of GDP",
@@ -55,7 +56,7 @@ def show(ind: str, v: float) -> str:
 
 def vintage(meta: dict, src: str) -> str:
     s = meta["sources"].get(src, {})
-    d = {"ec": s.get("files_dated"), "imf": s.get("publication_date"), "wb": s.get("last_updated")}[src] or ""
+    d = {"ec": s.get("files_dated"), "bnb": s.get("edition"), "imf": s.get("publication_date"), "wb": s.get("last_updated")}[src] or ""
     return month_name(d[:7]) if d else "[NEEDS SOURCE]"
 
 
@@ -75,20 +76,23 @@ def sentences(by: dict, meta: dict, y: str) -> tuple[str, list[str]]:
             f"forecast it added to its AMECO database in {vintage(meta, 'ec')}.")
     rest = []
     others = []
-    for src in ("imf", "wb"):
+    for src in ("bnb", "imf", "wb"):
         r = by.get((src, "BG", "gdp_growth"), {}).get(y)
         if r:
             others.append(f"the {SOURCES[src]} expects {abs(r['value']):.1f}% in its forecast of "
                           f"{vintage(meta, src)}")
     if others:
-        rest.append(("For the same year " + ", and ".join(others) + ".").replace("year the", "year, the", 1))
+        listed = ", ".join(others[:-1]) + " and " + others[-1] if len(others) > 1 else others[0]
+        rest.append(f"For the same year, {listed}.")
     eu = by.get(("ec", "EU", "gdp_growth"), {}).get(y)
     if eu:
         rest.append(f"For the EU as a whole the Commission expects growth of {eu['value']:.1f}%."
                     if eu["value"] >= 0 else f"For the EU as a whole it expects a fall of {abs(eu['value']):.1f}%.")
     inf = by.get(("ec", "BG", "inflation"), {}).get(y)
     if inf:
-        rest.append(f"It sees inflation in Bulgaria at {pct(inf['value'])} in {y}.")
+        bnb = by.get(("bnb", "BG", "inflation"), {}).get(y)
+        rest.append(f"It sees inflation in Bulgaria averaging {pct(inf['value'])} in {y}"
+                    + (f", while the Bulgarian National Bank expects {pct(bnb['value'])}." if bnb else "."))
     return lead, rest
 
 
@@ -116,7 +120,7 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
     head = "".join(f'<th scope="col">{yy}</th>' for yy in show_years)
     body_rows = []
     for ind, name in INDICATORS.items():
-        srcs = [s for s in ("ec", "imf", "wb") if by.get((s, "BG", ind))]
+        srcs = [s for s in SOURCES if by.get((s, "BG", ind))]
         for i, src in enumerate(srcs):
             d = by[(src, "BG", ind)]
             cells = "".join(f'<td>{show(ind, d[yy]["value"]) if yy in d else "n/a"}</td>' for yy in show_years)
@@ -134,11 +138,18 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
         for s, t, v in (
             ("ec", "AMECO database", f"updated {fmt_date(meta['sources']['ec'].get('files_dated', ''))}; "
                                       "growth and inflation are our calculation from AMECO's GDP volume and HICP index"),
+            *([("bnb", "Macroeconomic Forecast",
+               f"edition of {vintage(meta, 'bnb')}" + (f", prepared as of {fmt_date(meta['sources']['bnb']['prepared'])}"
+                                                      if meta["sources"]["bnb"].get("prepared") else "")
+               + "; read from the table of main indicators in the Bulgarian PDF")] if "bnb" in meta["sources"] else []),
             ("imf", "World Economic Outlook", f"published {fmt_date(meta['sources']['imf'].get('publication_date', ''))}; "
                                                "years after the IMF's latest actual data are projections"),
             ("wb", "Global Economic Prospects", f"updated {fmt_date(meta['sources']['wb'].get('last_updated', ''))}; "
                                                  "real GDP growth only"))
         if s in meta["sources"])
+    has_bnb = "bnb" in meta["sources"]
+    bnb_note = f"Bulgarian National Bank: {vintage(meta, 'bnb')}. " if has_bnb else ""
+    hicp_who = "Commission and the Bulgarian National Bank use" if has_bnb else "Commission uses"
     body = f"""
 <article class="indicator">
   {nav.kicker("forecasts")}
@@ -165,14 +176,14 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Three forecasts side by side</h2>
+    <h2>The forecasts side by side</h2>
     <p>Each institution publishes its own forecast at a different time of year, so a newer
     forecast may include news that an older one could not.</p>
     <div class="table-wrap"><table>
       <thead><tr><th scope="col">Bulgaria</th><th scope="col">Forecast by</th>{head}</tr></thead>
       <tbody>{"".join(body_rows)}</tbody>
     </table></div>
-    <p class="note">European Commission: {vintage(meta, 'ec')}. IMF: {vintage(meta, 'imf')}. World Bank: {vintage(meta, 'wb')}. IMF inflation is the average rise in consumer prices; the Commission's is the harmonized index (HICP).</p>
+    <p class="note">European Commission: {vintage(meta, 'ec')}. {bnb_note}IMF: {vintage(meta, 'imf')}. World Bank: {vintage(meta, 'wb')}. IMF inflation is the average rise in consumer prices; the {hicp_who} the harmonized index (HICP).</p>
     <p class="download"><a href="/data/economic-forecasts.csv" download>Download all forecasts as CSV</a></p>
   </section>
 
@@ -188,7 +199,8 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
       <h2>When they come out</h2>
       <p>The European Commission publishes its full forecast in spring and autumn. The IMF
       publishes the World Economic Outlook in April and October, and the World Bank its
-      Global Economic Prospects in January and June. This page reads each one automatically
+      Global Economic Prospects in January and June. The Bulgarian National Bank
+      publishes four forecasts a year. This page reads each one automatically
       when it is updated.</p>
     </div>
   </section>
@@ -210,8 +222,8 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
     Bulgaria in Numbers with a link to this page. The forecasts are &copy; European Union
     (AMECO, reused under the Commission's
-    <a href="https://commission.europa.eu/legal-notice_en">reuse policy</a>), &copy; IMF and
-    &copy; World Bank (CC BY 4.0).</p>
+    <a href="https://commission.europa.eu/legal-notice_en">reuse policy</a>), &copy; IMF,
+    &copy; World Bank (CC BY 4.0) and &copy; Bulgarian National Bank.</p>
   </section>
 </article>
 """

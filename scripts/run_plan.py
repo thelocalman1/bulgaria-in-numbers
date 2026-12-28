@@ -104,11 +104,15 @@ SOURCES = [
     Source("electricity", "fetch_electricity.py", ("nrg_pc_204", "nrg_pc_205"), watch=r"/electricity-prices/"),
     Source("powermix", "fetch_power_mix.py", ("nrg_cb_pem",), watch=r"/electricity-prices/",
            paths=("scripts/eurostat_topic.py",)),
+    Source("renewableenergy", "fetch_renewable_energy.py", ("nrg_ind_ren",), watch=r"/electricity-prices/",
+           paths=("scripts/eurostat_topic.py",)),
     # KEVR's yearly price decisions; the daily full check finds a new one on its list.
     Source("householdenergy", "fetch_household_energy.py", ("prc_hicp_minr", "nrg_pc_204"),
            calendar=r"^Eurostat: HICP inflation", watch=r"^KEVR", paths=("scripts/eurostat_topic.py", "data/household-energy/notices.csv")),
     Source("migration", "fetch_migration.py", calendar=r"^NSI: Population and demographic",
            watch=r"^NSI \|.*/(migration|population)/"),
+    Source("protection", "fetch_protection.py", ("migr_asytpsm", "migr_asytpspop"), watch=r"^Eurostat.*/migration/",
+           paths=("scripts/eurostat_topic.py",)),
     Source("trade", "fetch_trade.py", watch=r"^BNB.*/trade-and-investment/"),
     # NOI posts its quarterly pensions bulletin without a feed; the daily full check finds it.
     Source("pensions", "fetch_pensions.py", ("spr_exp_pens",)),
@@ -138,7 +142,7 @@ SOURCES = [
     Source("poverty", "fetch_poverty.py", ("ilc_li02", "ilc_peps01n", "ilc_mdsd11", "ilc_di12", "ilc_di11",
                                            "ilc_mdes01", "ilc_mdes03", "ilc_li01", "ilc_di03"),
            calendar=r"[Pp]overty|living conditions", watch=r"/poverty-and-inequality/"),
-    # EC, IMF and World Bank forecasts come a few times a year; the daily full check finds them.
+    # EC, BNB, IMF and World Bank forecasts come a few times a year; the daily full check finds them.
     Source("forecasts", "fetch_forecasts.py", daily_only=True),
     # The Weekly Oil Bulletin usually comes out on Monday or Tuesday, sometimes later in a
     # holiday week; a check is four seconds and builds nothing unless a new week appeared.

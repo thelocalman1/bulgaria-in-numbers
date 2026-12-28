@@ -10,6 +10,7 @@ import json
 
 import embed
 import nav
+import protection
 import viz
 import ranks
 from chart import line_chart
@@ -274,6 +275,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 {eu_block}
 {cit_block}
 {age_block}
+{protection.section(PATH, fmt_date) if protection.available() else ""}
 
   <section class="block two">
     <div>
@@ -314,6 +316,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Arrivals, departures and ages</dt><dd><a href="{e(am['page'])}">{e(am['title'])}</a>, file <a href="{e(am['url'])}">{e(am['file'])}</a>, both sexes.</dd>
       <dt>Citizenship</dt><dd><a href="{e(cm['page'])}">{e(cm['title'])}</a>, file <a href="{e(cm['url'])}">{e(cm['file'])}</a>, "Total" row of each year.</dd>
       {pop_dd}
+      {protection.source_row(fmt_date) if protection.available() else ""}
       <dt>Latest year</dt><dd>{y}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
