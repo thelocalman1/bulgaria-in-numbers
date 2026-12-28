@@ -557,6 +557,7 @@
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
  ],
+ "minfin_reminded": "minfin-2026-11-1",
  "x_mailed": [
   "road-safety-2026-12-22",
   "crime-2026-12-22",
@@ -569,6 +570,5 @@
   "article:/analysis/renewables-q3-2026-2026-12-25",
   "fuel-prices-2026-12-28"
  ],
- "page_check": [],
- "minfin_reminded": "minfin-2026-11-1"
+ "page_check": []
 }
