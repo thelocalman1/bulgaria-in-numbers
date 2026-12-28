@@ -31,6 +31,15 @@ class Head(unittest.TestCase):
             text = re.sub(r"\b(19|20)\d\d\b|January 1\b|Euro-super 95", "", d["description"] + d["name"])
             self.assertFalse(re.search(r"\d", text), path)
 
+    def test_every_dataset_in_the_markup_is_complete(self):
+        # Search Console reports a Dataset without a description (50 to 5,000 characters) or license.
+        for path in seo.DATASETS:
+            main = ld(seo.head("T", "D.", path))["@graph"][0]
+            for node in [main] + [s for s in main["isBasedOn"] if s["@type"] == "Dataset"]:
+                with self.subTest(path=path, name=node["name"]):
+                    self.assertTrue(50 <= len(node["description"]) <= 5000)
+                    self.assertTrue(node["license"].startswith("https://"))
+
     def test_home_has_website(self):
         types = [n["@type"] for n in ld(seo.head("Bulgaria in Numbers", "D.", "/"))["@graph"]]
         self.assertEqual(types, ["Organization", "WebSite"])
