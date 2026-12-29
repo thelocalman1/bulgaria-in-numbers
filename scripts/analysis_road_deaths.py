@@ -30,8 +30,8 @@ DIR = ROOT / "data" / "analysis" / "road-deaths-2026"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=en"
 
 # News reports cited in the text (Novinite once).
-CRASH = "https://brusselssignal.eu/2026/11/bulgaria-mourns-11-killed-in-86-vehicle-motorway-pile-up/"
-CRASH_DEATHS = 11   # Brussels Signal, November 11, 2026 (Health Ministry's revised figure)
+CRASH = "https://www.novinite.com/view_news.php?id=241612"
+CRASH_DEATHS = 13   # Novinite, November 14, 2026; it was 11 here until the correction of December 29, 2026
 SPEED_RULES = "https://www.bta.bg/en/news/bulgaria/962274-new-traffic-rules-come-into-force-on-september-7"
 NOVINITE = "https://m.novinite.com/view_news.php?id=237666"
 CAUSES = ("https://bnrnews.bg/en/post/513123/over-3000-serious-road-accidents-claim-219-lives-in-bulgaria-"
@@ -130,9 +130,9 @@ def build(page) -> tuple[str, dict]:
                f"take the total to about {round((k + (dec24 + dec25) / 2) / 10) * 10}.")
     worst = [m for m in range(1, n + 1) if m26[m - 1] == max(m26)]
     month_p = (f"The deadliest months so far were {' and '.join(MONTHS[m - 1] for m in worst)}, with {max(m26)} deaths "
-               f"each. The {m26[10]} deaths in November include the pileup in thick fog on the Trakia motorway near Yambol on "
+               f"each. The {m26[10]} deaths in November include the pileups in thick fog on the Trakia motorway near Yambol on "
                f"November 10, in which {CRASH_DEATHS} people died and 86 vehicles were involved, ")
-    month_p = e(month_p) + (f'<a href="{CRASH}">Brussels Signal reported</a>. Without that crash the 11-month toll '
+    month_p = e(month_p) + (f'<a href="{CRASH}">Novinite reported</a>. Without those crashes the 11-month toll '
                             f'would still be {k - CRASH_DEATHS - kp} higher than a year earlier.')
     who_p = (f"Drivers are the largest group among the dead, with {who['drivers'][0]}, and their number has hardly "
              f"changed from the {who['drivers'][1]} in the ministry's report a year ago. Deaths of passengers rose "
@@ -264,10 +264,17 @@ def build(page) -> tuple[str, dict]:
       Eurostat, <a href="{BROWSER.format(dm['dataset'])}">{e(dm['dataset_label'])}</a> ({e(dm['dataset'])}) and
       <a href="{BROWSER.format(pm['dataset'])}">{e(pm['dataset_label'])}</a> ({e(pm['dataset'])}).</dd>
       <dt>Retrieved</dt><dd>{_date(rm['retrieved'])}</dd>
-      <dt>News reports</dt><dd>Trakia motorway crash: Brussels Signal, November 11, 2026. Average speed rules: BTA, September
+      <dt>News reports</dt><dd>Trakia motorway crashes: Novinite, November 14, 2026. Average speed rules: BTA, September
       2025. Toll administration: Novinite, March 25, 2026. Causes of accidents: BNR, August 7, 2026.</dd>
     </dl>
     <p>Monthly figures for 2025, the 12-month totals and all changes are our calculations.</p>
+  </section>
+
+  <section class="block">
+    <h2>Correction, December 29, 2026</h2>
+    <p>This article first said that 11 people died in the crashes on the Trakia motorway on November 10. Two more of the
+    injured died later, and the toll is 13. Without those crashes the 11-month toll would be 36 higher than a year earlier,
+    where we had written 38. The ministry's totals and the charts were not affected.</p>
   </section>
 
   <section class="block reuse">
@@ -281,7 +288,7 @@ def build(page) -> tuple[str, dict]:
     words = len(re.sub(r"<svg.*?</svg>|<table.*?</table>|<ol class=\"ranking\">.*?</ol>|<[^>]+>", " ", body, flags=re.S).split())
     body = body.replace("READ_MINUTES", str(max(1, round(words / 220))))
     entry = {"path": PATH, "title": TITLE, "dek": DEK, "topic": TOPIC, "published": PUBLISHED,
-             "sources": "Ministry of Interior, Eurostat, BTA, BNR, Brussels Signal and Novinite",
+             "sources": "Ministry of Interior, Eurostat, BTA, BNR and Novinite",
              "photo": photo_entry(DIR, PATH)}
     seo.ARTICLES[PATH] = {"title": TITLE, "published": PUBLISHED, "chart": RUN_SLUG, "chart_title": t1}
     return page(f"{TITLE} | Bulgaria in Numbers", DEK, PATH, body), entry
