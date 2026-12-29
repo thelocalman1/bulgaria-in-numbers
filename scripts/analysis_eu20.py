@@ -24,7 +24,7 @@ from eurostat import COUNTRY, EU_MEMBERS
 SLUG = "eu-20-years"
 TREND_SLUG = "analysis-gdp-bulgaria-romania-2000-2025"
 CHANGE_SLUG = "analysis-gdp-change-eu-2006-2025"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2027-01-01"
 DIR = ROOT / "data" / "analysis" / SLUG
 EU = tp.EU
@@ -161,7 +161,7 @@ def build(page) -> tuple[str, dict]:
                     f'{_date(m[k]["eurostat_updated"])}')
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

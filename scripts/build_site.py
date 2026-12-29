@@ -682,7 +682,7 @@ def corrections_page() -> str:
   <h1>Corrections</h1>
   <p>When we get something wrong, we fix it and record the change here with the date.</p>
   <h2>December 29, 2026: Road deaths article</h2>
-  <p>Our <a href="/analysis/road-deaths-2026/">article on road deaths in 2026</a> said that 11 people died in the
+  <p>Our <a href="/articles/road-deaths-2026/">article on road deaths in 2026</a> said that 11 people died in the
   crashes on the Trakia motorway on November 10. That was the toll a day later. It rose to 13 by November 14, as
   <a href="https://www.novinite.com/view_news.php?id=241612">Novinite reported</a>. Without those crashes, deaths in January to
   November would be 36 higher than a year earlier, where we had written 38. The totals from the Ministry of Interior were

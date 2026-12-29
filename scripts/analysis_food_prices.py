@@ -21,7 +21,7 @@ from eurostat import COUNTRY
 
 SLUG = "food-prices-markups-bulgaria"
 CHART_SLUG = "analysis-food-prices-citub-vs-hicp"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-15"
 DIR = ROOT / "data" / "analysis" / "food-prices"
 CLAIMS = DIR / "citub_claims.csv"
@@ -398,7 +398,7 @@ def build(page) -> tuple[str, dict]:
     retrieved = _date(meta["retrieved"])
     body = f"""
 <article class="indicator analysis-article food-prices">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

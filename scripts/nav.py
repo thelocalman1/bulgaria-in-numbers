@@ -216,7 +216,7 @@ def menus(available: set[str] | None = None) -> str:
             f'Topics{icon("chevron", "chev", 14)}</button>'
             f'<div class="menu-list mega-panel" id="m-topics"><div class="mega-grid">{"".join(cols)}</div></div></div>'
             # Latest is the feed of articles and new figures; its tabs lead on to articles only.
-            '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /analysis/">Latest</a>'
+            '<a class="menu-btn nav-link plain" href="/latest/" data-prefix="/latest/ /articles/">Latest</a>'
             '<a class="menu-btn nav-link plain" href="/all-numbers/" data-prefix="/all-numbers/">All numbers</a>'
             # Search: a magnifying glass that opens a search box under the header, with results as
             # you type (assets/search.js). Without JavaScript it is a link to the /search/ page.

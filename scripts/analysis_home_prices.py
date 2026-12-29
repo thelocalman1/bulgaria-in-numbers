@@ -24,7 +24,7 @@ from page_house_prices import q_long, q_short
 SLUG = "home-prices-wages-2026"
 TREND_SLUG = "analysis-home-prices-wages-2020-2026"
 RANK_SLUG = "analysis-home-prices-eu-q2-2026"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-21"
 DIR = ROOT / "data" / "analysis" / "home-prices-2026"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=en"
@@ -187,7 +187,7 @@ def build(page) -> tuple[str, dict]:
     src2 = f"Eurostat, dataset {hm['dataset']}, retrieved {_date(hm['retrieved'])}"
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

@@ -23,7 +23,7 @@ from page_house_prices import q_long, q_short, signed
 SLUG = "labor-costs-2026"
 GROWTH_SLUG = "analysis-labor-costs-growth-2026"
 LEVEL_SLUG = "analysis-hourly-labor-cost-eu-2025"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-24"
 DIR = ROOT / "data" / "analysis" / "labor-costs-2026"
 EU = "EU27_2020"
@@ -198,7 +198,7 @@ def build(page) -> tuple[str, dict]:
     pr, pl = meta["extra"]["productivity"], meta["extra"]["prices"]
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

@@ -28,7 +28,7 @@ SLUG = "electricity-prices-autumn-2026"
 TREND_SLUG = "analysis-electricity-wholesale-2016-2026"
 REGION_SLUG = "analysis-electricity-region-nov-2026"
 HOUSE_SLUG = "analysis-electricity-households-eu-2026"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-20"
 DIR = ROOT / "data" / "analysis" / "electricity-prices-2026"
 IBEX_PAGE = "https://ibex.bg/"
@@ -246,7 +246,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

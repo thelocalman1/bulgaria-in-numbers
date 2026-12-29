@@ -86,7 +86,7 @@ def entries(page) -> list[dict]:
     return out
 
 
-TABS = [("/latest/", "Everything"), ("/analysis/", "Articles"), ("/latest/figures/", "New figures")]
+TABS = [("/latest/", "Everything"), ("/articles/", "Articles"), ("/latest/figures/", "New figures")]
 
 
 def tabs(active: str) -> str:
@@ -112,7 +112,7 @@ def lead_article(page) -> str:
       <span class="l-meta"><time datetime="{x['date']}">{d:%B} {d.day}, {d.year}</time><span>{e(x['topic'])}</span></span>
       <span class="hl-title">{e(x['title'])}</span>
       <span class="hl-dek">{e(x['dek'])}</span></a>
-    <p class="more"><a href="/analysis/">All articles</a><a href="/latest/">Everything new</a></p>
+    <p class="more"><a href="/articles/">All articles</a><a href="/latest/">Everything new</a></p>
   </div>"""
 
 

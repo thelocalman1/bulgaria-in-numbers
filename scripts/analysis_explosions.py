@@ -22,7 +22,7 @@ from eurostat import load_csv
 
 SLUG = "plant-explosions-bulgaria"
 CHART_SLUG = "analysis-explosion-fire-rate"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-14"
 LAST_YEAR = "2024"
 DATA_DIR = ROOT / "data" / "accidents"
@@ -179,7 +179,7 @@ def build(page) -> tuple[str, dict]:
     retrieved = _date(meta["retrieved"])
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

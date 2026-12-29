@@ -44,7 +44,7 @@ def popup_on(path: str) -> bool:
         return False
     if path in {p["path"] for p in nav.PAGES.values()}:
         return True
-    return path.startswith("/analysis/") and path != "/analysis/"
+    return path.startswith("/articles/") and path != "/articles/"
 
 
 def popup_html() -> str:

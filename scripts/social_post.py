@@ -161,6 +161,8 @@ def article_items(articles: list[dict], queue: list[dict], state: dict, today: s
     if "articles_done" not in state:
         state["articles_done"] = [a["path"] for a in articles]
     known = set(state["articles_done"]) | {q.get("link", "").replace(SITE_URL, "") for q in queue}
+    # Articles announced before they moved from /analysis/ to /articles/ are not new.
+    known |= {re.sub(r"^/analysis/", "/articles/", p) for p in known}
     return [{"id": "article:" + a["path"], "date": today, "title": a["title"], "link": SITE_URL + a["path"],
              "image": f"/charts/{a['chart']}.png" if a.get("chart") else None}
             for a in articles if a["path"] not in known]

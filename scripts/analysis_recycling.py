@@ -24,7 +24,7 @@ from eurostat import COUNTRY, EU_MEMBERS
 SLUG = "recycling-2024"
 RATE_SLUG = "analysis-recycling-rate-2010-2024"
 DEST_SLUG = "analysis-waste-destinations-eu-2024"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-23"
 DIR = ROOT / "data" / "analysis" / "recycling-2024"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=en"
@@ -196,7 +196,7 @@ def build(page) -> tuple[str, dict]:
     got = _date(meta["retrieved"])
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

@@ -27,7 +27,7 @@ SLUG = "current-account-deficit-2026"
 TREND_SLUG = "analysis-current-account-12m-2026"
 LONG_SLUG = "analysis-current-account-share-gdp"
 EU_SLUG = "analysis-current-account-eu-2025"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-18"
 DIR = ROOT / "data" / "analysis" / "current-account-2026"
 EUROSTAT_BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/bop_gdp6_q/default/table?lang=en"
@@ -286,7 +286,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>
