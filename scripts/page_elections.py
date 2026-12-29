@@ -223,7 +223,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     parl = [t for t in turnout if t["kind"] == "parliament"]
     others = [t for t in turnout if t["kind"] != "parliament"]
-    series = [{"name": "National Assembly", "key": "bg",
+    series = [{"name": "National Assembly", "key": "bg", "end_label": "National\nAssembly",
                "points": [{"period": t["date"], "value": t["turnout"], "status": ""} for t in parl]}]
     title = f"Turnout in National Assembly elections, {parl[0]['date'][:4]} to {parl[-1]['date'][:4]}" if parl else ""
     chart_block = ""

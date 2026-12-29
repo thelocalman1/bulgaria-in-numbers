@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import viz  # noqa: E402
-from chart import line_chart  # noqa: E402
+from chart import line_chart, nice_ticks  # noqa: E402
 
 
 def pts(vals, start=2020):
@@ -50,6 +50,16 @@ class TestViz(unittest.TestCase):
                            {"period": "2026-10", "value": -0.5, "status": ""}], "t")
         self.assertIn("6.0*", out)
         self.assertIn("hm-c h0", out)  # below zero
+
+    def test_ticks_cover_the_data(self):
+        """The top gridline is never below the highest value (the turnout chart ran over its title)."""
+        self.assertEqual(nice_ticks(0, 49.1, 4), [0, 20, 40, 60])
+        self.assertEqual(nice_ticks(0, 40, 4), [0, 10, 20, 30, 40])
+        for lo, hi in ((0, 49.1), (-15.3, 12.2), (0, 0.2832), (95.2, 181.7), (0, 258.87), (3, 3), (-4, -1)):
+            for n in (4, 5):
+                t = nice_ticks(lo, hi, n)
+                self.assertLessEqual(t[0], lo)
+                self.assertGreaterEqual(t[-1], hi)
 
 
 if __name__ == "__main__":
