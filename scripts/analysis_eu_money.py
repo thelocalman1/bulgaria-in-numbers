@@ -41,7 +41,7 @@ TITLES = [
     "Bulgaria has received €40 billion from the EU since 2007 and paid in €11 billion",
     "Regional funds for Bulgaria hit a 13-year low in 2024 while EU recovery money kept coming",
 ]
-TITLE = TITLES[0]
+TITLE = TITLES[2]
 DEK = "The last recovery payment arrived on December 23."
 TOPIC = "Public money"
 
