@@ -97,6 +97,11 @@ class MinfinReminder(unittest.TestCase):
             now = datetime(2026, 12, 29, tzinfo=timezone.utc)
             lines = wr.minfin_reminder(state, now, str(p))
             self.assertIn("November 2026", "".join(lines))
+            self.assertEqual(len([x for x in lines if x]), 1)  # the email counts it as one task
+            for text in ("„за ноември 2026 г.“", "„Ноември 2026 г.“", "`1126`",
+                         "Месечен бюлетин „Дълг и гаранции на подсектор „Централно управление““",
+                         "Месечен бюлетин за изпълнението на бюджета", "Консолидирана фискална програма"):
+                self.assertIn(text, lines[-1])
             self.assertEqual(wr.minfin_reminder(state, now, str(p)), [])
             # Second reminder on the 5th if still missing, then nothing once it is stored.
             self.assertIn("November 2026", "".join(wr.minfin_reminder(state, datetime(2027, 1, 5, tzinfo=timezone.utc), str(p))))

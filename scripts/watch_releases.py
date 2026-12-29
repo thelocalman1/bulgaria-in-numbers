@@ -430,6 +430,8 @@ def collect(state, now=None, getter=fetch, pause=4.0):
 MINFIN_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "minfin", "budget_monthly.csv")
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
                "October", "November", "December"]
+MONTH_NAMES_BG = ["януари", "февруари", "март", "април", "май", "юни", "юли", "август", "септември",
+                  "октомври", "ноември", "декември"]
 
 
 def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
@@ -454,11 +456,23 @@ def minfin_reminder(state, now=None, csv_path=MINFIN_CSV):
     if period in have or state.get("minfin_reminded") == key or (step == "2" and now.day > 7):
         return []
     state["minfin_reminded"] = key
-    return ["", f"**Ministry of Finance:** the budget bulletin for {MONTH_NAMES[m - 1]} {y} "
-                f"should be out on minfin.bg (Статистика > Месечен бюлетин за изпълнението на бюджета). "
-                f"Drop the PDF, plus the month's .xls from Консолидирана фискална програма > Данни по КФП (месечни) "
-                f"and the debt bulletin (Дълг и гаранции на подсектор „Централно управление“), "
-                f"into inbox/minfin/ on github.com and the site updates itself."]
+    month_bg = MONTH_NAMES_BG[m - 1]
+    # One string, because the email counts each item as one task.
+    return ["", "\n".join([
+        f"**Ministry of Finance:** the three files for {MONTH_NAMES[m - 1]} {y} should be out about now. "
+        f"On minfin.bg, open **Статистика** and take one file from each of these pages:",
+        "",
+        f"1. **Месечен бюлетин „Дълг и гаранции на подсектор „Централно управление““**: "
+        f"the PDF „за {month_bg} {y} г.“ (debt bulletin)",
+        f"2. **Месечен бюлетин за изпълнението на бюджета**: "
+        f"the PDF „{month_bg.capitalize()} {y} г.“ (budget bulletin)",
+        f"3. **Консолидирана фискална програма**, then „Данни по консолидираната фискална програма "
+        f"(месечни)“: the .xls with `{m:02d}{y % 100:02d}` in its name (the КФП table)",
+        "",
+        "Skip Месечен бюлетин „Държавен дълг“, which ended in 2016. If a page still stops at an earlier "
+        "month, the new file is not out yet, so look again in a day or two.",
+        "",
+        "Drop the files into inbox/minfin/ on github.com and the site updates itself."])]
 
 
 IBEX_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ibex", "day_ahead_daily.csv")
