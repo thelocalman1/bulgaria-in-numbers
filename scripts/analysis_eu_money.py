@@ -26,7 +26,7 @@ from eurostat import COUNTRY
 SLUG = "eu-money-2025"
 FUNDS_SLUG = "analysis-eu-funds-bulgaria-2007-2025"
 NET_SLUG = "analysis-eu-net-receipts-2007-2025"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-29"
 DIR = ROOT / "data" / "analysis" / SLUG
 
@@ -159,7 +159,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>
