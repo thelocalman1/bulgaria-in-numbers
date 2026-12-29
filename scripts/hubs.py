@@ -238,7 +238,7 @@ def page_entry(rel: str, text: str) -> dict | None:
     heads = [_text(h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", body, re.S)]
     t = html.unescape(title.group(1)).split(" | ")[0] if title else rel
     path = "/" + rel[: -len("index.html")] if rel.endswith("index.html") else "/" + rel
-    kind = ("Article" if path.startswith("/analysis/") and path != "/analysis/" else
+    kind = ("Article" if path.startswith("/articles/") and path != "/articles/" else
             "Topic" if path in {x["path"] for x in nav.TOPICS} else "Page")
     return {"t": _text(h1.group(1)) if h1 else t, "u": path, "k": kind,
             "d": html.unescape(desc.group(1)) if desc else "",

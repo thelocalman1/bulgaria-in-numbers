@@ -24,7 +24,7 @@ from eurostat import EU_MEMBERS
 SLUG = "road-deaths-2026"
 RUN_SLUG = "analysis-road-deaths-2025-2026"
 RANK_SLUG = "analysis-road-deaths-eu-2024"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-22"
 DIR = ROOT / "data" / "analysis" / "road-deaths-2026"
 BROWSER = "https://ec.europa.eu/eurostat/databrowser/view/{}/default/table?lang=en"
@@ -186,7 +186,7 @@ def build(page) -> tuple[str, dict]:
     dm, pm, mv = rm["deaths"], rm["people"], rm["mvr"]
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

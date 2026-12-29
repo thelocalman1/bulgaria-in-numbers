@@ -67,6 +67,24 @@ def _share_row(entry: dict) -> str:
     </div>"""
 
 
+def redirects(pages: list[tuple[str, str]]) -> dict[str, str]:
+    """Files under /analysis/, where the articles lived until December 29, 2026. One 301 rule sends
+    every old address to the same one under /articles/, and each page gets an HTML fallback. Links
+    in Novinite, on X and in search results use the old addresses, so these files must stay."""
+    out = {"analysis/.htaccess": (
+        "# The articles moved to /articles/ in December 2026.\n<IfModule mod_rewrite.c>\nRewriteEngine On\n"
+        f"RewriteRule ^(.*)$ {seo.SITE_URL}/articles/$1 [R=301,L]\n</IfModule>\n")}
+    for path, title in pages:
+        t = html.escape(title)
+        out[path.strip("/").replace("articles", "analysis", 1) + "/index.html"] = (
+            '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="robots" content="noindex">\n<title>{t} | Bulgaria in Numbers</title>\n'
+            f'<link rel="canonical" href="{seo.SITE_URL}{path}">\n'
+            f'<meta http-equiv="refresh" content="0; url={path}">\n</head>\n'
+            f'<body><p>This page has moved to <a href="{path}">{t}</a>.</p></body>\n</html>\n')
+    return out
+
+
 def build(page) -> dict[str, str]:
     """Return {site path: html} for the index and every article that has its data."""
     import latest  # latest imports this module, so not at the top
@@ -102,14 +120,15 @@ def build(page) -> dict[str, str]:
     follow the links in each piece to the topic pages, which update every day. If we correct an
     article, the change is noted at the end of it and on the <a href="/corrections/">corrections page</a>.</p>
   </div>
-  {latest.tabs("/analysis/")}
+  {latest.tabs("/articles/")}
   <ol class="a-list">
 {items}
   </ol>
 </article>
 """
-    out["analysis/index.html"] = page(
+    out["articles/index.html"] = page(
         "Articles | Bulgaria in Numbers",
         "Dated articles that answer one question about Bulgaria with official statistics, with charts "
-        "and full sources.", "/analysis/", body)
+        "and full sources.", "/articles/", body)
+    out.update(redirects([("/articles/", "Articles")] + [(x["path"], x["title"]) for x in entries]))
     return out

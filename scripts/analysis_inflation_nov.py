@@ -27,7 +27,7 @@ SLUG = "inflation-november-2026-euro-area"
 RANK_SLUG = "analysis-inflation-nov-2026-euro-area-ranking"
 TREND_SLUG = "analysis-inflation-nov-2026-bg-vs-ea"
 SERV_SLUG = "analysis-inflation-nov-2026-services"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-17"
 DIR = ROOT / "data" / "analysis" / "inflation-november-2026"
 CPI_CSV = ROOT / "data" / "inflation" / "nsi_cpi_annual_rate.csv"
@@ -277,7 +277,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

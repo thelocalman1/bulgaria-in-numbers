@@ -25,7 +25,7 @@ from eurostat import COUNTRY, EU_MEMBERS
 SLUG = "budget-deficit-debt-2026"
 DEBT_SLUG = "analysis-government-debt-2000-2025"
 DEF_SLUG = "analysis-budget-deficit-eu-2025"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-19"
 DIR = ROOT / "data" / "analysis" / "budget-debt-2026"
 EUROSTAT_EDP = "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en"
@@ -234,7 +234,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

@@ -25,7 +25,7 @@ from page_house_prices import q_long, q_short
 SLUG = "renewables-q3-2026"
 TREND_SLUG = "analysis-solar-wind-2017-2026"
 WIND_SLUG = "analysis-wind-share-eu-q3-2026"
-PATH = f"/analysis/{SLUG}/"
+PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2026-12-25"
 DIR = ROOT / "data" / "analysis" / "renewables-q3-2026"
 EU = pm.EU
@@ -182,7 +182,7 @@ def build(page) -> tuple[str, dict]:
 
     body = f"""
 <article class="indicator analysis-article">
-  <p class="kicker crumb">{_icon()}<a href="/analysis/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
+  <p class="kicker crumb">{_icon()}<a href="/articles/">Articles</a><span class="sep" aria-hidden="true">/</span><span>{e(TOPIC)}</span></p>
   <h1>{e(TITLE)}</h1>
   <p class="dek">{e(DEK)}</p>
   <p class="byline"><span>Published {_date(PUBLISHED)}</span><span>About READ_MINUTES minutes to read</span></p>

@@ -123,13 +123,22 @@ class XDraftTest(unittest.TestCase):
                 # A new article nobody queued is drafted once by itself.
                 state = json.loads(files["STATE"].read_text())
                 self.assertEqual(state["articles_done"], [])
-                files["ARTICLES"].write_text(json.dumps([{"path": "/analysis/z/", "title": "New one", "chart": ""}]))
+                files["ARTICLES"].write_text(json.dumps([{"path": "/articles/z/", "title": "New one", "chart": ""}]))
                 sp.main()
                 drafts = json.loads(files["X_DRAFTS"].read_text())
                 self.assertTrue(drafts[-1]["text"].startswith("New one\n\n#Bulgaria"))
                 sp.main()  # a second run the same day adds nothing
                 self.assertEqual(json.loads(files["X_DRAFTS"].read_text()), drafts)
                 self.assertNotIn("art2", json.loads(files["STATE"].read_text())["queue_done"])
+
+
+class MovedArticlesTest(unittest.TestCase):
+    def test_articles_announced_at_their_old_address_are_not_announced_again(self):
+        state = {"articles_done": ["/analysis/a/"]}
+        queue = [{"id": "b", "link": sp.SITE_URL + "/analysis/b/"}]
+        arts = [{"path": f"/articles/{x}/", "title": x} for x in "abc"]
+        self.assertEqual([i["id"] for i in sp.article_items(arts, queue, state, "2026-12-29")],
+                         ["article:/articles/c/"])
 
 
 class TextTest(unittest.TestCase):
@@ -158,7 +167,7 @@ class QueueTextTest(unittest.TestCase):
     def test_article_post_leads_with_its_title_and_tags(self):
         queue = [{"id": "a", "date": "2026-12-14", "title": "Explosions at Bulgarian plants",
                   "text": "127 people died.", "source": "Eurostat", "hashtags": ["#Explosions"],
-                  "link": sp.SITE_URL + "/analysis/x/"}]
+                  "link": sp.SITE_URL + "/articles/x/"}]
         # A queued post still goes out on a day a post already went out.
         p = sp.pick([], queue, {"last_post_day": "2026-12-14"}, "2026-12-14")[0]
         x = sp.texts(p, False)["x"]
