@@ -108,7 +108,8 @@ def build(page) -> tuple[str, dict]:
               f'spent by the end of 2024, and 3.7% in Bulgaria.')
     risk_p = (f'Unspent money can be lost. In August <a href="{NOVINITE}">Novinite reported</a> that Bulgaria\'s regional '
               f'development program had requested €126 million from Brussels up to May 2026, while €800 million had to '
-              f'be declared by the end of the year to keep the full allocation. We have found no official figure yet for '
+              f'be declared by the end of the year to keep the full allocation. The government approved measures '
+              f'to speed up the work. We have found no official figure yet for '
               f'how much was declared.')
     total_p = (f"Bulgaria received {bn(t['received'])} from the EU between joining in 2007 and the end of 2025, and paid in "
                f"{bn(t['paid'])}. That is about €{ratio:.2f} back for every euro. Recovery money accounts for {bn(t['recovery'])} "
@@ -177,9 +178,8 @@ def build(page) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Two years when recovery money outweighed regional funds</h2>
-    <div class="prose"><p>{e(funds_p)}</p></div>
+    <div class="prose"><p>{e(funds_p)}</p><p>{e(regular_p)}</p><p>{e(farm_p)}</p></div>
     {embed.block(FUNDS_SLUG, PATH, t1, l1, c1, src, url)}
-    <div class="prose"><p>{e(farm_p)}</p><p>{e(regular_p)}</p></div>
   </section>
 
   <section class="block">
