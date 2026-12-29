@@ -1,0 +1,60 @@
+{
+ "retrieved": "2026-12-29",
+ "categories": {
+  "CP01": "Food and non-alcoholic beverages",
+  "CP02": "Alcoholic beverages, tobacco and narcotics",
+  "CP03": "Clothing and footwear",
+  "CP04": "Housing, water, electricity, gas and other fuels",
+  "CP05": "Furnishings, household equipment and routine household maintenance",
+  "CP06": "Health",
+  "CP07": "Transport",
+  "CP08": "Information and communication",
+  "CP09": "Recreation, sport and culture",
+  "CP10": "Education services",
+  "CP11": "Restaurants and accommodation services",
+  "CP12": "Insurance and financial services",
+  "CP13": "Personal care, social protection and miscellaneous goods and services",
+  "TOTAL": "Total"
+ },
+ "updated": {
+  "prices": "2026-12-17T11:00:00+0100",
+  "homes": "2026-10-01T11:00:00+0200",
+  "unemployment": "2026-12-22T11:00:00+0100",
+  "growth": "2026-12-23T11:00:00+0100",
+  "tourism": "2026-11-30T23:00:00+0100"
+ },
+ "wages_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_1.1.2.1_EUR_EN.xlsx",
+ "fuel_url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+ "pensions_url": "https://www.nssi.bg/publikacii/statistika/pensii-statistika/",
+ "bnb_pages": {
+  "rates": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StInterestRate/StIRInterestRate/index.htm",
+  "loans": "https://www.bnb.bg/Statistics/StMonetaryInterestRate/StMonetaryStatistics/index.htm",
+  "debt": "https://www.bnb.bg/Statistics/StExternalSector/StGrossExternalDebt/index.htm",
+  "reserves": "https://www.bnb.bg/Statistics/StExternalSector/StTemplateInternationalReserves/index.htm"
+ },
+ "bop_page": "https://www.bnb.bg/Statistics/StExternalSector/StBalancePayments/StSearchStandard/index.htm",
+ "road_page": "https://www.mvr.bg/opp/полезна-информация1/безопасност-на-пътя/статистика/обща-статистика",
+ "kevr_url": "https://www.dker.bg/uploads/reshenia/2026/res-c-13-2026.pdf",
+ "study": {
+  "publisher": "European Central Bank's blog",
+  "published": "2026-04-09",
+  "title": "Euro adoption and price increases in Bulgaria: separating myths from facts",
+  "url": "https://www.ecb.europa.eu/press/blog/date/2026/html/ecb.blog20260409~cc951a0d29.en.html",
+  "country": "BG",
+  "month": "2026-01",
+  "low_pp": "0.3",
+  "high_pp": "0.4"
+ },
+ "minimum_wage": {
+  "2026-01-01": {
+   "act": "Council of Ministers Decree No. 243 of November 13, 2025",
+   "gazette": "State Gazette No. 98 of November 18, 2025",
+   "gazette_url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=238961"
+  },
+  "2027-01-01": {
+   "act": "Council of Ministers Decree No. 235 of October 29, 2026",
+   "gazette": "State Gazette No. 100 of November 3, 2026",
+   "gazette_url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247238"
+  }
+ }
+}
