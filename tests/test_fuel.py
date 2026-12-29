@@ -129,6 +129,18 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class RepeatedWeekTest(unittest.TestCase):
+    def test_note_only_while_identical(self):
+        import page_fuel as pf
+        sep, nov = "2026-09-07", "2026-11-30"
+        by = {("BG", p): [{"period": w, "value": v} for w in (sep, nov)]
+              for p, v in (("petrol", 1.5895), ("diesel", 1.8155), ("lpg", 0.6491))}
+        self.assertIn("November 30, 2026", pf.repeat_note(by, "2021-12-01"))
+        self.assertEqual(pf.repeat_note(by, "2026-12-07"), "")
+        by[("BG", "petrol")][1]["value"] = 1.45
+        self.assertEqual(pf.repeat_note(by, "2021-12-01"), "")
+
+
 class OddWeekTest(unittest.TestCase):
     def test_spike_is_skipped(self):
         import text_fuel as tf

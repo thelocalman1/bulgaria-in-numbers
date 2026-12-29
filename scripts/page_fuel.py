@@ -36,6 +36,21 @@ def _rows(path):
         return out
 
 
+# Weeks for which the bulletin repeats the Bulgarian prices of an earlier week: {week: the earlier week}.
+# They are shown as published. The note under the chart goes away if the Commission corrects them.
+REPEATS = {"2026-11-30": "2026-09-07"}
+
+
+def repeat_note(by: dict, start: str) -> str:
+    out = []
+    for week, source in REPEATS.items():
+        at = lambda w: {k: r["value"] for k in tf.NAMES for r in by.get(("BG", k), []) if r["period"] == w}  # noqa: E731
+        if week >= start and len(at(week)) == 3 and at(week) == at(source):
+            out.append(f"The bulletin's Bulgarian prices for {tf.day(week)} are exactly the same as those for {tf.day(source)}, "
+                       f"for petrol, diesel and LPG alike, so the jump that week is probably an error in the source.")
+    return " ".join(out)
+
+
 def load():
     weekly = _rows(DATA_DIR / "fuel_prices_weekly.csv")
     snap = _rows(DATA_DIR / "fuel_prices_latest_eu.csv")
@@ -177,6 +192,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     e = html.escape
 
     start = (date.fromisoformat(p) - timedelta(days=365 * CHART_YEARS + 1)).isoformat()
+    rep = repeat_note(by, start)
     pts_bg = [r for r in bg_p if r["period"] >= start]
     pts_eu = [r for r in eu_p if r["period"] >= start]
     for s in (pts_bg, pts_eu):
@@ -266,6 +282,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
                  f"""<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>EU average """ + viz.GAP_KEYS + f"""<span class="hint">Euro-super 95, euros per liter including taxes, weekly.</span>""",
                  chart, f"European Commission, Weekly Oil Bulletin, retrieved {fmt_date(meta['retrieved'])}",
                  meta["page_url"])}
+    {f'<p class="note">{e(rep)}</p>' if rep else ""}
   </section>
 
   <section class="block">
