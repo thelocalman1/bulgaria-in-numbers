@@ -559,30 +559,7 @@ jobs:
 
       - name: Check the live page matches the build
         if: github.ref == 'refs/heads/main' && steps.publish.outputs.go == 'true'
-        run: |
-          sleep 5
-          for page in inflation wages unemployment population migration gdp-per-person industrial-production trade-and-investment innovation-and-ai job-vacancies provinces government-debt-and-budget road-safety crime rail-safety farm-productivity house-prices poverty-and-inequality economic-forecasts fuel-prices shopping-basket prices-since-euro; do
-            # A page whose first fetch has not succeeded yet is not built; its own step flags that.
-            [ -f site/$page/index.html ] || { echo "$page not built, skipped"; continue; }
-            want=$(grep -o '<title>[^<]*</title>' site/$page/index.html)
-            got=$(curl -fsS https://bulgariainnumbers.eu/$page/ | grep -o '<title>[^<]*</title>')
-            echo "built: $want"; echo "live:  $got"
-            [ "$want" = "$got" ]
-          done
-          # Search engines must find the sitemap and robots.txt.
-          curl -fsS https://bulgariainnumbers.eu/sitemap.xml | grep -q '<loc>https://bulgariainnumbers.eu/inflation/</loc>'
-          curl -fsS https://bulgariainnumbers.eu/robots.txt | grep -q '^Sitemap: '
-          # Embedded charts must load and be allowed inside other sites' iframes.
-          curl -fsS https://bulgariainnumbers.eu/embed/inflation/ | grep -q 'class="embed"'
-          if curl -sI https://bulgariainnumbers.eu/embed/inflation/ | grep -qi '^x-frame-options\|frame-ancestors'; then
-            echo "::warning::The server sends a header that blocks embedding in iframes."
-          fi
-          curl -fsSI https://bulgariainnumbers.eu/charts/inflation.png | grep -qi 'content-type: image/png' || echo "::warning::inflation.png is not live"
-          for old in average-wage minimum-wage; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://bulgariainnumbers.eu/$old/)
-            echo "/$old/ answers $code"
-            curl -fsSL https://bulgariainnumbers.eu/$old/ | grep -q 'Wages in Bulgaria'
-          done
+        run: bash scripts/check_live.sh
 
       - name: Post to social media and save ready-made X posts
         id: social
