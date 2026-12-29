@@ -17,10 +17,11 @@ def nice_ticks(lo: float, hi: float, n: int = 5) -> list[float]:
     mag = 10 ** math.floor(math.log10(raw))
     step = min((s * mag for s in (1, 2, 2.5, 5, 10) if s * mag >= raw), default=mag * 10)
     start = math.floor(lo / step) * step
-    ticks, t = [], start
-    while t <= hi + step * 0.5:
-        ticks.append(round(t, 6))
+    # The last tick is always at or above hi, so no line is drawn above the plot.
+    ticks, t = [round(start, 6)], start
+    while ticks[-1] < round(hi, 6):
         t += step
+        ticks.append(round(t, 6))
     return ticks
 
 
