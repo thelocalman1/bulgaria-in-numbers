@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-28",
+ "last_post_day": "2026-12-29",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -222,11 +222,16 @@
    "label": "Bulgarian National Bank growth forecast for 2027, December 2026 edition",
    "day": "2026-12-28",
    "figure": "+2.3%"
+  },
+  "eu-money": {
+   "label": "Received from the EU, 2007 to 2025",
+   "day": "2026-12-29",
+   "figure": "\u20ac40.3bn"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-28": 3
+  "2026-12-29": 1
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
