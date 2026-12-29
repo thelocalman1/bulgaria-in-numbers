@@ -237,7 +237,7 @@ def build(page) -> tuple[str, dict]:
       <dt>Retrieved</dt><dd>{got}</dd>
       <dt>News and analysis</dt><dd>Final recovery payment and plan total: The Sofia Globe, December 23, 2026. Recovery
       payments in 2026: Economic.bg, December 2026. Regional spending by the end of 2024: OBC Transeuropa, May 13, 2025. Regional
-      development program: Novinite, August 25, 2026.</dd>
+      development program: Novinite, August 25, 2026. EU funding of the bridge in the photo: The Sofia Globe, June 14, 2013.</dd>
     </dl>
     <p>Sums, averages, shares and rankings are our calculations. The country comparison leaves out spending on the EU's own
     institutions, most of which goes to Belgium and Luxembourg. The Commission notes that dividing EU spending among
