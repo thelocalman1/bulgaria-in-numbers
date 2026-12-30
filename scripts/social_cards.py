@@ -1076,6 +1076,48 @@ def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str,
     }
 
 
+def _year_axis(points: list[dict], step: int = 1):
+    first = {q["period"] for q in points if q["period"].endswith("-01") and int(q["period"][:4]) % step == 0}
+    return lambda p: p[:4] if p in first else None
+
+
+def card_climate() -> dict | None:
+    import page_climate as m
+    if not m.available():
+        return None
+    by, _meta, _eu, _em = m.load()
+    bg = by[(m.TOTAL, "BG")]
+    lead, rest = m.sentences(by)
+    fmt = lambda v: m.num(v) + "%"  # noqa: E731
+    return {
+        "slug": "business-climate", "path": m.PATH, "kicker": "Business", "question": "How do managers in Bulgaria see business?",
+        "figure": fmt(bg[-1]["value"]), "label": f"Business climate indicator, {month_name(bg[-1]['period'])}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines([{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)}], _year_axis(bg), fmt,
+                            lambda t: f"{t:g}%", floor_zero=False),
+        "caption": f"Business climate, {month_name(bg[0]['period'])} to {month_name(bg[-1]['period'])}",
+        "source": "NSI, business surveys", "post": [lead] + rest[:2]}
+
+
+def card_producer_prices() -> dict | None:
+    import page_producer_prices as m
+    if not m.available():
+        return None
+    nsi, *_ = m.load()
+    tot = nsi[m.TOTAL]
+    ys = [{"period": r["period"], "value": v, "status": ""} for r in tot
+          if r["period"] >= "2018" and (v := m.change(tot, r["period"])) is not None]
+    lead, rest = m.sentences(nsi)
+    return {
+        "slug": "producer-prices", "path": m.PATH, "kicker": "Prices", "question": "Are factories raising their prices?",
+        "figure": m.signed(ys[-1]["value"]), "label": f"Change in producer prices in a year, {month_name(ys[-1]['period'])}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines([{"name": "Bulgaria", "color": ACCENT, "points": _pts(ys)}], _year_axis(ys, 2), m.signed,
+                            lambda t: f"{t:g}%", floor_zero=True),
+        "caption": f"Producer prices in industry, change in a year, {month_name(ys[0]['period'])} to {month_name(ys[-1]['period'])}",
+        "source": "NSI, producer price indices in industry", "post": [lead] + rest[:2]}
+
+
 def card_births() -> dict | None:
     import page_births as m
     return _bg_eu_card(m, m.RATE, "births-and-families", "How many children do women in Bulgaria have?", m.rate,
@@ -1193,7 +1235,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
-         card_taxes, card_eu_money, card_waste, card_births, card_online, card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_eu_money, card_waste, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

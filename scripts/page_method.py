@@ -17,6 +17,7 @@ SOURCES = [
      "comparison with other EU countries.", []),
     ("National Statistical Institute (NSI)", "Bulgaria's own statistical office.",
      ["/inflation/", "/wages/", "/migration/", "/job-vacancies/", "/industrial-production/", "/rail-safety/",
+      "/business-climate/", "/producer-prices/", "/tourism/", "/electricity-prices/",
       "/fuel-prices/", "/shopping-basket/"]),
     ("Bulgarian National Bank", "Trade, foreign investment, loans, interest rates, external debt and economic forecasts.",
      ["/trade-and-investment/", "/interest-rates-and-loans/", "/external-debt-and-reserves/", "/economic-forecasts/"]),

@@ -12,6 +12,7 @@ from collections import defaultdict
 
 import embed
 import nav
+import energy_output
 import power_mix
 import renewable_energy
 import ranks
@@ -307,6 +308,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 {power_mix.section(PATH, fmt_date) if power_mix.available() else ""}
 {renewable_energy.section(PATH, fmt_date) if renewable_energy.available() else ""}
+{energy_output.section(PATH, fmt_date) if energy_output.available() else ""}
 
   <section class="block two">
     <div>
@@ -346,6 +348,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Business prices</dt><dd>Eurostat, <a href="{BROWSER.format(bm['dataset'])}">{e(bm.get('dataset_label') or bm['dataset'])}</a>, code {e(bm['dataset'])}, band IC (500 to 1,999 MWh), excluding VAT and other recoverable taxes, EUR. <a href="{e(bm['query_url'])}">API query</a></dd>
       {power_mix.source_row(fmt_date) if power_mix.available() else ""}
       {renewable_energy.source_row(fmt_date) if renewable_energy.available() else ""}
+      {energy_output.source_row(fmt_date) if energy_output.available() else ""}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Monthly IBEX averages, percentage changes and rankings are our calculation.</p>

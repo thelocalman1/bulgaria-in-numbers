@@ -51,7 +51,7 @@ KEY_FIGURES = ["inflation", "average-wage", "unemployment", "gdp"]
 # Homepage figures under each topic (topic ids from nav.TOPICS): number id, name, icon.
 TILES = {
     "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
-               ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
+               ("producer", "Producer prices", "package"), ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
                ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug"),
                ("householdenergy", "Household energy prices", "flame")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
@@ -60,7 +60,7 @@ TILES = {
     "economy": [("gdp", "GDP per person", "factory"), ("growth", "Economic growth", "chart-line"),
                 ("forecasts", "Economic forecasts", "telescope"),
                 ("trade", "Trade and investment", "ship")],
-    "business": [("industry", "Industrial production", "cog"), ("construction", "Construction", "hammer"),
+    "business": [("industry", "Industrial production", "cog"), ("climate", "Business climate", "thermometer"), ("construction", "Construction", "hammer"),
                  ("farm", "Farm productivity", "wheat"),
                  ("tourism", "Tourism", "luggage"), ("ai", "Innovation and AI", "lightbulb")],
     "money": [("publicfinance", "Government debt", "scale"), ("taxes", "Taxes", "receipt"), ("eumoney", "EU money", "arrows"),
@@ -249,6 +249,12 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return f"{s['value']:.1f}%", f"Taxes and social contributions as a share of GDP, {s['period']}", "/taxes/"
     if key == "eumoney":
         return f"€{s['value'] / 1000:.1f}bn", f"Received from the EU, {s['since']} to {s['period']}", "/eu-money/"
+    if key == "climate":
+        from page_climate import num
+        return f"{num(s['value'])}%", f"Business climate indicator, {month_name(s['period'])}", "/business-climate/"
+    if key == "producer":
+        from page_producer_prices import signed
+        return signed(s["value"]), f"Change in producer prices in a year, {month_name(s['period'])}", "/producer-prices/"
     if key == "births":
         return f"{s['value']:.2f}", f"Children per woman, {s['period']}", "/births-and-families/"
     if key == "online":

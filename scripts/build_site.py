@@ -52,6 +52,11 @@ import page_eu_money  # noqa: E402
 import page_taxes  # noqa: E402
 import page_waste  # noqa: E402
 import page_births  # noqa: E402
+import page_climate  # noqa: E402
+import page_producer_prices  # noqa: E402
+import trips  # noqa: E402
+import energy_output  # noqa: E402
+import investment_position  # noqa: E402
 import page_online  # noqa: E402
 import page_labor_costs  # noqa: E402
 import page_construction  # noqa: E402
@@ -224,7 +229,7 @@ NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
              "electricity": page_electricity, "householdenergy": page_household_energy, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
-             "taxes": page_taxes, "eumoney": page_eu_money, "waste": page_waste, "births": page_births, "online": page_online, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
+             "taxes": page_taxes, "eumoney": page_eu_money, "waste": page_waste, "births": page_births, "climate": page_climate, "producer": page_producer_prices, "online": page_online, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
              "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt,
              "road": page_road, "crime": page_crime}
@@ -233,6 +238,10 @@ NEW_CSV = {
     "taxes": [("taxes.csv", "taxes.csv")],
     "eumoney": [("eu-money.csv", "eu-money.csv")],
     "waste": [("waste.csv", "waste-and-recycling.csv")],
+    "climate": [("nsi-climate/nsi-climate.csv", "business-climate.csv"), ("sentiment/sentiment.csv", "economic-sentiment.csv")],
+    "producer": [("producer-prices/producer-prices.csv", "producer-prices.csv"),
+                 ("nsi-service-prices/nsi-service-prices.csv", "service-producer-prices.csv"),
+                 ("industry/nsi_industrial_production.csv", "industrial-production-nsi.csv")],
     "births": [("births.csv", "births-and-families.csv")],
     "online": [("online.csv", "life-online.csv")],
     "growth": [("growth.csv", "economic-growth.csv")],
@@ -919,6 +928,10 @@ def main() -> int:
             shutil.copy(power_mix.DATA_DIR / "power-mix.csv", SITE_DIR / "data" / "electricity-by-source.csv")
         if renewable_energy.available():
             shutil.copy(renewable_energy.DATA_DIR / "renewable-energy.csv", SITE_DIR / "data" / "renewable-energy.csv")
+    for pid, mod, name in (("tourism", trips, "trips-and-visits.csv"), ("electricity", energy_output, "energy-production.csv"),
+                           ("extdebt", investment_position, "investment-position.csv")):
+        if pid in new_built and mod.available():
+            shutil.copy(mod.DATA_DIR / f"{mod.DATA_DIR.name}.csv", SITE_DIR / "data" / name)
     if "migration" in new_built and protection.available():
         shutil.copy(protection.DATA_DIR / "protection.csv", SITE_DIR / "data" / "temporary-protection.csv")
     # Ministry of Finance bulletins dropped into inbox/minfin/: the figures and the archived PDFs.

@@ -72,7 +72,9 @@ PAGES = [
     ("demo_mlexp", "/health/"), ("demo_minf", "/health/"), ("hlth_", "/health/"),
     ("edat_", "/education/"), ("trng_", "/education/"), ("sdg_04_40", "/education/"), ("tour_", "/tourism/"),
     ("demo_", "/population/"), ("tps000", "/population/"),
-    ("sts_inpr", "/industrial-production/"),
+    ("sts_inpr", "/industrial-production/"), ("sts_inpp", "/producer-prices/"), ("sts_sepp", "/producer-prices/"),
+    ("ei_bs", "/business-climate/"), ("teibs", "/business-climate/"),
+    ("tipsii", "/external-debt-and-reserves/"), ("bop_iip", "/external-debt-and-reserves/"),
     ("isoc_eb", "/innovation-and-ai/"), ("isoc_e_", "/innovation-and-ai/"), ("isoc_ec_e", "/innovation-and-ai/"),
     ("isoc_ec_ib", "/life-online/"), ("isoc_ci_", "/life-online/"), ("isoc_ciegi", "/life-online/"),
     ("isoc_sk", "/life-online/"), ("sdg_04_70", "/life-online/"),
@@ -101,6 +103,9 @@ NSI_PAGES = [
     ("migration", "/migration/"),
     ("population", "/population/"),
     ("industrial production", "/industrial-production/"),
+    ("business survey", "/business-climate/"), ("producer price", "/producer-prices/"),
+    ("trips of bulgarian", "/tourism/"), ("arrivals of visitors", "/tourism/"),
+    ("energy products", "/electricity-prices/"),
     ("job vacanc", "/job-vacancies/"), ("railway", "/rail-safety/"),
     ("road traffic accident", "/road-safety/"), ("crime", "/crime/"),
     ("agricultur", "/farm-productivity/"),
@@ -114,6 +119,7 @@ BNB_PAGES = [
     ("foreign trade", "/trade-and-investment/"),
     ("interest rate", "/interest-rates-and-loans/"), ("monetary statistics", "/interest-rates-and-loans/"),
     ("credit", "/interest-rates-and-loans/"), ("external debt", "/external-debt-and-reserves/"),
+    ("international investment position", "/external-debt-and-reserves/"),
     ("reserve", "/external-debt-and-reserves/"),
 ]
 

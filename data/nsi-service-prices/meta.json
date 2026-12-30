@@ -1,0 +1,14 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "files": {
+    "Services_2.1.2_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Services_2.1.2_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/323/940",
+      "file_last_modified": "Wed, 23 Dec 2026 14:01:53 GMT"
+    }
+  },
+  "first_seen": {
+    "2026-Q3": "2026-12-30"
+  },
+  "retrieved": "2026-12-30"
+}
