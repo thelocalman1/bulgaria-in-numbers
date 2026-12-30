@@ -40,8 +40,8 @@ TITLES = [
     "Bulgaria had the EU's highest fertility rate in 2024 and its own lowest number of births a year later",
     "Births in Bulgaria fell to a record low of 50,241, and this time a shortage of young women explains only part of it",
 ]
-TITLE = TITLES[0]
-DEK = "Births fell to 50,241 in 2025, the fewest since at least 1960."
+TITLE = TITLES[2]
+DEK = "A year earlier the country had the highest fertility rate in the EU."
 TOPIC = "Population"
 
 
