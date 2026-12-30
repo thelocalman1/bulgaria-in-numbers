@@ -138,6 +138,14 @@ class Forecasts(unittest.TestCase):
         by = {("ec", "BG", "gdp_growth"): {"2026": {}, "2027": {}, "2028": {}}}
         self.assertEqual(page_forecasts.headline_year(by, date(2026, 12, 20)), "2027")
         self.assertEqual(page_forecasts.headline_year(by, date(2028, 3, 1)), "2028")
+        self.assertEqual(page_forecasts.headline_year(by, date(2027, 1, 1)), "2027")
+        self.assertEqual(page_forecasts.headline_year(by, date(2027, 9, 30)), "2027")
+        self.assertEqual(page_forecasts.headline_year(by, date(2027, 10, 1)), "2028")
+
+    def test_long_chart_labels(self):
+        import chart
+        self.assertEqual(chart.wrap_label("Euro area", 10), ["Euro area"])
+        self.assertEqual(chart.wrap_label("Guests from Bulgaria", 10), ["Guests from", "Bulgaria"])
 
 
 if __name__ == "__main__":

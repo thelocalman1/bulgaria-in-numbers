@@ -33,6 +33,15 @@ def _year_start(period: str) -> str | None:
     return period[:4] if period.endswith("-01") else None
 
 
+def wrap_label(name: str, width: int) -> list[str]:
+    """Break a line's name into two rows of about equal length when it is longer than width characters."""
+    words = name.split()
+    if len(name) <= width or len(words) < 2:
+        return [name]
+    cuts = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    return list(min(cuts, key=lambda c: max(len(c[0]), len(c[1]))))
+
+
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
                tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
                floor_zero: bool = True, pad_r: int = PAD_R, gap: tuple[str, str] | None = None,
@@ -56,10 +65,16 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         vals = vals + list(y_domain)
     ticks = nice_ticks(min(0, min(vals)) if floor_zero else min(vals), max(vals), 5 if H >= 340 else 4)
     lo, hi = ticks[0], ticks[-1]
-    pw, ph = W - PAD_L - pad_r, H - PAD_T - PAD_B
+    # Labels at the line ends and beside the scale get the room they need, so nothing is cut off.
+    end_lines = {s["key"]: s["end_label"].split("\n") if "end_label" in s
+                 else wrap_label(s["name"], 20 if W >= 600 else 10) for s in series}
+    end_texts = [t for ls in end_lines.values() for t in ls] + [value_fmt(s["points"][-1]["value"]) for s in series]
+    pad_r = max(pad_r, round(12 + 7.8 * max(map(len, end_texts))))
+    pad_l = max(PAD_L, round(13 + 7.2 * max(len(tick_fmt(t)) for t in ticks)))
+    pw, ph = W - pad_l - pad_r, H - PAD_T - PAD_B
 
     def x(p):
-        return PAD_L + pw * xi[p] / max(1, len(periods) - 1)
+        return pad_l + pw * xi[p] / max(1, len(periods) - 1)
 
     def y(v):
         return PAD_T + ph * (hi - v) / (hi - lo)
@@ -69,8 +84,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
            f'data-names="{html.escape(json.dumps({s["key"]: s["name"] for s in series}))}">']
     for t in ticks:
         cls = "grid zero" if t == 0 else "grid"
-        out.append(f'<line class="{cls}" x1="{PAD_L}" x2="{W - PAD_R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>')
-        out.append(f'<text class="tick" x="{PAD_L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">'
+        out.append(f'<line class="{cls}" x1="{pad_l}" x2="{W - pad_r}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>')
+        out.append(f'<text class="tick" x="{pad_l - 8}" y="{y(t) + 4:.1f}" text-anchor="end">'
                    f'{tick_fmt(t)}</text>')
     for p in periods:
         lab = x_label(p)
@@ -92,7 +107,7 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
         out.append(f'<circle class="end s-{s["key"]}{hollow}" cx="{x(last["period"]):.1f}" '
                    f'cy="{y(last["value"]):.1f}" r="4.5"/>')
         # An optional end_label (lines split by "\n") replaces the name at the line's end.
-        lines = s.get("end_label", s["name"]).split("\n")
+        lines = end_lines[s["key"]]
         end_labels.append([y(last["value"]), x(last["period"]), lines, last["value"], s["key"],
                            "end_label" in s])
     # Keep end labels from overlapping (simple vertical spread).
