@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT, SITE_DIR  # noqa: E402
 
 MANIFEST = ".deploy-manifest.json"
+REMOVED = ["social"]  # in public_html: the old public social cards, removed Dec 30, 2026
 PRIVATE_DIR = ROOT / "private" / "social-images"   # made by social_images.py
 PRIVATE_REMOTE = "social-images-private"           # in the FTP home, beside public_html
 BEGIN = "# BEGIN Bulgaria in Numbers HTTPS"
@@ -166,6 +167,24 @@ def upload_private(ftp: ftplib.FTP_TLS) -> None:
     print(f"Private social images: {len(changed)} of {len(local)} files changed, {len(gone)} removed.")
 
 
+def remove_folder(ftp: ftplib.FTP_TLS, folder: str) -> None:
+    """Delete a folder of plain files that the site no longer has (the deploy itself never deletes)."""
+    try:
+        names = [n.rsplit("/", 1)[-1] for n in ftp.nlst(folder)]
+    except ftplib.error_perm:
+        return  # already gone
+    names = [n for n in names if n not in (".", "..")]
+    try:
+        for name in names:
+            ftp.delete(f"{folder}/{name}")
+        ftp.rmd(folder)
+    except ftplib.error_perm as err:
+        if names:
+            print(f"::warning::{folder}/ could not be removed from the server ({err})")
+        return
+    print(f"removed {folder}/ from the server ({len(names)} files)")
+
+
 def connect(host: str, user: str, pw: str, tries: int = 5) -> ftplib.FTP_TLS:
     """The host sometimes stops answering for a few minutes; wait and try again."""
     for n in range(1, tries + 1):
@@ -208,6 +227,8 @@ def main() -> int:
             ftp.storbinary(f"STOR {rel}", f)
         print(f"uploaded {rel}")
     ftp.storbinary(f"STOR {MANIFEST}", io.BytesIO(json.dumps(local, indent=1).encode()))
+    for folder in REMOVED:
+        remove_folder(ftp, folder)
     update_htaccess(ftp)
     print(f"Deploy done: {len(changed)} of {len(local)} files changed.")
     try:
