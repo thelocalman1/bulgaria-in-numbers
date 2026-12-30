@@ -66,6 +66,11 @@ AMECO_CODES = {
     "current_account": ("1.0.310.0.UBCA", "level"),
 }
 AMECO_GEOS = {"BGR": "BG", "EU27": "EU"}
+# The other EU countries, for inflation only (the ranking on the page).
+AMECO_MEMBERS = {"AUT": "AT", "BEL": "BE", "CYP": "CY", "CZE": "CZ", "DEU": "DE", "DNK": "DK", "EST": "EE", "GRC": "EL",
+                 "ESP": "ES", "FIN": "FI", "FRA": "FR", "HRV": "HR", "HUN": "HU", "IRL": "IE", "ITA": "IT", "LTU": "LT",
+                 "LUX": "LU", "LVA": "LV", "MLT": "MT", "NLD": "NL", "POL": "PL", "PRT": "PT", "ROM": "RO", "SWE": "SE",
+                 "SVN": "SI", "SVK": "SK"}
 
 IMF_INDICATORS = {"NGDP_RPCH": "gdp_growth", "PCPIPCH": "inflation", "LUR": "unemployment",
                   "GGXCNL_NGDP": "balance", "GGXWDG_NGDP": "debt", "BCA_NGDPD": "current_account"}
@@ -124,6 +129,7 @@ def parse_ameco(blob: bytes) -> tuple[list[dict], dict]:
     z = zipfile.ZipFile(io.BytesIO(blob))
     wanted = {f"{c}.{code}": (geo, ind, how) for c, geo in AMECO_GEOS.items()
               for ind, (code, how) in AMECO_CODES.items()}
+    wanted.update({f"{c}.{AMECO_CODES['inflation'][0]}": (geo, "inflation", "growth") for c, geo in AMECO_MEMBERS.items()})
     found, stamp = {}, None
     for info in z.infolist():
         d = date(*info.date_time[:3])
@@ -145,7 +151,8 @@ def parse_ameco(blob: bytes) -> tuple[list[dict], dict]:
         if key not in found:
             continue
         vals, title, unit = found[key]
-        titles[key] = f"{title} {unit}".strip()
+        if geo in AMECO_GEOS.values():
+            titles[key] = f"{title} {unit}".strip()
         for y in sorted(v for v in vals if vals[v] is not None):
             if int(y) < SINCE:
                 continue

@@ -7,6 +7,7 @@ import html
 
 import embed
 import nav
+import trip_spending
 import trips
 import topic_page as tp
 import viz
@@ -199,6 +200,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 {rank_block}
 {stay}
 {trips.section(PATH, fmt_date) if trips.available() else ""}
+{trip_spending.section(PATH, fmt_date) if trip_spending.available() else ""}
 
   <section class="block two">
     <div>
@@ -236,6 +238,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from the accommodation survey of Bulgaria's National Statistical Institute</dd>
       {tp.source_rows(meta, fmt_date, {"nights_year_TOTAL": "Nights per year", "arrivals_year_TOTAL": "Arrivals per year", "nights_TOTAL": "Nights, all guests", "nights_FOR": "Nights, guests from abroad", "nights_DOM": "Nights, guests from Bulgaria", "arrivals_TOTAL": "Arrivals", "nights_per_1000": "Nights per 1,000 residents"})}
       {trips.source_row(fmt_date) if trips.available() else ""}
+      {trip_spending.source_row(fmt_date) if trip_spending.available() else ""}
       <dt>Latest month</dt><dd>{month_name(p)}{tp.est(cur)}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>

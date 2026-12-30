@@ -10,6 +10,7 @@ import json
 from common import ROOT, month_name, month_short
 from chart import line_chart
 import embed
+import jobless
 from eurostat import COUNTRY, EU_MEMBERS, load_csv
 from text_templates import fmt_pct, trend_sentence
 import text_unemployment as tu
@@ -154,6 +155,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="download"><a href="/data/unemployment-rate.csv" download>Download the full series as CSV</a> (from {month_name(bg[0]['period'])}, all EU countries)</p>
   </section>
 
+{jobless.section("/unemployment/", fmt_date) if jobless.available() else ""}
+
   <section class="block">
     <h2>Unemployment across the EU in {month_name(p)}</h2>
     <p>Countries are listed from the lowest rate to the highest. Rates are seasonally adjusted, so
@@ -172,6 +175,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from Labour Force Survey data supplied by the National Statistical Institute</dd>
       <dt>Dataset</dt><dd><a href="{BROWSER}">{e(meta.get('dataset_label') or 'Unemployment by sex and age, monthly data')}</a>, code {e(meta['dataset'])}</dd>
       <dt>Series</dt><dd>Seasonally adjusted (SA), both sexes (T), percentage of the labour force (PC_ACT), ages 15 to 74 (TOTAL) and under 25 (Y_LT25). Euro area is Eurostat's {e(meta['euro_area_code'])} aggregate. EU is EU27_2020.</dd>
+      {jobless.source_row(fmt_date) if jobless.available() else ""}
       <dt>Latest period</dt><dd>{month_name(p)}</dd>
       <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}, <a href="{e(meta['query_url'])}">API query</a></dd>

@@ -116,6 +116,70 @@ def province_bars(rows: list[dict]) -> str:
         f'<span class="v">{whole(r["rate"])}</span></li>' for r in rows)
 
 
+SO_FAR = {"registered": "All crimes", "murders": "Murders and attempts", "robberies": "Robberies", "thefts": "Thefts",
+          "drug_crimes": "Drug crimes"}
+
+
+def so_far(monthly: list[dict], col: str) -> dict[str, float]:
+    """Year -> sum from January to the newest month, for years where every month has the figure."""
+    n = int(monthly[-1]["period"][5:])
+    out = {}
+    for y in sorted({r["period"][:4] for r in monthly}):
+        v = [r[col] for r in monthly if r["period"][:4] == y and int(r["period"][5:]) <= n and r.get(col) not in ("", None)]
+        if len(v) == n:
+            out[y] = sum(float(x) for x in v)
+    return out
+
+
+def so_far_text(monthly: list[dict]) -> str:
+    y, n = monthly[-1]["period"][:4], int(monthly[-1]["period"][5:])
+    prev = str(int(y) - 1)
+    months = "January" if n == 1 else f"January to {month_label(monthly[-1]['period']).split()[0]}"
+    out = []
+    for col, what in (("registered", "crimes"), ("murders", "murders and attempted murders"), ("drug_crimes", "drug crimes")):
+        d = so_far(monthly, col)
+        if y in d and prev in d:
+            t = f"{whole(d[y])} {what}, against {whole(d[prev])} a year earlier"
+            out.append(f"From {months} {y}, the police registered {t}." if not out else f"There were {t}.")
+    return " ".join(out)
+
+
+def so_far_block(monthly: list[dict], path: str, source: str, url: str) -> str:
+    y, last = monthly[-1]["period"][:4], month_label(monthly[-1]["period"])
+    sums = {c: so_far(monthly, c) for c in SO_FAR}
+    if y not in sums["drug_crimes"] or len(sums["drug_crimes"]) < 2:
+        return ""
+    years = [q for q in sorted(sums["registered"], reverse=True)][:6]
+    head = "".join(f'<th scope="col">{html.escape(n)}</th>' for n in SO_FAR.values())
+    rows = "".join(f'<tr><th scope="row">{q}</th>' + "".join(f"<td>{whole(sums[c][q]) if q in sums[c] else 'n/a'}</td>" for c in SO_FAR)
+                   + "</tr>" for q in years)
+    pts = [{"period": r["period"], "value": float(r["drug_crimes"]), "status": ""} for r in monthly if r.get("drug_crimes") not in ("", None)]
+    # Start after the last month without a figure, so the line has no hidden gaps.
+    gap = max((r["period"] for r in monthly if r.get("drug_crimes") in ("", None)), default="")
+    pts = [q for q in pts if q["period"] > gap]
+    if len(pts) < 13:
+        return ""
+    title = f"Drug crimes registered by the police each month in Bulgaria, {month_label(pts[0]['period'])} to {last}"
+    s = [{"name": "Drug crimes", "key": "bg", "points": pts}]
+    o = dict(tick_fmt=lambda v: f"{v:,.0f}", value_fmt=whole, hover_label=month_label,
+             x_label=lambda q: q[:4] if q.endswith("-01") else "")
+    chart = line_chart(s, title, 720, 340, "wide", **o) + line_chart(s, title, 360, 280, "narrow", **{
+        **o, "x_label": lambda q: q[:4] if q.endswith("-01") and int(q[:4]) % 2 == 0 else ""})
+    first = "January" if monthly[-1]["period"].endswith("-01") else f"January to {last.split()[0]}"
+    return f"""
+  <section class="block" id="this-year">
+    <h2>Crime in {y} so far</h2>
+    <p>{html.escape(so_far_text(monthly))}</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">{first}</th>{head}</tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <p class="note">Sums of the monthly bulletins, our calculation. The yearly total published later can differ, because cases are
+    added and reclassified. The number of drug crimes depends a lot on how many checks the police make, and says nothing about the amount of drugs seized.</p>
+    {embed.block("drug-crimes", path, title, '<span class="key s-bg"></span>Drug crimes<span class="hint">Registered per month.</span>', chart, source, url)}
+  </section>"""
+
+
 def build(page, fmt_date) -> tuple[str, dict]:
     years, kinds, provinces, monthly, eu, meta = load()
     e = html.escape
@@ -170,6 +234,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
     month_block = ""
     if monthly:
+        mb = meta.get("mvr_monthly", {})
+        month_block_new = so_far_block(monthly, "/crime/", f"MVR, monthly bulletins, retrieved {fmt_date(mb.get('retrieved', ''))}", mb.get("page", ""))
         last = monthly[-13:]
         head = "".join(f'<th scope="col">{n}</th>' for _c, n in MONTH_COLS)
         mrows = "".join(
@@ -178,7 +244,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
             + "".join(f'<td>{whole(r[c]) if r.get(c) not in ("", None) else "n/a"}</td>' for c, _n in MONTH_COLS)
             + "</tr>" for r in reversed(last))
         mm = meta.get("mvr_monthly", {})
-        month_block = f"""
+        month_block = month_block_new + f"""
   <section class="block">
     <h2>Month by month</h2>
     <p>The Ministry of Interior's monthly bulletin counts every crime the police registered in the

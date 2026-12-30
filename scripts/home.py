@@ -71,7 +71,8 @@ TILES = {
                ("provinces", "Provinces compared", "map-pin")],
     "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
                 ("online", "Life online", "wifi"),
-                ("elections", "Elections", "vote"), ("waste", "Waste and recycling", "recycle")],
+                ("elections", "Elections", "vote"), ("quality", "Quality of life", "smile"),
+                ("emissions", "Climate and emissions", "cloud-sun"), ("waste", "Waste and recycling", "recycle")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
 }
@@ -259,6 +260,10 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return f"{s['value']:.2f}", f"Children per woman, {s['period']}", "/births-and-families/"
     if key == "online":
         return f"{s['value']:.1f}%", f"People aged 16 to 74 who use the internet, {s['period']}", "/life-online/"
+    if key == "quality":
+        return f"{s['value']:.1f}", f"Satisfaction with life, from 0 to 10, {s['period']}", "/quality-of-life/"
+    if key == "emissions":
+        return f"{s['value']:.1f}", f"Million metric tons of greenhouse gases, {s['period']}", "/climate-and-emissions/"
     if key == "waste":
         return f"{s['value']:.1f}%", f"Municipal waste recycled or composted, {s['period']}", "/waste-and-recycling/"
     if key == "elections":

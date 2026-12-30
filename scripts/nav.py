@@ -86,6 +86,9 @@ ICONS = {
     "recycle": '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
     # EU money (Lucide "arrow-left-right")
     "arrows": '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+    # climate and emissions, quality of life (Lucide "cloud-sun", "smile")
+    "cloud-sun": '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+    "smile": '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -160,12 +163,14 @@ TOPICS = [
     ]},
     {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
-              "in school, what they do online, how many of them vote and how much of their waste is recycled.",
+              "in school, how satisfied they are with life, how many of them vote, and what happens to the climate and their waste.",
      "pages": [
         ("health", "Health", "/health/", "heart-pulse"),
         ("education", "Education", "/education/", "graduation-cap"),
         ("online", "Life online", "/life-online/", "wifi"),
         ("elections", "Elections", "/elections/", "vote"),
+        ("quality", "Quality of life", "/quality-of-life/", "smile"),
+        ("emissions", "Climate and emissions", "/climate-and-emissions/", "cloud-sun"),
         ("waste", "Waste and recycling", "/waste-and-recycling/", "recycle"),
     ]},
     {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",

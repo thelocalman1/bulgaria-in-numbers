@@ -1,0 +1,105 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "total": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, total without land use and forests (TOTX4_MEMO)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=TOTX4_MEMO&sinceTimePeriod=1990&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "energy": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, power plants, heating plants and refineries (CRF1A1)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF1A1&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "transport": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, transport (CRF1A3)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF1A3&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "factories": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, fuel burned in manufacturing and construction (CRF1A2)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF1A2&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "buildings": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, homes, offices, shops and farms (fuel burned on site) (CRF1A4)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF1A4&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "processes": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, industrial processes and product use (CRF2)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF2&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "farming": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, agriculture (CRF3)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF3&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "waste": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, waste management (CRF5)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF5&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "land": {
+      "dataset": "env_air_gge",
+      "dataset_label": "Greenhouse gas emissions by source sector",
+      "series": "Greenhouse gases, million tonnes of CO2 equivalent, land use and forests (CRF4)",
+      "eurostat_updated": "2026-06-02T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?airpol=GHG&unit=MIO_T&src_crf=CRF4&sinceTimePeriod=1990&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "per_head": {
+      "dataset": "sdg_13_10",
+      "dataset_label": "Domestic net greenhouse gas emissions",
+      "series": "Greenhouse gases without land use and forests, tonnes per person",
+      "eurostat_updated": "2026-12-09T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_10?src_crf=TOTX4_MEMO&unit=T_HAB&sinceTimePeriod=1990&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cooling": {
+      "dataset": "nrg_chdd_a",
+      "dataset_label": "Cooling and heating degree days by country - annual data",
+      "series": "Cooling degree days",
+      "eurostat_updated": "2026-05-08T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_chdd_a?indic_nrg=CDD&sinceTimePeriod=1980&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "heating": {
+      "dataset": "nrg_chdd_a",
+      "dataset_label": "Cooling and heating degree days by country - annual data",
+      "series": "Heating degree days",
+      "eurostat_updated": "2026-05-08T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_chdd_a?indic_nrg=HDD&sinceTimePeriod=1980&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "losses": {
+      "dataset": "sdg_13_40",
+      "dataset_label": "Economic losses from weather- and climate-related extremes",
+      "series": "Economic losses from weather- and climate-related extremes, million euro at constant prices",
+      "eurostat_updated": "2026-12-01T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_40?statinfo=VAL_A&unit=MEUR_KP&sinceTimePeriod=1980&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "losses_head": {
+      "dataset": "sdg_13_40",
+      "dataset_label": "Economic losses from weather- and climate-related extremes",
+      "series": "Economic losses from weather- and climate-related extremes, thirty-year average, euro per person at constant prices",
+      "eurostat_updated": "2026-12-01T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_13_40?statinfo=AVG_30Y&unit=EUR_HAB_KP&sinceTimePeriod=2009&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-09T23:00:00+0100",
+  "retrieved": "2026-12-30"
+}
