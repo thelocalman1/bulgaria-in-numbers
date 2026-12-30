@@ -63,9 +63,11 @@ def vintage(meta: dict, src: str) -> str:
 
 
 def headline_year(by: dict, today: date | None = None) -> str:
-    """Next calendar year, if the Commission forecasts it; otherwise its last year."""
+    """The year readers look ahead to: this year until the end of September, then next year, which the
+    Commission's autumn forecast covers in November. If the Commission has no figure for it, its last year."""
     years = sorted(by.get(("ec", "BG", "gdp_growth"), {}))
-    want = str((today or date.today()).year + 1)
+    d = today or date.today()
+    want = str(d.year + (d.month >= 10))
     return want if want in years else years[-1]
 
 
