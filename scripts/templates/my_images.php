@@ -135,7 +135,8 @@ if (isset($_POST['mark']) || isset($_GET['state'])) {
     if (($_POST['mark'] ?? '') === 'undo') {
         $change = fn($log) => array_slice($log, 0, -1);
     } elseif (isset($_POST['mark'])) {
-        $row = ['did' => $_POST['mark'], 'day' => (new DateTime('now', new DateTimeZone('Europe/Sofia')))->format('Y-m-d')];
+        $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Sofia'));
+        $row = ['did' => $_POST['mark'], 'day' => $_POST['day'] ?? $now->format('Y-m-d')];   // a later day for a scheduled post
         foreach (['id', 'slug', 'path', 'topic'] as $k) $row[$k] = $_POST[$k] ?? null;
         foreach ($row as $v) {
             if (!is_string($v) || !preg_match('~^[a-z0-9/:-]{0,160}$~D', $v)) {
@@ -143,7 +144,8 @@ if (isset($_POST['mark']) || isset($_GET['state'])) {
                 exit;
             }
         }
-        if (!in_array($row['did'], ['done', 'skip'], true) || $row['id'] === '') {
+        if (!in_array($row['did'], ['done', 'skip'], true) || $row['id'] === ''
+            || !preg_match('/^\d{4}-\d\d-\d\d$/D', $row['day']) || $row['day'] < $now->format('Y-m-d') || $row['day'] > $now->modify('+14 days')->format('Y-m-d')) {
             http_response_code(400);
             exit;
         }

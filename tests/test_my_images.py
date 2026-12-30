@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -100,6 +101,11 @@ class PrivatePageTest(unittest.TestCase):
         for bad in ("mark=other&id=a&slug=&path=&topic=", "mark=done&id=%3Cb%3E&slug=&path=&topic=", "mark=done&id=a"):
             self.assertEqual(self.ask(method="POST", cookie=cookie, body=bad)[0].status, 400)
         self.assertEqual(json.loads(self.ask("?state=1", cookie=cookie)[1]), log)
+        soon = (date.today() + timedelta(days=3)).isoformat()
+        self.assertEqual(json.loads(self.ask(method="POST", cookie=cookie, body=f"{row}&day={soon}")[1])[1]["day"], soon)
+        for bad in ("2020-01-01", "2999-01-01", "soon"):
+            self.assertEqual(self.ask(method="POST", cookie=cookie, body=f"{row}&day={bad}")[0].status, 400)
+        self.ask(method="POST", cookie=cookie, body="mark=undo")
         self.assertEqual(json.loads(self.ask(method="POST", cookie=cookie, body="mark=undo")[1]), [])
         (self.dir / "posted.json").write_text("broken")
         self.assertEqual(self.ask(method="POST", cookie=cookie, body=row)[0].status, 500)

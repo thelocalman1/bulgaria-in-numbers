@@ -129,7 +129,7 @@ def candidates(pages: dict[str, list[dict]], articles: list[dict], updates: list
 
 
 def ahead(scheduled: list[tuple[str, str]], events: list[tuple[str, str, str]], today: date) -> list[dict]:
-    """Articles waiting for their day and official releases that will change a page, soonest first."""
+    """Official releases that will change a page, and waiting articles without pictures, soonest first."""
     last = (today + timedelta(days=AHEAD_DAYS)).isoformat()
     out = [{"day": d, "kind": "article", "text": t} for d, t in scheduled]
     for day, summary, note in events:
@@ -163,13 +163,12 @@ def _rows(path: Path) -> list[dict]:
 
 def build(pages: dict[str, list[dict]], src, today: date | None = None) -> str:
     """The top of /my-images/. src(slug) gives a picture's address on that page."""
-    import build_site
     today = today or date.today()
     articles = []
-    for mod in analysis.ARTICLES:
+    for mod in {m.__name__: m for m in [*analysis.ARTICLES, *analysis.SCHEDULED]}.values():
         if mod.available():
-            articles.append(mod.build(build_site.page)[1])
-    waiting = [(m.PUBLISHED, m.TITLE) for m in analysis.SCHEDULED if m.PUBLISHED > today.isoformat()]
+            articles.append(si.read_article(mod)[1])
+    waiting = [(m.PUBLISHED, m.TITLE) for m in analysis.SCHEDULED if m.PUBLISHED > today.isoformat() and m.PATH not in pages]
     items = candidates(pages, articles, _rows(latest.LOG), _rows(latest.PAGES_LOG), today)
     data = {"items": items, "ahead": ahead(waiting, calendar(), today), "seed": SEED,
             "src": {s: src(s) for s in sorted({s for x in items for s in x["images"]})}}
@@ -177,8 +176,8 @@ def build(pages: dict[str, list[dict]], src, today: date | None = None) -> str:
     return f"""<style>#plan{{margin:0 0 48px}}#plan .pp{{display:flex;flex-wrap:wrap;gap:24px;margin:16px 0}}#plan .pp-i{{flex:1 1 300px;max-width:420px}}
   #plan .pp-i img{{width:100%;height:auto;display:block;margin-bottom:12px}}#plan .pp-t{{flex:1 1 300px}}#plan h2{{margin-top:32px}}#plan textarea{{width:100%;font-family:inherit;font-size:16px;line-height:1.45;padding:10px}}
   #plan button{{font:inherit;padding:10px 16px;margin:10px 10px 0 0;cursor:pointer;border:1px solid currentColor;background:none;color:inherit}}
-  #plan button.go{{background:{si.BLUE};border-color:{si.BLUE};color:#fff}}#plan ol{{list-style:none;padding:0;margin:0}}#plan li{{display:flex;gap:16px;padding:10px 0;border-top:1px solid rgba(128,128,128,.35)}}
-  #plan li b{{flex:0 0 7.5em}}</style>
+  #plan button.go{{background:{si.BLUE};border-color:{si.BLUE};color:#fff}}#plan ol{{list-style:none;padding:0;margin:0}}#plan li{{padding:12px 0;border-top:1px solid rgba(128,128,128,.35)}}
+  #plan li b{{display:inline-block;min-width:6.5em}}#plan summary{{cursor:pointer}}</style>
   <div id="plan"><noscript>Turn on JavaScript to see what to post.</noscript></div>
   <script id="plan-data" type="application/json">{blob}</script>
   <script>{JS.read_text(encoding="utf-8")}</script>"""

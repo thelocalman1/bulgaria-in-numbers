@@ -66,6 +66,12 @@ class PickTest(unittest.TestCase):
         self.assertEqual([x["day"] for x in w], ["2027-01-08", "2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14"])
         self.assertEqual([x["text"] for x in w], ["x8", "New", "x7", "x6", "x5"])
 
+    def test_scheduled_days_are_kept_and_not_suggested_again(self):
+        items = [item(f"x{i}", 4, i) for i in range(9)]
+        log = [{"id": "x7", "slug": "x7", "path": "/x7/", "topic": "", "day": "2027-01-08", "did": "done"}]
+        w = self.run_js("week", items, log, day="2027-01-05")
+        self.assertEqual([(x["kind"], x["text"]) for x in w], [("pick", "x8"), ("pick", "x6"), ("done", "x7"), ("pick", "x5"), ("pick", "x4")])
+
 
 class ListTest(unittest.TestCase):
     def test_score_prefers_records(self):
