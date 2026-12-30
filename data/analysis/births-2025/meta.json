@@ -1,0 +1,69 @@
+{
+ "retrieved": "2026-12-30",
+ "series": {
+  "fertility": {
+   "dataset": "demo_find",
+   "label": "Fertility indicators",
+   "what": "Total fertility rate, live births per woman",
+   "eurostat_updated": "2026-12-10T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=TOTFERRT&sinceTimePeriod=2000&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&lang=EN"
+  },
+  "first_birth_age": {
+   "dataset": "demo_find",
+   "label": "Fertility indicators",
+   "what": "Mean age of women at birth of first child",
+   "eurostat_updated": "2026-12-10T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=AGEMOTH1&sinceTimePeriod=2015&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&lang=EN"
+  },
+  "births": {
+   "dataset": "demo_gind",
+   "label": "Population change - Demographic balance and crude rates at national level",
+   "what": "Live births",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=LBIRTH&sinceTimePeriod=1960&geo=BG&lang=EN"
+  },
+  "girls_born": {
+   "dataset": "demo_gind",
+   "label": "Population change - Demographic balance and crude rates at national level",
+   "what": "Live births, girls",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=FLBIRTH&sinceTimePeriod=1995&geo=BG&lang=EN"
+  },
+  "deaths": {
+   "dataset": "demo_gind",
+   "label": "Population change - Demographic balance and crude rates at national level",
+   "what": "Deaths",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=DEATH&sinceTimePeriod=2015&geo=BG&lang=EN"
+  },
+  "births_by_age": {
+   "dataset": "demo_fasec",
+   "label": "Live births by mother's age and newborn's sex",
+   "what": "Live births by the mother's age",
+   "eurostat_updated": "2026-11-26T11:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fasec?unit=NR&sex=T&age=TOTAL&age=Y15-19&age=Y20-24&age=Y25-29&age=Y30-34&age=Y35-39&age=Y40-44&age=Y45-49&sinceTimePeriod=2015&geo=BG&lang=EN"
+  },
+  "women": {
+   "dataset": "demo_pjan",
+   "label": "Population on 1 January by age and sex",
+   "what": "Women on January 1 by single year of age",
+   "eurostat_updated": "2026-12-10T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?unit=NR&sex=F&age=Y15&age=Y16&age=Y17&age=Y18&age=Y19&age=Y20&age=Y21&age=Y22&age=Y23&age=Y24&age=Y25&age=Y26&age=Y27&age=Y28&age=Y29&age=Y30&age=Y31&age=Y32&age=Y33&age=Y34&age=Y35&age=Y36&age=Y37&age=Y38&age=Y39&age=Y40&age=Y41&age=Y42&age=Y43&age=Y44&age=Y45&age=Y46&age=Y47&age=Y48&age=Y49&sinceTimePeriod=2015&geo=BG&lang=EN"
+  },
+  "rate_by_age": {
+   "dataset": "demo_frate",
+   "label": "Fertility rates by age",
+   "what": "Live births per woman by single year of age",
+   "eurostat_updated": "2026-12-10T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_frate?unit=NR&age=Y15&age=Y16&age=Y17&age=Y18&age=Y19&age=Y20&age=Y21&age=Y22&age=Y23&age=Y24&age=Y25&age=Y26&age=Y27&age=Y28&age=Y29&age=Y30&age=Y31&age=Y32&age=Y33&age=Y34&age=Y35&age=Y36&age=Y37&age=Y38&age=Y39&age=Y40&age=Y41&age=Y42&age=Y43&age=Y44&age=Y45&age=Y46&age=Y47&age=Y48&age=Y49&sinceTimePeriod=2015&geo=BG&lang=EN"
+  }
+ },
+ "nsi": {
+  "title": "Population and Demographic Processes in 2025, final data",
+  "url": "https://www.nsi.bg/en/press-release/naselenie-i-demografski-procesi-9002",
+  "files": {
+   "2024": "https://www.nsi.bg/en/file/28604/Population2024_en_F59F6N4.pdf",
+   "2025": "https://www.nsi.bg/en/file/35195/population_and_demographic_processes%20EN.pdf"
+  }
+ }
+}
