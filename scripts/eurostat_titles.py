@@ -76,6 +76,7 @@ TITLES = {
     "nama_10_pc": "Gross domestic product (GDP) and main components per capita - annual data",
     "nama_10r_3gdp": "Gross domestic product (GDP) at current market prices by NUTS 3 region",
     "namq_10_gdp": "Gross domestic product (GDP) and main components (output, expenditure and income) - quarterly data",
+    "nama_10_gdp": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
     "namq_10_pe": "Population and employment - national accounts - quarterly data",
     "nrg_cb_pem": "Net electricity generation by type of fuel - monthly data",
     "nrg_ind_ren": "Renewable energy share",

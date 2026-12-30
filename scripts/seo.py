@@ -356,7 +356,7 @@ DATASETS = {
         "description": "Quarterly GDP growth in Bulgaria and every EU country, on a year earlier and on the "
                        "previous quarter, with employment, from Eurostat's national accounts.",
         "keywords": ["GDP", "economic growth", "employment", "economy", "Bulgaria", "EU"],
-        "sources": [(EUROSTAT, "namq_10_gdp"), (EUROSTAT, "namq_10_pe")],
+        "sources": [(EUROSTAT, "namq_10_gdp"), (EUROSTAT, "namq_10_pe"), (EUROSTAT, "nama_10_gdp")],
         "csv": ["economic-growth.csv"],
         "chart": "economic-growth",
     },
