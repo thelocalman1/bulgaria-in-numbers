@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import core_inflation as ci  # noqa: E402
 import fetch_nsi_tables as fn  # noqa: E402
 import jobless  # noqa: E402
 import page_crime as cr  # noqa: E402
@@ -61,6 +62,14 @@ class Words(unittest.TestCase):
         lead, rest = em.sentences(by)
         self.assertEqual(lead, "Bulgaria released 40.0 million metric tons of greenhouse gases in 2024, 60.0% less than in 1990.")
         self.assertIn("20.0% less than the year before", " ".join(rest))
+
+    def test_core_inflation(self):
+        by = {("core", "BG"): s(("2025-11", 4.0), ("2026-11", 4.8)), ("core", "EA"): s(("2026-11", 2.4)), ("core", "RO"): s(("2026-11", 7.1))}
+        self.assertEqual(ci.sentence(by, s(("2026-11", 6.0))),
+                         "Without energy, food, alcohol and tobacco, prices in Bulgaria were 4.8% higher in November 2026 than a year "
+                         "earlier. Inflation for all goods and services was 6.0%. In the euro area, core inflation was 2.4%. "
+                         "Bulgaria's rate was the second highest of the 2 EU countries with data, after Romania. "
+                         "A year earlier, in November 2025, Bulgaria's rate was 4.0%.")
 
     def test_jobless(self):
         self.assertIn("lowest since at least 2009", jobless.long_text({("long_term", "BG"): s(("2009", 3.5), ("2025", 1.5))}))

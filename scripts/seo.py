@@ -55,7 +55,7 @@ DATASETS = {
                        "for Bulgaria, the euro area and the EU, from Eurostat, updated daily by code.",
         "keywords": ["inflation", "consumer prices", "HICP", "Bulgaria", "euro area"],
         "sources": [(EUROSTAT, "prc_hicp_minr")],
-        "csv": ["inflation-hicp-annual-rate.csv"],
+        "csv": ["inflation-hicp-annual-rate.csv", "core-inflation.csv"],
         "chart": "inflation",
     },
     "/wages/": {
