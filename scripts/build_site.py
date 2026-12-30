@@ -51,6 +51,8 @@ import page_growth  # noqa: E402
 import page_eu_money  # noqa: E402
 import page_taxes  # noqa: E402
 import page_waste  # noqa: E402
+import page_births  # noqa: E402
+import page_online  # noqa: E402
 import page_labor_costs  # noqa: E402
 import page_construction  # noqa: E402
 import page_poverty  # noqa: E402
@@ -222,7 +224,7 @@ NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
              "electricity": page_electricity, "householdenergy": page_household_energy, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
-             "taxes": page_taxes, "eumoney": page_eu_money, "waste": page_waste, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
+             "taxes": page_taxes, "eumoney": page_eu_money, "waste": page_waste, "births": page_births, "online": page_online, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
              "pensions": page_pensions, "loans": page_loans, "extdebt": page_extdebt,
              "road": page_road, "crime": page_crime}
@@ -231,6 +233,8 @@ NEW_CSV = {
     "taxes": [("taxes.csv", "taxes.csv")],
     "eumoney": [("eu-money.csv", "eu-money.csv")],
     "waste": [("waste.csv", "waste-and-recycling.csv")],
+    "births": [("births.csv", "births-and-families.csv")],
+    "online": [("online.csv", "life-online.csv")],
     "growth": [("growth.csv", "economic-growth.csv")],
     "laborcosts": [("labor-costs.csv", "labor-costs.csv")],
     "construction": [("construction.csv", "construction.csv")],

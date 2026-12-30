@@ -10,6 +10,7 @@ import nav
 import topic_page as tp
 import viz
 from common import ROOT
+from fetch_health import CAUSES
 
 DATA_DIR = ROOT / "data" / "health"
 PATH = "/health/"
@@ -89,6 +90,64 @@ def hospital_text(by: dict) -> str:
     return s + " One person can be counted several times in a year."
 
 
+def causes_text(by: dict) -> str:
+    s = by[("cause_heart", "BG")]
+    cur, y = s[-1], s[-1]["period"]
+    eu = tp.at(by.get(("cause_heart", tp.EU), []), y)
+    out = (f"Diseases of the heart and blood vessels, such as heart attacks and strokes, killed {cur['value']:.0f} "
+           f"of every 100,000 people in Bulgaria in {y}")
+    if eu:
+        out += f", {cur['value'] / eu['value']:.1f} times the EU rate of {eu['value']:.0f}"
+    out += "."
+    ph = tp.rank_phrase(by, "cause_heart", y, "highest")
+    if ph:
+        out += f" That was {ph}."
+    c, ce = (tp.at(by.get(("cause_cancer", g), []), y) for g in ("BG", tp.EU))
+    if c and ce and c["value"] < ce["value"]:
+        out += f" Deaths from cancer were less common than in the EU: {c['value']:.0f} against {ce['value']:.0f}."
+    return out
+
+
+def air_text(by: dict) -> str:
+    s = by[("pm25_rate", "BG")]
+    cur, y = s[-1], s[-1]["period"]
+    out = (f"Fine particles in the air, from sources such as wood and coal stoves and traffic, were linked to "
+           f"{cur['value']:.0f} early deaths for every 100,000 people in Bulgaria in {y}")
+    eu = tp.at(by.get(("pm25_rate", tp.EU), []), y)
+    if eu:
+        out += f", against {eu['value']:.0f} across the EU"
+    out += "."
+    ph = tp.rank_phrase(by, "pm25_rate", y, "highest")
+    if ph:
+        out += f" The rate was {ph}."
+    n = tp.at(by.get(("pm25_deaths", "BG"), []), y)
+    if n:
+        out += f" That comes to {n['value']:,.0f} deaths."
+    ten = tp.at(s, str(int(y) - 10))
+    if ten:
+        out += f" Ten years earlier the rate was {ten['value']:.0f}."
+    return out
+
+
+def smoking_text(by: dict) -> str:
+    s = by[("smokers_T", "BG")]
+    cur, y = s[-1], s[-1]["period"]
+    eu = tp.at(by.get(("smokers_T", tp.EU), []), y)
+    out = f"In {y}, {cur['value']:.0f}% of people aged 15 and over in Bulgaria said they smoked"
+    out += f", against {eu['value']:.0f}% across the EU." if eu else "."
+    ph = tp.rank_phrase(by, "smokers_T", y, "highest")
+    if ph:
+        out += f" That was {ph}."
+    m, f = (tp.at(by.get((k, "BG"), []), y) for k in ("smokers_M", "smokers_F"))
+    if m and f:
+        out += f" Among men the share was {m['value']:.0f}% and among women {f['value']:.0f}%."
+    if s[0]["period"] < y:
+        out += f" In {s[0]['period']} it was {s[0]['value']:.0f}%"
+        eu0 = tp.at(by.get(("smokers_T", tp.EU), []), s[0]["period"])
+        out += f", when the EU share was {eu0['value']:.0f}%." if eu0 else "."
+    return out
+
+
 def build(page, fmt_date) -> tuple[str, dict]:
     by, meta = load()
     e = html.escape
@@ -148,6 +207,63 @@ def build(page, fmt_date) -> tuple[str, dict]:
             lambda v: f"{v / 1000:.1f}", f"Hospital stays of at least one night per 100 residents, {hp}.",
             slug="hospital-stays-eu", path=PATH, title=f"Hospital stays per 100 residents across the EU, {hp}",
             source=f"Eurostat, dataset {hds}, retrieved {fmt_date(meta['retrieved'])}"))
+
+    if ("cause_heart", "BG") in by:
+        cy = by[("cause_heart", "BG")][-1]["period"]
+        crows = []
+        for k, (_code, name) in CAUSES.items():
+            b, u = (tp.at(by.get((f"cause_{k}", g), []), cy) for g in ("BG", tp.EU))
+            if b:
+                order = tp.ranked(by, f"cause_{k}", cy, high_first=True)
+                pos = next(i + 1 for i, (g, _v) in enumerate(order) if g == "BG")
+                crows.append(f'<tr><th scope="row">{e(name)}</th><td>{b["value"]:.0f}</td>'
+                             f'<td>{f"{u['value']:.0f}" if u else "n/a"}</td><td>{pos} of {len(order)}</td></tr>')
+        cds = meta["series"]["cause_heart"]["dataset"]
+        blocks.append(f"""
+  <section class="block">
+    <h2>What people die from</h2>
+    <p>{e(causes_text(by))}</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Deaths per 100,000 people, {cy}</th><th scope="col">Bulgaria</th><th scope="col">EU</th><th scope="col">Bulgaria's place, from the highest</th></tr></thead>
+      <tbody>{"".join(crows)}</tbody>
+    </table></div>
+    <p class="note">The rates are adjusted for age, so an older population does not push a country's rate up. The comparison also depends on how doctors record the cause on the death certificate.</p>
+  </section>""")
+        blocks.append(tp.ranking_block(
+            by, "cause_heart", cy, f"Deaths from heart and blood vessel diseases across the EU, {cy}",
+            "Countries are listed from the highest rate to the lowest.", lambda v: f"{v:.0f}",
+            f"Deaths per 100,000 people, adjusted for age, {cy}.", slug="heart-deaths-eu", path=PATH,
+            title=f"Deaths from heart and blood vessel diseases across the EU, {cy}",
+            source=f"Eurostat, dataset {cds}, retrieved {fmt_date(meta['retrieved'])}"))
+    pm = by.get(("pm25_rate", "BG"))
+    if pm:
+        py = pm[-1]["period"]
+        pds = meta["series"]["pm25_rate"]["dataset"]
+        psrc = f"Eurostat, dataset {pds}, from the European Environment Agency, retrieved {fmt_date(meta['retrieved'])}"
+        ptitle = f"Early deaths linked to fine particles per 100,000 people, Bulgaria and EU, {pm[0]['period']} to {py}"
+        blocks.append(f"""
+  <section class="block">
+    <h2>Early deaths linked to air pollution</h2>
+    <p>{e(air_text(by))}</p>
+    {embed.block("air-pollution-deaths", PATH, ptitle, tp.legend(hint="Early deaths per 100,000 people."),
+                 tp.bg_eu_chart(by, "pm25_rate", ptitle, lambda v: f"{v:.0f}", floor_zero=True), psrc, tp.BROWSER.format(pds))}
+    <p class="note">This is an estimate by the European Environment Agency. It covers only particles above the World Health Organization's guideline of 5 micrograms per cubic meter of air.</p>
+  </section>""")
+        blocks.append(tp.ranking_block(
+            by, "pm25_rate", py, f"Early deaths linked to air pollution across the EU, {py}",
+            "Countries are listed from the highest rate to the lowest.", lambda v: f"{v:.0f}",
+            f"Early deaths linked to fine particles (PM2.5), per 100,000 people, {py}.",
+            slug="air-pollution-deaths-eu", path=PATH,
+            title=f"Early deaths linked to air pollution across the EU, {py}", source=psrc))
+    if ("smokers_T", "BG") in by:
+        ky = by[("smokers_T", "BG")][-1]["period"]
+        kds = meta["series"]["smokers_T"]["dataset"]
+        blocks.append(tp.ranking_block(
+            by, "smokers_T", ky, "Smoking",
+            smoking_text(by) + " Gaps of a point or two between countries can come from the sample. Countries are listed from the highest share to the lowest.", lambda v: f"{v:.0f}%",
+            f"People aged 15 and over who smoke cigarettes, cigars, cigarillos or a pipe, {ky}.",
+            slug="smoking-eu", path=PATH, title=f"Smokers across the EU, {ky}",
+            source=f"Eurostat, dataset {kds}, from the Eurobarometer survey, retrieved {fmt_date(meta['retrieved'])}"))
 
     un = by.get(("unmet_need", "BG"))
     doc = by.get(("doctors", "BG"))
@@ -225,7 +341,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <p>Bulgaria's National Statistical Institute and the Ministry of Health send the data to
       Eurostat, which publishes it in the same way for every EU country. Health spending follows
       the international System of Health Accounts. The figures on care people could not get come
-      from the EU survey on income and living conditions.</p>
+      from the EU survey on income and living conditions. The European Environment Agency estimates the
+      deaths linked to air pollution, and the shares of smokers come from interviews in the
+      European Commission's Eurobarometer survey.</p>
     </div>
   </section>
 
@@ -246,7 +364,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from data reported by Bulgaria's National Statistical Institute and Ministry of Health</dd>
-      {tp.source_rows(meta, fmt_date, {LE: "Life expectancy", "life_expectancy_F": "Life expectancy, women", "life_expectancy_M": "Life expectancy, men", "health_spending_gdp": "Health spending", "out_of_pocket": "Paid by households", "infant_mortality": "Infant mortality", "hospital_stays": "Hospital stays", "hospital_days": "Days in hospital", "unmet_need": "Unmet need for care", "doctors": "Doctors"})}
+      {tp.source_rows(meta, fmt_date, {LE: "Life expectancy", "life_expectancy_F": "Life expectancy, women", "life_expectancy_M": "Life expectancy, men", "health_spending_gdp": "Health spending", "out_of_pocket": "Paid by households", "infant_mortality": "Infant mortality", "hospital_stays": "Hospital stays", "hospital_days": "Days in hospital", "unmet_need": "Unmet need for care", "doctors": "Doctors", "cause_heart": "Causes of death", "pm25_rate": "Deaths linked to air pollution", "smokers_T": "Smokers"})}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Values are those published by Eurostat; the

@@ -70,6 +70,76 @@
       "series": "Physicians (PHYS), professionally active (PACT) or practising (PRACT), per 100,000 inhabitants",
       "eurostat_updated": "2026-07-13T11:00:00+0200",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?unit=P_HTHAB&med_spec=PHYS&wstatus=PRACT&wstatus=PACT&sinceTimePeriod=2000&geo=BG&lang=EN"
+    },
+    "cause_heart": {
+      "dataset": "hlth_cd_asdr2",
+      "dataset_label": "Causes of death - standardised death rate by NUTS 2 region of residence",
+      "series": "Standardised death rate, diseases of the heart and blood vessels (I), per 100,000 inhabitants",
+      "eurostat_updated": "2026-06-08T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?unit=RT&icd10=I&sex=T&age=TOTAL&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cause_cancer": {
+      "dataset": "hlth_cd_asdr2",
+      "dataset_label": "Causes of death - standardised death rate by NUTS 2 region of residence",
+      "series": "Standardised death rate, cancer (C), per 100,000 inhabitants",
+      "eurostat_updated": "2026-06-08T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?unit=RT&icd10=C&sex=T&age=TOTAL&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cause_lungs": {
+      "dataset": "hlth_cd_asdr2",
+      "dataset_label": "Causes of death - standardised death rate by NUTS 2 region of residence",
+      "series": "Standardised death rate, diseases of the respiratory system (J), per 100,000 inhabitants",
+      "eurostat_updated": "2026-06-08T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?unit=RT&icd10=J&sex=T&age=TOTAL&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cause_digestive": {
+      "dataset": "hlth_cd_asdr2",
+      "dataset_label": "Causes of death - standardised death rate by NUTS 2 region of residence",
+      "series": "Standardised death rate, diseases of the digestive system (K), per 100,000 inhabitants",
+      "eurostat_updated": "2026-06-08T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?unit=RT&icd10=K&sex=T&age=TOTAL&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cause_external": {
+      "dataset": "hlth_cd_asdr2",
+      "dataset_label": "Causes of death - standardised death rate by NUTS 2 region of residence",
+      "series": "Standardised death rate, accidents, suicide and other external causes (V01-Y89), per 100,000 inhabitants",
+      "eurostat_updated": "2026-06-08T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_cd_asdr2?unit=RT&icd10=V01-Y89&sex=T&age=TOTAL&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "pm25_rate": {
+      "dataset": "sdg_11_52",
+      "dataset_label": "Premature deaths due to exposure to fine particulate matter (PM2.5)",
+      "series": "Premature deaths due to exposure to fine particulate matter (PM2.5), per 100,000 people",
+      "eurostat_updated": "2025-12-09T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_52?airpol=PM2_5&effect=PMD&unit=RT&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "pm25_deaths": {
+      "dataset": "sdg_11_52",
+      "dataset_label": "Premature deaths due to exposure to fine particulate matter (PM2.5)",
+      "series": "Premature deaths due to exposure to fine particulate matter (PM2.5), number",
+      "eurostat_updated": "2025-12-09T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_11_52?airpol=PM2_5&effect=PMD&unit=NR&sinceTimePeriod=2007&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "smokers_T": {
+      "dataset": "sdg_03_30",
+      "dataset_label": "Smoking prevalence by sex",
+      "series": "Smokers aged 15 and over, total, % of population",
+      "eurostat_updated": "2026-10-29T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_03_30?unit=PC_POP&age=Y_GE15&sex=T&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "smokers_M": {
+      "dataset": "sdg_03_30",
+      "dataset_label": "Smoking prevalence by sex",
+      "series": "Smokers aged 15 and over, men, % of population",
+      "eurostat_updated": "2026-10-29T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_03_30?unit=PC_POP&age=Y_GE15&sex=M&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "smokers_F": {
+      "dataset": "sdg_03_30",
+      "dataset_label": "Smoking prevalence by sex",
+      "series": "Smokers aged 15 and over, women, % of population",
+      "eurostat_updated": "2026-10-29T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_03_30?unit=PC_POP&age=Y_GE15&sex=F&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     }
   },
   "eurostat_updated": "2026-12-16T23:00:00+0100",

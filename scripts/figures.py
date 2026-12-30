@@ -454,6 +454,42 @@ def hospital_stays():
                   "Hospital stays of at least one night per 100 residents", "/health/", lambda v: f"{v / 1000:.1f}", str)
 
 
+def heart_deaths():
+    return _topic("health", "cause_heart", "society", "Deaths from heart and blood vessel diseases",
+                  "Deaths per 100,000 people, adjusted for age", "/health/", lambda v: f"{v:.0f}", str)
+
+
+def air_pollution_deaths():
+    return _topic("health", "pm25_rate", "society", "Early deaths linked to air pollution",
+                  "Early deaths linked to fine particles, per 100,000 people", "/health/", lambda v: f"{v:.0f}", str)
+
+
+def smokers():
+    return _topic("health", "smokers_T", "society", "Smokers", "Share of people aged 15 and over who smoke",
+                  "/health/", lambda v: f"{v:.0f}%", str)
+
+
+def first_birth_age():
+    return _topic("births", "first_birth_age", "people", "Mothers' age at first birth",
+                  "Average age of women at the birth of their first child", "/births-and-families/",
+                  lambda v: f"{v:.1f} years", str)
+
+
+def outside_marriage():
+    return _topic("births", "outside_marriage", "people", "Births outside marriage",
+                  "Share of babies born outside marriage", "/births-and-families/", pct, str)
+
+
+def online_shoppers():
+    return _topic("online", "shopping", "society", "Online shoppers",
+                  "People aged 16 to 74 who bought something online in the past three months", "/life-online/", pct, str)
+
+
+def digital_skills():
+    return _topic("online", "skills", "society", "Basic digital skills",
+                  "People aged 16 to 74 with at least basic digital skills", "/life-online/", pct, str)
+
+
 def recycled_materials():
     return _topic("waste", "circular_use", "society", "Recycled materials in the economy",
                   "Share of all materials used that comes from recycled waste", "/waste-and-recycling/", pct, str)
@@ -538,7 +574,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, nsi_cpi, e
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 
@@ -551,7 +587,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
-                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled",
+                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "online": "Internet use",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

@@ -16,6 +16,12 @@ Series (all EU countries and the EU unless noted):
 - doctors: hlth_rs_prs2, physicians (PHYS) per 100,000 inhabitants (P_HTHAB), Bulgaria only.
   Bulgaria reports professionally active physicians (PACT); practising (PRACT) is used if it
   ever appears. Countries count doctors differently, so no EU ranking is made from it.
+- cause_*: hlth_cd_asdr2, deaths per 100,000 people by cause, standardised for age. From 2013,
+  because the EU averages for 2011 and 2012 do not match the later ones.
+- pm25_rate, pm25_deaths: sdg_11_52, premature deaths put down to fine particles (PM2.5), per
+  100,000 people and in number, estimated by the European Environment Agency.
+- smokers_{T,M,F}: sdg_03_30, smokers among people aged 15 and over, %, from the Eurobarometer
+  survey, which is held every few years.
 
 Exit codes: 0 = data OK, 1 = fetch failed, 2 = validation failed (nothing written).
 """
@@ -34,6 +40,10 @@ META_PATH = DATA_DIR / "meta.json"
 
 LIFE_RANGE = (60.0, 90.0)
 SPEND_RANGE = (1.0, 20.0)
+CAUSES = {"heart": ("I", "Diseases of the heart and blood vessels"), "cancer": ("C", "Cancer"),
+          "lungs": ("J", "Diseases of the respiratory system"),
+          "digestive": ("K", "Diseases of the digestive system"),
+          "external": ("V01-Y89", "Accidents, suicide and other external causes")}
 
 SERIES = [
     *[Series(f"life_expectancy_{sex}", "demo_mlexpec", [("unit", "YR"), ("age", "Y_LT1"), ("sex", sex)],
@@ -61,6 +71,18 @@ SERIES = [
                                        ("wstatus", "PACT")],
            "Physicians (PHYS), professionally active (PACT) or practising (PRACT), per 100,000 inhabitants",
            (100.0, 1500.0), geos=["BG"], since="2000", pick={"wstatus": ["PRACT", "PACT"]}),
+    *[Series(f"cause_{k}", "hlth_cd_asdr2", [("unit", "RT"), ("icd10", code), ("sex", "T"), ("age", "TOTAL")],
+             f"Standardised death rate, {name[0].lower() + name[1:]} ({code}), per 100,000 inhabitants",
+             (1.0, 2500.0), since="2013", max_age=5) for k, (code, name) in CAUSES.items()],
+    Series("pm25_rate", "sdg_11_52", [("airpol", "PM2_5"), ("effect", "PMD"), ("unit", "RT")],
+           "Premature deaths due to exposure to fine particulate matter (PM2.5), per 100,000 people",
+           (0.0, 600.0), since="2007", max_age=5),
+    Series("pm25_deaths", "sdg_11_52", [("airpol", "PM2_5"), ("effect", "PMD"), ("unit", "NR")],
+           "Premature deaths due to exposure to fine particulate matter (PM2.5), number",
+           (0.0, 1000000.0), since="2007", max_age=5),
+    *[Series(f"smokers_{sex}", "sdg_03_30", [("unit", "PC_POP"), ("age", "Y_GE15"), ("sex", sex)],
+             f"Smokers aged 15 and over, {name}, % of population", (0.0, 80.0), since="2006", max_age=5)
+      for sex, name in (("T", "total"), ("M", "men"), ("F", "women"))],
 ]
 
 
