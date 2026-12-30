@@ -62,15 +62,10 @@ step. The steps, in order:
    Which question appears is set in
    `homepage.txt`, which can be edited on GitHub; the answers come from the indicator pages'
    own generated text, with their sources.
-7. `scripts/social_cards.py` exports a 1080x1350 PNG card for each indicator (the portrait
-   size Instagram and Facebook show in full) with a caption text file beside it, into
-   `site/social/`. Each card is a small HTML page built from the same data and text helpers
-   as the site, photographed by the headless Chrome that GitHub's runners already have
-   (set `CHROME_BIN` to use another browser). Fonts (Merriweather and IBM Plex Sans, SIL Open
-   Font License) and the logo are kept in `social/`. Before saving, each card checks that no
-   text runs off the card or into a chart, and a card that does not fit is left out. The
-   cards are published at `/social/` on the site and kept as the `social-cards` download on
-   each workflow run for 30 days.
+7. `scripts/social_images.py` draws square pictures for social media for every page and article
+   with headless Chrome (set `CHROME_BIN` to use another browser). They are not part of the
+   public site: `/my-images/` shows them after a sign-in. `scripts/social_cards.py` collects
+   each indicator's latest figure and sentences for the Latest page and the ready-made X posts.
 8. `scripts/deploy_ftps.py` uploads changed files to the host over FTPS (main branch only).
 
 Only the Python standard library is used.

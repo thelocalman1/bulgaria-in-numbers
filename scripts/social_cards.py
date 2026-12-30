@@ -1,9 +1,9 @@
-"""Export 1080x1350 PNG social cards (Instagram and Facebook portrait) for every indicator.
+"""One card per indicator: its question, latest figure, headline sentences, source and page.
 
-Run after build_site.py. Each card is built as a small HTML page from the same data and
-text helpers as the site, then photographed by headless Chrome (installed on GitHub's
-runners, so nothing extra is needed). Output goes to site/social/: one PNG per indicator,
-a caption text file beside each one, and an index page for downloading them.
+Nothing is drawn or published from here any more (the public 1080x1350 cards were removed on
+Dec 30, 2026; the pictures for social media come from social_images.py). The cards still feed
+- log_updates.py, which adds new figures to the Latest page, and
+- social_post.py, through private/social/cards.json, for the ready-made X posts in the release email.
 
 No figure is typed here. Every number comes from the files in data/.
 """
@@ -13,27 +13,22 @@ import csv
 import html
 import json
 import os
-import re
 import shutil
 import struct
-import subprocess
 import sys
-import tempfile
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import ROOT, SITE_DIR, month_name, month_short  # noqa: E402
+from common import ROOT, month_name, month_short  # noqa: E402
 from eurostat import COUNTRY  # noqa: E402
 import text_templates as tt  # noqa: E402
 
-ASSETS = ROOT / "social"
-OUT_DIR = SITE_DIR / "social"
-W, H = 1080, 1350
+CARDS_FILE = ROOT / "private" / "social" / "cards.json"  # outside site/, so not published
 SITE = "bulgariainnumbers.eu"
 
 # Style F palette (see site_static/assets/style.css).
-BG, FIELD, INK, INK2 = "#FAFAF7", "#EEEEE8", "#111111", "#5C5C56"
+INK = "#111111"
 ACCENT, OTHER, GRID = "#2338D4", "#8E8E86", "#D6D6CE"
 RED = "#C0392B"  # Croatia on the prices since the euro card
 
@@ -1282,79 +1277,6 @@ CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_
          card_taxes, card_eu_money, card_waste, card_emissions, card_quality, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
 
 
-# ---------------------------------------------------------------------------
-# HTML and rendering
-
-FIT_CHECK = """<script>
-// Layout check read by social_cards.py: flags text that runs off the card or into the bars.
-document.fonts.ready.then(function () {
-  var bad = [], card = document.querySelector('.card'), foot = document.querySelector('.foot');
-  if (card.scrollHeight > %(H)d + 1 || foot.getBoundingClientRect().bottom > %(H)d - 24) bad.push('height');
-  var panel = document.querySelector('.panel').getBoundingClientRect();
-  document.querySelectorAll('.panel svg text').forEach(function (t) {
-    if (t.getBoundingClientRect().right > panel.right - 8) bad.push('right:' + t.textContent);
-  });
-  document.querySelectorAll('text.barname').forEach(function (t) {
-    var b = t.getBBox(); if (b.x + b.width > %(LW)d - 14) bad.push('label:' + t.textContent);
-  });
-  document.body.setAttribute('data-fit', bad.length ? bad.join('|') : 'ok');
-});
-</script>
-""".replace("%(H)d", str(H)).replace("%(LW)d", str(BAR_LABEL_W))
-
-
-def card_html(c: dict) -> str:
-    e = html.escape
-    fonts = (ASSETS / "fonts").as_uri()
-    logo = (ASSETS / "logo-horizontal.svg").as_uri()
-    faces = "\n".join(
-        f"@font-face{{font-family:'{fam}';font-weight:{wt};src:url('{fonts}/{f}-latin-{wt}-normal.woff2') format('woff2')}}"
-        for fam, f, weights in (("Merriweather", "merriweather", (400, 700, 900)),
-                                ("IBM Plex Sans", "ibm-plex-sans", (400, 500, 600)))
-        for wt in weights)
-    keep = lambda t: re.sub(r"(\w+) (\d{1,2}), (\d{4})", "\\1\u00a0\\2,\u00a0\\3", e(t))
-    unit = f'<span class="unit">{e(c["unit"])}</span>' if c.get("unit") else ""
-    return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<style>
-{faces}
-*{{box-sizing:border-box;margin:0;padding:0}}
-html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{BG}}}
-body{{color:{INK};font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}}
-.card{{width:{W}px;height:{H}px;padding:76px 80px 64px;display:flex;flex-direction:column}}
-.top{{display:flex;justify-content:space-between;align-items:center}}
-.top img{{height:54px;width:auto;display:block}}
-.kicker{{font-weight:500;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:{INK2}}}
-h1{{font-family:'Merriweather',serif;font-weight:700;font-size:54px;line-height:1.22;margin-top:64px;letter-spacing:-.005em}}
-.figure{{margin-top:34px;font-weight:600;font-size:184px;line-height:.95;color:{ACCENT};
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em}}
-.unit{{font-size:64px;letter-spacing:0;margin-left:18px;font-weight:500}}
-.label{{margin-top:18px;font-size:29px;line-height:1.35;color:{INK2};font-weight:500;max-width:880px}}
-.sentence{{font-family:'Merriweather',serif;font-size:31px;line-height:1.55;margin-top:30px;max-width:900px}}
-.panel{{margin-top:auto;background:{FIELD};padding:34px 40px 30px}}
-.panel .cap{{font-size:22px;color:{INK2};margin-bottom:20px;font-weight:500}}
-.panel svg{{display:block;overflow:visible}}
-.tick{{font-size:22px;fill:{INK2};font-family:'IBM Plex Sans';font-variant-numeric:tabular-nums}}
-.endname{{font-size:23px;fill:{INK};font-weight:500}}
-.endval{{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}}
-.barname,.barval{{font-size:27px;fill:{INK};font-variant-numeric:tabular-nums}}
-.foot{{display:flex;justify-content:space-between;gap:40px;margin-top:30px;font-size:21px;line-height:1.4;color:{INK2}}}
-.foot .src{{max-width:640px}}
-.foot .url{{font-weight:600;color:{INK};white-space:nowrap}}
-</style></head>
-<body><div class="card">
-  <div class="top"><img src="{logo}" alt="Bulgaria in Numbers"><span class="kicker">{e(c['kicker'])}</span></div>
-  <h1>{e(c['question'])}</h1>
-  <div class="figure">{e(c['figure'])}{unit}</div>
-  <p class="label">{keep(c['label'])}</p>
-  <p class="sentence">{keep(c['sentence'])}</p>
-  <div class="panel"><p class="cap">{e(c['caption'])}</p>{c['visual']}</div>
-  <div class="foot"><span class="src">Source: {e(c['source'])}</span><span class="url">{SITE}{c['path'].rstrip('/')}</span></div>
-</div>
-{FIT_CHECK}</body></html>
-"""
-
-
 def find_chrome() -> str:
     for cand in (os.environ.get("CHROME_BIN"), "google-chrome", "google-chrome-stable", "chromium",
                  "chromium-browser", "/opt/pw-browsers/chromium/chrome-linux64/chrome"):
@@ -1370,30 +1292,6 @@ def png_size(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", head[16:24])
 
 
-def render(chrome: str, src: Path, out: Path) -> None:
-    with tempfile.TemporaryDirectory() as profile:
-        cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-               "--allow-file-access-from-files", f"--user-data-dir={profile}",
-               "--force-device-scale-factor=1", f"--window-size={W},{H}",
-               "--virtual-time-budget=4000", "--default-background-color=FAFAF7FF",
-               f"--screenshot={out}", src.as_uri()]
-        subprocess.run(cmd, check=True, capture_output=True, timeout=120)
-    if png_size(out) != (W, H):
-        raise RuntimeError(f"{out.name} came out {png_size(out)}, expected {(W, H)}")
-
-
-def check_fit(chrome: str, src: Path) -> str:
-    """Load the card again and read the layout check its script writes into the page."""
-    with tempfile.TemporaryDirectory() as profile:
-        cmd = [chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-               "--allow-file-access-from-files", f"--user-data-dir={profile}",
-               "--force-device-scale-factor=1", f"--window-size={W},{H}",
-               "--virtual-time-budget=4000", "--dump-dom", src.as_uri()]
-        dom = subprocess.run(cmd, check=True, capture_output=True, text=True, timeout=120).stdout
-    m = re.search(r'data-fit="([^"]*)"', dom)
-    return html.unescape(m.group(1)) if m else "no layout check result"
-
-
 def post_text(c: dict) -> str:
     body = " ".join(p for p in c["post"] if p)
     return (f"{body}\n\nSource: {c['source']}.\n"
@@ -1406,79 +1304,30 @@ def alt_text(c: dict) -> str:
 
 
 def manifest_entry(c: dict) -> dict:
-    """What scripts/social_post.py needs to post a card: the same words as the caption file."""
+    """What scripts/social_post.py needs to post a card: its words, link and figure."""
     return {"slug": c["slug"], "path": c["path"], "label": c["label"], "alt": alt_text(c),
             "post": [p for p in c["post"] if p], "source": c["source"],
-            "image": f"/social/{c['slug']}.png", "text": post_text(c),
+            "text": post_text(c),
             "figure": c["figure"] + (" " + c["unit"] if c.get("unit") else "")}
 
 
-def index_html(cards: list[dict]) -> str:
-    import build_site
-    e = html.escape
-    items = "\n".join(f"""  <figure class="social-card">
-    <a href="/social/{c['slug']}.png" download><img src="/social/{c['slug']}.png" width="540" height="675" loading="lazy" alt="{e(alt_text(c))}"></a>
-    <figcaption><a href="/social/{c['slug']}.png" download>Download {e(c['slug'].replace('-', ' '))} card (PNG)</a>
-    &middot; <a href="/social/{c['slug']}.txt">Caption text</a></figcaption>
-  </figure>""" for c in cards)
-    body = f"""
-<article class="indicator">
-  <h1>Social cards</h1>
-  <p class="lead">Each card below is rebuilt from the latest official data every day, in the
-  1080 by 1350 pixel portrait size that Instagram and Facebook show in full. The caption file
-  beside each card holds the matching text, source and link.</p>
-  <style>.social-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px;margin:32px 0}}
-  .social-card img{{width:100%;height:auto;display:block;background:#EEEEE8}}
-  .social-card figcaption{{margin-top:10px;font-size:15px}}</style>
-  <div class="social-grid">
-{items}
-  </div>
-  <p>The cards are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-</article>
-"""
-    return build_site.page("Social cards | Bulgaria in Numbers",
-                           "Daily social media cards with the latest figures for Bulgaria.",
-                           "/social/", body).replace(
-        '<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
-
-
-def main(argv: list[str]) -> int:
-    only = set(argv[1:])
-    chrome = find_chrome()
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+def main() -> int:
     made, failed = [], []
-    with tempfile.TemporaryDirectory() as tmp:
-        for fn in CARDS:
-            try:
-                c = fn()
-            except Exception as exc:  # one broken card must not stop the others
-                failed.append(f"{fn.__name__}: {exc!r}")
-                continue
-            if c is None or (only and c["slug"] not in only):
-                continue
-            src = Path(tmp) / f"{c['slug']}.html"
-            src.write_text(card_html(c))
-            fit = check_fit(chrome, src)
-            if fit != "ok":
-                failed.append(f"{c['slug']}: text does not fit the card ({fit})")
-                continue
-            try:
-                render(chrome, src, OUT_DIR / f"{c['slug']}.png")
-            except (subprocess.SubprocessError, RuntimeError) as exc:
-                failed.append(f"{c['slug']}: {exc}")
-                continue
-            (OUT_DIR / f"{c['slug']}.txt").write_text(post_text(c))
+    for fn in CARDS:
+        try:
+            c = fn()
+        except Exception as exc:  # one broken card must not stop the others
+            failed.append(f"{fn.__name__}: {exc!r}")
+            continue
+        if c:
             made.append(c)
-            print(f"card: {c['slug']}.png  {c['figure']} {c.get('unit', '')}  ({c['label']})")
-    if (SITE_DIR / "index.html").exists():
-        (OUT_DIR / "index.html").write_text(index_html(made))
-    if not only:  # the auto-poster reads this list; a partial run must not shrink it
-        (OUT_DIR / "cards.json").write_text(json.dumps([manifest_entry(c) for c in made],
-                                                       indent=1, ensure_ascii=False))
+            print(f"card: {c['slug']}  {c['figure']} {c.get('unit', '')}  ({c['label']})")
+    CARDS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    CARDS_FILE.write_text(json.dumps([manifest_entry(c) for c in made], indent=1, ensure_ascii=False))
     for f in failed:
         print(f"FAILED {f}")
     return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    sys.exit(main())

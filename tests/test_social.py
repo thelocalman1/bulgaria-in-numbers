@@ -14,12 +14,12 @@ class SocialCardTest(unittest.TestCase):
             if c is None:
                 continue
             with self.subTest(card=c["slug"]):
-                page = sc.card_html(c)
-                self.assertIn(c["figure"], page)
+                page = sc.post_text(c)
+                self.assertTrue(c["figure"] and c["label"])
                 self.assertIn("Source: ", page)
                 self.assertIn(sc.SITE + c["path"].rstrip("/"), page)
-                self.assertNotIn("—", page + sc.post_text(c))  # no em dashes in card copy
-                self.assertIn(c["source"], sc.post_text(c))
+                self.assertNotIn("—", page + c["label"])  # no em dashes in card copy
+                self.assertIn(c["source"], page)
 
     def test_bars_start_at_zero_and_scale_to_the_largest(self):
         svg = sc.svg_bars([{"name": "A", "value": 50}, {"name": "B", "value": 100}], str)

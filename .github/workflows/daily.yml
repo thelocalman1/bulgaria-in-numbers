@@ -535,11 +535,10 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: python scripts/build_site.py
 
-      - name: Make social cards (1080x1350 PNG)
+      - name: Collect the figures and texts for ready-made posts
         id: cards
         if: steps.publish.outputs.go == 'true'
-        # A card problem must not hold back the site. Cards that fail are left out and the
-        # run is marked failed at the end.
+        # A problem here must not hold back the site. The run is marked failed at the end.
         continue-on-error: true
         run: python scripts/social_cards.py
 
@@ -561,16 +560,6 @@ jobs:
       - name: Write sitemap.xml and robots.txt, check link preview images
         if: steps.publish.outputs.go == 'true'
         run: python scripts/seo.py
-
-      - name: Keep the social cards as a download on this run
-        if: always() && steps.publish.outputs.go == 'true' && hashFiles('site/social/*.png') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: social-cards
-          path: |
-            site/social/*.png
-            site/social/*.txt
-          retention-days: 30
 
       - name: Commit data changes
         run: |

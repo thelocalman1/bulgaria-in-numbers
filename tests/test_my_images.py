@@ -122,6 +122,22 @@ class UploadTest(unittest.TestCase):
         self.assertEqual(ftp.files["a.png"], b"two")
         self.assertEqual(set(ftp.files), {"a.png", "gallery.html", "secret.key", deploy_ftps.MANIFEST})
 
+    def test_old_folder_is_removed_once(self):
+        class Ftp:
+            files, gone = ["social/a.png", "social/index.html"], []
+
+            def nlst(self, d):
+                if not self.files:
+                    raise ftplib.error_perm("550")
+                return list(self.files)
+
+            def delete(self, n): self.files.remove(n)
+            def rmd(self, d): self.gone.append(d)
+        ftp = Ftp()
+        deploy_ftps.remove_folder(ftp, "social")
+        deploy_ftps.remove_folder(ftp, "social")
+        self.assertEqual((ftp.files, ftp.gone), ([], ["social"]))
+
     def test_images_stay_out_of_the_public_site(self):
         import social_images
         self.assertNotIn(build_site.SITE_DIR, social_images.OUT_DIR.parents)

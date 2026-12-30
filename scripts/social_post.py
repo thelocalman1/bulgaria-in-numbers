@@ -5,7 +5,7 @@ keys and nothing goes out on X by itself. Each X post is saved to data/social/x_
 instead, and the release email (watch_releases.py) lists it with a "Post on X" link that opens
 X with the text filled in. The X API code below runs only if the X keys are passed again.
 
-Run after the site is deployed, because Instagram and Facebook fetch the card image
+Run after the site is deployed, because Instagram and Facebook fetch the image
 from its public address on bulgariainnumbers.eu.
 
 What gets posted or drafted, everything due on each run:
@@ -20,7 +20,7 @@ What gets posted or drafted, everything due on each run:
    - the source revised the headline figure of the same period (not for fuel or shop prices).
    At most MAX_DATA_POSTS_PER_DAY data posts go out in a day; the rest wait for the next day.
 
-Every word of a data post comes from site/social/cards.json, written by social_cards.py from
+Every word of a data post comes from private/social/cards.json, written by social_cards.py from
 the stored data. Nothing is typed here.
 
 Modes (env SOCIAL_POSTING, set by the workflow): "off" does nothing, "dry" (default) prints
@@ -52,8 +52,9 @@ STATE = ROOT / "data" / "social" / "posted.json"
 QUEUE = ROOT / "social" / "queue.json"
 X_DRAFTS = ROOT / "data" / "social" / "x_drafts.json"
 KEEP_DRAFTS = 40
-CARDS = SITE_DIR / "social" / "cards.json"
-ARTICLES = SITE_DIR / "social" / "articles.json"
+# Written on each build, outside site/ so they are not published.
+CARDS = ROOT / "private" / "social" / "cards.json"
+ARTICLES = ROOT / "private" / "social" / "articles.json"
 GRAPH = "https://graph.facebook.com/v24.0"
 UA = "bulgaria-in-numbers-poster/1.0"
 
@@ -140,7 +141,7 @@ def pick(cards: list[dict], queue: list[dict], state: dict, today: str) -> list[
             lead = f"{src} revised this figure from {posted[c['slug']]['figure']} to {c['figure']}. {lead}"
         return [{"id": c["slug"], "kind": "card", "why": why, "label": label_key(c["label"]),
                  "figure": c.get("figure", ""), "lead": lead, "more": more,
-                 "tags": TOPIC_TAGS.get(c["slug"], []), "source": c["source"], "image": c["image"],
+                 "tags": TOPIC_TAGS.get(c["slug"], []), "source": c["source"], "image": None,  # main() adds the page's graph
                  "link": SITE_URL + c["path"], "alt": c["alt"], "platforms": PLATFORMS}]
     return []
 
@@ -346,7 +347,7 @@ def to_bluesky(p: dict, text: str, env: dict) -> str:
         blob = http("POST", f"{host}/com.atproto.repo.uploadBlob", img,
                     {**auth, "Content-Type": "image/png"})["blob"]
         record["embed"] = {"$type": "app.bsky.embed.images", "images": [
-            {"alt": p["alt"], "image": blob, "aspectRatio": {"width": 1080, "height": 1350}}]}
+            {"alt": p["alt"], "image": blob}]}
     res = post_json(f"{host}/com.atproto.repo.createRecord",
                     {"repo": sess["did"], "collection": "app.bsky.feed.post", "record": record}, auth)
     return res["uri"]
@@ -517,7 +518,7 @@ def check_x() -> int:
         print(f"X check FAILED: {exc}")
         return 1
     print(f"X check passed: signed in as @{me['data']['username']}")
-    tests = [("card", {"image": "/social/inflation.png"})]
+    tests = [("card", {"image": "/charts/inflation.png"})]
     tests += [(q["id"], q) for q in load_json(QUEUE, []) if q.get("image")][:2]
     for name, item in tests:  # upload only; an image never attached to a post is discarded by X
         try:
@@ -580,7 +581,7 @@ def main() -> int:
     state = load_json(STATE, {})
     queue = queue + article_items(load_json(ARTICLES, []), queue, state, today)
     if not cards:
-        print("No site/social/cards.json, so no data cards to post.")
+        print("No private/social/cards.json, so no data cards to post.")
     if "auto_since" not in state and cards:
         seed(state, cards, today)
         print(f"First automatic run: marked {len(cards)} current cards as already posted.")
@@ -592,6 +593,8 @@ def main() -> int:
     failed, found = [], False
     for p in due_posts(cards, queue, state, today):
         found = True
+        if p["kind"] == "card":
+            p["image"] = graph_url(p) or None
         words = texts(p, x_links)
         print(f"\n=== {p['kind']} post: {p['id']} (image {image_url(p) or 'none'}) ===")
         missing = [u for u in (p["link"], image_url(p)) if live and u and not reachable(u)]
