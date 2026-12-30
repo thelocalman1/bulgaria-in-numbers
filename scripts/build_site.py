@@ -837,6 +837,11 @@ def contact_sent_page() -> str:
     return out.replace("<head>\n", '<head>\n<meta name="robots" content="noindex">\n', 1)
 
 
+def images_handler() -> str:
+    """The sign-in page for the private social images (scripts/social_images.py)."""
+    return (TEMPLATES / "my_images.php").read_text().replace("__CONTACT_EMAIL__", CONTACT_EMAIL)
+
+
 def contact_handler() -> str:
     import re
     if CONTACT_EMAIL and not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", CONTACT_EMAIL):
@@ -899,6 +904,7 @@ def main() -> int:
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
+                          ("my-images/index.php", images_handler()),
                           *analysis.build(page).items(),
                           *latest.build(page).items(),
                           *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),

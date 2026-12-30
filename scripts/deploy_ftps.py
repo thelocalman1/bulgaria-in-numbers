@@ -21,9 +21,11 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import SITE_DIR  # noqa: E402
+from common import ROOT, SITE_DIR  # noqa: E402
 
 MANIFEST = ".deploy-manifest.json"
+PRIVATE_DIR = ROOT / "private" / "social-images"   # made by social_images.py
+PRIVATE_REMOTE = "social-images-private"           # in the FTP home, beside public_html
 BEGIN = "# BEGIN Bulgaria in Numbers HTTPS"
 END = "# END Bulgaria in Numbers HTTPS"
 # Every http:// or www. address goes permanently (301) to https://bulgariainnumbers.eu with the
@@ -126,6 +128,44 @@ def write_x_app(ftp: ftplib.FTP_TLS) -> None:
     print("social-data/x-app.json updated (X app keys for the Connect X page)")
 
 
+def upload_private(ftp: ftplib.FTP_TLS) -> None:
+    """Send the social images to a folder beside public_html, which the web server does not serve.
+
+    Only /my-images/ hands them out, after a sign-in. A file is replaced when it changes and removed
+    when it is no longer made. secret.key and mails.json there belong to that page and stay."""
+    if not (PRIVATE_DIR / "gallery.html").exists():
+        return
+    try:
+        ftp.mkd(PRIVATE_REMOTE)
+    except ftplib.error_perm:
+        pass  # already there
+    ftp.cwd(PRIVATE_REMOTE)
+    local = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in PRIVATE_DIR.iterdir()
+             if p.suffix == ".png" or p.name == "gallery.html"}
+    remote = remote_manifest(ftp)
+
+    def save() -> None:
+        ftp.storbinary(f"STOR {MANIFEST}", io.BytesIO(json.dumps(remote, indent=1).encode()))
+
+    changed = sorted((n for n, h in local.items() if remote.get(n) != h), key=lambda n: (n == "gallery.html", n))
+    for i, name in enumerate(changed, 1):
+        with (PRIVATE_DIR / name).open("rb") as f:
+            ftp.storbinary(f"STOR {name}", f)
+        remote[name] = local[name]
+        if i % 50 == 0:
+            save()  # a broken connection does not start all over
+    gone = sorted(set(remote) - set(local))
+    for name in gone:
+        try:
+            ftp.delete(name)
+        except ftplib.error_perm:
+            pass  # already gone
+        del remote[name]
+    if changed or gone:
+        save()
+    print(f"Private social images: {len(changed)} of {len(local)} files changed, {len(gone)} removed.")
+
+
 def connect(host: str, user: str, pw: str, tries: int = 5) -> ftplib.FTP_TLS:
     """The host sometimes stops answering for a few minutes; wait and try again."""
     for n in range(1, tries + 1):
@@ -153,6 +193,7 @@ def main() -> int:
     ftp.prot_p()
     if "--remove-https-rules" not in sys.argv:
         write_x_app(ftp)  # in the FTP home folder, beside public_html, never served
+    home = ftp.pwd()
     ftp.cwd(target)
     if "--remove-https-rules" in sys.argv:
         update_htaccess(ftp, remove=True)
@@ -168,8 +209,13 @@ def main() -> int:
         print(f"uploaded {rel}")
     ftp.storbinary(f"STOR {MANIFEST}", io.BytesIO(json.dumps(local, indent=1).encode()))
     update_htaccess(ftp)
-    ftp.quit()
     print(f"Deploy done: {len(changed)} of {len(local)} files changed.")
+    try:
+        ftp.cwd(home)
+        upload_private(ftp)
+        ftp.quit()
+    except ftplib.all_errors as err:  # the site itself is up; the next run sends what is missing
+        print(f"::warning::The private social images were not all uploaded ({err!r})")
     return 0
 
 
