@@ -1063,11 +1063,12 @@ def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str,
     series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)}]
     if eu:
         series.append({"name": "EU", "color": OTHER, "points": _pts(eu)})
+    step = 5 if int(cur["period"][:4]) - int(bg[0]["period"][:4]) <= 40 else 10
     return {
         "slug": slug, "path": mod.PATH, "kicker": kicker, "question": question,
         "figure": figure_fmt(cur["value"]), "label": f"{label}, {cur['period']}{_status(cur)}",
         "sentence": rest[0] if rest else lead,
-        "visual": svg_lines(series, lambda p: p if int(p) % 5 == 0 else None, figure_fmt, tick_fmt,
+        "visual": svg_lines(series, lambda p: p if int(p) % step == 0 else None, figure_fmt, tick_fmt,
                             floor_zero=False),
         "caption": f"{caption}, {bg[0]['period']} to {cur['period']}",
         "source": f"Eurostat, {source} ({meta['series'][key]['dataset']})",
@@ -1079,7 +1080,7 @@ def card_births() -> dict | None:
     import page_births as m
     return _bg_eu_card(m, m.RATE, "births-and-families", "How many children do women in Bulgaria have?", m.rate,
                        "Children per woman", "Children per woman, Bulgaria and EU", "fertility indicators",
-                       lambda t: f"{t:.2g}", kicker="People")
+                       lambda t: f"{t:g}", kicker="People")
 
 
 def card_online() -> dict | None:

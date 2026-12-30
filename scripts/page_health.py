@@ -260,7 +260,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
         kds = meta["series"]["smokers_T"]["dataset"]
         blocks.append(tp.ranking_block(
             by, "smokers_T", ky, "Smoking",
-            smoking_text(by) + " Countries are listed from the highest share to the lowest.", lambda v: f"{v:.0f}%",
+            smoking_text(by) + " Gaps of a point or two between countries can come from the sample. Countries are listed from the highest share to the lowest.", lambda v: f"{v:.0f}%",
             f"People aged 15 and over who smoke cigarettes, cigars, cigarillos or a pipe, {ky}.",
             slug="smoking-eu", path=PATH, title=f"Smokers across the EU, {ky}",
             source=f"Eurostat, dataset {kds}, from the Eurobarometer survey, retrieved {fmt_date(meta['retrieved'])}"))
