@@ -13,7 +13,7 @@ import html
 ACCOUNTS = [
     {"name": "X", "handle": "@BGinNumbers", "url": "https://x.com/BGinNumbers"},
     {"name": "Facebook", "handle": "", "url": ""},
-    {"name": "Instagram", "handle": "", "url": ""},
+    {"name": "Instagram", "handle": "@bginnumbers", "url": "https://www.instagram.com/bginnumbers/"},
     {"name": "Bluesky", "handle": "", "url": ""},
 ]
 
