@@ -38,3 +38,5 @@ date,id,path,page,text
 2026-12-28,eumoney,/eu-money/,EU money,"What Bulgaria has received from the EU budget and NextGenerationEU and what it has paid in, year by year since 2007, with a comparison of the EU countries, from the European Commission."
 2026-12-30,births,/births-and-families/,Births and families,"Children per woman in Bulgaria and every EU country, births since 1960, the age of mothers at their first birth, births outside marriage and marriages, from Eurostat."
 2026-12-30,online,/life-online/,Life online,"Share of people in Bulgaria and every EU country who use the internet, shop, bank and deal with public authorities online, and digital skills, from Eurostat."
+2026-12-30,climate,/business-climate/,Business climate,"NSI's monthly business climate indicator for Bulgaria by sector and the obstacles companies report, with economic sentiment and consumer confidence in every EU country from Eurostat."
+2026-12-30,producer,/producer-prices/,Producer prices,"What industrial and service companies in Bulgaria charge, by branch, from NSI, with producer price changes in every EU country from Eurostat."
