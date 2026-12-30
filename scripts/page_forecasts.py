@@ -10,9 +10,11 @@ from datetime import date
 
 import embed
 import nav
+import ranks
 import viz
 from chart import line_chart
 from common import ROOT, month_name
+from eurostat import EU_MEMBERS
 
 DATA_DIR = ROOT / "data" / "forecasts"
 PATH = "/economic-forecasts/"
@@ -96,6 +98,33 @@ def sentences(by: dict, meta: dict, y: str) -> tuple[str, list[str]]:
     return lead, rest
 
 
+def inflation_block(by: dict, meta: dict, y: str, fmt_date) -> str:
+    """Forecast inflation in every EU country, from the Commission."""
+    vals = {g: r[y]["value"] for g in EU_MEMBERS if y in (r := by.get(("ec", g, "inflation"), {}))}
+    if len(vals) < 20 or "BG" not in vals:
+        return ""
+    r = ranks.order(vals, high_first=True)
+    pos = next(i for i, (g, _v) in enumerate(r) if g == "BG")
+    low = ranks.order(vals)
+    ph = ranks.phrase(r, "highest") if pos < len(r) / 2 else ranks.phrase(low, "lowest")
+    s = f"The Commission expects prices in Bulgaria to rise {pct(vals['BG'])} on average in {y}, {ph}."
+    eu = by.get(("ec", "EU", "inflation"), {}).get(y)
+    if eu:
+        s += f" For the EU as a whole it expects {pct(eu['value'])}."
+    title = f"Inflation forecast for {y} across the EU, European Commission"
+    return f"""
+  <section class="block" id="inflation-forecast">
+    <h2>Inflation expected in {y} across the EU</h2>
+    <p>{html.escape(s)}</p>
+    {embed.visual("inflation-forecast-eu", PATH, title, f"""<ol class="ranking">
+{ranks.bars(r, pct)}
+    </ol>""", legend=f"Average rise in consumer prices (HICP) in {y}, forecast.",
+                  source=f"European Commission, AMECO, updated {fmt_date(meta['sources']['ec'].get('files_dated', ''))}",
+                  source_url=meta["sources"]["ec"]["page"])}
+    <p class="note">Average rise in consumer prices (HICP) in {y}, European Commission forecast of {vintage(meta, 'ec')}.{ranks.missing(r, y)}</p>
+  </section>"""
+
+
 def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
     by, meta = load()
     e = html.escape
@@ -174,6 +203,8 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
                  meta["sources"]["ec"]["page"])}
     <p class="note">{e(f"Years from {first} on are forecasts.{actual}")}</p>
   </section>
+
+{inflation_block(by, meta, y, fmt_date)}
 
   <section class="block">
     <h2>The forecasts side by side</h2>

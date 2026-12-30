@@ -75,8 +75,8 @@ DATASETS = {
         "description": "Monthly seasonally adjusted unemployment rate for Bulgaria compared with the EU "
                        "and the euro area, from the Eurostat labour force survey series.",
         "keywords": ["unemployment", "jobs", "labour market", "Bulgaria", "EU"],
-        "sources": [(EUROSTAT, "une_rt_m")],
-        "csv": ["unemployment-rate.csv"],
+        "sources": [(EUROSTAT, "une_rt_m"), (EUROSTAT, "sdg_08_40"), (EUROSTAT, "sdg_08_20")],
+        "csv": ["unemployment-rate.csv", "long-term-unemployment.csv"],
         "chart": "unemployment",
     },
     "/population/": {
@@ -117,9 +117,9 @@ DATASETS = {
                        "partners, from the Bulgarian National Bank.",
         "keywords": ["balance of payments", "current account", "foreign direct investment", "FDI",
                      "exports", "imports", "trade", "Bulgaria"],
-        "sources": [(BNB, "https://www.bnb.bg/Statistics/StExternalSector/index.htm")],
+        "sources": [(BNB, "https://www.bnb.bg/Statistics/StExternalSector/index.htm"), (EUROSTAT, "ext_lt_intratrd")],
         "csv": ["balance-of-payments.csv", "fdi-monthly.csv", "fdi-yearly.csv", "fdi-by-country.csv",
-                "trade-partners.csv"],
+                "trade-partners.csv", "trade-with-eu.csv"],
         "chart": "trade-goods",
     },
     "/industrial-production/": {
@@ -396,6 +396,25 @@ DATASETS = {
                          "2021-2027/spending-and-revenue_en")],
         "csv": ["eu-money.csv"],
         "chart": "eu-money",
+    },
+    "/climate-and-emissions/": {
+        "name": "Greenhouse gas emissions, degree days and weather losses in Bulgaria compared with the EU",
+        "description": "Greenhouse gas emissions of Bulgaria by source since 1990, emissions per person in every EU "
+                       "country, cooling and heating degree days, and losses from extreme weather, from Eurostat.",
+        "keywords": ["climate", "greenhouse gases", "emissions", "degree days", "extreme weather", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "env_air_gge"), (EUROSTAT, "sdg_13_10"), (EUROSTAT, "nrg_chdd_a"), (EUROSTAT, "sdg_13_40")],
+        "csv": ["climate-and-emissions.csv"],
+        "chart": "emissions",
+    },
+    "/quality-of-life/": {
+        "name": "Quality of life and trust in Bulgaria compared with the EU",
+        "description": "Satisfaction with life, trust in other people, healthy life years, how independent courts are "
+                       "seen to be and the Corruption Perceptions Index for Bulgaria and every EU country, from Eurostat.",
+        "keywords": ["quality of life", "life satisfaction", "trust", "courts", "corruption", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "ilc_pw01"), (EUROSTAT, "ilc_pw05"), (EUROSTAT, "ilc_pw01b"), (EUROSTAT, "ilc_pw03"),
+                    (EUROSTAT, "sdg_03_11"), (EUROSTAT, "sdg_16_40"), (EUROSTAT, "sdg_16_50")],
+        "csv": ["quality-of-life.csv"],
+        "chart": "courts-independence",
     },
     "/waste-and-recycling/": {
         "name": "Waste and recycling in Bulgaria compared with the EU",

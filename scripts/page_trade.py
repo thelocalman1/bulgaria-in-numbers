@@ -9,6 +9,7 @@ import html
 import json
 
 import embed
+import eu_trade
 import nav
 import viz
 from chart import line_chart
@@ -412,6 +413,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
 {stock_block}
 {trade_block}
 
+{eu_trade.section("/trade-and-investment/", fmt_date) if eu_trade.available() else ""}
+
   <section class="block">
     <h2>Month by month</h2>
     <div class="table-wrap">
@@ -449,6 +452,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Balance of payments</dt><dd><a href="{e(bm['page'])}">{e(bm['title'])}</a>, file <a href="{e(bm['url'])}">{e(bm['file'])}</a>, EUR million. <a href="{e(bm['press'])}">BNB press releases</a>.{f" Data as of {e(us_date(bm['as_of']))}." if bm.get('as_of') else ""}</dd>
       <dt>Foreign direct investment</dt><dd><a href="{e(fm['page'])}">{e(fm['title'])}</a>: monthly and yearly flows by kind of investment, yearly stock by kind and by country of the investor, from the BNB statistical database.</dd>
       <dt>Trade partners</dt><dd><a href="{e(tm['page'])}">Exports</a> and <a href="{e(tm['imports_page'])}">imports</a> by main trading partner, monthly, BNB statistical database.</dd>
+      {eu_trade.source_row(fmt_date) if eu_trade.available() else ""}
       <dt>Latest month</dt><dd>Balance of payments and investment {month_name(cur)}, trade by partner {month_name(t_end)}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>

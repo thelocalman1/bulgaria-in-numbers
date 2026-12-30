@@ -1,0 +1,14 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "files": {
+    "TUR_3.1.1_HSS_EUR_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/TUR_3.1.1_HSS_EUR_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/270/824",
+      "file_last_modified": "Thu, 19 Nov 2026 07:31:20 GMT"
+    }
+  },
+  "first_seen": {
+    "2026-Q3": "2026-12-30"
+  },
+  "retrieved": "2026-12-30"
+}

@@ -1,6 +1,6 @@
 """Fetch monthly and quarterly tables that NSI publishes as small time-series workbooks.
 
-Four groups, each stored on its own (data/<group>/<group>.csv in the long format of
+Five groups, each stored on its own (data/<group>/<group>.csv in the long format of
 eurostat_topic.py, plus meta.json), so a problem in one does not hold back the others:
 - nsi-climate: business surveys (statistical-data/410): the business climate in total and in
   industry, construction, retail trade and services, and the factors that limit activity;
@@ -9,7 +9,9 @@ eurostat_topic.py, plus meta.json), so a problem in one does not hold back the o
 - nsi-energy: production and deliveries of coal, oil products, gas and electricity
   (statistical-data/81), monthly;
 - nsi-service-prices: producer prices of services for business (statistical-data/323), quarterly
-  index, 2021 = 100.
+  index, 2021 = 100;
+- nsi-trip-spending: what residents aged 15 and over spend on tourist trips, without packages
+  (statistical-data/270), quarterly, thousand euro; the current year is preliminary (status "p").
 
 Every table has a row of Roman numerals (months or quarters) under a row of years. NSI files hold
 the last few years only; older periods we stored before are kept.
@@ -210,7 +212,45 @@ def tables_quarterly(rows: list[list]) -> list[dict]:
     raise ValidationError("No row of quarters.")
 
 
+SPENDING = {"Total": "total", "Food": "food", "Accommodation": "accommodation", "Transport": "transport", "Others": "others"}
+
+
+def trip_spending(books: dict) -> dict:
+    """One sheet with three blocks (all trips, in the country, abroad) under rows of years and Q1 to Q4."""
+    rows = next(iter(books["TUR_3.1.1_HSS_EUR_en.xlsx"].items()))[1]
+    at = next(i for i, r in enumerate(rows) if [text(c) for c in r][1:5] == ["Q1", "Q2", "Q3", "Q4"])
+    years, cols, y = rows[at - 1], {}, None
+    for j, c in enumerate(rows[at]):
+        m = re.match(r"20\d\d", text(years[j]) if j < len(years) else "")
+        y = int(m[0]) if m else y
+        if y and re.fullmatch(r"Q[1-4]", text(c)):
+            cols[j] = f"{y}-{text(c)}"
+    newest = max(p[:4] for p in cols.values())
+    out, block = {}, ""
+    for r in rows[at + 1:]:
+        name = label(r[0]) if r else ""
+        if name in ("In the country", "Abroad"):
+            block = "home" if name == "In the country" else "abroad"
+            key = block
+        elif name in SPENDING:
+            key = f"{block}_{SPENDING[name]}" if block else SPENDING[name]
+        else:
+            continue
+        out[key] = [(p, v, "p" if p[:4] == newest else "") for j, p in cols.items()
+                    if (v := number(r[j]) if j < len(r) else None) is not None]
+    for p, v, _s in out.get("total", []):
+        parts = [dict((q, x) for q, x, _t in out[k])[p] for k in ("home", "abroad")]
+        if abs(sum(parts) - v) > 50:
+            raise ValidationError(f"Trip spending in {p}: {parts} do not add up to {v}.")
+    return out
+
+
 GROUPS = {
+    "nsi-trip-spending": {
+        "read": trip_spending, "range": (0.0, 20_000_000.0), "max_age": 0.75, "main": "total",
+        "need": ["total", "home", "abroad", *(f"{b}{k}" for b in ("", "home_", "abroad_") for k in
+                                             ("food", "accommodation", "transport", "others"))],
+        "files": {"TUR_3.1.1_HSS_EUR_en.xlsx": "270/824"}},
     "nsi-climate": {
         "read": climate, "range": (-100.0, 100.0), "max_age": 0.3, "main": "total",
         "need": ["total", *SECTORS, "industry:uncertainty", "services:competition"],

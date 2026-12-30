@@ -31,6 +31,7 @@ PERIODS = [
     ("NSI industrial production", "/industrial-production/", "industry/nsi_industrial_production.csv", "period", 85),
     ("NSI business climate", "/business-climate/", "nsi-climate/nsi-climate.csv", "period", 45),
     ("NSI trips abroad and visits", "/tourism/", "nsi-trips/nsi-trips.csv", "period", 75),
+    ("NSI spending on trips", "/tourism/", "nsi-trip-spending/nsi-trip-spending.csv", "period", 200),
     ("NSI energy products", "/electricity-prices/", "nsi-energy/nsi-energy.csv", "period", 105),
     ("NSI service producer prices", "/producer-prices/", "nsi-service-prices/nsi-service-prices.csv", "period", 200),
     ("NSI job vacancies", "/job-vacancies/", "vacancies/nsi_job_vacancies.csv", "period", 185),

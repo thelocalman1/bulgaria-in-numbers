@@ -1,0 +1,77 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "life": {
+      "dataset": "ilc_pw01",
+      "dataset_label": "Overall life satisfaction by sex, age and educational attainment",
+      "series": "Satisfaction with life, people aged 16 and over, 0 to 10",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE16&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "life_young": {
+      "dataset": "ilc_pw01",
+      "dataset_label": "Overall life satisfaction by sex, age and educational attainment",
+      "series": "Satisfaction with life, people aged 16 to 29, 0 to 10",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y16-29&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "life_old": {
+      "dataset": "ilc_pw01",
+      "dataset_label": "Overall life satisfaction by sex, age and educational attainment",
+      "series": "Satisfaction with life, people aged 65 and over, 0 to 10",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE65&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "life_low": {
+      "dataset": "ilc_pw05",
+      "dataset_label": "Overall life satisfaction by level of satisfaction, age and educational attainment",
+      "series": "People aged 16 and over with low satisfaction with life, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw05?isced11=TOTAL&sex=T&age=Y_GE16&lev_satis=LOW&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "money": {
+      "dataset": "ilc_pw01b",
+      "dataset_label": "Life satisfaction by sex, age, educational attainment and domain",
+      "series": "Satisfaction with the household's finances, people aged 16 and over, 0 to 10",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01b?isced11=TOTAL&sex=T&age=Y_GE16&life_sat=FIN&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "trust": {
+      "dataset": "ilc_pw03",
+      "dataset_label": "Trust in others by sex, age and educational attainment",
+      "series": "Trust in others, people aged 16 and over, 0 to 10",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw03?isced11=TOTAL&sex=T&age=Y_GE16&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "healthy_years": {
+      "dataset": "sdg_03_11",
+      "dataset_label": "Healthy life years at birth by sex",
+      "series": "Healthy life years at birth",
+      "eurostat_updated": "2026-07-17T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_03_11?sex=T&sinceTimePeriod=2008&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "courts_good": {
+      "dataset": "sdg_16_40",
+      "dataset_label": "Perceived independence of the justice system",
+      "series": "Independence of courts and judges seen as very or fairly good, %",
+      "eurostat_updated": "2026-10-29T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_16_40?lev_perc=VG_FG&sinceTimePeriod=2016&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "courts_bad": {
+      "dataset": "sdg_16_40",
+      "dataset_label": "Perceived independence of the justice system",
+      "series": "Independence of courts and judges seen as very or fairly bad, %",
+      "eurostat_updated": "2026-10-29T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_16_40?lev_perc=VB_FB&sinceTimePeriod=2016&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "corruption": {
+      "dataset": "sdg_16_50",
+      "dataset_label": "Corruption Perceptions Index",
+      "series": "Corruption Perceptions Index, 0 (highly corrupt) to 100 (very clean)",
+      "eurostat_updated": "2026-12-16T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_16_50?sinceTimePeriod=2012&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-16T23:00:00+0100",
+  "retrieved": "2026-12-30"
+}

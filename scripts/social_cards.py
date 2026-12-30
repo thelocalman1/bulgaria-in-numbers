@@ -1176,6 +1176,50 @@ def card_eu_money() -> dict | None:
     }
 
 
+def card_emissions() -> dict | None:
+    import page_emissions as m
+    if not m.available():
+        return None
+    by, _meta = m.load()
+    bg, eu = by[("index", "BG")], by.get(("index", "EU27_2020"), [])
+    cur, first = by[("total", "BG")][-1], bg[0]["period"]
+    lead, rest = m.sentences(by)
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)}]
+    if eu:
+        series.append({"name": "EU", "color": OTHER, "points": _pts(eu)})
+    return {
+        "slug": "climate-and-emissions", "path": m.PATH, "kicker": "Society", "question": "Is Bulgaria cutting its greenhouse gases?",
+        "figure": f"{cur['value']:.1f}", "label": f"Million metric tons of greenhouse gases, {cur['period']}{_status(cur)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda p: p if int(p) % 10 == 0 else None, lambda v: f"{v:.0f}", lambda t: f"{t:g}",
+                            floor_zero=True),
+        "caption": f"Emissions, Bulgaria and EU, {first} = 100", "source": "Eurostat, greenhouse gas emissions (env_air_gge)",
+        "post": [lead] + rest[:2]}
+
+
+def card_quality() -> dict | None:
+    import page_quality as m
+    import topic_page as tp
+    if not m.available():
+        return None
+    by, _meta = m.load()
+    cur = by[("life", "BG")][-1]
+    r = tp.ranked(by, "life", cur["period"], high_first=True)
+    pick = [r[0], next(x for x in r if x[0] == "BG"), *[x for x in r if x[0] in ("RO", "EL", "DE")]]
+    eu = tp.at(by.get(("life", tp.EU), []), cur["period"])
+    bars = [{"name": COUNTRY_NAMES[g], "value": v, "accent": g == "BG"} for g, v in dict(pick).items()]
+    if eu:
+        bars.append({"name": COUNTRY_NAMES[tp.EU], "value": eu["value"], "accent": False})
+    bars.sort(key=lambda b: -b["value"])
+    lead, rest = m.sentences(by)
+    return {
+        "slug": "quality-of-life", "path": m.PATH, "kicker": "Society", "question": "How satisfied are people in Bulgaria with life?",
+        "figure": m.score(cur["value"]), "label": f"Satisfaction with life, from 0 to 10, {cur['period']}{_status(cur)}",
+        "sentence": rest[0] if rest else lead, "visual": svg_bars(bars, m.score),
+        "caption": f"Average answer from 0 to 10, people aged 16 and over, {cur['period']}",
+        "source": "Eurostat, EU-SILC (ilc_pw01)", "post": [lead] + rest[:2]}
+
+
 def card_waste() -> dict | None:
     import page_waste as m
     return _bg_eu_card(m, m.RATE, "waste-and-recycling", "How much of its waste does Bulgaria recycle?", m.pct,
@@ -1235,7 +1279,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
-         card_taxes, card_eu_money, card_waste, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_eu_money, card_waste, card_emissions, card_quality, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

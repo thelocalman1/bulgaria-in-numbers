@@ -6,6 +6,20 @@ A test fails when a dataset is added to seo.DATASETS without a title here.
 """
 
 TITLES = {
+    "env_air_gge": "Greenhouse gas emissions by source sector",
+    "ext_lt_intratrd": "Intra and extra-EU trade by member state and by product group",
+    "ilc_pw01": "Overall life satisfaction by sex, age and educational attainment",
+    "ilc_pw01b": "Life satisfaction by sex, age, educational attainment and domain",
+    "ilc_pw03": "Trust in others by sex, age and educational attainment",
+    "ilc_pw05": "Overall life satisfaction by level of satisfaction, age and educational attainment",
+    "nrg_chdd_a": "Cooling and heating degree days by country - annual data",
+    "sdg_03_11": "Healthy life years at birth by sex",
+    "sdg_08_20": "Young persons neither in employment nor in education and training by sex",
+    "sdg_08_40": "Long-term unemployment rate by sex",
+    "sdg_13_10": "Domestic net greenhouse gas emissions",
+    "sdg_13_40": "Economic losses from weather- and climate-related extremes",
+    "sdg_16_40": "Perceived independence of the justice system",
+    "sdg_16_50": "Corruption Perceptions Index",
     "aact_eaa01": "Economic accounts for agriculture - values at current prices",
     "aact_eaa06": "Economic accounts for agriculture - agricultural income indicators",
     "bop_iip6_q": "International investment position - quarterly and annual data (BPM6)",

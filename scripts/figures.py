@@ -562,6 +562,49 @@ def municipal_waste():
                   "Municipal waste per person in a year", "/waste-and-recycling/", lambda v: f"{v:.0f} kg", str)
 
 
+def emissions_per_person():
+    import page_emissions as pe
+    by, m = pe.load()
+    c = by[("per_head", "BG")][-1]
+    return ("society", "Emissions per person", f"{c['value']:.1f} t", f"Metric tons of greenhouse gases per person, {c['period']}",
+            eurostat_src(m["series"]["per_head"]["dataset"], m["retrieved"]), pe.PATH)
+
+
+def healthy_years():
+    return _topic("quality", "healthy_years", "society", "Healthy life years",
+                  "Years a newborn can expect to live without a limiting health problem", "/quality-of-life/", lambda v: f"{v:.1f}", str)
+
+
+def courts_independent():
+    return _topic("quality", "courts_good", "society", "Independence of courts",
+                  "People who rate the independence of courts and judges as good", "/quality-of-life/", lambda v: f"{v:.0f}%", str)
+
+
+def corruption_index():
+    return _topic("quality", "corruption", "society", "Corruption Perceptions Index", "From 0 (highly corrupt) to 100 (very clean)",
+                  "/quality-of-life/", lambda v: f"{v:.0f}", str)
+
+
+def long_term_unemployment():
+    return _topic("jobless", "long_term", "work", "Long-term unemployment",
+                  "Share of the labor force out of work for a year or longer", "/unemployment/", pct, str)
+
+
+def young_not_working():
+    return _topic("jobless", "neet", "work", "Young people not in work or education",
+                  "People aged 15 to 29 not in work, education or training", "/unemployment/", pct, str)
+
+
+def exports_to_eu():
+    return _topic("eu-trade", "exports", "economy", "Exports to the EU", "Share of exported goods that go to other EU countries",
+                  "/trade-and-investment/", pct, str)
+
+
+def trip_spending():
+    return _nsi_figure("nsi-trip-spending", "total", "business", "Spending on trips", "Spent on tourist trips by people living in Bulgaria",
+                       "/tourism/", lambda v: f"\u20ac{v / 1000:,.0f} million", "TUR_3.1.1_HSS_EUR_en.xlsx")
+
+
 def proper_meal():
     return _pov("meal", "Cannot afford a proper meal",
                 "Share of people who cannot afford a meal with meat, fish or a vegetarian equivalent every second day", pct)
@@ -636,7 +679,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, nsi_cpi, e
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 
@@ -649,7 +692,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
-                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "climate": "Business climate", "producer": "Producer prices, change in a year", "online": "Internet use",
+                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "climate": "Business climate", "emissions": "Greenhouse gas emissions", "quality": "Satisfaction with life", "producer": "Producer prices, change in a year", "online": "Internet use",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

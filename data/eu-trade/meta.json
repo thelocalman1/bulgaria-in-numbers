@@ -1,0 +1,21 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "exports": {
+      "dataset": "ext_lt_intratrd",
+      "dataset_label": "Intra and Extra-EU trade by Member State and by product group",
+      "series": "Exports of goods to other EU countries, % of the total",
+      "eurostat_updated": "2026-12-16T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_lt_intratrd?indic_et=PC_TOT_EXP&sitc06=TOTAL&partner=EU27_2020&sinceTimePeriod=2002&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "imports": {
+      "dataset": "ext_lt_intratrd",
+      "dataset_label": "Intra and Extra-EU trade by Member State and by product group",
+      "series": "Imports of goods from other EU countries, % of the total",
+      "eurostat_updated": "2026-12-16T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_lt_intratrd?indic_et=PC_TOT_IMP&sitc06=TOTAL&partner=EU27_2020&sinceTimePeriod=2002&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-16T11:00:00+0100",
+  "retrieved": "2026-12-30"
+}

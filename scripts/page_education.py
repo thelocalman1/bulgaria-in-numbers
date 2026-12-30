@@ -110,6 +110,12 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </table></div>
     <p class="note">Share of pupils tested who scored below level 2, which the OECD treats as the basic level needed to take part fully in society.</p>
   </section>""")
+        blocks.append(tp.ranking_block(
+            by, "pisa_READ", py, f"Weak readers across the EU, PISA {py}",
+            "Countries are listed from the highest share of 15-year-olds below the basic level to the lowest.", pct,
+            f"15-year-olds below the basic level in reading, PISA {py}, %.", slug="pisa-reading-eu", path=PATH,
+            title=f"15-year-olds below the basic level in reading across the EU, PISA {py}",
+            source=f"Eurostat, dataset sdg_04_40, retrieved {fmt_date(meta['retrieved'])}"))
 
     side = []
     sp = by.get(("education_spending_gdp", "BG"))
