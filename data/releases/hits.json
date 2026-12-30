@@ -30,5 +30,19 @@
   "feed": "KEVR energy regulator news (BG)",
   "title": "КЕВР задължи „Топлофикация София“ да изплаща неустойки и да отчита ежемесечно изпълнението пред...",
   "pages": []
+ },
+ {
+  "day": "2026-12-30",
+  "feed": "NSI",
+  "title": "Business survey in industry, construction, retail trade and service sector - December 2026",
+  "pages": []
+ },
+ {
+  "day": "2026-12-30",
+  "feed": "BNB statistics",
+  "title": "Monetary Statistics • November 2026",
+  "pages": [
+   "/interest-rates-and-loans/"
+  ]
  }
 ]
