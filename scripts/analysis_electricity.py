@@ -301,7 +301,7 @@ def build(page) -> tuple[str, dict]:
   <section class="block">
     <h2>Month by month on the exchange</h2>
     <div class="table-wrap">
-    <table>
+    <table class="text-3">
       <thead><tr><th scope="col">Month</th><th scope="col">Bulgaria</th><th scope="col">Source</th><th scope="col">Romania</th><th scope="col">Greece</th></tr></thead>
       <tbody>
 {rows}

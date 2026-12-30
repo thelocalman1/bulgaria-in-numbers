@@ -79,7 +79,7 @@ def section(path: str, fmt_date) -> str:
     <p>{e(text(by))}</p>
     {embed.block("investment-position", path, title, tp.legend(eu=False, hint="What residents own abroad minus what they owe abroad, % of GDP, end of quarter."),
                  chart, src, url)}
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="text-2">
       <thead><tr><th scope="col">Kind of investment</th><th scope="col">What it covers</th><th scope="col">Owned minus owed, {q_short(p)}</th></tr></thead>
       <tbody>
 {rows}

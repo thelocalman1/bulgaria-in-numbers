@@ -336,7 +336,7 @@ def build(page) -> tuple[str, dict]:
   <section class="block">
     <h2>The year in one table</h2>
     <div class="table-wrap">
-    <table>
+    <table class="text-2">
       <thead><tr><th scope="col"></th><th scope="col">Period in 2026</th><th scope="col">2026</th><th scope="col">A year earlier</th></tr></thead>
       <tbody>
 {rows}

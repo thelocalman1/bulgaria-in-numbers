@@ -220,7 +220,7 @@ def build(page) -> tuple[str, dict]:
     <h2>The blasts behind the numbers</h2>
     <div class="prose"><p>{e(list_txt)}</p></div>
     <div class="table-wrap">
-    <table class="incidents">
+    <table class="text-5 incidents">
       <thead><tr><th scope="col">Reported</th><th scope="col">Site</th><th scope="col">Killed</th><th scope="col">Injured</th><th scope="col">Report</th></tr></thead>
       <tbody>
 {irows}

@@ -93,7 +93,21 @@ table { border-collapse: collapse; width: 100%; max-width: 560px; font-size: 15p
 th, td { padding: 7px 12px; text-align: right; }
 th:first-child { text-align: left; }
 thead th { font-weight: 600; font-size: 13px; color: var(--ink-2); }
-tbody tr:nth-child(odd) { background: var(--field); }
+/* No shaded rows: a dark line under the column names, a light one under each row. */
+thead th { border-bottom: 2px solid var(--ink-2); vertical-align: bottom; }
+tbody tr { border-bottom: 1px solid var(--grid); }
+tr.total, tfoot tr:first-child { border-top: 2px solid var(--ink-2); }
+tr.total + tr.total { border-top: 0; }
+.source tbody tr { border-bottom-color: var(--grid-zero); }
+/* Columns that hold words, not numbers, read from the left: text-2 is the second column. */
+.text-2 tr > :nth-child(2), .text-3 tr > :nth-child(3), .text-4 tr > :nth-child(4),
+.text-5 tr > :nth-child(5), .text-6 tr > :nth-child(6) { text-align: left; }
+/* Grouped rows: one <tbody> per group, its name on top, a line only between groups. */
+table.grouped tbody tr { border-bottom: 0; }
+table.grouped tbody + tbody { border-top: 1px solid var(--grid-zero); }
+table.grouped tr.group th { font-weight: 600; padding-top: 16px; }
+table.grouped tbody tr:last-child > * { padding-bottom: 16px; }
+table.grouped tbody th[scope="row"] { font-weight: 400; }
 td.na { color: var(--ink-2); }
 .flag { color: var(--accent); }
 .note, .download { font-size: 14px; color: var(--ink-2); }

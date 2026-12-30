@@ -423,7 +423,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Jobs in the six planning regions</h2>
     <p>{e(rest[2])} The Labour Force Survey behind these rates is too small to give reliable
     figures for each province, so Eurostat publishes them only for the six regions.</p>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="text-2">
       <thead><tr><th scope="col">Region</th><th scope="col">Provinces</th>
       <th scope="col">Unemployment rate, {f['ly']}</th><th scope="col">Unemployment rate, {int(f['ly']) - 1}</th>
       <th scope="col">Employment rate, age 20 to 64, {f['ey']}</th></tr></thead>
@@ -435,7 +435,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
 
   <section class="block">
     <h2>Every province in one table</h2>
-    <div class="table-wrap"><table>
+    <div class="table-wrap"><table class="text-2">
       <thead><tr><th scope="col">Province</th><th scope="col">Region</th>
       <th scope="col">Population, Jan 1, {py}</th><th scope="col">Change since {f['base_year']}</th>
       <th scope="col">Natural change per 1,000, {cy}</th><th scope="col">Net migration per 1,000, {cy}</th>
