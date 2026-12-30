@@ -110,6 +110,50 @@ if (!mi_valid($key, 'stay', $_COOKIE[MI_COOKIE] ?? '')) {
     mi_page('Only the owner of the site can open this page.', true);
 }
 
+// What the owner has posted or passed over, for the plan at the top of the page (post_plan.js).
+// Other sites cannot send this form: the cookie is SameSite=Lax.
+function mi_log(string $dir, ?callable $change): array {
+    $fh = @fopen("$dir/posted.json", 'c+');
+    $text = $fh && flock($fh, LOCK_EX) ? (string)stream_get_contents($fh) : '-';
+    $log = $text === '' ? [] : json_decode($text, true);
+    if (!is_array($log)) {              // never write over a file we cannot read
+        http_response_code(500);
+        exit;
+    }
+    if ($change) {
+        $log = array_slice($change($log), -2000);
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode($log));
+    }
+    fclose($fh);
+    return $log;
+}
+
+if (isset($_POST['mark']) || isset($_GET['state'])) {
+    $change = null;
+    if (($_POST['mark'] ?? '') === 'undo') {
+        $change = fn($log) => array_slice($log, 0, -1);
+    } elseif (isset($_POST['mark'])) {
+        $row = ['did' => $_POST['mark'], 'day' => (new DateTime('now', new DateTimeZone('Europe/Sofia')))->format('Y-m-d')];
+        foreach (['id', 'slug', 'path', 'topic'] as $k) $row[$k] = $_POST[$k] ?? null;
+        foreach ($row as $v) {
+            if (!is_string($v) || !preg_match('~^[a-z0-9/:-]{0,160}$~D', $v)) {
+                http_response_code(400);
+                exit;
+            }
+        }
+        if (!in_array($row['did'], ['done', 'skip'], true) || $row['id'] === '') {
+            http_response_code(400);
+            exit;
+        }
+        $change = fn($log) => array_merge($log, [$row]);
+    }
+    header('Content-Type: application/json');
+    echo json_encode(mi_log($dir, $change));
+    exit;
+}
+
 if (isset($_GET['f'])) {
     $name = $_GET['f'];
     if (!is_string($name) || !preg_match('/^[a-z0-9][a-z0-9-]*\.png$/D', $name) || !is_file("$dir/$name")) {

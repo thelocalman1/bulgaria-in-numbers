@@ -762,22 +762,28 @@ def plan() -> tuple[dict[str, list[dict]], list[str]]:
 
 # --- output -------------------------------------------------------------------------------------
 
-def caption(p: dict) -> str:
-    link = SITE_URL + p["path"]
+def caption(p: dict, link: bool = True) -> str:
+    end = f"\n\n{SITE_URL}{p['path']}" if link else ""
     if p["kind"] == "article":
-        return f"{p['title']}\n\n{link}"
+        return p["title"] + end
+    if p.get("small") == "Bulgaria":
+        return f"{p['title']}: {p['big']} in Bulgaria, {p['words'][0].lower() + p['words'][1:]}.{end}"
     small = re.sub(r" {2,}", ", ", p.get("small", "")).replace("\u00a0", " ")
     small = re.sub(r"[▲▼■] ", "", small)
     words = f"{p['words']}" + (f" ({small})" if small else "")
-    return f"{p['title']}: {p['big']}. {words}.\n\n{link}"
+    return f"{p['title']}: {p['big']}. {words}.{end}"
 
 
 def gallery(pages: dict[str, list[dict]]) -> str:
     import build_site
+    import post_plan
     parts = []
 
-    def src(p):  # a new address when the picture changes, so the browser never shows an old one
-        return f"?f={p['slug']}.png&amp;v={hashlib.sha256((OUT_DIR / (p['slug'] + '.png')).read_bytes()).hexdigest()[:10]}"
+    def address(slug):  # a new address when the picture changes, so the browser never shows an old one
+        return f"?f={slug}.png&v={hashlib.sha256((OUT_DIR / (slug + '.png')).read_bytes()).hexdigest()[:10]}"
+
+    def src(p):
+        return esc(address(p["slug"]))
 
     for path in sorted(pages, key=lambda p: (not p.startswith("/articles/"), p)):
         f = SITE_DIR / path.strip("/") / "index.html"
@@ -787,8 +793,10 @@ def gallery(pages: dict[str, list[dict]]) -> str:
         parts.append(f'<section><h2><a href="{path}">{esc(h1.text() if h1 else path)}</a></h2><div class="si">{figs}</div></section>')
     body = f"""
 <article class="indicator">
-  <h1>Social images</h1>
-  <p class="lead">Square pictures for every page and article, redrawn whenever the figures change. Tap a picture to download it.</p>
+  <h1>Social posts</h1>
+  {post_plan.build(pages, address)}
+  <h2>All pictures</h2>
+  <p>Square pictures for every page and article, redrawn whenever the figures change. Tap a picture to download it.</p>
   <p><input id="sif" type="search" placeholder="Find a page" aria-label="Find a page"></p>
   <style>.si{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin:16px 0 40px}}.si figure{{margin:0}}
   .si img{{width:100%;height:auto;display:block;background:{BLUE}}}.si textarea{{width:100%;margin-top:8px;font:14px/1.4 inherit}}#sif{{font-size:18px;padding:10px;width:100%;max-width:420px}}</style>
@@ -797,7 +805,7 @@ def gallery(pages: dict[str, list[dict]]) -> str:
   document.querySelectorAll('.indicator section').forEach(function(s){{s.hidden=s.querySelector('h2').textContent.toLowerCase().indexOf(q)<0}})}})</script>
 </article>
 """
-    return build_site.page("Social images | Bulgaria in Numbers", "Square pictures with the latest figures for Bulgaria.",
+    return build_site.page("Social posts | Bulgaria in Numbers", "Square pictures with the latest figures for Bulgaria.",
                            "/my-images/", body).replace(
         '<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
 
