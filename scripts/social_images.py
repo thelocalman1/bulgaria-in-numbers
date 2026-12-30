@@ -6,15 +6,18 @@ number, a few words and a simple graph. The numbers are the ones printed on the 
 ("Third highest in the EU", "Lowest since 2008") are worked out from them here. A new page or article
 gets its posters without any change to this file, as long as its charts go through embed.py.
 
-Output: site/social-images/<name>.png, a noindex gallery at /social-images/ with a caption for each
-picture, and images.json. A poster whose text does not fit is left out and the run is flagged.
+Output: private/social-images/<name>.png and gallery.html, which has a caption for each picture. They
+are not part of the public site: only the owner sees them, at /my-images/. Every run draws all of
+them again under the same names, so a new figure replaces the old picture. A poster whose text does not fit is left out and the run is flagged.
 """
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,12 +31,18 @@ from common import ROOT, SITE_DIR  # noqa: E402
 from eurostat import COUNTRY, EU_MEMBERS  # noqa: E402
 from social_cards import find_chrome, png_size  # noqa: E402
 
-OUT_DIR = SITE_DIR / "social-images"
+# Outside site/, so never part of the public website. deploy_ftps.py uploads this folder next to
+# public_html and /my-images/ (templates/my_images.php) shows it to the signed-in owner only.
+OUT_DIR = ROOT / "private" / "social-images"
 SITE_URL = "https://bulgariainnumbers.eu"
 SIZE, SCALE = 1200, 1.2          # CSS pixels; pictures come out 1440x1440
 MIN_IMAGES = 3                   # per page
-BLUE, BAR, HOT, SOFT, WHITE = "#1B2BB0", "#5F70EC", "#FFD42A", "#C9D0FF", "#fff"
-LINES = [HOT, WHITE, "#9DA9FF", "#FF9F7A"]
+# The website's own colors: its blue with white, and the red and green of the charts and the logo in
+# the shade the site uses on dark backgrounds. As on the site, red means higher and green lower.
+BLUE, BAR, SOFT, WHITE, INK = "#2338D4", "#7D8EFF", "#D3D9FF", "#fff", "#10133A"
+RED, GREEN = "#FF6B57", "#3CC49A"
+HOT, ALT = "var(--hot)", "var(--alt)"  # set for each poster by its tone, see poster()
+LINES = [HOT, WHITE, "#A9B5FF", ALT]
 LEFT, RIGHT, TOP, BASE = 60, 1140, 540, 1070    # the graph area of a poster
 EU = {COUNTRY[g] for g in EU_MEMBERS}
 ORDINAL = ["", "", "Second ", "Third ", "Fourth ", "Fifth ", "Sixth ", "Seventh ", "Eighth ", "Ninth ", "Tenth "]
@@ -245,7 +254,7 @@ def columns(rows: list[tuple[str, float, str]], hot: int, also: set[int] = froze
         color = HOT if i == hot else WHITE if i in also else BAR
         out.append(bar(x, y(0), y(v), w, color))
         inside = h > need[name]
-        ink = "#111" if inside and color != BAR else WHITE if color == BAR else color
+        ink = INK if inside else WHITE if color == BAR else color
         # Names stand on the zero line inside their column, or on the free side of it.
         if inside:
             ty, anchor = (y(0) - 14, "start") if v >= 0 else (y(0) + 14, "end")
@@ -414,13 +423,13 @@ text{{font-family:P,sans-serif;font-variant-numeric:tabular-nums}}.n{{font-weigh
 svg{{position:absolute;left:0;top:0}}
 #k{{position:absolute;left:60px;right:60px;top:50px;font:600 40px/1.22 P}}
 #top{{position:absolute;left:60px;right:60px;display:flex;align-items:center;gap:44px;height:300px}}
-#b{{font:900 280px/1 M;color:{HOT};letter-spacing:-.022em;white-space:nowrap;flex:none}}
+#b{{font:900 280px/1 M;color:#fff;letter-spacing:-.022em;white-space:nowrap;flex:none}}
 #s{{min-width:0}}#s p{{font:600 32px/1.3 P;color:{SOFT};margin-bottom:10px}}#s h2{{font:900 72px/1.12 M}}
 #top.stack{{flex-direction:column;align-items:flex-start;justify-content:center;gap:20px}}#top.stack #s h2{{font-size:52px}}#top.stack #s p{{margin-bottom:4px}}
 #fig{{position:absolute;left:60px;right:60px;top:170px}}#fig #b{{font-size:360px;line-height:1.14}}#fig h2{{font:900 54px/1.22 M;margin-top:6px}}
 #fig p{{font:600 34px/1.35 P;margin-top:16px;color:{SOFT};white-space:pre-wrap}}
 #art{{position:absolute;left:60px;right:60px;top:130px;bottom:130px;display:flex;flex-direction:column;justify-content:center}}
-#art h1{{font:900 104px/1.14 M;color:{HOT}}}#art p{{font:500 40px/1.4 P;margin-top:44px}}
+#art h1{{font:900 104px/1.14 M}}#art p{{font:500 40px/1.4 P;margin-top:44px}}
 #map{{position:absolute;left:60px;right:60px;top:520px;height:560px;display:grid;gap:8px}}#map div{{border-radius:4px;padding:8px 10px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;font:500 19px/1.1 P}}
 #map b{{font:600 27px P}}
 #heat{{position:absolute;left:60px;right:60px;top:500px;height:580px;display:grid;grid-template-columns:80px repeat(12,1fr);gap:5px;font:500 24px P;color:{SOFT}}}
@@ -451,8 +460,20 @@ if(e.scrollWidth>e.clientWidth+1)bad.push('tile '+s.textContent)}});
 return bad.join('; ')||'ok'})()"""
 
 
+def tone(p: dict) -> str:
+    """'down' (green) when the poster says lower or falling, otherwise 'up' (red)."""
+    words = p.get("small", "") if p["kind"] == "figure" else p["words"]
+    m = re.search(r"[▲▼]|\b([Hh]igh|[Ll]ow|Above|Below|Up from|Down from|biggest (?:rise|fall)|Biggest (?:rise|fall))", words)
+    if m:
+        return "down" if re.match(r"▼|[Ll]ow|Below|Down|[Bb]iggest fall", m.group(0)) else "up"
+    if p["kind"] == "figure" and p.get("rising") is not None:
+        return "up" if p["rising"] else "down"
+    return "down" if (number(p.get("big", "")) or 0) < 0 else "up"
+
+
 def poster(p: dict) -> str:
     """The body of one poster."""
+    hot, alt = (GREEN, RED) if tone(p) == "down" else (RED, GREEN)
     kicker = f'<div id="k">{esc(p["title"])}</div>' if p["kind"] != "article" else ""
     small = f'<p>{esc(p["small"])}</p>' if p.get("small") else ""
     svg = f'<svg width="{SIZE}" height="{SIZE}">{p["svg"]}</svg>' if p.get("svg") else ""
@@ -462,8 +483,8 @@ def poster(p: dict) -> str:
         top = f'<div id="fig"{" data-graph=1" if svg else ""}><div id="b" style="display:inline-block">{esc(p["big"])}</div><h2>{esc(p["words"])}</h2>{small}</div>'
     else:
         top = f'<div id="top"><div id="b">{esc(p["big"])}</div><div id="s">{small}<h2>{esc(p["words"])}</h2></div></div>'
-    return (f'{kicker}{top}{svg}{p.get("extra", "")}'
-            f'<div id="f"><span>bulgariainnumbers.eu</span><span>{esc(p["source"])}</span></div>')
+    return (f'<div style="--hot:{hot};--alt:{alt}">{kicker}{top}{svg}{p.get("extra", "")}'
+            f'<div id="f"><span>bulgariainnumbers.eu</span><span>{esc(p["source"])}</span></div></div>')
 
 
 # --- one poster from each kind of visual --------------------------------------------------------
@@ -568,7 +589,7 @@ def then_now(base: dict, ch: dict) -> dict | None:
 
 
 def from_figure(base: dict, wrap: Node) -> dict:
-    fig = wrap.one("figure")
+    fig, rising = wrap.one("figure"), None
     chips = [c.text().replace(" ", "\u00a0") for c in fig.all("chip")]
     note, cap = fig.one("trend-note"), fig.one("spark-cap")
     sp, svg = fig.one("spark"), ""
@@ -578,10 +599,11 @@ def from_figure(base: dict, wrap: Node) -> dict:
         g = {"line": [tuple(map(float, p.split(","))) for p in re.findall(r"[\d.]+,[\d.]+", path.attrs["d"])] if path else [],
              "bars": [tuple(float(r.attrs[k]) for k in ("x", "width", "y", "height")) for r in sp.all(tag="rect")],
              "zero": float(zero.attrs["y1"]) if zero else None}
+        rising = g["line"][-1][1] <= g["line"][0][1] if g["line"] else not (number(fig.one("num").text()) or 0) < 0
         svg = spark_graph(g, re.sub(r": red .*$", "", cap.text()) if cap else "")
     extra = ([note.text()] if note else []) + chips
     return {**base, "kind": "figure", "big": fig.one("num").text(), "words": fig.one("num-label").text(),
-            "small": "    ".join(extra), "svg": svg}
+            "small": "    ".join(extra), "svg": svg, "rising": rising}
 
 
 def from_map(base: dict, wrap: Node) -> dict:
@@ -592,11 +614,11 @@ def from_map(base: dict, wrap: Node) -> dict:
     vals = [number(t[1]) for t in tiles]
     hot, low = vals.index(max(vals)), vals.index(min(vals))
     ranks = sorted(vals)
-    shades = ["#2C3EC6", "#4456DC", BAR, "#8794F5", "#B9C2FF"]
+    shades = ["#3A4EE0", "#5467EE", BAR, "#A3B0FF", "#D3D9FF"]
     cells = []
     for i, (name, text, col, row) in enumerate(tiles):
         q = min(4, ranks.index(vals[i]) * 5 // len(tiles))
-        bg, ink = (HOT, "#111") if i == hot else (shades[q], "#111" if q >= 3 else WHITE)
+        bg, ink = (RED, INK) if i == hot else (GREEN, INK) if i == low else (shades[q], INK if q >= 3 else WHITE)
         cells.append(f'<div style="grid-column:{col};grid-row:{row};background:{bg};color:{ink}"><span>{esc(name)}</span><b>{esc(text)}</b></div>')
     grid = (f'<div id="map" style="grid-template-columns:repeat({max(t[2] for t in tiles)},1fr);'
             f'grid-template-rows:repeat({max(t[3] for t in tiles)},1fr)">{"".join(cells)}</div>')
@@ -606,7 +628,7 @@ def from_map(base: dict, wrap: Node) -> dict:
 
 def from_heatmap(base: dict, wrap: Node) -> dict:
     steps = dict(zip(("h0", "h1", "h2", "h3", "h4", "h5", "h6"),
-                     ("#0F1A7A", "#2C3EC6", "#4F61E4", "#8794F5", "#C9D0FF", "#FFE585", HOT)))
+                     (GREEN, "#3A4EE0", "#5467EE", "#A3B0FF", "#D3D9FF", "#FFAA9C", RED)))
     cells, last = [], None
     for c in wrap.one("heatmap").kids:
         if not isinstance(c, Node):
@@ -618,7 +640,7 @@ def from_heatmap(base: dict, wrap: Node) -> dict:
                 cells.append("<span></span>")
                 continue
             last = c.attrs["title"]
-            cells.append(f'<span style="background:{steps[cls]};color:{WHITE if cls in ("h0", "h1", "h2") else "#111"}">{esc(t)}</span>')
+            cells.append(f'<span style="background:{steps[cls]};color:{WHITE if cls in ("h1", "h2") else INK}">{esc(t)}</span>')
         else:
             cells.append(f'<span class="{"y" if c.has("hm-y") else ""}">{esc(c.text())}</span>')
     lab, text = last.split(": ")
@@ -671,7 +693,7 @@ def from_pairs(base: dict, svg: Node) -> dict | None:
     full = [(n, number(v[a]), v[a]) for n, v in rows.items() if a in v and b in v]
     top = full[0]
     second = [(number(rows[n][b]), rows[n][b]) for n, _v, _t in full]
-    return {**base, "kind": "bars", "big": top[2], "small": f"{top[0]}. Yellow and blue: {a}. White: {b}.",
+    return {**base, "kind": "bars", "big": top[2], "small": f"{top[0]}. Blue and {'red' if top[1] >= 0 else 'green'}: {a}. White: {b}.",
             "words": f"{a}, against {second[0][1]} from {b}", "svg": rows_chart(full, 0, second)}
 
 
@@ -753,10 +775,14 @@ def caption(p: dict) -> str:
 def gallery(pages: dict[str, list[dict]]) -> str:
     import build_site
     parts = []
+
+    def src(p):  # a new address when the picture changes, so the browser never shows an old one
+        return f"?f={p['slug']}.png&amp;v={hashlib.sha256((OUT_DIR / (p['slug'] + '.png')).read_bytes()).hexdigest()[:10]}"
+
     for path in sorted(pages, key=lambda p: (not p.startswith("/articles/"), p)):
         f = SITE_DIR / path.strip("/") / "index.html"
         h1 = Tree(f.read_text()).root.one(tag="h1") if f.exists() else None
-        figs = "".join(f"""<figure><a href="/social-images/{p['slug']}.png" download><img src="/social-images/{p['slug']}.png" width="360" height="360" loading="lazy" alt="{esc(p['title'])}"></a>
+        figs = "".join(f"""<figure><a href="{src(p)}&amp;d=1" download="{p['slug']}.png"><img src="{src(p)}" width="360" height="360" loading="lazy" alt="{esc(p['title'])}"></a>
 <textarea readonly rows="4" aria-label="Caption">{esc(caption(p))}</textarea></figure>""" for p in pages[path])
         parts.append(f'<section><h2><a href="{path}">{esc(h1.text() if h1 else path)}</a></h2><div class="si">{figs}</div></section>')
     body = f"""
@@ -772,7 +798,7 @@ def gallery(pages: dict[str, list[dict]]) -> str:
 </article>
 """
     return build_site.page("Social images | Bulgaria in Numbers", "Square pictures with the latest figures for Bulgaria.",
-                           "/social-images/", body).replace(
+                           "/my-images/", body).replace(
         '<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
 
 
@@ -782,6 +808,8 @@ def main(argv: list[str]) -> int:
     if not pages:
         print("FAILED no charts found; run build_site.py first")
         return 1
+    if not only:
+        shutil.rmtree(OUT_DIR, ignore_errors=True)  # no pictures of charts that are gone
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     made: dict[str, list[dict]] = defaultdict(list)
     shell = f"<!DOCTYPE html><html lang=en><meta charset=utf-8><style>{fonts()}{CSS}</style><body></body></html>"
@@ -809,10 +837,7 @@ def main(argv: list[str]) -> int:
                         continue
                     made[path].append(p)
     if not only:
-        (OUT_DIR / "index.html").write_text(gallery(made))
-        (OUT_DIR / "images.json").write_text(json.dumps(
-            [{"path": path, "image": f"/social-images/{p['slug']}.png", "kind": p["kind"], "caption": caption(p),
-              "source": p["credit"]} for path, ps in made.items() for p in ps], indent=1, ensure_ascii=False))
+        (OUT_DIR / "gallery.html").write_text(gallery(made))
         for path in pages:
             if len(made[path]) < MIN_IMAGES:
                 failed.append(f"{path} has only {len(made[path])} pictures")

@@ -553,7 +553,8 @@ jobs:
       - name: Make square social images for every page and article
         id: socialimages
         if: steps.publish.outputs.go == 'true'
-        # An image that fails is left out of the gallery; the site still goes out.
+        # An image that fails is left out; the site still goes out. The images go to private/, not
+        # site/, and must never be kept as an artifact: they are for the owner only.
         continue-on-error: true
         run: python scripts/social_images.py
 

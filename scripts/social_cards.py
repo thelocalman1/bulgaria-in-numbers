@@ -1427,7 +1427,6 @@ def index_html(cards: list[dict]) -> str:
   <p class="lead">Each card below is rebuilt from the latest official data every day, in the
   1080 by 1350 pixel portrait size that Instagram and Facebook show in full. The caption file
   beside each card holds the matching text, source and link.</p>
-  <p>Square pictures for every page and article are on the <a href="/social-images/">social images</a> page.</p>
   <style>.social-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:32px;margin:32px 0}}
   .social-card img{{width:100%;height:auto;display:block;background:#EEEEE8}}
   .social-card figcaption{{margin-top:10px;font-size:15px}}</style>
