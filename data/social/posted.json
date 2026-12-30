@@ -237,11 +237,16 @@
    "label": "People aged 16 to 74 who use the internet, 2026",
    "day": "2026-12-30",
    "figure": "88.4%"
+  },
+  "business-climate": {
+   "label": "Business climate indicator, December 2026",
+   "day": "2026-12-30",
+   "figure": "11.6%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-30": 2
+  "2026-12-30": 3
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
