@@ -133,7 +133,7 @@ def upload_private(ftp: ftplib.FTP_TLS) -> None:
     """Send the social images to a folder beside public_html, which the web server does not serve.
 
     Only /my-images/ hands them out, after a sign-in. A file is replaced when it changes and removed
-    when it is no longer made. secret.key and mails.json there belong to that page and stay."""
+    when it is no longer made. secret.key, mails.json and posted.json there belong to that page and stay."""
     if not (PRIVATE_DIR / "gallery.html").exists():
         return
     try:

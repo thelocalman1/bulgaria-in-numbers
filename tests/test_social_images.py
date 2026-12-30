@@ -77,6 +77,14 @@ class EveryPageTest(unittest.TestCase):
             self.assertGreaterEqual(len(self.pages[path]), si.MIN_IMAGES, path)
         self.assertEqual(sum(p.startswith("/articles/") for p in self.pages), len(analysis.ARTICLES))
 
+    def test_waiting_articles_get_pictures_but_stay_off_the_site(self):
+        early, failed = si.waiting_articles()
+        self.assertEqual(failed, [])
+        self.assertEqual(len(early), sum(m not in analysis.ARTICLES for m in analysis.SCHEDULED))
+        for path, ps in early.items():
+            self.assertGreaterEqual(len(ps), 2, path)
+            self.assertFalse((si.SITE_DIR / path.strip("/")).exists(), path)
+
     def test_posters_carry_the_site_and_the_source_without_a_logo(self):
         for ps in self.pages.values():
             for p in ps:

@@ -751,44 +751,90 @@ def plan() -> tuple[dict[str, list[dict]], list[str]]:
             continue
         for p in found:
             pages[p["path"]].append(p)
+    return {path: _best(ps) for path, ps in pages.items()}, failed
+
+
+def _best(ps: list[dict]) -> list[dict]:
     order = {"article": 0, "figure": 1, "line": 2, "ranking": 3}
-    for path, ps in pages.items():
-        ps.sort(key=lambda p: (bool(p.get("spare")), order.get(p["kind"], 4)))
-        # Then-and-now posters only fill up pages that would have fewer than three pictures.
-        n = max(MIN_IMAGES, sum(not p.get("spare") for p in ps))
-        pages[path] = ps[:n]
+    ps = sorted(ps, key=lambda p: (bool(p.get("spare")), order.get(p["kind"], 4)))
+    # Then-and-now posters only fill up pages that would have fewer than three pictures.
+    return ps[:max(MIN_IMAGES, sum(not p.get("spare") for p in ps))]
+
+
+def read_article(mod) -> tuple[str, dict]:
+    """An article's page and list entry. Its photo goes to a throwaway folder, not to the public site."""
+    import analysis_photo
+    import build_site
+    real = analysis_photo.SITE_DIR
+    with tempfile.TemporaryDirectory() as tmp:
+        analysis_photo.SITE_DIR = Path(tmp)
+        try:
+            return mod.build(build_site.page)
+        finally:
+            analysis_photo.SITE_DIR = real
+
+
+def waiting_articles() -> tuple[dict[str, list[dict]], list[str]]:
+    """Posters of finished articles that go live on a later day, so their posts can be scheduled now.
+
+    They are only for the private page: nothing of these articles is written to site/."""
+    import analysis
+    import embed
+    pages, failed = {}, []
+    for mod in analysis.SCHEDULED:
+        if mod in analysis.ARTICLES or not mod.available():
+            continue
+        try:
+            page, entry = read_article(mod)
+            path = entry["path"]
+            ps = [article_poster(path, page)]
+            for c in [c for c in embed.CHARTS.values() if c["page"] == path]:
+                ps += visuals(c["slug"], embed.embed_page(c, "", ""))
+            pages[path] = _best(ps)
+        except Exception as exc:  # the article itself is not touched, only its pictures are missing
+            failed.append(f"{mod.__name__}: {exc!r}")
     return pages, failed
 
 
 # --- output -------------------------------------------------------------------------------------
 
-def caption(p: dict) -> str:
-    link = SITE_URL + p["path"]
+def caption(p: dict, link: bool = True) -> str:
+    end = f"\n\n{SITE_URL}{p['path']}" if link else ""
     if p["kind"] == "article":
-        return f"{p['title']}\n\n{link}"
+        return p["title"] + end
+    if p.get("small") == "Bulgaria":
+        return f"{p['title']}: {p['big']} in Bulgaria, {p['words'][0].lower() + p['words'][1:]}.{end}"
     small = re.sub(r" {2,}", ", ", p.get("small", "")).replace("\u00a0", " ")
     small = re.sub(r"[▲▼■] ", "", small)
     words = f"{p['words']}" + (f" ({small})" if small else "")
-    return f"{p['title']}: {p['big']}. {words}.\n\n{link}"
+    return f"{p['title']}: {p['big']}. {words}.{end}"
 
 
 def gallery(pages: dict[str, list[dict]]) -> str:
     import build_site
+    import post_plan
     parts = []
 
-    def src(p):  # a new address when the picture changes, so the browser never shows an old one
-        return f"?f={p['slug']}.png&amp;v={hashlib.sha256((OUT_DIR / (p['slug'] + '.png')).read_bytes()).hexdigest()[:10]}"
+    def address(slug):  # a new address when the picture changes, so the browser never shows an old one
+        return f"?f={slug}.png&v={hashlib.sha256((OUT_DIR / (slug + '.png')).read_bytes()).hexdigest()[:10]}"
+
+    def src(p):
+        return esc(address(p["slug"]))
 
     for path in sorted(pages, key=lambda p: (not p.startswith("/articles/"), p)):
         f = SITE_DIR / path.strip("/") / "index.html"
-        h1 = Tree(f.read_text()).root.one(tag="h1") if f.exists() else None
+        if not f.exists():
+            continue  # an article waiting for its day: only the plan above shows it
+        h1 = Tree(f.read_text()).root.one(tag="h1")
         figs = "".join(f"""<figure><a href="{src(p)}&amp;d=1" download="{p['slug']}.png"><img src="{src(p)}" width="360" height="360" loading="lazy" alt="{esc(p['title'])}"></a>
 <textarea readonly rows="4" aria-label="Caption">{esc(caption(p))}</textarea></figure>""" for p in pages[path])
         parts.append(f'<section><h2><a href="{path}">{esc(h1.text() if h1 else path)}</a></h2><div class="si">{figs}</div></section>')
     body = f"""
 <article class="indicator">
-  <h1>Social images</h1>
-  <p class="lead">Square pictures for every page and article, redrawn whenever the figures change. Tap a picture to download it.</p>
+  <h1>Social posts</h1>
+  {post_plan.build(pages, address)}
+  <h2>All pictures</h2>
+  <p>Square pictures for every page and article, redrawn whenever the figures change. Tap a picture to download it.</p>
   <p><input id="sif" type="search" placeholder="Find a page" aria-label="Find a page"></p>
   <style>.si{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin:16px 0 40px}}.si figure{{margin:0}}
   .si img{{width:100%;height:auto;display:block;background:{BLUE}}}.si textarea{{width:100%;margin-top:8px;font:14px/1.4 inherit}}#sif{{font-size:18px;padding:10px;width:100%;max-width:420px}}</style>
@@ -797,7 +843,7 @@ def gallery(pages: dict[str, list[dict]]) -> str:
   document.querySelectorAll('.indicator section').forEach(function(s){{s.hidden=s.querySelector('h2').textContent.toLowerCase().indexOf(q)<0}})}})</script>
 </article>
 """
-    return build_site.page("Social images | Bulgaria in Numbers", "Square pictures with the latest figures for Bulgaria.",
+    return build_site.page("Social posts | Bulgaria in Numbers", "Square pictures with the latest figures for Bulgaria.",
                            "/my-images/", body).replace(
         '<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
 
@@ -808,6 +854,9 @@ def main(argv: list[str]) -> int:
     if not pages:
         print("FAILED no charts found; run build_site.py first")
         return 1
+    early, bad = waiting_articles()
+    pages.update(early)
+    failed += bad
     if not only:
         shutil.rmtree(OUT_DIR, ignore_errors=True)  # no pictures of charts that are gone
     OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,6 @@
 """The social images are private: nothing comes out of /my-images/ without the emailed link."""
 import http.client
+import json
 import re
 import shutil
 import socket
@@ -8,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -45,9 +47,11 @@ class PrivatePageTest(unittest.TestCase):
             except OSError:
                 time.sleep(0.05)
 
-    def ask(self, query="", method="GET", cookie=""):
+    def ask(self, query="", method="GET", cookie="", body=None):
         con = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
-        con.request(method, "/my-images/" + query, headers={"Cookie": cookie} if cookie else {})
+        con.request(method, "/my-images/" + query, body=body,
+                    headers={**({"Cookie": cookie} if cookie else {}),
+                             **({"Content-Type": "application/x-www-form-urlencoded"} if body else {})})
         r = con.getresponse()
         body = r.read()
         con.close()
@@ -79,11 +83,38 @@ class PrivatePageTest(unittest.TestCase):
         r, body = self.ask("?f=wages.png&d=1", cookie=cookie)
         self.assertEqual((body, r.getheader("Content-Type")), (PNG, "image/png"))
         self.assertIn("private", r.getheader("Cache-Control"))
-        for bad in ("secret.key", "../public_html/my-images/index.php", "gallery.html", "mails.json"):
+        for bad in ("secret.key", "../public_html/my-images/index.php", "gallery.html", "mails.json", "posted.json"):
             self.assertEqual(self.ask("?f=" + bad, cookie=cookie)[0].status, 404)
         # the emailed key is not a cookie, and an old key does not work
         self.assertNotIn(b"GALLERY", self.ask(cookie="__Secure-my-images=" + link[5:])[1])
         self.assertEqual(self.ask("?key=1000000000." + link[-64:])[0].status, 403)
+
+    def test_posted_log(self):
+        row = "mark=done&id=inflation:2027-01-19&slug=inflation-eu&path=/inflation/&topic=prices"
+        self.ask(method="POST", body=row)          # not signed in
+        self.assertNotIn(b"[", self.ask("?state=1")[1])
+        self.assertFalse((self.dir / "posted.json").exists())
+        cookie = self.sign_in_again()
+        self.assertEqual(json.loads(self.ask("?state=1", cookie=cookie)[1]), [])
+        log = json.loads(self.ask(method="POST", cookie=cookie, body=row)[1])
+        self.assertEqual((log[0]["id"], log[0]["did"], len(log)), ("inflation:2027-01-19", "done", 1))
+        for bad in ("mark=other&id=a&slug=&path=&topic=", "mark=done&id=%3Cb%3E&slug=&path=&topic=", "mark=done&id=a"):
+            self.assertEqual(self.ask(method="POST", cookie=cookie, body=bad)[0].status, 400)
+        self.assertEqual(json.loads(self.ask("?state=1", cookie=cookie)[1]), log)
+        soon = (date.today() + timedelta(days=3)).isoformat()
+        self.assertEqual(json.loads(self.ask(method="POST", cookie=cookie, body=f"{row}&day={soon}")[1])[1]["day"], soon)
+        for bad in ("2020-01-01", "2999-01-01", "soon"):
+            self.assertEqual(self.ask(method="POST", cookie=cookie, body=f"{row}&day={bad}")[0].status, 400)
+        self.ask(method="POST", cookie=cookie, body="mark=undo")
+        self.assertEqual(json.loads(self.ask(method="POST", cookie=cookie, body="mark=undo")[1]), [])
+        (self.dir / "posted.json").write_text("broken")
+        self.assertEqual(self.ask(method="POST", cookie=cookie, body=row)[0].status, 500)
+        self.assertEqual((self.dir / "posted.json").read_text(), "broken")
+
+    def sign_in_again(self):
+        """The stranger's POST above already sent the link."""
+        link = re.search(r"/my-images/(\?key=\S+)", self.mail.read_text()).group(1)
+        return self.ask(link)[0].getheader("Set-Cookie").split(";")[0]
 
     def test_few_emails(self):
         for _ in range(4):
