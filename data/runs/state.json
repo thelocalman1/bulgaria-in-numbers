@@ -1,4 +1,11 @@
 {
- "failed": {},
+ "failed": {
+  "cpi": "2026-12-30",
+  "cpiitems": "2026-12-30",
+  "industrynsi": "2026-12-30",
+  "migration": "2026-12-30",
+  "nsitables": "2026-12-30",
+  "wages": "2026-12-30"
+ },
  "full_check": "2026-12-30"
 }
