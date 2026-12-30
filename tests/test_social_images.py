@@ -63,6 +63,7 @@ class WordsTest(unittest.TestCase):
 class EveryPageTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        embed.CHARTS.clear()  # other tests register made-up charts
         build_site.main()
         cls.pages, cls.failed = si.plan()
 
