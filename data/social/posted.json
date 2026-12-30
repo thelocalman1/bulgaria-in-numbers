@@ -227,11 +227,21 @@
    "label": "Received from the EU, 2007 to 2025",
    "day": "2026-12-29",
    "figure": "\u20ac40.3bn"
+  },
+  "births-and-families": {
+   "label": "Children per woman, 2024",
+   "day": "2026-12-30",
+   "figure": "1.72"
+  },
+  "life-online": {
+   "label": "People aged 16 to 74 who use the internet, 2026",
+   "day": "2026-12-30",
+   "figure": "88.4%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-29": 1
+  "2026-12-30": 2
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
