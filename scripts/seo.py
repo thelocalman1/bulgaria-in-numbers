@@ -268,14 +268,35 @@ DATASETS = {
         "csv": ["farm-income-per-worker.csv", "farm-output-values.csv"],
         "chart": "farm-productivity",
     },
+    "/births-and-families/": {
+        "name": "Births and families in Bulgaria compared with the EU",
+        "description": "Children per woman in Bulgaria and every EU country, births since 1960, the age of "
+                       "mothers at their first birth, births outside marriage and marriages, from Eurostat.",
+        "keywords": ["births", "fertility rate", "families", "marriage", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "demo_find"), (EUROSTAT, "demo_nind"), (EUROSTAT, "demo_gind"),
+                    (EUROSTAT, "demo_fasec"), (EUROSTAT, "demo_pjangroup")],
+        "csv": ["births-and-families.csv"],
+        "chart": "fertility",
+    },
+    "/life-online/": {
+        "name": "Internet use and digital skills in Bulgaria compared with the EU",
+        "description": "Share of people in Bulgaria and every EU country who use the internet, shop, bank and "
+                       "deal with public authorities online, and digital skills, from Eurostat.",
+        "keywords": ["internet use", "online shopping", "digital skills", "e-government", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "isoc_ci_ifp_iu"), (EUROSTAT, "isoc_ec_ib20"), (EUROSTAT, "isoc_ci_ac_i"),
+                    (EUROSTAT, "isoc_ciegi_ac"), (EUROSTAT, "sdg_04_70"), (EUROSTAT, "isoc_ci_in_h")],
+        "csv": ["life-online.csv"],
+        "chart": "internet-use",
+    },
     "/health/": {
         "name": "Life expectancy and health care in Bulgaria compared with the EU",
         "description": "Life expectancy at birth in Bulgaria and every EU country, health spending and "
-                       "the share paid by households, infant mortality, hospital stays, unmet need for medical care and "
-                       "the number of doctors, from Eurostat.",
+                       "the share paid by households, infant mortality, hospital stays, unmet need for medical care, "
+                       "causes of death, deaths linked to air pollution, smoking and the number of doctors, from Eurostat.",
         "keywords": ["health", "life expectancy", "health care", "infant mortality", "Bulgaria", "EU"],
         "sources": [(EUROSTAT, "demo_mlexpec"), (EUROSTAT, "hlth_sha11_hf"), (EUROSTAT, "demo_minfind"),
-                    (EUROSTAT, "hlth_silc_08"), (EUROSTAT, "hlth_rinpat2"), (EUROSTAT, "hlth_ralos1"), (EUROSTAT, "hlth_rs_prs2")],
+                    (EUROSTAT, "hlth_silc_08"), (EUROSTAT, "hlth_rinpat2"), (EUROSTAT, "hlth_ralos1"), (EUROSTAT, "hlth_rs_prs2"),
+                    (EUROSTAT, "hlth_cd_asdr2"), (EUROSTAT, "sdg_11_52"), (EUROSTAT, "sdg_03_30")],
         "csv": ["health.csv"],
         "chart": "life-expectancy",
     },

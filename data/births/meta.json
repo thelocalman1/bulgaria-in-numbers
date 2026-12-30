@@ -1,0 +1,112 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "fertility": {
+      "dataset": "demo_find",
+      "dataset_label": "Fertility indicators",
+      "series": "Total fertility rate (TOTFERRT), live births per woman",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=TOTFERRT&sinceTimePeriod=1960&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "first_birth_age": {
+      "dataset": "demo_find",
+      "dataset_label": "Fertility indicators",
+      "series": "Mean age of women at birth of first child (AGEMOTH1), years",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=AGEMOTH1&sinceTimePeriod=1995&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "outside_marriage": {
+      "dataset": "demo_find",
+      "dataset_label": "Fertility indicators",
+      "series": "Live births outside marriage (NMARPCT), % of all live births",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_find?indic_de=NMARPCT&sinceTimePeriod=1960&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "marriages": {
+      "dataset": "demo_nind",
+      "dataset_label": "Marriage indicators",
+      "series": "Crude marriage rate (GNUPRT), marriages per 1,000 people",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_nind?indic_de=GNUPRT&sinceTimePeriod=1990&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "births": {
+      "dataset": "demo_gind",
+      "dataset_label": "Population change - Demographic balance and crude rates at national level",
+      "series": "Live births (LBIRTH), number",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?indic_de=LBIRTH&sinceTimePeriod=1960&geo=BG&lang=EN"
+    },
+    "births_all": {
+      "dataset": "demo_fasec",
+      "dataset_label": "Live births by mother's age and newborn's sex",
+      "series": "Live births, mothers of all ages (TOTAL), number",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fasec?unit=NR&sex=T&age=TOTAL&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "births_10_14": {
+      "dataset": "demo_fasec",
+      "dataset_label": "Live births by mother's age and newborn's sex",
+      "series": "Live births, mothers aged 10 to 14 (Y10-14), number",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fasec?unit=NR&sex=T&age=Y10-14&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "births_15_19": {
+      "dataset": "demo_fasec",
+      "dataset_label": "Live births by mother's age and newborn's sex",
+      "series": "Live births, mothers aged 15 to 19 (Y15-19), number",
+      "eurostat_updated": "2026-11-26T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_fasec?unit=NR&sex=T&age=Y15-19&sinceTimePeriod=2005&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "women_15": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 15 to 19 on January 1 (Y15-19), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y15-19&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_20": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 20 to 24 on January 1 (Y20-24), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y20-24&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_25": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 25 to 29 on January 1 (Y25-29), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y25-29&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_30": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 30 to 34 on January 1 (Y30-34), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y30-34&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_35": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 35 to 39 on January 1 (Y35-39), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y35-39&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_40": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 40 to 44 on January 1 (Y40-44), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y40-44&sinceTimePeriod=1990&geo=BG&lang=EN"
+    },
+    "women_45": {
+      "dataset": "demo_pjangroup",
+      "dataset_label": "Population on 1 January by age group and sex",
+      "series": "Women aged 45 to 49 on January 1 (Y45-49), number",
+      "eurostat_updated": "2026-12-10T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjangroup?unit=NR&sex=F&age=Y45-49&sinceTimePeriod=1990&geo=BG&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-10T23:00:00+0100",
+  "retrieved": "2026-12-30"
+}

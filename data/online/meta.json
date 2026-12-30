@@ -1,0 +1,98 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "internet_use": {
+      "dataset": "isoc_ci_ifp_iu",
+      "dataset_label": "Individuals - internet use",
+      "series": "Used the internet in the last 3 months (I_IU3), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ifp_iu?unit=PC_IND&indic_is=I_IU3&ind_type=IND_TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "internet_never": {
+      "dataset": "isoc_ci_ifp_iu",
+      "dataset_label": "Individuals - internet use",
+      "series": "Never used the internet (I_IUX), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ifp_iu?unit=PC_IND&indic_is=I_IUX&ind_type=IND_TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "use_16_24": {
+      "dataset": "isoc_ci_ifp_iu",
+      "dataset_label": "Individuals - internet use",
+      "series": "Used the internet in the last 3 months (I_IU3), Y16_24, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ifp_iu?unit=PC_IND&indic_is=I_IU3&ind_type=Y16_24&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "use_65_74": {
+      "dataset": "isoc_ci_ifp_iu",
+      "dataset_label": "Individuals - internet use",
+      "series": "Used the internet in the last 3 months (I_IU3), Y65_74, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ifp_iu?unit=PC_IND&indic_is=I_IU3&ind_type=Y65_74&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "shopping": {
+      "dataset": "isoc_ec_ib20",
+      "dataset_label": "Internet purchases by individuals (2020 onwards)",
+      "series": "Last online purchase in the last 3 months (I_BUY3), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_ib20?unit=PC_IND&indic_is=I_BUY3&ind_type=IND_TOTAL&sinceTimePeriod=2020&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "email": {
+      "dataset": "isoc_ci_ac_i",
+      "dataset_label": "Individuals - internet activities",
+      "series": "Sending or receiving e-mails (I_IUEM), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?unit=PC_IND&indic_is=I_IUEM&ind_type=IND_TOTAL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "calls": {
+      "dataset": "isoc_ci_ac_i",
+      "dataset_label": "Individuals - internet activities",
+      "series": "Telephoning or video calls (I_IUPH1), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?unit=PC_IND&indic_is=I_IUPH1&ind_type=IND_TOTAL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "social": {
+      "dataset": "isoc_ci_ac_i",
+      "dataset_label": "Individuals - internet activities",
+      "series": "Participating in social networks (I_IUSNET), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?unit=PC_IND&indic_is=I_IUSNET&ind_type=IND_TOTAL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "news": {
+      "dataset": "isoc_ci_ac_i",
+      "dataset_label": "Individuals - internet activities",
+      "series": "Reading online news sites, newspapers or magazines (I_IUNW1), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?unit=PC_IND&indic_is=I_IUNW1&ind_type=IND_TOTAL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "banking": {
+      "dataset": "isoc_ci_ac_i",
+      "dataset_label": "Individuals - internet activities",
+      "series": "Internet banking (I_IUBK), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_ac_i?unit=PC_IND&indic_is=I_IUBK&ind_type=IND_TOTAL&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "public_services": {
+      "dataset": "isoc_ciegi_ac",
+      "dataset_label": "E-government activities of individuals via websites",
+      "series": "Used a website or app of public authorities in the last 12 months (I_IGOVANYS), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ciegi_ac?unit=PC_IND&indic_is=I_IGOVANYS&ind_type=IND_TOTAL&sinceTimePeriod=2022&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "skills": {
+      "dataset": "sdg_04_70",
+      "dataset_label": "Share of individuals having at least basic digital skills, by sex",
+      "series": "At least basic overall digital skills (I_DSK2_BAB), IND_TOTAL, % of people",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sdg_04_70?ind_type=IND_TOTAL&sinceTimePeriod=2021&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "home_internet": {
+      "dataset": "isoc_ci_in_h",
+      "dataset_label": "Households - level of internet access",
+      "series": "Households with internet access, % of households",
+      "eurostat_updated": "2026-12-17T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ci_in_h?unit=PC_HH&hhtyp=TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-17T11:00:00+0100",
+  "retrieved": "2026-12-30"
+}

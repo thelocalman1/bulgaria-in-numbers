@@ -75,6 +75,9 @@ ICONS = {
     "chart-line": '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     "hammer": '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+    # births and families, life online (Lucide "baby", "wifi")
+    "baby": '<path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/>',
+    "wifi": '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
     # taxes, waste and recycling (Lucide "receipt", "recycle")
     "receipt": '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>',
     "recycle": '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
@@ -141,20 +144,22 @@ TOPICS = [
         ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),
     ]},
     {"id": "people", "name": "People", "icon": "people", "path": "/people/",
-     "intro": "How many people live in Bulgaria, who moves to and from the country, how many live below "
+     "intro": "How many people live in Bulgaria, how many children they have, who moves to and from the country, how many live below "
               "the poverty line and how the provinces compare.",
      "pages": [
         ("population", "Population", "/population/", "population"),
+        ("births", "Births and families", "/births-and-families/", "baby"),
         ("migration", "Migration", "/migration/", "plane"),
         ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
         ("provinces", "Provinces compared", "/provinces/", "map-pin"),
     ]},
     {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
-              "in school, how many of them vote and how much of their waste is recycled.",
+              "in school, what they do online, how many of them vote and how much of their waste is recycled.",
      "pages": [
         ("health", "Health", "/health/", "heart-pulse"),
         ("education", "Education", "/education/", "graduation-cap"),
+        ("online", "Life online", "/life-online/", "wifi"),
         ("elections", "Elections", "/elections/", "vote"),
         ("waste", "Waste and recycling", "/waste-and-recycling/", "recycle"),
     ]},

@@ -1075,6 +1075,20 @@ def _bg_eu_card(mod, key: str, slug: str, question: str, figure_fmt, label: str,
     }
 
 
+def card_births() -> dict | None:
+    import page_births as m
+    return _bg_eu_card(m, m.RATE, "births-and-families", "How many children do women in Bulgaria have?", m.rate,
+                       "Children per woman", "Children per woman, Bulgaria and EU", "fertility indicators",
+                       lambda t: f"{t:.2g}", kicker="People")
+
+
+def card_online() -> dict | None:
+    import page_online as m
+    return _bg_eu_card(m, m.USE, "life-online", "How many Bulgarians use the internet?", m.pct,
+                       "People aged 16 to 74 who use the internet", "People who use the internet, Bulgaria and EU",
+                       "internet use survey", lambda t: f"{t:g}%")
+
+
 def card_health() -> dict | None:
     import page_health as m
     return _bg_eu_card(m, m.LE, "health", "How long do people live in Bulgaria?", lambda v: f"{v:.1f}",
@@ -1178,7 +1192,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
-         card_taxes, card_eu_money, card_waste, card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_eu_money, card_waste, card_births, card_online, card_health, card_education, card_tourism, card_elections]
 
 
 # ---------------------------------------------------------------------------

@@ -66,10 +66,11 @@ TILES = {
     "money": [("publicfinance", "Government debt", "scale"), ("taxes", "Taxes", "receipt"), ("eumoney", "EU money", "arrows"),
               ("pensions", "Average pension", "piggy-bank"),
               ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
-    "people": [("population", "Population", "population"), ("migration", "Migration", "plane"),
+    "people": [("population", "Population", "population"), ("births", "Births and families", "baby"), ("migration", "Migration", "plane"),
                ("poverty", "Poverty and inequality", "hand-heart"),
                ("provinces", "Provinces compared", "map-pin")],
     "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
+                ("online", "Life online", "wifi"),
                 ("elections", "Elections", "vote"), ("waste", "Waste and recycling", "recycle")],
     "safety": [("road", "Road safety", "car"), ("crime", "Crime", "siren"),
                ("rail", "Rail safety", "train-front")],
@@ -248,6 +249,10 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
         return f"{s['value']:.1f}%", f"Taxes and social contributions as a share of GDP, {s['period']}", "/taxes/"
     if key == "eumoney":
         return f"€{s['value'] / 1000:.1f}bn", f"Received from the EU, {s['since']} to {s['period']}", "/eu-money/"
+    if key == "births":
+        return f"{s['value']:.2f}", f"Children per woman, {s['period']}", "/births-and-families/"
+    if key == "online":
+        return f"{s['value']:.1f}%", f"People aged 16 to 74 who use the internet, {s['period']}", "/life-online/"
     if key == "waste":
         return f"{s['value']:.1f}%", f"Municipal waste recycled or composted, {s['period']}", "/waste-and-recycling/"
     if key == "elections":
