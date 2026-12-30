@@ -15,7 +15,7 @@ import html
 
 ICONS = {
     # topics
-    "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
+    "package": '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/>',
     "briefcase": '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
     "people": '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
     "landmark": '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
@@ -75,6 +75,9 @@ ICONS = {
     "chart-line": '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     "hammer": '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+    # business climate, producer prices (Lucide "thermometer", "package")
+    "thermometer": '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
+    "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
     # births and families, life online (Lucide "baby", "wifi")
     "baby": '<path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/>',
     "wifi": '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
@@ -94,10 +97,11 @@ ICONS = {
 TOPICS = [
     {"id": "prices", "name": "Prices and energy", "icon": "tag", "path": "/prices/",
      "intro": "How fast prices are rising in Bulgaria, how they have moved since the switch to the euro, "
-              "and what fuel, electricity, homes and a basket of staple foods cost.",
+              "what companies charge, and what fuel, electricity, homes and a basket of staple foods cost.",
      "pages": [
         ("inflation", "Inflation", "/inflation/", "trending-up"),
         ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
+        ("producer", "Producer prices", "/producer-prices/", "package"),
         ("fuel", "Fuel prices", "/fuel-prices/", "fuel"),
         ("basket", "Shopping basket", "/shopping-basket/", "basket"),
         ("houseprices", "House prices", "/house-prices/", "home"),
@@ -123,10 +127,11 @@ TOPICS = [
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
     ]},
     {"id": "business", "name": "Business", "icon": "building", "path": "/business/",
-     "intro": "What Bulgaria's factories, builders and farms produce, how many tourists stay in the country and "
+     "intro": "What Bulgaria's factories, builders and farms produce, how managers see business, how many tourists stay in the country and "
               "how companies use new technology.",
      "pages": [
         ("industry", "Industrial production", "/industrial-production/", "cog"),
+        ("climate", "Business climate", "/business-climate/", "thermometer"),
         ("construction", "Construction", "/construction/", "hammer"),
         ("farm", "Farm productivity", "/farm-productivity/", "wheat"),
         ("tourism", "Tourism", "/tourism/", "luggage"),

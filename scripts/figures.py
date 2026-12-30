@@ -469,6 +469,68 @@ def smokers():
                   "/health/", lambda v: f"{v:.0f}%", str)
 
 
+def _nsi_figure(folder: str, key: str, topic: str, name: str, label: str, path: str, fmt, file: str):
+    """Newest figure of one series from fetch_nsi_tables.py."""
+    r = max((r for r in _rows(f"{folder}/{folder}.csv") if r["series"] == key), key=lambda r: r["period"])
+    m = _meta(f"{folder}/meta.json")
+    prov = " (preliminary)" if "p" in r["status"] else ""
+    from page_house_prices import q_short
+    when = q_short(r["period"]) if "Q" in r["period"] else month_name(r["period"])
+    return (topic, name, fmt(float(r["value"])), f"{label}, {when}{prov}",
+            {"label": "NSI", "url": m["files"][file]["page"], "retrieved": m["retrieved"]}, path)
+
+
+def trips_abroad():
+    return _nsi_figure("nsi-trips", "out", "business", "Trips abroad", "Trips abroad by people living in Bulgaria",
+                       "/tourism/", lambda v: f"{v:,.0f}", "TUR_1.1_Bul_pr_en.xlsx")
+
+
+def foreign_visits():
+    return _nsi_figure("nsi-trips", "in", "business", "Visits from abroad", "Visits to Bulgaria by foreigners",
+                       "/tourism/", lambda v: f"{v:,.0f}", "TUR_1.3_For_pr_en.xlsx")
+
+
+def electricity_generated():
+    return _nsi_figure("nsi-energy", "power_gross", "prices", "Electricity generated", "Electricity generated in Bulgaria",
+                       "/electricity-prices/", lambda v: f"{v:,.0f} GWh", "Energy-1.4.Electricity_en.xlsx")
+
+
+def gas_delivered():
+    return _nsi_figure("nsi-energy", "gas_use", "prices", "Natural gas used", "Natural gas delivered to users",
+                       "/electricity-prices/", lambda v: f"{v:,.0f} million m³", "Energy-1.3.natural_gas_en.xlsx")
+
+
+def economic_sentiment():
+    return _topic("sentiment", "sentiment", "business", "Economic sentiment", "Economic sentiment, long-term average = 100",
+                  "/business-climate/", lambda v: f"{v:.1f}", month_name)
+
+
+def consumer_confidence():
+    return _topic("sentiment", "consumers", "business", "Consumer confidence", "Hopeful answers minus gloomy ones",
+                  "/business-climate/", lambda v: f"{v:.1f}".replace("-", "\u2212"), month_name)
+
+
+def capacity_use():
+    return _topic("sentiment", "capacity", "business", "Use of factory capacity", "Share of factory capacity in use",
+                  "/business-climate/", pct, _quarter)
+
+
+def service_producer_prices():
+    import page_producer_prices as pp
+    _n, _nm, serv, m, _e, _em = pp.load()
+    s = serv[("all", "BG")]
+    p = s[-1]["period"]
+    return ("prices", "Prices of business services", pp.signed(pp.change(s, p)),
+            f"Change in prices of services for businesses in a year, {_quarter(p)}",
+            {"label": "NSI", "url": next(iter(m["files"].values()))["page"], "retrieved": m["retrieved"]}, "/producer-prices/")
+
+
+def investment_position():
+    return _topic("investment-position", "net_gdp", "money", "Net investment position",
+                  "What Bulgaria owns abroad minus what it owes abroad, share of GDP",
+                  "/external-debt-and-reserves/", lambda v: pct(v).replace("-", "\u2212"), _quarter)
+
+
 def first_birth_age():
     return _topic("births", "first_birth_age", "people", "Mothers' age at first birth",
                   "Average age of women at the birth of their first child", "/births-and-families/",
@@ -574,7 +636,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, nsi_cpi, e
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 
@@ -587,7 +649,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
-                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "online": "Internet use",
+                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "climate": "Business climate", "producer": "Producer prices, change in a year", "online": "Internet use",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

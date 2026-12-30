@@ -1,0 +1,28 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "sentiment": {
+      "dataset": "ei_bssi_m_r2",
+      "dataset_label": "Economic sentiment and confidence indicators by sector - monthly data",
+      "series": "Economic sentiment indicator (BS-ESI-I), seasonally adjusted, long-term average = 100",
+      "eurostat_updated": "2026-11-27T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bssi_m_r2?indic=BS-ESI-I&s_adj=SA&sinceTimePeriod=2005-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "consumers": {
+      "dataset": "ei_bsco_m",
+      "dataset_label": "Consumers confidence indicator and survey results - monthly data",
+      "series": "Consumer confidence indicator (BS-CSMCI), seasonally adjusted, balance of answers",
+      "eurostat_updated": "2026-11-27T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsco_m?indic=BS-CSMCI&s_adj=SA&unit=BAL&sinceTimePeriod=2005-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "capacity": {
+      "dataset": "ei_bsin_q_r2",
+      "dataset_label": "Industry survey results - quarterly data",
+      "series": "Current level of capacity utilization in industry (BS-ICU-PC), seasonally adjusted, %",
+      "eurostat_updated": "2026-11-27T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsin_q_r2?indic=BS-ICU-PC&s_adj=SA&sinceTimePeriod=2005-Q1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-11-27T11:00:00+0100",
+  "retrieved": "2026-12-30"
+}

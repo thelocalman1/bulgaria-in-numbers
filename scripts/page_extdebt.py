@@ -8,6 +8,7 @@ import html
 import json
 
 import embed
+import investment_position
 import nav
 import viz
 from chart import line_chart
@@ -143,6 +144,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </table></div>
   </section>
 {res_html}
+{investment_position.section(PATH, fmt_date) if investment_position.available() else ""}
   <section class="block">
     <h2>Month by month</h2>
     <div class="table-wrap"><table>
@@ -152,7 +154,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       </tbody>
     </table></div>
     <p class="download"><a href="/data/bnb-external-debt.csv" download>Download external debt as CSV</a>
-    {'&middot; <a href="/data/bnb-reserves.csv" download>Download reserves as CSV</a>' if reserves else ''}</p>
+    {'&middot; <a href="/data/bnb-reserves.csv" download>Download reserves as CSV</a>' if reserves else ''}{' &middot; <a href="/data/investment-position.csv" download>Download the investment position as CSV</a>' if investment_position.available() else ''}</p>
   </section>
 
   <section class="block source">
@@ -160,6 +162,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <dl>
       <dt>External debt</dt><dd>Bulgarian National Bank, <a href="{e(meta['pages']['debt'])}">gross external debt</a>, files <a href="{e(meta['files']['debt'])}">{e(meta['files']['debt'].rsplit('/', 1)[-1])}</a> (by sector, EUR million) and <a href="{e(meta['files']['debt_gdp'])}">{e(meta['files']['debt_gdp'].rsplit('/', 1)[-1])}</a> (% of GDP, BNB's own calculation).</dd>
       <dt>Reserves</dt><dd>Bulgarian National Bank, <a href="{e(meta['pages']['reserves'])}">international reserves and foreign currency liquidity</a>, Part I, official reserve assets.</dd>
+      {investment_position.source_row(fmt_date) if investment_position.available() else ""}
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
     <p>Text is generated from the data by code. Debt without technical balances and changes are our calculation.</p>
@@ -169,7 +172,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Reuse</h2>
     <p>The text and charts on this page are licensed under
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit Bulgaria in Numbers with a
-    link to this page. Data from the Bulgarian National Bank.</p>
+    link to this page. Data from the Bulgarian National Bank and Eurostat.</p>
   </section>
 </article>
 """

@@ -49,8 +49,13 @@ MONTHS = {m: i for i, m in enumerate(["January", "February", "March", "April", "
                                       "August", "September", "October", "November", "December"], 1)}
 
 
-def _meta(name: str) -> dict:
-    return json.loads((DATA / name / "meta.json").read_text())
+def _meta(name: str, file: str = "meta.json") -> dict:
+    return json.loads((DATA / name / file).read_text())
+
+
+def _nsi_seen(name: str) -> str:
+    """The day our fetch first saw the newest period of a group in fetch_nsi_tables.py."""
+    return list(_meta(name)["first_seen"].values())[-1]
 
 
 def _iso(stamp: str) -> str:
@@ -132,6 +137,9 @@ RELEASED = {
                      lambda: _iso(_meta("construction")["series"]["output_yoy"]["eurostat_updated"])),
     "taxes": ("Taxes", "receipt", lambda: _iso(_meta("taxes")["series"]["total"]["eurostat_updated"])),
     "eu-money": ("EU money", "arrows", lambda: _meta("eu-money").get("file_date") or _meta("eu-money")["retrieved"]),
+    "business-climate": ("Business climate", "thermometer", lambda: _nsi_seen("nsi-climate")),
+    # NSI's file stamp can lie two weeks before the release, so the day we fetched it is used.
+    "producer-prices": ("Producer prices", "package", lambda: _meta("industry", "nsi_meta.json")["retrieved"]),
     "births-and-families": ("Births and families", "baby",
                             lambda: _iso(_meta("births")["series"]["fertility"]["eurostat_updated"])),
     "life-online": ("Life online", "wifi", lambda: _iso(_meta("online")["series"]["internet_use"]["eurostat_updated"])),
