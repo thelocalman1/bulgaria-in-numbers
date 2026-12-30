@@ -56,6 +56,7 @@ import page_climate  # noqa: E402
 import page_emissions  # noqa: E402
 import page_quality  # noqa: E402
 import eu_trade  # noqa: E402
+import core_inflation  # noqa: E402
 import jobless  # noqa: E402
 import trip_spending  # noqa: E402
 import page_producer_prices  # noqa: E402
@@ -500,6 +501,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
   </section>
 
 {countries_section(bg, ea)}
+{core_inflation.section("/inflation/", fmt_date, bg) if core_inflation.available() else ""}
   <section class="block">
     <h2>Every month since {bg[0]['period'][:4]} at a glance</h2>
     <p>Each square is one month's annual inflation rate. Green means prices were lower than a year
@@ -530,6 +532,7 @@ def inflation_page(by_geo, meta, cpi=None, cpi_meta=None) -> tuple[str, dict]:
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union</dd>
       <dt>Dataset</dt><dd><a href="{DATABROWSER}">{e(meta.get('dataset_label') or 'HICP, monthly data (annual rate of change)')}</a>, code {e(meta['dataset'])}</dd>
       <dt>Series</dt><dd>All items (coicop18 TOTAL), annual rate of change (RCH_A). Euro area is the changing composition aggregate (EA). EU is EU27_2020.</dd>
+      {core_inflation.source_row(fmt_date) if core_inflation.available() else ""}
       <dt>Latest period</dt><dd>{month_name(cur['period'])}{' (flash estimate)' if flash else ''}</dd>
       <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}, <a href="{e(meta['query_url'])}">API query</a></dd>
@@ -939,7 +942,7 @@ def main() -> int:
         if pid in new_built and mod.available():
             shutil.copy(mod.DATA_DIR / f"{mod.DATA_DIR.name}.csv", SITE_DIR / "data" / name)
     # Parts of pages that are always built.
-    for mod, name in ((eu_trade, "trade-with-eu.csv"), (jobless, "long-term-unemployment.csv")):
+    for mod, name in ((core_inflation, "core-inflation.csv"), (eu_trade, "trade-with-eu.csv"), (jobless, "long-term-unemployment.csv")):
         if mod.available():
             shutil.copy(mod.DATA_DIR / f"{mod.DATA_DIR.name}.csv", SITE_DIR / "data" / name)
     if "migration" in new_built and protection.available():

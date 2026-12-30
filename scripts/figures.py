@@ -95,6 +95,11 @@ def nsi_cpi():
             "/inflation/")
 
 
+def core_inflation():
+    return _topic("core-inflation", "core", "prices", "Core inflation", "Annual change in prices without energy, food, alcohol and tobacco",
+                  "/inflation/", pct, month_name)
+
+
 def euro_area_inflation():
     r = _monthly_final(_rows("inflation/hicp_annual_rate.csv"), geo="EA")
     m = _meta("inflation/meta.json")
@@ -674,7 +679,7 @@ def renewable_all_energy():
             eurostat_src(m.DATASET, meta["retrieved"]), "/electricity-prices/#all-energy")
 
 
-EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
+EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, core_inflation, nsi_cpi, euro_area_inflation, food_inflation, diesel, lpg,
           youth_unemployment, minimum_hourly, minimum_next, nsi_vacancies,
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
