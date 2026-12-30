@@ -13,6 +13,7 @@ import os
 import re
 from datetime import date, datetime, timezone
 
+import analysis_births
 import analysis_budget_debt
 import analysis_current_account
 import analysis_electricity
@@ -36,7 +37,7 @@ ARTICLES = [analysis_eu_money, analysis_labor_costs, analysis_recycling, analysi
 
 # Finished articles waiting for their date. The first build on or after PUBLISHED (UTC) adds them, so
 # they go live without a merge that day. SHOW_SCHEDULED=1 shows them early in a local preview.
-SCHEDULED = [analysis_renewables, analysis_year_2026, analysis_eu20]
+SCHEDULED = [analysis_renewables, analysis_year_2026, analysis_births, analysis_eu20]
 
 
 def due(published: str, today: date | None = None) -> bool:
