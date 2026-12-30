@@ -150,11 +150,15 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
     body_rows = []
     for ind, name in INDICATORS.items():
         srcs = [s for s in SOURCES if by.get((s, "BG", ind))]
-        for i, src in enumerate(srcs):
+        if not srcs:
+            continue
+        # One <tbody> per indicator: its name on a line of its own, the institutions under it.
+        rows = [f'<tr class="group"><th scope="rowgroup" colspan="{len(show_years) + 1}">{e(name)}</th></tr>']
+        for src in srcs:
             d = by[(src, "BG", ind)]
             cells = "".join(f'<td>{show(ind, d[yy]["value"]) if yy in d else "n/a"}</td>' for yy in show_years)
-            first_cell = f'<th scope="rowgroup" rowspan="{len(srcs)}">{e(name)}</th>' if i == 0 else ""
-            body_rows.append(f'<tr>{first_cell}<td>{SOURCES[src]}</td>{cells}</tr>')
+            rows.append(f'<tr><th scope="row">{SOURCES[src]}</th>{cells}</tr>')
+        body_rows.append(f'<tbody>{"".join(rows)}</tbody>')
     actual = ""
     last_actual = str(int(first) - 1) if first else ""
     ga = ec_bg.get(last_actual)
@@ -210,9 +214,9 @@ def build(page, fmt_date, today: date | None = None) -> tuple[str, dict]:
     <h2>The forecasts side by side</h2>
     <p>Each institution publishes its own forecast at a different time of year, so a newer
     forecast may include news that an older one could not.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Bulgaria</th><th scope="col">Forecast by</th>{head}</tr></thead>
-      <tbody>{"".join(body_rows)}</tbody>
+    <div class="table-wrap"><table class="grouped">
+      <thead><tr><th scope="col">Forecasts for Bulgaria by</th>{head}</tr></thead>
+      {"".join(body_rows)}
     </table></div>
     <p class="note">European Commission: {vintage(meta, 'ec')}. {bnb_note}IMF: {vintage(meta, 'imf')}. World Bank: {vintage(meta, 'wb')}. IMF inflation is the average rise in consumer prices; the {hicp_who} the harmonized index (HICP).</p>
     <p class="download"><a href="/data/economic-forecasts.csv" download>Download all forecasts as CSV</a></p>

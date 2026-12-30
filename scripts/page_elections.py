@@ -294,7 +294,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block">
     <h2>Every national vote since 2021</h2>
     <div class="table-wrap">
-    <table>
+    <table class="text-2 text-6">
       <thead><tr><th scope="col">Date</th><th scope="col">Election</th><th scope="col">Turnout</th><th scope="col">Voters on the lists</th><th scope="col">Voted</th><th scope="col">First place</th></tr></thead>
       <tbody>
 {trows}

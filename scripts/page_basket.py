@@ -315,7 +315,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     sizes, the price is converted to a common amount. The typical price is the median of what
     remains.</p>
     <div class="table-wrap">
-    <table class="method">
+    <table class="text-3 text-4 method">
       <thead><tr><th scope="col">Item</th><th scope="col">KZP group</th><th scope="col">Group as KZP defines it</th><th scope="col">Price used</th></tr></thead>
       <tbody>
 {method_rows}
