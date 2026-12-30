@@ -268,6 +268,26 @@ DATASETS = {
         "csv": ["farm-income-per-worker.csv", "farm-output-values.csv"],
         "chart": "farm-productivity",
     },
+    "/business-climate/": {
+        "name": "Business climate and consumer confidence in Bulgaria",
+        "description": "NSI's monthly business climate indicator for Bulgaria by sector and the obstacles companies "
+                       "report, with economic sentiment and consumer confidence in every EU country from Eurostat.",
+        "keywords": ["business climate", "economic sentiment", "consumer confidence", "business survey", "Bulgaria", "EU"],
+        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/410/1174"), (EUROSTAT, "ei_bssi_m_r2"),
+                    (EUROSTAT, "ei_bsco_m"), (EUROSTAT, "ei_bsin_q_r2")],
+        "csv": ["business-climate.csv", "economic-sentiment.csv"],
+        "chart": "business-climate",
+    },
+    "/producer-prices/": {
+        "name": "Producer prices in Bulgaria compared with the EU",
+        "description": "What industrial and service companies in Bulgaria charge, by branch, from NSI, with producer "
+                       "price changes in every EU country from Eurostat.",
+        "keywords": ["producer prices", "PPI", "industry", "services", "inflation", "Bulgaria", "EU"],
+        "sources": [(NSI, "https://www.nsi.bg/en/statistical-data/331/961"), (NSI, "https://www.nsi.bg/en/statistical-data/323/940"),
+                    (EUROSTAT, "sts_inpp_m"), (EUROSTAT, "sts_inppd_m"), (EUROSTAT, "sts_inppnd_m"), (EUROSTAT, "sts_sepp_q")],
+        "csv": ["producer-prices.csv", "service-producer-prices.csv", "industrial-production-nsi.csv"],
+        "chart": "producer-prices",
+    },
     "/births-and-families/": {
         "name": "Births and families in Bulgaria compared with the EU",
         "description": "Children per woman in Bulgaria and every EU country, births since 1960, the age of "

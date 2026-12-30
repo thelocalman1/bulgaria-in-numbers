@@ -1,0 +1,35 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "industry": {
+      "dataset": "sts_inpp_m",
+      "dataset_label": "Producer prices in industry, total - monthly data",
+      "series": "Producer prices in industry (B-E36), total (PRC_PRR), change on a year earlier, %",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpp_m?indic_bt=PRC_PRR&nace_r2=B-E36&s_adj=NSA&unit=PCH_SM&sinceTimePeriod=2010-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "home": {
+      "dataset": "sts_inppd_m",
+      "dataset_label": "Producer prices in industry, domestic market - monthly data",
+      "series": "Producer prices in industry (B-E36), domestic market (PRC_PRR_DOM), change on a year earlier, %",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_m?indic_bt=PRC_PRR_DOM&nace_r2=B-E36&s_adj=NSA&unit=PCH_SM&sinceTimePeriod=2010-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "abroad": {
+      "dataset": "sts_inppnd_m",
+      "dataset_label": "Producer prices in industry, non domestic market - monthly data",
+      "series": "Producer prices in industry (B-E36), non-domestic market (PRC_PRR_NDOM), change on a year earlier, %",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppnd_m?indic_bt=PRC_PRR_NDOM&nace_r2=B-E36&s_adj=NSA&unit=PCH_SM&sinceTimePeriod=2010-01&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "services": {
+      "dataset": "sts_sepp_q",
+      "dataset_label": "Service producer prices - quarterly data",
+      "series": "Producer prices of services for businesses (H-N_X_K), change on a year earlier, %",
+      "eurostat_updated": "2026-12-21T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_sepp_q?indic_bt=PRC_PRR&nace_r2=H-N_X_K&s_adj=NSA&unit=PCH_SM&sinceTimePeriod=2015-Q1&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-23T11:00:00+0100",
+  "retrieved": "2026-12-30"
+}

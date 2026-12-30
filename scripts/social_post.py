@@ -85,6 +85,7 @@ TOPIC_TAGS = {
     "economic-growth": ["#Economy", "#GDP"], "labor-costs": ["#Jobs", "#LabourMarket"],
     "construction": ["#Construction", "#Economy"],
     "taxes": ["#Taxes", "#Economy"], "eu-money": ["#EUbudget", "#EUfunds"], "waste-and-recycling": ["#Recycling", "#Environment"],
+    "business-climate": ["#Business", "#Economy"], "producer-prices": ["#Inflation", "#Industry"],
     "births-and-families": ["#Births", "#Families"], "life-online": ["#Internet", "#DigitalSkills"],
     "health": ["#Health", "#LifeExpectancy"], "education": ["#Education", "#Schools"],
     "tourism": ["#Tourism", "#Travel"], "elections": ["#Elections", "#Turnout"],
