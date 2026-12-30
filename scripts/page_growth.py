@@ -8,12 +8,15 @@ import embed
 import nav
 import topic_page as tp
 import viz
+from chart import line_chart
 from common import ROOT
 from page_house_prices import q_long, q_short, signed
 
 DATA_DIR = ROOT / "data" / "growth"
 PATH = "/economic-growth/"
 YOY, QOQ, MEUR, JOBS, JOBS_THS = "gdp_yoy", "gdp_qoq", "gdp_meur", "employment_yoy", "employment_ths"
+INDEX = "gdp_index"
+BASE = "2006"   # the last year before Bulgaria and Romania joined the EU
 CHART_SINCE = "2005-Q1"
 
 
@@ -67,6 +70,55 @@ def jobs_sentence(by: dict) -> str:
     if eu:
         s += f" Across the EU, employment {moved(eu['value'], 'rose', 'fell', 'did not change')}."
     return s
+
+
+def since_joining(by: dict) -> dict:
+    """{geo: rows} with GDP without price changes as an index, 2006 = 100."""
+    out = {}
+    for (k, g), s in by.items():
+        base = tp.at(s, BASE) if k == INDEX else None
+        if base:
+            out[(k, g)] = [{**r, "value": r["value"] / base["value"] * 100} for r in s if r["period"] >= BASE]
+    return out
+
+
+def joining_text(ix: dict) -> str:
+    bg = ix[(INDEX, "BG")][-1]
+    p = bg["period"]
+    ro, eu = (tp.at(ix.get((INDEX, g), []), p) for g in ("RO", tp.EU))
+
+    def grown(r):
+        d = round(r["value"] - 100)
+        return f"{abs(d)}% {'larger' if d >= 0 else 'smaller'}"
+    out = f"Bulgaria and Romania joined the EU on January 1, 2007. In {p}, Bulgaria's economy was {grown(bg)} than in {BASE}, after inflation"
+    if ro and eu:
+        out += f". Romania's was {grown(ro)}{tp.est(ro)}, and the economy of the EU as a whole was {grown(eu)}"
+    return out + "."
+
+
+def joining_section(by: dict, meta: dict, fmt_date) -> str:
+    ix = since_joining(by)
+    if (INDEX, "BG") not in ix or (INDEX, "RO") not in ix or (INDEX, tp.EU) not in ix:
+        return ""
+    p = ix[(INDEX, "BG")][-1]["period"]
+    ds = meta["series"][INDEX]["dataset"]
+    title = f"Size of the economy after inflation, Bulgaria, Romania and EU, {BASE} to {p}"
+    series = [{"name": n, "key": k, "points": [r for r in ix[(INDEX, g)] if r["period"] <= p]}
+              for n, k, g in (("Bulgaria", "bg", "BG"), ("Romania", "hr", "RO"), ("EU", "ea", tp.EU))]
+    o = dict(tick_fmt=lambda v: f"{v:g}", value_fmt=lambda v: f"{v:.0f}", hover_label=str, floor_zero=False)
+    every = lambda n: (lambda q: q if (int(q) - int(BASE)) % n == 0 else "")  # noqa: E731
+    chart = (line_chart(series, title, 720, 340, "wide", x_label=every(2), **o)
+             + line_chart(series, title, 360, 280, "narrow", x_label=every(5), **o))
+    return f"""
+  <section class="block" id="since-joining">
+    <h2>How much the economy has grown since joining the EU</h2>
+    <p>{html.escape(joining_text(ix))}</p>
+    {embed.block("growth-since-joining", PATH, title,
+                 '<span class="key s-bg"></span>Bulgaria <span class="key s-hr"></span>Romania <span class="key s-ea"></span>EU '
+                 f'<span class="hint">GDP without price changes, {BASE} = 100.</span>',
+                 chart, f"Eurostat, dataset {ds}, our calculation, retrieved {fmt_date(meta['retrieved'])}", tp.BROWSER.format(ds))}
+    <p class="note">This shows how much each economy grew, not how rich it is. See <a href="/gdp-per-person/">GDP per person</a> for that.</p>
+  </section>"""
 
 
 def build(page, fmt_date) -> tuple[str, dict]:
@@ -137,6 +189,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
                                 hover_label=q_short),
                  src, tp.BROWSER.format(ds))}
   </section>
+{joining_section(by, meta, fmt_date)}
 {tp.ranking_block(by, YOY, p, f"Growth in {q_short(p)} across the EU", "Countries are listed from the fastest growth to the slowest.", signed, f"Change in GDP from the same quarter a year earlier, {q_short(p)}.",
                   slug="economic-growth-eu", path=PATH, title=f"Economic growth across the EU, {q_short(p)}", source=src, when=q_short(p))}
 {jobs}
@@ -174,7 +227,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <h2>Source and method</h2>
     <dl>
       <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from national accounts compiled in Bulgaria by the National Statistical Institute</dd>
-      {tp.source_rows(meta, fmt_date, {YOY: "Growth on a year earlier", QOQ: "Growth on the previous quarter", MEUR: "GDP in euros", JOBS: "Employment, change", JOBS_THS: "Employment, number"})}
+      {tp.source_rows(meta, fmt_date, {YOY: "Growth on a year earlier", QOQ: "Growth on the previous quarter", MEUR: "GDP in euros", JOBS: "Employment, change", JOBS_THS: "Employment, number", INDEX: "GDP, yearly index"})}
       <dt>Latest period</dt><dd>{q_short(p)}{tp.est(cur)}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>

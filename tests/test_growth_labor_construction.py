@@ -24,6 +24,15 @@ def by(key, bg, eu, period, status="p", **more):
 
 
 class PeriodAge(unittest.TestCase):
+    def test_growth_since_joining(self):
+        import page_growth as pg
+        s = lambda a, b, st="": [{"period": "2006", "value": a, "status": ""}, {"period": "2025", "value": b, "status": st}]  # noqa: E731
+        ix = pg.since_joining({("gdp_index", "BG"): s(80.0, 120.0), ("gdp_index", "RO"): s(50.0, 80.0, "p"),
+                               ("gdp_index", pg.tp.EU): s(100.0, 125.0)})
+        self.assertEqual(pg.joining_text(ix), "Bulgaria and Romania joined the EU on January 1, 2007. In 2025, Bulgaria's economy was "
+                         "50% larger than in 2006, after inflation. Romania's was 60% larger (provisional), and the economy of the EU "
+                         "as a whole was 25% larger.")
+
     def test_quarter_counts_from_its_last_month(self):
         self.assertAlmostEqual(et._age("2026-Q3", NOW), 0.25)
         self.assertAlmostEqual(et._age("2025-Q4", NOW), 1.0)

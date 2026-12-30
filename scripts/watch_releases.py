@@ -88,7 +88,7 @@ PAGES = [
     ("jvs_", "/job-vacancies/"), ("tran_sf_rail", "/rail-safety/"),
     ("tran_sf_road", "/road-safety/"), ("sdg_11_40", "/road-safety/"), ("crim_", "/crime/"), ("rail_", "/rail-safety/"),
     ("aact_", "/farm-productivity/"),
-    ("namq_10_gdp", "/economic-growth/"), ("namq_10_pe", "/economic-growth/"),
+    ("namq_10_gdp", "/economic-growth/"), ("nama_10_gdp", "/economic-growth/"), ("namq_10_pe", "/economic-growth/"),
     ("lc_lci", "/labor-costs/"), ("sts_copr", "/construction/"),
     ("prc_ppp", "/gdp-per-person/"), ("nama_10_pc", "/gdp-per-person/"),
     ("hsw_", "/articles/plant-explosions-bulgaria/"),

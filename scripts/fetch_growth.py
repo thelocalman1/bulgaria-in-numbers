@@ -50,6 +50,9 @@ SERIES = [
     Series("employment_ths", "namq_10_pe", _EMP + [("unit", "THS_PER")],
            "Total employment, domestic concept (EMP_DC), thousand persons, seasonally and calendar adjusted",
            (1000.0, 6000.0), geos=["BG"], max_age=MAX_AGE),
+    Series("gdp_index", "nama_10_gdp", [("na_item", "B1GQ"), ("unit", "CLV_I20")],
+           "Gross domestic product at market prices (B1GQ), yearly, chain linked volumes, index, 2020 = 100",
+           (20.0, 250.0), since="2006", max_age=2),
 ]
 
 

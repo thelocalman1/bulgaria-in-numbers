@@ -35,6 +35,13 @@
       "series": "Total employment, domestic concept (EMP_DC), thousand persons, seasonally and calendar adjusted",
       "eurostat_updated": "2026-12-18T11:00:00+0100",
       "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_pe?na_item=EMP_DC&s_adj=SCA&unit=THS_PER&sinceTimePeriod=2005&geo=BG&lang=EN"
+    },
+    "gdp_index": {
+      "dataset": "nama_10_gdp",
+      "dataset_label": "Gross domestic product (GDP) and main components (output, expenditure and income) - annual data",
+      "series": "Gross domestic product at market prices (B1GQ), yearly, chain linked volumes, index, 2020 = 100",
+      "eurostat_updated": "2026-12-23T11:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?na_item=B1GQ&unit=CLV_I20&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
     }
   },
   "eurostat_updated": "2026-12-23T11:00:00+0100",
