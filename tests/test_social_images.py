@@ -96,5 +96,14 @@ class EveryPageTest(unittest.TestCase):
                     self.assertTrue(p["source"], p["slug"])
 
 
+class TotalTest(unittest.TestCase):
+    def test_eu_money_columns_add_up_to_the_headline(self):
+        import page_eu_money as m
+        v, years, _ = m.load()
+        svg = si.TOTALS["eu-money-headline"]()
+        self.assertEqual(svg.count("<rect"), len(years))
+        self.assertIn(f">€{m.totals(v, years)['received'] / 1000:.1f}bn<", svg)
+
+
 if __name__ == "__main__":
     unittest.main()
