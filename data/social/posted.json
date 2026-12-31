@@ -1,5 +1,5 @@
 {
- "last_post_day": "2026-12-30",
+ "last_post_day": "2026-12-31",
  "queue_done": [
   "launch-plant-explosions-2026-12-14",
   "plant-explosions-headline-2026-12-14",
@@ -242,11 +242,26 @@
    "label": "Business climate indicator, December 2026",
    "day": "2026-12-30",
    "figure": "11.6%"
+  },
+  "climate-and-emissions": {
+   "label": "Million metric tons of greenhouse gases, 2024",
+   "day": "2026-12-31",
+   "figure": "43.4"
+  },
+  "quality-of-life": {
+   "label": "Satisfaction with life, from 0 to 10, 2025",
+   "day": "2026-12-31",
+   "figure": "6.3"
+  },
+  "producer-prices": {
+   "label": "Change in producer prices in a year, November 2026",
+   "day": "2026-12-31",
+   "figure": "+23.6%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-30": 3
+  "2026-12-31": 3
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
@@ -262,6 +277,7 @@
   "/analysis/labor-costs-2026/",
   "/analysis/renewables-q3-2026/",
   "/analysis/eu-money-2025/",
-  "/articles/year-2026/"
+  "/articles/year-2026/",
+  "/articles/births-2025/"
  ]
 }
