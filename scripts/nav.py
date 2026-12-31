@@ -14,12 +14,8 @@ from __future__ import annotations
 import html
 
 ICONS = {
-    # topics
+    # producer prices
     "package": '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="m7.5 4.27 9 5.15"/>',
-    "briefcase": '<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
-    "people": '<path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/>',
-    "landmark": '<path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/>',
-    "building": '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
     # pages
     "trending-up": '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
     "euro": '<path d="M15 9.4a4 4 0 1 0 0 5.2"/><path d="M7 12h5"/><circle cx="12" cy="12" r="10"/>',
@@ -39,12 +35,9 @@ ICONS = {
     "lightbulb": '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
     "car": '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
     "siren": '<path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/><path d="M12 12v6"/>',
-    "triangle-alert": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-    "coins": '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
     "zap": '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
     "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
     # society hub and its pages, tourism
-    "book-open": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
     "heart-pulse": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
     "graduation-cap": '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
     "vote": '<path d="m9 12 2 2 4-4"/><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"/><path d="M22 19H2"/>',
@@ -77,7 +70,6 @@ ICONS = {
     "hammer": '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
     # business climate, producer prices (Lucide "thermometer", "package")
     "thermometer": '<path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>',
-    "tag": '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
     # births and families, life online (Lucide "baby", "wifi")
     "baby": '<path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M15 12h.01"/><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/><path d="M9 12h.01"/>',
     "wifi": '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
@@ -93,12 +85,13 @@ ICONS = {
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
 
-# Topic hubs, in menu order: id, name, icon, hub page path, the hub's one-line intro (no
-# figures in it) and its pages (id, menu name, path, icon). The first page's figure leads the hub.
+# Topic hubs, in menu order: id, name, hub page path, the hub's one-line intro (no
+# figures in it) and its pages (id, menu name, path, icon). Only pages have icons: with one on
+# every topic as well, topics and pages looked alike in the menu (Dec 31, 2026). The first page's figure leads the hub.
 # Topics without pages are kept here so that a new source has
 # a place to go; they appear once their first page is built.
 TOPICS = [
-    {"id": "prices", "name": "Prices and energy", "icon": "tag", "path": "/prices/",
+    {"id": "prices", "name": "Prices and energy", "path": "/prices/",
      "intro": "How fast prices are rising in Bulgaria, how they have moved since the switch to the euro, "
               "what companies charge, and what fuel, electricity, homes and a basket of staple foods cost.",
      "pages": [
@@ -111,7 +104,7 @@ TOPICS = [
         ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
         ("householdenergy", "Household energy prices", "/household-energy-prices/", "flame"),
     ]},
-    {"id": "work", "name": "Work and pay", "icon": "briefcase", "path": "/work-and-pay/",
+    {"id": "work", "name": "Work and pay", "path": "/work-and-pay/",
      "intro": "What people in Bulgaria earn, what an hour of work costs employers, how many are out of work and how many jobs employers "
               "are trying to fill.",
      "pages": [
@@ -120,7 +113,7 @@ TOPICS = [
         ("unemployment", "Unemployment", "/unemployment/", "job-search"),
         ("vacancies", "Job vacancies", "/job-vacancies/", "clipboard-list"),
     ]},
-    {"id": "economy", "name": "Economy", "icon": "landmark", "path": "/economy/",
+    {"id": "economy", "name": "Economy", "path": "/economy/",
      "intro": "How fast Bulgaria's economy is growing, its size per person, how the country trades with the world and "
               "where forecasters expect the economy to go.",
      "pages": [
@@ -129,7 +122,7 @@ TOPICS = [
         ("forecasts", "Economic forecasts", "/economic-forecasts/", "telescope"),
         ("trade", "Trade and investment", "/trade-and-investment/", "ship"),
     ]},
-    {"id": "business", "name": "Business", "icon": "building", "path": "/business/",
+    {"id": "business", "name": "Business", "path": "/business/",
      "intro": "What Bulgaria's factories, builders and farms produce, how managers see business, how many tourists stay in the country and "
               "how companies use new technology.",
      "pages": [
@@ -140,7 +133,7 @@ TOPICS = [
         ("tourism", "Tourism", "/tourism/", "luggage"),
         ("innovation", "Innovation and AI", "/innovation-and-ai/", "lightbulb"),
     ]},
-    {"id": "money", "name": "Money and debt", "icon": "coins", "path": "/money-and-debt/",
+    {"id": "money", "name": "Money and debt", "path": "/money-and-debt/",
      "intro": "What the Bulgarian state collects, spends and owes, what it pays out in pensions, what "
               "it gets from the EU, what loans cost and what the country owes abroad.",
      "pages": [
@@ -151,7 +144,7 @@ TOPICS = [
         ("loans", "Interest rates and loans", "/interest-rates-and-loans/", "percent"),
         ("extdebt", "External debt and reserves", "/external-debt-and-reserves/", "globe"),
     ]},
-    {"id": "people", "name": "People", "icon": "people", "path": "/people/",
+    {"id": "people", "name": "People", "path": "/people/",
      "intro": "How many people live in Bulgaria, how many children they have, who moves to and from the country, how many live below "
               "the poverty line and how the provinces compare.",
      "pages": [
@@ -161,7 +154,7 @@ TOPICS = [
         ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
         ("provinces", "Provinces compared", "/provinces/", "map-pin"),
     ]},
-    {"id": "society", "name": "Society", "icon": "book-open", "path": "/society/",
+    {"id": "society", "name": "Society", "path": "/society/",
      "intro": "How long people in Bulgaria live and what their health care costs, how far they go "
               "in school, how satisfied they are with life, how many of them vote, and what happens to the climate and their waste.",
      "pages": [
@@ -173,7 +166,7 @@ TOPICS = [
         ("emissions", "Climate and emissions", "/climate-and-emissions/", "cloud-sun"),
         ("waste", "Waste and recycling", "/waste-and-recycling/", "recycle"),
     ]},
-    {"id": "safety", "name": "Safety", "icon": "triangle-alert", "path": "/safety/",
+    {"id": "safety", "name": "Safety", "path": "/safety/",
      "intro": "How safe it is to travel and live in Bulgaria, measured by accidents and crime.",
      "pages": [
         ("road", "Road safety", "/road-safety/", "car"),
@@ -225,7 +218,7 @@ def menus(available: set[str] | None = None) -> str:
                         for _, name, path, ic in pages)
         paths += [p[2] for p in pages]
         cols.append(f'<div class="mega-col"><a class="mega-hub" href="{t["path"]}" data-path="{t["path"]}">'
-                    f'{icon(t["icon"], "ico", 18)}{e(t["name"])}</a><ul>{items}</ul></div>')
+                    f'{e(t["name"])}</a><ul>{items}</ul></div>')
     return (f'<div class="menu mega" data-paths="{" ".join(paths)}">'
             f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-topics">'
             f'Topics{icon("chevron", "chev", 14)}</button>'

@@ -107,33 +107,21 @@ def build(page) -> dict[str, str]:
         entries.append(entry)
     entries.sort(key=lambda x: x["published"], reverse=True)
 
-    items = "\n".join(
+    items = [
         f"""<li class="a-item{' has-photo' if x.get('photo') else ''}">
       {_thumb(x)}<p class="a-meta"><time datetime="{x['published']}">{_date(x['published'])}</time><span>{e(x['topic'])}</span></p>
       <h2><a href="{x['path']}">{e(x['title'])}</a></h2>
       <p class="a-dek">{e(x['dek'])}</p>
-    </li>""" for x in entries)
-
-    body = f"""
-<article class="indicator analysis-index">
-  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/latest/">Latest</a><span class="sep" aria-hidden="true">/</span><span>Articles</span></p>
-  <h1>Articles</h1>
-  <div class="a-intro">
+    </li>""" for x in entries]
+    out.update(latest.list_pages(
+        page, "/articles/", "Articles", latest.crumb("Articles"), """<div class="a-intro">
     <p class="lead">Longer pieces that take one question about Bulgaria and answer it with official
     data, often from several sources at once.</p>
     <p>Each article is dated and keeps the figures it was written with. For the latest numbers,
     follow the links in each piece to the topic pages, which update every day. If we correct an
     article, the change is noted at the end of it and on the <a href="/corrections/">corrections page</a>.</p>
-  </div>
-  {latest.tabs("/articles/")}
-  <ol class="a-list">
-{items}
-  </ol>
-</article>
-"""
-    out["articles/index.html"] = page(
-        "Articles | Bulgaria in Numbers",
+  </div>""", items,
         "Dated articles that answer one question about Bulgaria with official statistics, with charts "
-        "and full sources.", "/articles/", body)
+        "and full sources.", ("analysis-index", "a-list"), per_page=10))
     out.update(redirects([("/articles/", "Articles")] + [(x["path"], x["title"]) for x in entries]))
     return out

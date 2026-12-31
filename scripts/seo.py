@@ -660,7 +660,8 @@ def finalize(site: Path = SITE_DIR) -> list[str]:
         new = fix_downloads(fix_images(text, site), site)
         if new != text:
             f.write_text(new)
-        if not is_noindex(new):
+        # Later pages of the Latest lists (/latest/page/2/) only repeat links to pages listed here.
+        if not is_noindex(new) and f.parent.parent.name != "page":
             urls.append(url_for(f, site))
     urls.sort(key=lambda u: (u != "/", u not in DATASETS, u))
     (site / "sitemap.xml").write_text(sitemap(urls))

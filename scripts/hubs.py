@@ -111,7 +111,7 @@ def hub_page(page, fmt_date, topic: dict, pages: list[tuple], rows: list[dict]) 
                          for _, name, path, ic in pages)
     body = f"""
 <article class="indicator hub">
-  <p class="kicker crumb">{nav.icon(topic['icon'], "ico", 18)}<span>Topics</span><span class="sep" aria-hidden="true">/</span><span>{e(topic['name'])}</span></p>
+  <p class="kicker crumb"><span>Topics</span><span class="sep" aria-hidden="true">/</span><span>{e(topic['name'])}</span></p>
   <h1>{e(topic['name'])}</h1>
   <p class="lead hub-intro">{e(topic['intro'])}</p>
   {lead_html}
@@ -134,14 +134,15 @@ def hub_page(page, fmt_date, topic: dict, pages: list[tuple], rows: list[dict]) 
 def all_numbers_page(page, fmt_date, rows: list[dict], available: set[str], asset_v: str = "") -> str:
     e = html.escape
     chips = "".join(f'<button type="button" class="an-chip" data-topic="{t["id"]}" aria-pressed="false">'
-                    f'{nav.icon(t["icon"], "ico", 16)}{e(t["name"])}</button>'
+                    f'{e(t["name"])}</button>'
                     for t, _ in nav.built_topics(available))
     body = f"""
 <article class="indicator all-numbers-page">
   <p class="kicker crumb">{nav.icon("table", "ico", 18)}<span>All numbers</span></p>
   <h1>All numbers</h1>
-  <p class="lead hub-intro">Every figure on this site in one table: its latest value, the period it
-  covers, where it comes from and the page that explains it. The table updates with the site.</p>
+  <p class="lead hub-intro">Every figure on this site in one table, for when you want to look through
+  them all or compare a whole topic at a glance. To find one figure or an article, the search at the
+  top of the page is quicker.</p>
   <section class="block an-tools">
     <label class="an-filter"><span>Filter the table</span>
       <input type="search" id="an-q" placeholder="For example: wage, diesel, births" autocomplete="off"></label>
@@ -152,6 +153,7 @@ def all_numbers_page(page, fmt_date, rows: list[dict], available: set[str], asse
   </section>
   <section class="block an-table">
     {figure_table(rows, fmt_date, show_topic=True)}
+    <p class="fold-row an-more" hidden><button type="button" class="fold-btn">Show more figures</button></p>
     <p class="an-none" hidden>No figure matches. Try a shorter word, or <a href="/search/">search the whole site</a>.</p>
   </section>
   <section class="block reuse">
@@ -213,7 +215,7 @@ def build(page, fmt_date, summaries: dict, available: set[str], asset_v: str = "
 
 # --- search index ---
 
-SKIP = ("embed/", "social/", "contact/sent/", "newsletter/confirm", "search/")
+SKIP = ("latest/page/", "latest/figures/page/", "articles/page/", "embed/", "social/", "contact/sent/", "newsletter/confirm", "search/")
 TAG = re.compile(r"<[^>]+>")
 SPACE = re.compile(r"\s+")
 
@@ -232,8 +234,8 @@ def page_entry(rel: str, text: str) -> dict | None:
     desc = re.search(r'<meta name="description" content="([^"]*)"', text)
     main = re.search(r"<main[^>]*>(.*?)</main>", text, re.S)
     body = main.group(1) if main else text
-    # The newsletter box at the bottom of every page would match every search for "email".
-    body = re.split(r'<aside[^>]*class="[^"]*signup', body)[0]
+    # The newsletter and support boxes at the bottom of pages would match searches for "email" or "free".
+    body = re.split(r'<aside[^>]*class="[^"]*(?:signup|support-note)', body)[0]
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     heads = [_text(h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", body, re.S)]
     t = html.unescape(title.group(1)).split(" | ")[0] if title else rel

@@ -7,6 +7,9 @@ Two kinds of entry, newest first:
   a final figure for an estimate, so old entries stay with the
   figures they had. Their words are the headline sentences the social cards use, so nothing here
   is new text about the data.
+
+The lists are split over numbered pages (list_pages), 12 entries each, so nobody has to scroll
+through months of entries. scripts/analysis.py uses the same for the articles list.
 """
 from __future__ import annotations
 
@@ -116,47 +119,83 @@ def lead_article(page) -> str:
   </div>"""
 
 
+PER_PAGE = 12
+
+
+def split_pages(items: list[str], per_page: int = PER_PAGE) -> list[list[str]]:
+    return [items[i:i + per_page] for i in range(0, len(items), per_page)] or [[]]
+
+
+def page_path(base: str, n: int) -> str:
+    """/latest/ is page 1, then /latest/page/2/ and so on."""
+    return base if n == 1 else f"{base}page/{n}/"
+
+
+def pager(base: str, n: int, total: int) -> str:
+    """Newer / page numbers / Older under a list. Long runs of numbers are shortened with dots."""
+    if total < 2:
+        return ""
+    shown = [i for i in range(1, total + 1) if i in (1, total) or abs(i - n) <= 1]
+    nums, last = [], 0
+    for i in shown:
+        if i - last == 2:
+            nums.append(f'<a href="{page_path(base, i - 1)}">{i - 1}</a>')
+        elif i - last > 2:
+            nums.append('<span class="pg-gap" aria-hidden="true">…</span>')
+        nums.append(f'<span class="pg-now" aria-current="page">{i}</span>' if i == n
+                    else f'<a href="{page_path(base, i)}" aria-label="Page {i}">{i}</a>')
+        last = i
+    newer = f'<a class="pg-step" rel="prev" href="{page_path(base, n - 1)}">Newer</a>' if n > 1 else ""
+    older = f'<a class="pg-step" rel="next" href="{page_path(base, n + 1)}">Older</a>' if n < total else ""
+    return f'<nav class="pager" aria-label="Pages">{newer}{"".join(nums)}{older}</nav>'
+
+
+def list_pages(page, base: str, name: str, crumb: str, intro: str, items: list[str], description: str,
+               classes: tuple[str, str], per_page: int = PER_PAGE) -> dict[str, str]:
+    """A dated list split over numbered pages: {site path: html}. The intro is on page 1 only."""
+    out, chunks = {}, split_pages(items, per_page)
+    for n, chunk in enumerate(chunks, 1):
+        rows = "\n".join(chunk)
+        later = f", page {n}" if n > 1 else ""
+        body = f"""
+<article class="indicator {classes[0]}">
+  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}{crumb}</p>
+  <h1>{name}{f'<span class="pg-of">Page {n} of {len(chunks)}</span>' if n > 1 else ''}</h1>
+  {intro if n == 1 else ''}
+  {tabs(base)}
+  <ol class="{classes[1]}">
+{rows}
+  </ol>
+  {pager(base, n, len(chunks))}
+</article>
+"""
+        path = page_path(base, n)
+        out[path.strip("/") + "/index.html"] = page(
+            f"{name}{later} | Bulgaria in Numbers",
+            description + (f" Page {n} of {len(chunks)}." if n > 1 else ""), path, body)
+    return out
+
+
+def crumb(name: str) -> str:
+    return f'<a href="/latest/">Latest</a><span class="sep" aria-hidden="true">/</span><span>{name}</span>'
+
+
 def build(page) -> dict[str, str]:
     entries_ = entries(page)
-    items = "\n".join(_item(x) for x in entries_)
-    figures = "\n".join(_item(x) for x in entries_ if x["kind"] != "article")
-    body = f"""
-<article class="indicator latest-index">
-  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<span>Latest</span></p>
-  <h1>Latest</h1>
-  <div class="a-intro">
+    out = list_pages(
+        page, "/latest/", "Latest", "<span>Latest</span>", """<div class="a-intro">
     <p class="lead">What is new on Bulgaria in Numbers: our articles, and every time a topic page
     gets fresh official figures.</p>
     <p>Articles are dated and keep the figures they were written with. Figure updates link to the
     topic page, which always shows the newest data and its source.</p>
-  </div>
-  {tabs("/latest/")}
-  <ol class="l-list">
-{items}
-  </ol>
-</article>
-"""
-    fig_body = f"""
-<article class="indicator latest-index">
-  <p class="kicker crumb">{nav.icon("newspaper", "ico", 18)}<a href="/latest/">Latest</a><span class="sep" aria-hidden="true">/</span><span>New figures</span></p>
-  <h1>New figures</h1>
-  <div class="a-intro">
+  </div>""", [_item(x) for x in entries_],
+        "New articles and the newest official figures on Bulgaria's prices, pay, jobs and population.",
+        ("latest-index", "l-list"))
+    out.update(list_pages(
+        page, "/latest/figures/", "New figures", crumb("New figures"), """<div class="a-intro">
     <p class="lead">Every time a topic page gets fresh official figures, and every new topic page.</p>
     <p>Each entry links to its page, which always shows the newest data and its source.</p>
-  </div>
-  {tabs("/latest/figures/")}
-  <ol class="l-list">
-{figures}
-  </ol>
-</article>
-"""
-    return {
-        "latest/index.html": page(
-            "Latest | Bulgaria in Numbers",
-            "New articles and the newest official figures on Bulgaria's prices, pay, jobs and population.",
-            "/latest/", body),
-        "latest/figures/index.html": page(
-            "New figures | Bulgaria in Numbers",
-            "Every new official figure on Bulgaria's prices, pay, jobs and population, newest first.",
-            "/latest/figures/", fig_body),
-    }
+  </div>""", [_item(x) for x in entries_ if x["kind"] != "article"],
+        "Every new official figure on Bulgaria's prices, pay, jobs and population, newest first.",
+        ("latest-index", "l-list")))
+    return out
