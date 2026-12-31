@@ -12,12 +12,12 @@ import post_plan as pp  # noqa: E402
 
 
 def poster(slug, words="Highest in the EU", kind="ranking", big="6.0%", title="Inflation across the EU, 2026", path="/inflation/"):
-    return {"slug": slug, "path": path, "kind": kind, "title": title, "words": words, "big": big, "small": "Bulgaria"}
+    return {"slug": slug, "path": path, "kind": kind, "title": title, "words": words, "big": big, "small": "Bulgaria", "source": "Eurostat", "credit": "Eurostat", "svg": "", "label": ""}
 
 
 def item(ident, tier, score=1, start="", until="", path="", topic=""):
     return {"id": ident, "slug": ident, "tier": tier, "score": score, "from": start, "until": until, "path": path or f"/{ident}/",
-            "topic": topic, "text": ident, "images": [ident], "why": ""}
+            "topic": topic, "text": ident, "title": ident, "images": [ident], "why": ""}
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
