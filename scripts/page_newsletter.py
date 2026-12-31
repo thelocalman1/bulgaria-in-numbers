@@ -6,6 +6,7 @@ scripts/templates/newsletter_lib.php for where the files live.
 """
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -60,22 +61,56 @@ def signup_block() -> str:
 </aside>"""
 
 
-def newsletter_page(page) -> str:
+# Homepage figures shown on /newsletter/ as a taste of an issue (ids from home.TILES).
+SAMPLE = ["inflation", "average-wage", "unemployment", "petrol"]
+
+
+def scene() -> str:
+    """An envelope whose letter slides up and shows the logo's three bars (same colors and lengths,
+    22 : 32 : 42) growing. Pure CSS (style.css, .nl-*); still, with the letter out, with reduced motion."""
+    bars = "".join(f'<rect class="nl-bar nl-bar{i}" x="118" y="{y}" width="{w}" height="20" fill="{c}"/>'
+                   for i, (c, w, y) in enumerate((("#FFFFFF", 86, 52), ("#00966E", 125, 82), ("#D62612", 164, 112))))
+    return ('<svg class="nl-scene" viewBox="0 0 400 270" aria-hidden="true" focusable="false">'
+            '<path d="M60 124 200 34l140 90v126H60z" fill="#C9CEF3"/>'
+            '<g class="nl-letter"><rect x="92" y="26" width="216" height="200" fill="#101C6B"/>' + bars + '</g>'
+            '<path d="M60 124l140 84 140-84v126H60z" fill="#FFFFFF"/>'
+            '<path d="M60 250l112-59M340 250l-112-59" stroke="#C9CEF3" stroke-width="3" fill="none"/></svg>')
+
+
+def sample_block(figures: list[tuple[str, str, str, str]]) -> str:
+    """Current figures, as an example of what an issue covers. They come from the page summaries."""
+    if not figures:
+        return ""
+    e = html.escape
+    items = "".join(f"""
+    <li><a href="{href}"><span class="nl-name">{e(name)}</span><span class="num">{e(fig)}</span>
+      <span class="nl-label">{e(label)}</span></a></li>""" for name, fig, label, href in figures)
+    return f"""
+<section class="nl-sample" aria-labelledby="nl-sample-h">
+  <h2 id="nl-sample-h">If we wrote to you today, these would be in it</h2>
+  <ul>{items}
+  </ul>
+  <p>Each issue takes the figures that changed since the last one, says in a sentence or two what
+  they mean, and links to the page with the full data and its source.</p>
+</section>"""
+
+
+def newsletter_page(page, figures: list[tuple[str, str, str, str]] = ()) -> str:
     errors = "\n".join(f'  <p class="notice" id="err-{k}" role="alert">{v}</p>' for k, v in ERRORS.items())
     body = f"""
-<article class="indicator contact">
-  <h1>Newsletter</h1>
-  <p class="lead">{PROMISE}</p>
-  <p>Each issue covers the figures that changed since the last one, such as inflation, wages or
-  unemployment, and links to the pages with the full data and sources. Like the site, the
-  newsletter is free.</p>
+<section class="support-hero nl-hero">
+  <div class="support-copy">
+    <h1>Bulgaria's numbers in your inbox</h1>
+    <p class="lead">{PROMISE}</p>
 {errors}
   {form("np")}
-  <p class="note">After you subscribe we send you an email with a confirmation link. You are only
-  added to the list once you click it, so nobody can sign you up without your knowledge. Every
-  newsletter has an unsubscribe link at the bottom. The <a href="/privacy/#newsletter">privacy
-  note</a> explains what we keep and for how long.</p>
-</article>
+  </div>
+  {scene()}
+</section>
+{sample_block(figures)}
+<p class="note nl-note">After you subscribe we send you an email with a confirmation link. You are only
+added to the list once you click it, so nobody can sign you up without your knowledge. The
+<a href="/privacy/#newsletter">privacy note</a> explains what we keep and for how long.</p>
 """
     return page("Newsletter | Bulgaria in Numbers",
                 "Get Bulgaria's main official figures by email, about once a month.", "/newsletter/", body)
@@ -215,9 +250,9 @@ def php_files(sender: str) -> dict[str, str]:
     return out
 
 
-def build(page, sender: str, analytics: bool = False) -> dict[str, str]:
+def build(page, sender: str, analytics: bool = False, figures: list[tuple[str, str, str, str]] = ()) -> dict[str, str]:
     files = {
-        "newsletter/index.html": newsletter_page(page),
+        "newsletter/index.html": newsletter_page(page, figures),
         "newsletter/check-email/index.html": check_email_page(page),
         "newsletter/confirmed/index.html": confirmed_page(page),
         "newsletter/unsubscribe/index.html": unsubscribe_page(page),

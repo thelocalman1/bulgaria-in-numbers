@@ -65,13 +65,32 @@ def popup_html() -> str:
 </aside>"""
 
 
+# Pages about the site itself that end with a short note on donations.
+NOTE_PATHS = ("/contact/", "/newsletter/", "/method/", "/corrections/", "/about/")
+
+
+def note(path: str) -> str:
+    if not url() or path not in NOTE_PATHS:
+        return ""
+    return f"""
+<aside class="support-note" aria-labelledby="support-note-h">
+  {cup("cup", 44)}
+  <div>
+    <h2 id="support-note-h">Bulgaria in Numbers is free and has no ads</h2>
+    <p>One person runs it in their spare time. If it is useful to you, a small donation helps cover
+    the hosting and the time that goes into new topics.</p>
+  </div>
+  <a class="support-pop-go" href="/support/">Support us</a>
+</aside>"""
+
+
 def about_section() -> str:
     if not url():
         return ""
     return """
   <h2>Who pays for it</h2>
   <p>The site has no ads, no paywall and no sponsor. It is run by one person, and the running
-  costs are paid out of pocket. Readers who find it useful can <a href="/support/">chip in</a>.</p>"""
+  costs are paid out of pocket and from readers' <a href="/support/">donations</a>.</p>"""
 
 
 def privacy_section() -> str:

@@ -4,7 +4,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import latest  # noqa: E402
 import log_updates as lu  # noqa: E402
+import support  # noqa: E402
 
 
 class LatestLogTest(unittest.TestCase):
@@ -52,6 +54,32 @@ class LatestLogTest(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertTrue(rows[0]["period"].endswith(lu.FINAL))
         self.assertEqual([r for r in lu.new_rows([old, rows[0]]) if r["slug"] == old["slug"]], [])
+
+
+class PagesTest(unittest.TestCase):
+    def test_every_entry_is_on_exactly_one_page(self):
+        items = [f"<li>entry {i};</li>" for i in range(30)]
+        files = latest.list_pages(lambda t, d, p, b: b, "/latest/", "Latest", "", "INTRO", items, "", ("c", "l"))
+        self.assertEqual(list(files), ["latest/index.html", "latest/page/2/index.html", "latest/page/3/index.html"])
+        together = "".join(files.values())
+        for i in range(30):
+            self.assertEqual(together.count(f"entry {i};"), 1)
+        self.assertEqual(together.count("INTRO"), 1)
+
+    def test_pager(self):
+        self.assertEqual(latest.pager("/latest/", 1, 1), "")
+        first, mid = latest.pager("/latest/", 1, 9), latest.pager("/latest/", 5, 9)
+        self.assertNotIn("Newer", first)
+        self.assertIn('rel="next" href="/latest/page/2/"', first)
+        self.assertEqual(mid.count("pg-gap"), 2)
+        self.assertNotIn("Older", latest.pager("/latest/", 9, 9))
+        # A gap of a single page shows its number instead of dots.
+        self.assertIn('href="/latest/page/2/"', latest.pager("/latest/", 4, 9))
+
+    def test_support_note_only_on_site_pages(self):
+        self.assertIn("/support/", support.note("/contact/"))
+        self.assertEqual(support.note("/inflation/"), "")
+        self.assertEqual(support.note("/contact/sent/"), "")
 
 
 if __name__ == "__main__":

@@ -286,6 +286,17 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     return None
 
 
+def figures_for(keys: list[str], summaries: dict) -> list[tuple[str, str, str, str]]:
+    """(name, figure, label, link) for the given homepage figures, skipping any without data."""
+    names = {key: name for tiles in TILES.values() for key, name, _ic in tiles}
+    out = []
+    for key in keys:
+        parts = tile_parts(key, summaries[key]) if summaries.get(key) else None
+        if parts:
+            out.append((names[key], *parts))
+    return out
+
+
 def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date | None = None,
           lead_html: str = "") -> str:
     """summaries: number id -> the summary dict that page's builder returned (or None)."""
@@ -336,7 +347,7 @@ def build(page, fmt_date, summaries: dict, cfg: dict | None = None, today: date 
                         for name, ic, fig, label, href, src in (figs[k] for k in keys))
         cards[t["id"]] = (len(keys), f"""
     <section class="topic-card w{{w}}" id="{t['id']}">
-      <h3 class="topic-head"><a href="{t['path']}">{nav.icon(t['icon'], "ico", 22)}{e(t['name'])}</a></h3>
+      <h3 class="topic-head"><a href="{t['path']}">{e(t['name'])}</a></h3>
       <ul>{items}
       </ul>
     </section>""")

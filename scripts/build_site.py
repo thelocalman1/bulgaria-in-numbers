@@ -348,7 +348,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </header>
 <main class="wrap">
 {body}
-{"" if path.startswith(NO_SIGNUP_PATHS) else signup_block()}
+{"" if path.startswith(NO_SIGNUP_PATHS) else signup_block()}{support.note(path)}
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -357,6 +357,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
 <script src="/assets/nav.js?v={ASSET_V}" defer></script>
+<script src="/assets/fold.js?v={ASSET_V}" defer></script>
 <script src="/assets/search.js?v={ASSET_V}" defer></script>
 <script src="/assets/chart.js?v={ASSET_V}" defer></script>
 <script src="/assets/motion.js?v={ASSET_V}" defer></script>{hero}
@@ -907,7 +908,8 @@ def main() -> int:
                           ("my-images/index.php", images_handler()),
                           *analysis.build(page).items(),
                           *latest.build(page).items(),
-                          *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID)).items(),
+                          *page_newsletter.build(page, NEWSLETTER_FROM, analytics=bool(GA_ID),
+                                                 figures=home.figures_for(page_newsletter.SAMPLE, summaries)).items(),
                           *support.page_html(page).items(),
                           *embed_pages().items()]:
         out = SITE_DIR / path
