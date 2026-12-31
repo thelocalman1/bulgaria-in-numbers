@@ -24,6 +24,8 @@ import analysis_home_prices
 import analysis_inflation_nov
 import analysis_food_prices
 import analysis_labor_costs
+import analysis_migration
+import analysis_minimum_wage
 import analysis_rail
 import analysis_recycling
 import analysis_renewables
@@ -37,7 +39,7 @@ ARTICLES = [analysis_eu_money, analysis_labor_costs, analysis_recycling, analysi
 
 # Finished articles waiting for their date. The first build on or after PUBLISHED (UTC) adds them, so
 # they go live without a merge that day. SHOW_SCHEDULED=1 shows them early in a local preview.
-SCHEDULED = [analysis_renewables, analysis_year_2026, analysis_births, analysis_eu20]
+SCHEDULED = [analysis_renewables, analysis_year_2026, analysis_births, analysis_eu20, analysis_minimum_wage, analysis_migration]
 
 
 def due(published: str, today: date | None = None) -> bool:

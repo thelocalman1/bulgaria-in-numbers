@@ -1,0 +1,71 @@
+{
+ "frozen": "2026-12-31",
+ "minimum": {
+  "institution": "Eurostat",
+  "dataset": "earn_mw_cur",
+  "dataset_label": "Monthly minimum wages – half-yearly data",
+  "series": "Monthly minimum wage, euros (EUR) and purchasing power standards (PPS), by half-year",
+  "eurostat_updated": "2026-07-31T11:00:00+0200",
+  "retrieved": "2026-12-31",
+  "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?currency=EUR&currency=PPS&sinceTimePeriod=2008-S1&lang=EN&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK",
+  "status_labels": {
+   "m": "missing value; data cannot exist",
+   "e": "estimated"
+  }
+ },
+ "decree": {
+  "effective_from": "2027-01-01",
+  "monthly_eur": "660.00",
+  "hourly_eur": "3.98",
+  "act": "Council of Ministers Decree No. 235 of October 29, 2026",
+  "gazette": "State Gazette No. 100 of November 3, 2026",
+  "gazette_url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=247238",
+  "source_name": "Novinite.com",
+  "source_url": "https://www.novinite.com/articles/241430/Bulgarian+Government+Sets+2027+Minimum+Wage+at+%E2%82%AC660,+Hourly+Rate+at+%E2%82%AC3.98"
+ },
+ "prices": {
+  "institution": "Eurostat",
+  "dataset": "prc_hicp_minr",
+  "dataset_label": "Harmonised index of consumer prices (HICP) - ECOICOP ver.2 - indices and rates of change, monthly data",
+  "unit": "I25",
+  "unit_label": "Index, 2025=100",
+  "categories": {
+   "CP01": "Food and non-alcoholic beverages",
+   "CP02": "Alcoholic beverages, tobacco and narcotics",
+   "CP03": "Clothing and footwear",
+   "CP04": "Housing, water, electricity, gas and other fuels",
+   "CP05": "Furnishings, household equipment and routine household maintenance",
+   "CP06": "Health",
+   "CP07": "Transport",
+   "CP08": "Information and communication",
+   "CP09": "Recreation, sport and culture",
+   "CP10": "Education services",
+   "CP11": "Restaurants and accommodation services",
+   "CP12": "Insurance and financial services",
+   "CP13": "Personal care, social protection and miscellaneous goods and services",
+   "TOTAL": "Total"
+  },
+  "changeover": {
+   "BG": {
+    "adopted": "2026-01-01",
+    "base": "2025-12"
+   },
+   "HR": {
+    "adopted": "2023-01-01",
+    "base": "2022-12"
+   }
+  },
+  "eurostat_updated": "2026-12-17T11:00:00+0100",
+  "retrieved": "2026-12-31",
+  "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?unit=I25&sinceTimePeriod=2022-01&lang=EN&geo=BG&geo=EA&geo=HR"
+ },
+ "wages": {
+  "institution": "National Statistical Institute (NSI)",
+  "table": "Average monthly wages and salaries of employees under labour contract, by economic activity (quarterly, EUR)",
+  "file": "Labour_1.1.2.1_EUR_EN.xlsx",
+  "file_url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/Labour_1.1.2.1_EUR_EN.xlsx",
+  "page_url": "https://www.nsi.bg/en/statistical-data/179/570",
+  "file_last_modified": "Thu, 12 Nov 2026 11:19:40 GMT",
+  "retrieved": "2026-12-31"
+ }
+}
