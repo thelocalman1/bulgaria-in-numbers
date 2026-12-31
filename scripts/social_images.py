@@ -564,6 +564,10 @@ def from_line(base: dict, ch: dict) -> dict:
     if index:
         ch = {**ch, "yticks": [(y, plain(t, index)) for y, t in ch["yticks"]],
               "series": [{**s, "pts": [(x, y, lab, plain(t, index)) for x, y, lab, t in s["pts"]]} for s in ch["series"]]}
+        low = max(y for s in ch["series"] for _x, y, *_ in s["pts"])       # the scale starts at the first line below the data
+        if not index.startswith("EU"):
+            floor = min((y for y, _t in ch["yticks"] if y >= low - .5), default=low)
+            ch["yticks"] = [(y, t) for y, t in ch["yticks"] if y <= floor]
     first = ch["series"][0]
     pts = values(first)
     lab, _v, text = pts[-1]
@@ -979,4 +983,5 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    sys.modules["social_images"] = sys.modules["__main__"]  # post_plan imports this file: one copy, not two
     sys.exit(main(sys.argv))

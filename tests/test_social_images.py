@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import analysis  # noqa: E402
 import build_site  # noqa: E402
 import embed  # noqa: E402
+import social_captions as captions  # noqa: E402
 import social_images as si  # noqa: E402
 
 
@@ -91,9 +92,40 @@ class EveryPageTest(unittest.TestCase):
                 html = si.poster(p)
                 self.assertIn("bulgariainnumbers.eu", html)
                 self.assertNotIn("<img", html)
-                self.assertNotIn("—", html + si.caption(p))
+                self.assertNotIn("—", html + si.caption([p], ps))
                 if p["kind"] != "article":
                     self.assertTrue(p["source"], p["slug"])
+
+    def test_no_poster_leads_with_an_index_number(self):
+        for ps in self.pages.values():
+            for p in ps:
+                self.assertNotRegex(p["title"], r"= 100\b", p["slug"])
+
+
+class SimpleTest(unittest.TestCase):
+    def test_index_numbers_become_plain_ones(self):
+        self.assertEqual(si.compared_with("Births, 2015 = 100", ""), "2015")
+        self.assertEqual(si.compared_with("Births in Bulgaria", ""), "")
+        self.assertEqual([si.plain("76", "2015"), si.plain("212", "Q2 2020"), si.plain("100", "2015")], ["−24%", "+112%", "0%"])
+        self.assertEqual(si.plain("70", "EU"), "70%")
+
+    def test_years_come_in_even_steps(self):
+        years = [(x * 20.0, str(2000 + x)) for x in range(26)]
+        shown = [int(t) for _x, t in si.even_ticks(years, 0, 500)]
+        self.assertEqual(shown[-1], 2025)
+        self.assertEqual(len({b - a for a, b in zip(shown, shown[1:])}), 1)
+
+    def test_captions_add_facts_and_do_not_repeat(self):
+        page = """<article><h1>Smoking</h1><p>Text on top.</p><h2>Smoking</h2>
+        <p>In 2023, 37% of people in Bulgaria smoked, against 24% across the EU. That was the highest of the 27 EU countries.
+        Among men the share was 49% and among women 27%.</p><a href="/charts/smoking-eu.png">Save</a>
+        <details><p>Paste this code 640 into your page.</p></details></article>"""
+        got = captions.write(si.Tree(page).root, ["smoking-eu"], "Smoking, 2023 37% Highest in the EU EU 24%")
+        self.assertEqual(got, "Among men the share was 49% and among women 27%.")
+
+    def test_a_sentence_never_loses_what_it_leans_on(self):
+        got = captions.trim(["Air caused 104 deaths per 100,000.", "That comes to 6,729 deaths."], {"104"})
+        self.assertEqual(got, "Air caused 104 deaths per 100,000. That comes to 6,729 deaths.")
 
 
 if __name__ == "__main__":
