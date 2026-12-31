@@ -17,7 +17,7 @@ def poster(slug, words="Highest in the EU", kind="ranking", big="6.0%", title="I
 
 def item(ident, tier, score=1, start="", until="", path="", topic=""):
     return {"id": ident, "slug": ident, "tier": tier, "score": score, "from": start, "until": until, "path": path or f"/{ident}/",
-            "topic": topic, "text": ident, "images": [ident], "why": ""}
+            "topic": topic, "text": ident, "title": ident, "images": [ident], "why": ""}
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")

@@ -325,6 +325,15 @@ def rows_chart(rows: list[tuple[str, float, str]], hot: int, pairs: list[tuple[f
     return "".join(out)
 
 
+def even_ticks(ticks: list[tuple[float, str]], lo: float, hi: float) -> list[tuple[float, str]]:
+    """Every tick, or every second, third ... counted back from the last one, so the steps stay equal."""
+    for step in range(1, len(ticks) + 1):
+        out = [(min(max(x, lo + len(t) * 6.8), hi - len(t) * 6.8), t) for x, t in ticks[::-1][::step]][::-1]
+        if all(b[0] - a[0] > (len(a[1]) + len(b[1])) * 6.8 + 14 for a, b in zip(out, out[1:])):
+            return out
+    return []
+
+
 def line_graph(ch: dict) -> str:
     """The site's line chart at poster size, from the same coordinates."""
     ys = [t[0] for t in ch["yticks"]]
@@ -351,13 +360,8 @@ def line_graph(ch: dict) -> str:
         zero = number(t) == 0
         out.append(f'<path d="M{left} {Y(y):.1f}H{r}" stroke="{SOFT if zero else BAR}" stroke-width="{2.5 if zero else 1.5}" opacity="{1 if zero else .75}"/>')
         out.append(label(left - 14, Y(y) + 8, t, SOFT, "end", "t"))
-    last_x = -1e9
-    for x, t in ch["xticks"]:
-        half = len(t) * 6.8
-        cx = min(max(X(x), left + half - 10), r - half + 10)
-        if cx - half > last_x + 14:
-            out.append(label(cx, BASE, t, SOFT, "middle", "t"))
-            last_x = cx + half
+    for cx, t in even_ticks([(X(x), t) for x, t in ch["xticks"]], left - 10, r + 10):
+        out.append(label(cx, BASE, t, SOFT, "middle", "t"))
     if one:
         p = ch["series"][0]["pts"]
         z = next((Y(y) for y, t in ch["yticks"] if number(t) == 0), None)
@@ -509,6 +513,8 @@ def from_rows(base: dict, raw: list) -> dict:
     names = [r[0] for r in raw]
     bg = names.index("Bulgaria") if "Bulgaria" in names else None
     countries = sum(n in EU for n in names)
+    if base.get("index"):
+        raw = [(r[0], r[1], plain(r[2], base["index"]), *r[3:]) for r in raw]
     cols = [(r[0], r[1], r[2].split(" · ")[0]) for r in raw]
     ranked = [(r[0], r[1], r[3]) for r in raw]
     if bg is not None and countries >= len(raw) * .6:
@@ -554,6 +560,10 @@ def values(s: dict) -> list[tuple[str, float, str]]:
 
 def from_line(base: dict, ch: dict) -> dict:
     base = {**base, "title": short_title(base["title"])}
+    index = base.get("index", "")
+    if index:
+        ch = {**ch, "yticks": [(y, plain(t, index)) for y, t in ch["yticks"]],
+              "series": [{**s, "pts": [(x, y, lab, plain(t, index)) for x, y, lab, t in s["pts"]]} for s in ch["series"]]}
     first = ch["series"][0]
     pts = values(first)
     lab, _v, text = pts[-1]
@@ -564,8 +574,14 @@ def from_line(base: dict, ch: dict) -> dict:
         if o[0] == lab:
             other = (name, o[1], o[2])
     forecast = "forecast" in base["title"].lower()
+    words = trend_words(pts, other, forecast)
+    if index.startswith("EU"):
+        gap = 100 - _v
+        words = f"{abs(gap):g}% {'below' if gap > 0 else 'above'} the EU average"
+    elif index and other and not re.match(r"EU|Euro area", other[0]):
+        words = f"{other[0]}: {other[2]}"
     small = f"{first['name']}, {within(lab).removeprefix('the ')}" + (" (forecast)" if forecast else "")
-    return {**base, "kind": "line", "big": text, "small": small, "words": trend_words(pts, other, forecast),
+    return {**base, "kind": "line", "big": text, "small": small, "words": words,
             "svg": line_graph(ch), "label": lab}
 
 
@@ -574,6 +590,8 @@ def then_now(base: dict, ch: dict) -> dict | None:
     base = {**base, "title": short_title(base["title"])}
     pts = values(ch["series"][0])
     a, b = pts[0], pts[-1]
+    if base.get("index"):
+        return None
     if len(pts) < 3 or min(a[1], b[1]) < 0 or a[1] == b[1] or "forecast" in base["title"].lower():
         return None
     top, base_y, w = TOP + 50, BASE - 46, 330
@@ -697,6 +715,37 @@ def from_pairs(base: dict, svg: Node) -> dict | None:
             "words": f"{a}, against {second[0][1]} from {b}", "svg": rows_chart(full, 0, second)}
 
 
+PERIOD = rf"(?:Q\d |{_M} )?\d{{4}}"
+
+
+def compared_with(title: str, legend: str) -> str:
+    """What the 100 of an index stands for ('2015', 'EU average'), or '' if the chart is not an index."""
+    m = re.search(rf"({PERIOD}|EU average|EU|[Ll]ong-term average) = 100", f"{title} {legend}")
+    return m.group(1) if m else ""
+
+
+def plain(text: str, base: str) -> str:
+    """An index number in words people use: 76 with 2015 = 100 is -24%, 70 with the EU = 100 is 70%."""
+    v = number(text)
+    if v is None or "%" in text:
+        return text
+    if base.startswith("EU"):
+        return text + "%"
+    d = v - 100
+    return "0%" if round(d, 1) == 0 else minus(f"{d:+.{0 if '.' not in text or abs(d) >= 10 else 1}f}%")
+
+
+def plain_title(title: str, base: str) -> str:
+    t = short_title(re.sub(rf",? ?\(?(?:index )?(?:{PERIOD}|EU average|EU) = 100\)?", "", title))
+    t = re.sub(r" index\b", "", t)
+    if base.startswith("EU"):
+        year = re.search(r", \d{4}$", title)
+        t = t.removesuffix(year.group(0)) if year else t
+        t = re.sub(r",? % of EU average|, Bulgaria$", "", t).replace("in purchasing power standards", "adjusted for prices")
+        return t.replace("in purchasing power,", "adjusted for prices,") + ", as a share of the EU average" + (year.group(0) if year else "")
+    return t + (", compared with the long-term average" if "term" in base else f", change since {base}")
+
+
 def visuals(slug: str, page: str) -> list[dict]:
     """The posters one embed page gives (none if it holds nothing we can draw)."""
     t = Tree(page).root
@@ -705,6 +754,13 @@ def visuals(slug: str, page: str) -> list[dict]:
     path = re.search(r'rel="canonical" href="' + re.escape(SITE_URL) + r'([^"]*)"', page).group(1)
     base = {"slug": slug, "path": path, "title": title, "source": institutions(credit), "credit": credit}
     wrap = t.one("chart-wrap")
+    legend = t.one("legend").text() if t.one("legend") else ""
+    index = compared_with(title, legend)
+    if index and (wrap.one("ranking") or wrap.one("chart")):
+        base["title"], base["index"] = plain_title(title, index), index
+    scale = re.search(r"\b0 (?:\(|is ).*\b(10|100) (?:\(|is )", legend)
+    if scale:
+        base["title"] = re.sub(r"(, \d{4})?$", lambda m: f", score out of {scale.group(1)}{m.group(0)}", short_title(title), count=1)
     if wrap.one("figure"):
         return [from_figure(base, wrap)] if wrap.one("num") else [from_map(base, wrap)]
     if wrap.one("pm-tile"):
@@ -761,6 +817,9 @@ def _best(ps: list[dict]) -> list[dict]:
     return ps[:max(MIN_IMAGES, sum(not p.get("spare") for p in ps))]
 
 
+WAITING_HTML: dict[str, str] = {}   # path -> page of an article that is not on the site yet
+
+
 def read_article(mod) -> tuple[str, dict]:
     """An article's page and list entry. Its photo goes to a throwaway folder, not to the public site."""
     import analysis_photo
@@ -791,6 +850,7 @@ def waiting_articles() -> tuple[dict[str, list[dict]], list[str]]:
             for c in [c for c in embed.CHARTS.values() if c["page"] == path]:
                 ps += visuals(c["slug"], embed.embed_page(c, "", ""))
             pages[path] = _best(ps)
+            WAITING_HTML[path] = page
         except Exception as exc:  # the article itself is not touched, only its pictures are missing
             failed.append(f"{mod.__name__}: {exc!r}")
     return pages, failed
@@ -798,16 +858,38 @@ def waiting_articles() -> tuple[dict[str, list[dict]], list[str]]:
 
 # --- output -------------------------------------------------------------------------------------
 
-def caption(p: dict, link: bool = True) -> str:
-    end = f"\n\n{SITE_URL}{p['path']}" if link else ""
+def on_picture(p: dict) -> str:
+    """Every word and figure a reader sees on a poster, without the numbers of its scale."""
+    def words(n):
+        for k in n.kids:
+            if isinstance(k, str):
+                yield k
+            elif not (k.tag == "text" and k.has("t")):
+                yield from words(k)
+    return " ".join([p["title"], *words(Tree(poster(p)).root)])
+
+
+def caption(shown: list[dict], siblings: list[dict]) -> str:
+    """Text for a post with these pictures: facts from their page that the pictures do not show."""
+    import social_captions
+    path = shown[0]["path"]
+    f = SITE_DIR / path.strip("/") / "index.html"
+    root = Tree(f.read_text() if f.exists() else WAITING_HTML[path]).root
+    text = social_captions.write(root, [p["slug"] for p in shown], " ".join(map(on_picture, shown)),
+                                 [fact(p) for p in siblings if p not in shown and p["kind"] in ("ranking", "figure", "line")])
+    return text or fact(shown[0])
+
+
+def fact(p: dict) -> str:
+    """One poster in one sentence."""
     if p["kind"] == "article":
-        return p["title"] + end
+        return p["words"] or p["title"]
     if p.get("small") == "Bulgaria":
-        return f"{p['title']}: {p['big']} in Bulgaria, {p['words'][0].lower() + p['words'][1:]}.{end}"
+        return f"{p['title']}: {p['big']} in Bulgaria, {p['words'][0].lower() + p['words'][1:]}."
     small = re.sub(r" {2,}", ", ", p.get("small", "")).replace("\u00a0", " ")
     small = re.sub(r"[▲▼■] ", "", small)
     words = f"{p['words']}" + (f" ({small})" if small else "")
-    return f"{p['title']}: {p['big']}. {words}.{end}"
+    return f"{p['title']}: {p['big']}. {words}."
 
 
 def gallery(pages: dict[str, list[dict]]) -> str:
@@ -827,7 +909,7 @@ def gallery(pages: dict[str, list[dict]]) -> str:
             continue  # an article waiting for its day: only the plan above shows it
         h1 = Tree(f.read_text()).root.one(tag="h1")
         figs = "".join(f"""<figure><a href="{src(p)}&amp;d=1" download="{p['slug']}.png"><img src="{src(p)}" width="360" height="360" loading="lazy" alt="{esc(p['title'])}"></a>
-<textarea readonly rows="4" aria-label="Caption">{esc(caption(p))}</textarea></figure>""" for p in pages[path])
+<textarea readonly rows="4" aria-label="Caption">{esc(post_plan.finish(caption([p], pages[path]), p['slug'], path))}</textarea></figure>""" for p in pages[path])
         parts.append(f'<section><h2><a href="{path}">{esc(h1.text() if h1 else path)}</a></h2><div class="si">{figs}</div></section>')
     body = f"""
 <article class="indicator">

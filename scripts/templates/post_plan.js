@@ -40,13 +40,13 @@
       var sent = log.filter(function (l) { return l.did === 'done' && l.day === d; })[0];
       if (sent) {
         var was = data.items.filter(function (i) { return i.id === sent.id; })[0];
-        out.push({ day: d, kind: 'done', text: was ? was.text.split('\n')[0] : sent.id }); continue;
+        out.push({ day: d, kind: 'done', text: was ? was.title : sent.id }); continue;
       }
       var planned = data.ahead.filter(function (a) { return a.day === d; });
       if (planned.length) { planned.forEach(function (a) { out.push({ day: d, kind: a.kind, text: a.text }); }); continue; }
       var x = pick(data, sim, d);
       if (!x) continue;
-      out.push({ day: d, kind: 'pick', text: x.text.split('\n')[0], item: x });
+      out.push({ day: d, kind: 'pick', text: x.title, item: x });
       sim.push({ id: x.id, slug: x.slug, path: x.path, topic: x.topic, day: d, did: 'done' });
     }
     return out;

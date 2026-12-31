@@ -42,6 +42,8 @@ def score(p: dict, year: int) -> float:
     w = p["words"].lower()
     m = re.search(r"of (\d+) ", w)
     s = 1.0
+    if re.search(r"degree days|sentiment|investment position|purchasing power|per million train|long-term average", p["title"], re.I):
+        return 0.0  # needs explaining before the number means anything
     if p["kind"] == "ranking" and p.get("small") == "Bulgaria":
         first = re.sub(r"^joint ", "", w).split()[0]
         s = {"highest": 6, "lowest": 6, "biggest": 6, "second": 5, "third": 4, "fourth": 3}.get(first, 1.5)
@@ -67,6 +69,10 @@ def tags(slug: str, path: str) -> str:
         if key in social_post.TOPIC_TAGS:
             return social_post.hashtags({"tags": social_post.TOPIC_TAGS[key]})
     return social_post.hashtags({})
+
+
+def finish(text: str, slug: str, path: str) -> str:
+    return f"{text}\n\n{tags(slug, path)}\n\n{si.SITE_URL}{path}"
 
 
 def _topic(path: str) -> str:
@@ -95,7 +101,7 @@ def candidates(pages: dict[str, list[dict]], articles: list[dict], updates: list
 
     def add(kind: str, ident: str, p: dict, why: str, text: str, points: float, start: str, until: str, also=()) -> None:
         out.append({"id": ident, "tier": TIER[kind], "slug": p["slug"], "path": p["path"], "topic": _topic(p["path"]),
-                    "why": why, "text": text, "score": points, "from": start, "until": until, "images": [p["slug"], *also]})
+                    "why": why, "text": text, "title": p["title"] + (f": {p['big']}" if p.get("big") else ""), "score": points, "from": start, "until": until, "images": [p["slug"], *also]})
 
     for a in articles:
         ps = pages.get(a["path"], [])
@@ -104,8 +110,9 @@ def candidates(pages: dict[str, list[dict]], articles: list[dict], updates: list
         if not main or end < day:
             continue
         chart = seo.ARTICLES.get(a["path"], {}).get("chart")
-        also = [p["slug"] for p in ps if p["slug"] == chart][:1]
-        text = f"{a['title']}\n\n{a['dek']}\n\n{social_post.hashtags({})}\n\n{si.SITE_URL}{a['path']}"
+        second = [p for p in ps if p["slug"] == chart][:1]
+        also = [p["slug"] for p in second]
+        text = finish(si.caption([main, *second], ps), main["slug"], a["path"])
         add("article", main["slug"], main, "New article on the site.", text, 7, a["published"], _until(a["published"], "article"), also)
         add("archive", main["slug"], main, "A recent article you have not posted yet.", text, 5, a["published"], end, also)
     for r in updates:
@@ -113,14 +120,14 @@ def candidates(pages: dict[str, list[dict]], articles: list[dict], updates: list
         p = figure_poster(r, pages.get(r["path"], []), today.year) if until >= day else None
         if p:
             add("big" if r["slug"] in BIG else "figure", f"{r['slug']}:{r['date']}", p, f"New official figure: {r['label'][0].lower() + r['label'][1:]}.",
-                f"{r['text']}\n\n{tags(r['slug'], r['path'])}\n\n{si.SITE_URL}{r['path']}", score(p, today.year), r["date"], until)
+                finish(si.caption([p], pages[r["path"]]), r["slug"], r["path"]), score(p, today.year), r["date"], until)
     fresh = {r["path"]: r["date"] for r in new if r["date"] and _until(r["date"], "page") >= day}
     for path, ps in pages.items():
         if path.startswith("/articles/"):
             continue
         ranked = sorted(ps, key=lambda p: -score(p, today.year))
         for i, p in enumerate(ranked):
-            text = f"{si.caption(p, link=False)}\n\n{tags(p['slug'], path)}\n\n{si.SITE_URL}{path}"
+            text = finish(si.caption([p], ps), p["slug"], path)
             if i == 0 and path in fresh:
                 add("page", p["slug"], p, f"New page on the site: {_name(path)}.", text, score(p, today.year), fresh[path], _until(fresh[path], "page"))
             add("archive", p["slug"], p, f"Nothing newer today, so this is a strong one from {_name(path)}.", text,
