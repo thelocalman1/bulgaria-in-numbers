@@ -1,7 +1,8 @@
 """Analysis article: Bulgaria's 20 years in the EU (January 1, 2027).
 
 Every official figure comes from data/analysis/eu-20-years/ (freeze_eu20_article.py), all Eurostat.
-2006, the last year before accession, is compared with 2025. News reports cited are linked below.
+Every section compares the time before joining (2006) with the latest year, in that order. Values where
+the EU average is 100 are written as euros for every 100 euros in the EU. News reports cited are linked below.
 """
 from __future__ import annotations
 
@@ -17,13 +18,12 @@ import embed
 import ranks
 import seo
 import topic_page as tp
-import viz
 from analysis_photo import photo_html, photo_entry
 from eurostat import COUNTRY, EU_MEMBERS
 
 SLUG = "eu-20-years"
-TREND_SLUG = "analysis-gdp-bulgaria-romania-2000-2025"
-CHANGE_SLUG = "analysis-gdp-change-eu-2006-2025"
+TREND_SLUG = "analysis-gdp-bulgaria-romania-2006-2025"
+POP_SLUG = "analysis-population-bulgaria-2007-2026"
 PATH = f"/articles/{SLUG}/"
 PUBLISHED = "2027-01-01"
 DIR = ROOT / "data" / "analysis" / SLUG
@@ -63,7 +63,6 @@ def build(page) -> tuple[str, dict]:
     A, B, L = 2006, 2025, 2024      # before accession, latest year, latest year for life expectancy
     low = lambda k, y: ranks.order({g: data[(k, g)][str(y)] for g in EU_MEMBERS if str(y) in data.get((k, g), {})})  # noqa: E731
     gdp = {(g, y): v("gdp_pps", g, y) for g in ("BG", "RO") for y in (A, B)}
-    grow = {g: 100 * (v("gdp_real", g, B) / v("gdp_real", g, A) - 1) for g in ("BG", "RO", EU)}
     pop0, pop1 = v("population", "BG", 2007), v("population", "BG", 2026)
     lost = pop0 - pop1
     natural = -sum(v("natural", "BG", y) for y in range(2007, 2026))
@@ -90,36 +89,30 @@ def build(page) -> tuple[str, dict]:
         raise ValueError("analysis_eu20: the typed text no longer matches the data.")
 
     n0 = lambda x: f"{x:,.0f}"  # noqa: E731
-    hook = (f"Bulgaria and Romania joined the European Union on January 1, 2007. In {A}, the year before, Bulgaria's GDP "
-            f"per person was {gdp[('BG', A)]:.0f}% of the EU average after adjusting for prices, the lowest of today's 27 "
-            f"members. By {B} it had reached {gdp[('BG', B)]:.0f}%, according to Eurostat.")
-    lead = (f"That closed half of the distance to the average. Bulgaria is still at the bottom of the table, now level "
-            f"with Latvia, because other countries in the region grew too.")
+    eur = lambda k, g, y: f"\u20ac{v(k, g, y):.0f}"  # noqa: E731
+    hook = (f"When Bulgaria joined the European Union on January 1, 2007, it was the poorest of today's 27 members. In {A}, the "
+            f"last year before joining, it produced {eur('gdp_pps', 'BG', A)} per person for every \u20ac100 produced per person in "
+            f"the EU, according to Eurostat. The comparison allows for Bulgaria's lower prices.")
+    lead = (f"By {B} the figure had reached {eur('gdp_pps', 'BG', B)}, so about half of the gap is gone. Bulgaria is still in last "
+            f"place, now together with Latvia, because other countries in the region grew too.")
 
-    ro_p = (f"The two countries started almost side by side, with Romania at {gdp[('RO', A)]:.0f}% of the EU average in {A}. "
-            f"Romania is now at {gdp[('RO', B)]:.0f}%, nine points ahead of Bulgaria. Its economy grew {grow['RO']:.0f}% in "
-            f"real terms between {A} and {B}, compared with {grow['BG']:.0f}% in Bulgaria and {grow[EU]:.0f}% in the EU.")
-    rise_p = (f"Measured by how far each country moved against the average, Bulgaria's gain of {change['BG']:.0f} points is "
-              f"the third largest in the EU, after Ireland and Romania. Ireland's GDP is inflated by the profits of "
-              f"foreign multinationals based there. Greece, Bulgaria's southern neighbor, fell from "
-              f"{v('gdp_pps', 'EL', A):.0f}% of the average to {v('gdp_pps', 'EL', B):.0f}%.")
-    cons_p = (f"GDP counts everything a country produces, and only part of it reaches households. Eurostat's measure of what "
-              f"people actually consume, including public services such as health care and schools, puts Bulgaria at "
-              f"{v('consumption_pps', 'BG', B):.0f}% of the EU average, up from {v('consumption_pps', 'BG', A):.0f}%. On that "
-              f"measure Hungary and Latvia are now lower.")
-    price_p = (f"Prices have risen toward EU levels as well. The goods and services households use cost "
-               f"{v('price_level', 'BG', A):.0f}% of the EU average in {A} and {v('price_level', 'BG', B):.0f}% in {B}. "
-               f"Bulgaria was the cheapest country in the EU then, and today only Romania is cheaper.")
-    exp_p = (f"Exports of goods and services went from {v('exports', 'BG', A):.0f}% of GDP to {v('exports', 'BG', B):.0f}%. "
-             f"In the EU as a whole the share grew more, from {v('exports', EU, A):.0f}% to {v('exports', EU, B):.0f}%.")
-    pop_p = (f"Bulgaria had {n0(pop0)} residents on the day it joined and {n0(pop1)} on January 1, 2026, a drop of "
-             f"{n0(lost)} or {100 * lost / pop0:.0f}%. From 2007 to {B}, deaths outnumbered births by {n0(natural)}, which "
-             f"accounts for about three quarters of the decline. The rest comes from emigration and from corrections made "
-             f"after population censuses.")
-    life_p = (f"Life expectancy at birth rose from {v('life', 'BG', A):.1f} years in {A} to {v('life', 'BG', L):.1f} in {L}. "
-              f"The increase was slightly bigger than the EU's, but Latvia, Lithuania and Romania, which all had lower "
-              f"figures than Bulgaria in {A}, gained more. Bulgaria had the fourth lowest life expectancy in the EU before it "
-              f"joined and had the lowest in {L}.")
+    ro_p = (f"Romania joined on the same day and started almost level with Bulgaria, at {eur('gdp_pps', 'RO', A)} for every \u20ac100 "
+            f"in the EU. It had reached {eur('gdp_pps', 'RO', B)} by {B}, \u20ac{v('gdp_pps', 'RO', B) - v('gdp_pps', 'BG', B):.0f} "
+            f"more than Bulgaria.")
+    rise_p = ("Only Ireland and Romania have gained more against the EU average than Bulgaria. Ireland's figure is inflated by the "
+              "profits of foreign companies based there.")
+    cons_p = (f"What people actually use, from food and housing to health care and schools, has moved closer to the EU "
+              f"level too. Before joining, it was worth {eur('consumption_pps', 'BG', A)} per person in Bulgaria for every \u20ac100 in the EU. "
+              f"In {B} it was worth {eur('consumption_pps', 'BG', B)}, which is more than in Hungary and Latvia.")
+    price_p = (f"Prices have risen toward EU levels as well. Shopping that cost \u20ac100 on average in the EU cost "
+               f"{eur('price_level', 'BG', A)} in Bulgaria before it joined, the least of all members. The same comparison gave "
+               f"{eur('price_level', 'BG', B)} in {B}, and only Romania was cheaper.")
+    pop_p = (f"Bulgaria had {n0(pop0)} residents on the day it joined and {n0(pop1)} on January 1, 2026. That is "
+             f"{n0(lost)} fewer, or {100 * lost / pop0:.0f}%. About three quarters of the decline comes from deaths outnumbering "
+             f"births. The rest comes from emigration and from corrections made after population censuses.")
+    life_p = (f"A child born in Bulgaria before it joined could expect to live {v('life', 'BG', A):.1f} years. Life expectancy has "
+              f"since risen to {v('life', 'BG', L):.1f} years in {L}, the latest figure. Latvia, Lithuania and Romania had shorter "
+              f"lives than Bulgaria at the start, and all three have since moved ahead, which leaves Bulgaria last in the EU.")
     eu_p = (f'On December 23 Bulgaria received the last payment of its EU recovery plan, €1.762 billion, '
             f'<a href="{NOVINITE}">Novinite reported</a>. In a Eurobarometer survey from spring 2026, 57% of Bulgarians said '
             f'the country had benefited from membership, compared with 74% of respondents across the EU, according to a '
@@ -129,33 +122,35 @@ def build(page) -> tuple[str, dict]:
     m = meta["series"]
     ppp = tp.BROWSER.format("prc_ppp_ind_1")
     src = f"Eurostat, dataset prc_ppp_ind_1, retrieved {got}"
-    idx = lambda x: f"{x:.0f}"  # noqa: E731
+    money = lambda x: f"\u20ac{x:.0f}"  # noqa: E731
+    years = lambda n, first=A: (lambda p: p if int(p) % n == 0 or int(p) == first else "")  # noqa: E731
 
-    t1 = f"GDP per person in Bulgaria and Romania, 2000 to {B}, EU average = 100"
-    line = lambda g: [{"period": y, "value": x, "status": ""} for y, x in sorted(data[("gdp_pps", g)].items())]  # noqa: E731
+    t1 = f"GDP per person in Bulgaria and Romania for every \u20ac100 in the EU, {A} to {B}"
+    line = lambda g: [{"period": y, "value": x, "status": ""} for y, x in sorted(data[("gdp_pps", g)].items()) if int(y) >= A]  # noqa: E731
     s1 = [{"name": "Bulgaria", "key": "bg", "points": line("BG")}, {"name": "Romania", "key": "ea", "points": line("RO")}]
-    years = lambda n: (lambda p: p if int(p) % n == 0 else "")  # noqa: E731
-    o1 = dict(tick_fmt=lambda t: f"{t:g}", value_fmt=idx, hover_label=str, floor_zero=True)
+    o1 = dict(tick_fmt=lambda t: f"\u20ac{t:g}", value_fmt=money, hover_label=str, floor_zero=True)
     c1 = (line_chart(s1, t1, 720, 340, "wide", x_label=years(5), **o1)
-          + line_chart(s1, t1, 360, 280, "narrow", x_label=years(10), **o1))
+          + line_chart(s1, t1, 360, 280, "narrow", x_label=years(5), **o1))
     l1 = ('<span class="key s-bg"></span>Bulgaria <span class="key s-ea"></span>Romania '
-          '<span class="hint">Adjusted for price differences, EU average = 100 in every year.</span>')
+          '<span class="hint">Adjusted for price differences between countries.</span>')
 
-    t2 = f"Change in GDP per person against the EU average, {A} to {B}"
-    pts = lambda x: viz.signed(x, 0)  # noqa: E731
-    c2 = viz.diverging([(COUNTRY[g], x) for g, x in crank], pts, bold="Bulgaria")
-    l2 = '<span class="hint">Percentage points of the EU average, adjusted for price differences.</span>'
+    t2 = "People living in Bulgaria on January 1, 2007 to 2026"
+    s2 = [{"name": "Bulgaria", "key": "bg", "points": [{"period": y, "value": x / 1e6, "status": ""}
+                                                       for y, x in sorted(data[("population", "BG")].items())]}]
+    o2 = dict(tick_fmt=lambda t: f"{t:g}m", value_fmt=lambda x: f"{x:.2f}m", hover_label=str, floor_zero=True)
+    c2 = (line_chart(s2, t2, 720, 340, "wide", x_label=years(5, 2007), **o2)
+          + line_chart(s2, t2, 360, 280, "narrow", x_label=years(5, 2007), **o2))
+    l2 = '<span class="key s-bg"></span>Bulgaria <span class="hint">Millions of people.</span>'
 
     def row(name, key, y0, y1, fmt):
-        cells = "".join(f"<td>{fmt(v(key, g, y))}</td>" for g in ("BG", EU) for y in (y0, y1))
-        return f'<tr><th scope="row">{e(name)}{"" if y1 == B else f" ({y0} and {y1})"}</th>{cells}</tr>'
+        return (f'<tr><th scope="row">{e(name)}</th><td>{fmt(v(key, "BG", y0))} ({y0})</td>'
+                f'<td>{fmt(v(key, "BG", y1))} ({y1})</td></tr>')
     rows = "\n".join([
-        row("GDP per person, EU = 100", "gdp_pps", A, B, idx),
-        row("Consumption per person, EU = 100", "consumption_pps", A, B, idx),
-        row("Consumer price level, EU = 100", "price_level", A, B, idx),
-        row("Exports, % of GDP", "exports", A, B, lambda x: f"{x:.1f}%"),
-        row("Life expectancy, years", "life", A, L, lambda x: f"{x:.1f}"),
-        row("Population, January 1", "population", 2007, 2026, n0)])
+        row("GDP per person for every \u20ac100 in the EU", "gdp_pps", A, B, money),
+        row("Consumption per person for every \u20ac100 in the EU", "consumption_pps", A, B, money),
+        row("Cost of shopping that is \u20ac100 in the EU", "price_level", A, B, money),
+        row("Population on January 1", "population", 2007, 2026, n0),
+        row("Life expectancy, years", "life", A, L, lambda x: f"{x:.1f}")])
 
     ds = lambda k: (f'<a href="{tp.BROWSER.format(m[k]["dataset"])}">{e(m[k]["label"])}</a> ({m[k]["dataset"]}), updated '  # noqa: E731
                     f'{_date(m[k]["eurostat_updated"])}')
@@ -169,8 +164,8 @@ def build(page) -> tuple[str, dict]:
 
   <section class="hero">
     <div class="figure">
-      <span class="num">{gdp[('BG', B)]:.0f}%</span>
-      <span class="num-label">Bulgaria's GDP per person as a share of the EU average, {B}. In {A} it was {gdp[('BG', A)]:.0f}%</span>
+      <span class="num">{money(gdp[('BG', B)])}</span>
+      <span class="num-label">Bulgaria's GDP per person for every \u20ac100 in the EU, {B}. Before joining it was {money(gdp[('BG', A)])}</span>
     </div>
     <div class="explain">
       <p>{e(hook)}</p>
@@ -179,25 +174,29 @@ def build(page) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Romania started one point ahead and now leads by nine</h2>
-    <div class="prose"><p>{e(ro_p)}</p></div>
+    <h2>Romania started almost level and is now ahead</h2>
+    <div class="prose"><p>{e(ro_p)}</p>
+    <p>{e(rise_p)}</p></div>
     {embed.block(TREND_SLUG, PATH, t1, l1, c1, src, ppp)}
   </section>
 
   <section class="block">
-    <h2>Only Ireland and Romania gained more ground</h2>
-    <div class="prose"><p>{e(rise_p)}</p></div>
-    {embed.block(CHANGE_SLUG, PATH, t2, l2, c2, src, ppp)}
+    <div class="prose">
+      <h2>Households use more and pay more</h2>
+      <p>{e(cons_p)}</p>
+      <p>{e(price_p)}</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>1.1 million fewer people</h2>
+    <div class="prose"><p>{e(pop_p)}</p></div>
+    {embed.block(POP_SLUG, PATH, t2, l2, c2, f"Eurostat, dataset demo_gind, retrieved {got}", tp.BROWSER.format("demo_gind"))}
   </section>
 
   <section class="block">
     <div class="prose">
-      <h2>Households consume more and pay prices closer to the EU's</h2>
-      <p>{e(cons_p)}</p>
-      <p>{e(price_p)}</p>
-      <p>{e(exp_p)}</p>
-      <h2>A smaller population with the EU's shortest lives</h2>
-      <p>{e(pop_p)}</p>
+      <h2>Lives are longer but still the shortest in the EU</h2>
       <p>{e(life_p)}</p>
       <h2>EU money and public opinion</h2>
       <p>{eu_p}</p>
@@ -205,24 +204,24 @@ def build(page) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Before accession and now</h2>
+    <h2>Bulgaria before joining and now</h2>
     <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col"></th><th scope="col">Bulgaria, {A}</th><th scope="col">Bulgaria, {B}</th><th scope="col">EU, {A}</th><th scope="col">EU, {B}</th></tr></thead>
+      <thead><tr><th scope="col"></th><th scope="col">Before joining</th><th scope="col">Latest</th></tr></thead>
       <tbody>
 {rows}
       </tbody>
     </table>
     </div>
-    <p class="note">EU figures are for today's 27 members in every year. Newer figures appear on our
+    <p class="note">The EU means today's 27 members in every year. Newer figures appear on our
     <a href="/gdp-per-person/">GDP per person</a>, <a href="/population/">population</a> and <a href="/health/">health</a> pages.</p>
   </section>
 
   <section class="block two">
     <div>
       <h2>Why 2006 is the starting point</h2>
-      <p>It was the last full year before Bulgaria joined, so the comparison covers the whole time in the EU. Population
-      is counted from January 1, 2007, the day of accession.</p>
+      <p>It was the last year before Bulgaria joined. Population is
+      counted from January 1, 2007, the day of joining.</p>
     </div>
     <div>
       <h2>What these figures cannot show</h2>
@@ -234,13 +233,13 @@ def build(page) -> tuple[str, dict]:
   <section class="block source">
     <h2>Sources</h2>
     <dl>
-      <dt>Official data</dt><dd>Eurostat, {ds('gdp_pps')}; {ds('gdp_real')}; {ds('life')}; {ds('population')}.</dd>
+      <dt>Official data</dt><dd>Eurostat, {ds('gdp_pps')}; {ds('life')}; {ds('population')}.</dd>
       <dt>Retrieved</dt><dd>{got}</dd>
       <dt>Status</dt><dd>Some of the latest figures for Romania, other countries and the EU are provisional or estimated and may be revised.</dd>
       <dt>News and briefings</dt><dd>Recovery plan payment: Novinite, December 23, 2026. Eurobarometer: European
       Parliamentary Research Service, November 2026.</dd>
     </dl>
-    <p>Growth between {A} and {B}, changes in points and rankings are our calculations from Eurostat's figures.</p>
+    <p>The change in population and the rankings are our calculations from Eurostat's figures.</p>
   </section>
 
   <section class="block reuse">
