@@ -78,7 +78,7 @@ def build(page) -> tuple[str, dict]:
     city, town, rural = "place_DEG1", "place_DEG2", "place_DEG3"
 
     # The headlines, dek, subheadings and some phrases are typed, so check what they claim.
-    ok = (30 < bg[B] < 33.4 and round(s("owner")[B]) == 86 and s(child)[B] > 50
+    ok = (30 < bg[B] < 33.4 and 1.85 < bg[B] / eu[B] < 2 and round(s("owner")[B]) == 86 and s(child)[B] > 50
           and [g for g, _v in top[:3]] == ["RO", "LV", "BG"] and [g for g, _v in top_a[:3]] == ["RO", "LV", "BG"]
           and all(bg[y + 1] < bg[y] for y in range(A, B)) and abs(eu[B] - eu[A]) < 1.5
           and [g for g, _v in owners[:7]] == ["SK", "RO", "HR", "HU", "PL", "LT", "BG"]
@@ -91,9 +91,10 @@ def build(page) -> tuple[str, dict]:
         raise ValueError("analysis_overcrowding: the typed text no longer matches the data.")
 
     n1 = lambda x: f"{x:.1f}%"  # noqa: E731
-    hook = (f"In {B}, {n1(s('owner')[B])} of people in Bulgaria lived in a home that their household owns. "
-            f"In the same year, {n1(bg[B])} lived in a home that is too small for the people in it.")
-    lead = (f"The EU averages are {n1(s('owner', EU)[B])} for owned homes and {n1(eu[B])} for overcrowded ones.")
+    hook = (f"In {B}, {n1(s('owner')[B])} of people in Bulgaria lived in a home that their household owns, compared with "
+            f"{n1(s('owner', EU)[B])} in the EU.")
+    lead = (f"In the same year, {n1(bg[B])} of people in Bulgaria lived in a home that is too small for the people in it, "
+            f"almost twice the EU average of {n1(eu[B])}.")
     rule_p = ("The EU's statistics office, Eurostat, counts rooms. A household needs one shared room, one for each couple and one for every other "
               "adult. Two children under 12 can share a room, and so can two teenagers of the same sex. If a couple with a "
               "small child lives in an apartment with a living room and one bedroom, they are one room short.")
