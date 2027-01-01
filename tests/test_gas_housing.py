@@ -61,6 +61,14 @@ class Kevr(unittest.TestCase):
         b = k.parse(decision("60,00 евро/MWh (117,35 лв./MWh)", "80.00 156.47", "01.02.2026"))
         self.assertEqual((a["bulgargaz"], a["home"], b["bulgargaz"], b["home"]), (60.0, 80.0, 60.0, 80.0))
 
+    def test_refund(self):
+        rows = [{"period": "2025-12", "home": 5.5, "bulgargaz": 3.2}, {"period": "2026-12", "home": 9.0, "bulgargaz": 6.157}]
+        self.assertIn("from 9.0 cents to 8.0 cents. That is still 45% more than a year earlier", g.refund_text(rows))
+        low = [{"period": "2027-02", "home": 7.0, "bulgargaz": 4.0}]
+        self.assertIn("no refund for the month", g.refund_text(low))
+        for month in ("2026-10", "2027-04"):
+            self.assertEqual(g.refund_text([{"period": month, "home": 9.0, "bulgargaz": 6.5}]), "")
+
     def test_leva_only(self):
         a = k.parse(decision("97,79 лв./MWh (без акциз и ДДС)", "136,91  3,13", "01.11.2023"))
         self.assertEqual((a["period"], round(a["bulgargaz"]), round(a["home"])), ("2023-11", 50, 70))

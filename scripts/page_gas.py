@@ -175,6 +175,28 @@ def monthly_sentences(rows: list[dict]) -> tuple[str, list[str]]:
     return lead, rest
 
 
+# State refund decided on December 16, 2026: half of what the Bulgargaz price exceeds the reference (cents per kWh; 41.57 euros per MWh).
+REFUND = {"reference": 4.157, "share": 0.5, "first": "2026-11", "last": "2027-03", "households": 142000,
+          "url": "https://www.overgas.bg/novini/odobreni-sa-kompensatsii-za-bitovite-potrebiteli-na-priroden-gaz/"}
+
+
+def refund_text(rows: list[dict]) -> str:
+    """What the state refund does to the newest price. Empty outside the months it covers."""
+    cur = rows[-1]
+    if not REFUND["first"] <= cur["period"] <= REFUND["last"]:
+        return ""
+    text = (f"On December 16, 2026, the government decided to refund part of the increase. Homes get back half of the amount by which the "
+            f"Bulgargaz price exceeds {REFUND['reference']:.2f} cents per kilowatt-hour. The refund covers {month_name(REFUND['first'])} "
+            f"to {month_name(REFUND['last'])}, and about {REFUND['households']:,} households qualify.")
+    back = REFUND["share"] * (cur["bulgargaz"] - REFUND["reference"])
+    if back <= 0:
+        return text + f" The {month_name(cur['period'])} price is below that level, so there is no refund for the month."
+    net = cur["home"] - back
+    text += f" For {month_name(cur['period'])} it lowers the price before VAT from {cents(cur['home'])} to {cents(net)}"
+    prev = tp.at(rows, year_before(cur["period"]))
+    return text + (f". That is still {than(net, prev['home'])} a year earlier." if prev and net > prev["home"] else ".")
+
+
 def monthly_section(fmt_date) -> str:
     rows = monthly()
     if not rows:
@@ -183,6 +205,9 @@ def monthly_section(fmt_date) -> str:
     lead, rest = monthly_sentences(rows)
     got = fmt_date(json.loads(KEVR_META.read_text())["retrieved"])
     cur, first = rows[-1], rows[0]
+    refund = refund_text(rows)
+    refund_html = (f'\n    <p>{e(refund)} The price after the refund is our calculation from the terms published by '
+                   f'<a href="{REFUND["url"]}" hreflang="bg">Overgas</a> (in Bulgarian), which do not say how VAT is treated.</p>') if refund else ""
     title = f"Approved natural gas prices by month, {month_short(first['period'])} to {month_short(cur['period'])}"
     series = [{"name": "Homes, Sofia", "key": "bg", "points": [{"period": r["period"], "value": r["home"], "status": ""} for r in rows]},
               {"name": "Bulgargaz", "key": "ea", "points": [{"period": r["period"], "value": r["bulgargaz"], "status": ""} for r in rows]}]
@@ -194,10 +219,10 @@ def monthly_section(fmt_date) -> str:
     return f"""
   <section class="block" id="monthly">
     <h2>The price approved every month</h2>
-    <p>{e(lead)} {e(" ".join(rest))}</p>
+    <p>{e(lead)} {e(" ".join(rest))}</p>{refund_html}
     {embed.block("natural-gas-monthly", PATH, title,
                  '<span class="key s-bg"></span>Highest price for homes, Overgas <span class="key s-ea"></span>What suppliers pay Bulgargaz '
-                 '<span class="hint">Cents per kWh, before VAT.</span>',
+                 '<span class="hint">Cents per kWh, before VAT and before any refund.</span>',
                  chart, f"KEVR, Decision {cur['decision']} of {fmt_date(cur['decision_date'])} and earlier decisions, retrieved {got}", cur["url"])}
     <p class="note">The price for homes includes delivery through the city network, but not the charge for the national pipelines.
     Other towns have other suppliers, whose prices differ. Decisions before 2026 were in leva and are converted at the fixed
