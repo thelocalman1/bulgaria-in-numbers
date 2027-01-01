@@ -36,6 +36,7 @@ BNR = "https://bnrnews.bg/sofia/post/573746/bitovite-potrebiteli-na-gaz-shte-pol
 E_NEWS = ("https://3e-news.net/bg/a/view/75724/kevr-shte-obsydi-predlojenieto-na-bulgargaz-za-cena-na-gaza-ot-"
           "70-77-evro-m-vtch-za-januari-2027-g")
 CHASA = "https://www.24chasa.bg/biznes/article/24179751"
+BGNES = "https://www.bgnes.bg/kevr-utvardi-cena-na-prirodniq-gaz-za-m-qnuari-v-razmer-na-67-20-evro-mwh"
 PICK = 2   # the headline Pesho picked, January 1
 
 
@@ -126,14 +127,17 @@ def build(page) -> tuple[str, dict]:
     asked = (f'Bulgargaz first asked for an increase of 8.9% for January, as <a href="{E_NEWS}" hreflang="bg">3e-news</a> reported. By the end of '
              f'December gas prices in Europe had fallen, and its chief executive said that about 4.5% would be enough, according to '
              f'<a href="{CHASA}" hreflang="bg">24 Chasa</a>.')
-    jan_p = (f"KEVR approved {viz.pct_change(gas[JAN], gas[DEC]):.1f}%. The limit for homes in Sofia went up by less, "
+    jan_p = (f'KEVR asked the company for a lower price and on January 1 approved an increase of {viz.pct_change(gas[JAN], gas[DEC]):.1f}%, '
+             f'<a href="{BGNES}" hreflang="bg">BGNES</a> reported.')
+    jan2_p = (f"The limit for homes in Sofia went up by less, "
              f"{viz.pct_change(home[JAN], home[DEC]):.1f}%, because the cost of delivery stayed almost the same. It is now {eur(home[JAN])}. The refund "
              f"for January is {eur(refund(JAN))}, which brings the price to {eur(net(JAN))}.")
     town_p = (f"Every local supplier has its own limit. In {m(last)} it ranged from {eur(cheap[1])} in {cheap[0]} to {eur(dear[1])} in {dear[0]}. The "
               f"limits in Svilengrad, Gotse Delchev and Karlovo include the extra cost of supplying the gas in compressed form.")
     few_p = (f"Natural gas is a small part of how homes in Bulgaria are heated. In {share['period']} it covered {share['bg']}% of the energy "
              f"households used. The EU average was {share['eu']}%.")
-    few2_p = "The prices of electricity and district heating for homes are set separately, and the government says they will not go up before July 2027,"
+    few2_p = ("Electricity and district heating for homes have separate prices, which KEVR left unchanged on January 1. The government says they "
+              "will not go up before July 2027,")
 
     got = _date(meta["retrieved"])
     src = f"KEVR, Decision {meta['decision']} of {_date(meta['decision_date'])}"
@@ -199,7 +203,8 @@ def build(page) -> tuple[str, dict]:
   <section class="block">
     <h2>The price for January</h2>
     <div class="prose"><p>{asked}</p>
-    <p>{e(jan_p)}</p></div>
+    <p>{jan_p}</p>
+    <p>{e(jan2_p)}</p></div>
   </section>
 
   <section class="block">
