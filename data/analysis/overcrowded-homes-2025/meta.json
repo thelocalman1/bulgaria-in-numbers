@@ -1,0 +1,138 @@
+{
+ "retrieved": "2027-01-01",
+ "series": {
+  "crowded": {
+   "dataset": "ilc_lvho05a",
+   "label": "Overcrowding rate by age, sex and poverty status - total population",
+   "what": "People living in overcrowded homes, %",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&sex=T&unit=PC&age=TOTAL&sinceTimePeriod=2016&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "age_Y_LT18": {
+   "dataset": "ilc_lvho05a",
+   "label": "Overcrowding rate by age, sex and poverty status - total population",
+   "what": "People living in overcrowded homes, %, age group Y_LT18",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&sex=T&unit=PC&age=Y_LT18&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y18-64": {
+   "dataset": "ilc_lvho05a",
+   "label": "Overcrowding rate by age, sex and poverty status - total population",
+   "what": "People living in overcrowded homes, %, age group Y18-64",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&sex=T&unit=PC&age=Y18-64&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y_GE65": {
+   "dataset": "ilc_lvho05a",
+   "label": "Overcrowding rate by age, sex and poverty status - total population",
+   "what": "People living in overcrowded homes, %, age group Y_GE65",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&sex=T&unit=PC&age=Y_GE65&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "family_A2": {
+   "dataset": "ilc_lvho05b",
+   "label": "Overcrowding rate by household type - total population",
+   "what": "People living in overcrowded homes, %, household type A2",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05b?unit=PC&hhcomp=A2&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "family_A2_DCH1": {
+   "dataset": "ilc_lvho05b",
+   "label": "Overcrowding rate by household type - total population",
+   "what": "People living in overcrowded homes, %, household type A2_DCH1",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05b?unit=PC&hhcomp=A2_DCH1&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "family_A2_DCH2": {
+   "dataset": "ilc_lvho05b",
+   "label": "Overcrowding rate by household type - total population",
+   "what": "People living in overcrowded homes, %, household type A2_DCH2",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05b?unit=PC&hhcomp=A2_DCH2&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "family_A2_DCH_GE3": {
+   "dataset": "ilc_lvho05b",
+   "label": "Overcrowding rate by household type - total population",
+   "what": "People living in overcrowded homes, %, household type A2_DCH_GE3",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05b?unit=PC&hhcomp=A2_DCH_GE3&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "tenure_OWN_L": {
+   "dataset": "ilc_lvho05c",
+   "label": "Overcrowding rate by tenure status - total population",
+   "what": "People living in overcrowded homes, %, tenure OWN_L",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05c?unit=PC&tenure=OWN_L&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "tenure_OWN_NL": {
+   "dataset": "ilc_lvho05c",
+   "label": "Overcrowding rate by tenure status - total population",
+   "what": "People living in overcrowded homes, %, tenure OWN_NL",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05c?unit=PC&tenure=OWN_NL&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "tenure_RENT_MKT": {
+   "dataset": "ilc_lvho05c",
+   "label": "Overcrowding rate by tenure status - total population",
+   "what": "People living in overcrowded homes, %, tenure RENT_MKT",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05c?unit=PC&tenure=RENT_MKT&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "tenure_RENT_FR": {
+   "dataset": "ilc_lvho05c",
+   "label": "Overcrowding rate by tenure status - total population",
+   "what": "People living in overcrowded homes, %, tenure RENT_FR",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05c?unit=PC&tenure=RENT_FR&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG1": {
+   "dataset": "ilc_lvho05d",
+   "label": "Overcrowding rate by degree of urbanisation - total population",
+   "what": "People living in overcrowded homes, %, type of area DEG1",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05d?unit=PC&deg_urb=DEG1&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG2": {
+   "dataset": "ilc_lvho05d",
+   "label": "Overcrowding rate by degree of urbanisation - total population",
+   "what": "People living in overcrowded homes, %, type of area DEG2",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05d?unit=PC&deg_urb=DEG2&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG3": {
+   "dataset": "ilc_lvho05d",
+   "label": "Overcrowding rate by degree of urbanisation - total population",
+   "what": "People living in overcrowded homes, %, type of area DEG3",
+   "eurostat_updated": "2026-12-08T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05d?unit=PC&deg_urb=DEG3&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "owner": {
+   "dataset": "ilc_lvho02",
+   "label": "Distribution of population by tenure status, type of household and income group",
+   "what": "People living in a home their household owns, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=OWN&sinceTimePeriod=2016&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "mortgage": {
+   "dataset": "ilc_lvho02",
+   "label": "Distribution of population by tenure status, type of household and income group",
+   "what": "People living in an owned home with a mortgage or loan, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=OWN_L&sinceTimePeriod=2016&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "rent": {
+   "dataset": "ilc_lvho02",
+   "label": "Distribution of population by tenure status, type of household and income group",
+   "what": "People living in a home rented at market price, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=RENT_MKT&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "parents": {
+   "dataset": "ilc_lvps08",
+   "label": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+   "what": "People aged 25 to 34 who live with their parents, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps08?age=Y25-34&sex=T&unit=PC&sinceTimePeriod=2016&geo=BG&geo=EU27_2020&lang=EN"
+  }
+ }
+}
