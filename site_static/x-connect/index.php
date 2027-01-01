@@ -75,7 +75,7 @@ $dir = xc_dir();
 $app = $dir ? xc_read("$dir/x-app.json") : [];
 if (empty($app['client_id']) || empty($app['client_secret'])) {
     xc_page('Not ready', '<p>The X app keys have not reached the server yet. Add the X_CLIENT_ID and '
-        . 'X_CLIENT_SECRET secrets on GitHub and let the daily update run once.</p>');
+        . 'X_CLIENT_SECRET secrets and let the daily update run once.</p>');
 }
 $pending_file = "$dir/x-pending.json";
 

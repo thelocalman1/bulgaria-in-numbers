@@ -146,8 +146,8 @@ def page_html(page) -> dict[str, str]:
     {nav.icon("server", "ico", 28)}
     <h2>What the money pays for</h2>
     <p>The site has no ads and no paywall, and it is run by one person in their spare time.
-    Donations cover the web hosting and the domain, and the rest buys time to add new topics, such
-    as electricity prices, the state budget and regional figures.</p>
+    Donations cover the web hosting and the domain, and the rest buys time to add new topics and
+    to write more articles.</p>
   </section>
   <section class="support-card">
     {nav.icon("shield-check", "ico", 28)}

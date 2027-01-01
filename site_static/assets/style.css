@@ -435,8 +435,8 @@ table { max-width: none; }
 .follow-label { margin: 28px 0 0; font: 600 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
 .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 0; }
 /* One row on desktop, with the social icons at its right end. */
-@media (min-width: 1080px) { .foot-links { flex-wrap: nowrap; gap: 0 18px; white-space: nowrap; }
-  .foot-links .social-icons { gap: 14px; } }
+@media (min-width: 1080px) { .foot-links { flex-wrap: nowrap; gap: 0 14px; white-space: nowrap; }
+  .foot-links .social-icons { gap: 12px; } }
 .site-foot .cookie-settings { color: var(--ink-2); text-decoration: none; font-size: 14px; }
 
 /* Homepage: intro, then the latest figure for every page grouped by topic. */
@@ -1142,3 +1142,7 @@ tr.total th, tr.total td { font-weight: 600; }
 .nl-label { display: block; font: 400 13px/1.4 var(--sans); color: var(--ink-2); }
 .nl-sample > p, .nl-note { max-width: 44em; }
 @media (prefers-reduced-motion: reduce) { .nl-sample li a { transition: none; } }
+
+/* For journalists: the example embed and the lines to copy. */
+.embed-example { display: block; border: 0; max-width: 800px; margin: 20px 0; }
+.copy-box { margin: 16px 0 24px; }

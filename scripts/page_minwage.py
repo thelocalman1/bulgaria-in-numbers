@@ -181,7 +181,7 @@ def parts(fmt_date, wage: dict | None, quarter_months, today: date | None = None
       <dt>Updated by Eurostat</dt><dd>{fmt_date(meta.get('eurostat_updated', ''))}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}, <a href="{e(meta['query_url'])}">API query</a></dd>
     </dl>
-    <p>The decree amounts are the only figures on this site that are kept by hand, because Eurostat
+    <p>The decree amounts are entered by hand, because Eurostat
     adds a new year only after it has started. Each one is checked by code against Eurostat once
     Eurostat covers that period, and the update stops if they differ by more than one euro.
     Eurostat rounds to whole euros, so its figure for {cur['effective_from'][:4]} can differ by a few
