@@ -11,6 +11,7 @@ import json
 import embed
 import nav
 import ranks
+import road_police
 import road_report
 import viz
 from chart import line_chart
@@ -223,7 +224,9 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </div>
   </section>"""
 
-    mvr_years = report = report_row = ""
+    mvr_years = report = report_row = police = police_row = ""
+    if road_police.available():
+        police, police_row = road_police.sections(PATH), road_police.source_row(fmt_date)
     fy = full_years(ytd)
     if road_report.available():
         by_report, rm = road_report.load()
@@ -317,6 +320,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
   </section>
 {report}
 {who_block}
+{police}
 {mvr_years}
   <section class="block two">
     <div>
@@ -354,6 +358,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <dt>Who died</dt><dd><a href="{BROWSER.format(pm['dataset'])}">{e(pm.get('dataset_label') or 'Persons killed in road accidents')}</a>, code {e(pm['dataset'])}, both sexes, number. Updated by Eurostat {fmt_date(pm.get('eurostat_updated', ''))}. <a href="{e(pm['query_url'])}">API query</a></dd>
       {mvr_dd}
       {report_row}
+      {police_row}
       <dt>Latest period</dt><dd>{y} for EU comparisons{f"; {month_long(run['period'])} {run['period'][:4]} for the Ministry of Interior's running count" if run else ""}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>

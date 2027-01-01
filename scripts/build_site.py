@@ -271,7 +271,7 @@ NEW_CSV = {
              ("road_deaths_bulgaria_by_person.csv", "road-deaths-bulgaria-by-person.csv"),
              ("mvr_road_monthly.csv", "road-accidents-mvr-monthly.csv"),
              ("mvr_road_year_to_date.csv", "road-accidents-mvr-year-to-date.csv"),
-             ("../road-nsi/road-nsi.csv", "road-accidents-nsi.csv")],
+             ("../road-nsi/road-nsi.csv", "road-accidents-nsi.csv"), ("../road-police/road-police.csv", "road-police.csv")],
     "crime": [("mvr_crimes_by_year.csv", "crime-mvr-by-year.csv"), ("mvr_crimes_by_kind.csv", "crime-mvr-by-kind.csv"),
               ("mvr_crimes_by_province.csv", "crime-mvr-by-province.csv"),
               ("mvr_crimes_monthly.csv", "crime-mvr-monthly.csv"), ("recorded_offences_eu.csv", "crime-eu.csv"),

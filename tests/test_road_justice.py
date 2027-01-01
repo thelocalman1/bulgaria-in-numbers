@@ -7,7 +7,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import fetch_justice as fj  # noqa: E402
 import fetch_road_nsi as fr  # noqa: E402
+import fetch_road_police as fp  # noqa: E402
 import justice as ju  # noqa: E402
+import road_police as rp  # noqa: E402
 import road_report as rr  # noqa: E402
 
 
@@ -41,6 +43,36 @@ class RoadReport(unittest.TestCase):
         self.assertEqual(len(rates), 28)
         new = [{"period": "2099-12", "accidents": 1.0, "killed": 2.0, "injured": 3.0}]
         self.assertIn('<th scope="row">2099</th><td>1</td><td>2</td><td>3</td><td>n/a</td>', rr.whole_years(new))
+
+
+class RoadPolice(unittest.TestCase):
+    TABLE = """ до м. ноември 2030 г.    1 010   900   8   993   110
+ до м. ноември 2029 г.    568   423   4   461   145
+ Разпределение на ПТП по ОДМВР
+ СОФИЙСКА   10   8   0   11
+ СОФИЯ    1000   26   1   26
+ ОБЩО   1010   900   8   993"""
+
+    def test_scooter_table(self):
+        now, was = fp.parse_scooters(self.TABLE, 2030)
+        self.assertEqual((now["scooters", "Accidents"], now["scooters", "Injured"], was["scooters", "Killed"]), (1010, 993, 4))
+        self.assertEqual(now["scooters by province", "Sofia province"], 10)
+
+    def test_scooter_provinces_must_add_up(self):
+        with self.assertRaises(fp.ValidationError):
+            fp.parse_scooters(self.TABLE.replace("СОФИЙСКА   10", "СОФИЙСКА   11"), 2030)
+
+    def test_missing_fine_stops(self):
+        with self.assertRaises(fp.ValidationError):
+            fp.parse_checks("- 1 484 263 издадени електронни фиша за скорост;")
+
+    def test_reports_to_read(self):
+        docs = dict.fromkeys([(2030, 11), (2030, 10), (2029, 12), (2029, 11), (2029, 10), (2021, 12)], "x")
+        self.assertEqual(fp.wanted(docs, 2022), [(2029, 11), (2029, 12), (2030, 11)])
+
+    def test_periods(self):
+        self.assertEqual([rp.period(p) for p in ("2030-01", "2030-11", "2030-12")], ["January 2030", "January to November 2030", "2030"])
+        self.assertEqual(rp.heads("x", "2030-11"), ["x", "Jan to Nov 2030", "Jan to Nov 2029"])
 
 
 class Justice(unittest.TestCase):

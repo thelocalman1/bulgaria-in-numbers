@@ -333,6 +333,22 @@ def speeding_deaths():
             "/road-safety/")
 
 
+def _police(table: str, key: str, name: str, label: str):
+    import road_police as rp
+    rows, m = rp.load(), json.loads(rp.META_PATH.read_text())
+    p = m["latest"][table]
+    return ("safety", name, whole(rp.values(rows, table, p)[key]), f"{label}, {rp.period(p)}",
+            {"label": "Ministry of Interior (MVR), Road Police", "url": m["pages"][table], "retrieved": m["retrieved"]}, "/road-safety/")
+
+
+def drunk_drivers():
+    return _police("checks", "drunk", "Drunk drivers caught", "Drivers caught with 0.5 per mille of alcohol or more")
+
+
+def scooter_accidents():
+    return _police("scooters", "Accidents", "Electric scooter accidents", "Accidents with electric scooters and similar vehicles")
+
+
 def _convicted(table: str, name: str, label: str, file: str):
     import justice
     by, m = justice.load()
@@ -710,7 +726,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, core_infla
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, speeding_deaths, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 

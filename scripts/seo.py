@@ -233,7 +233,7 @@ DATASETS = {
         "sources": [(EUROSTAT, "sdg_11_40"), (EUROSTAT, "tran_sf_roadus"),
                     (MVR, "https://www.mvr.bg/opp/"), (NSI, "https://www.nsi.bg/en/statistical-data/423")],
         "csv": ["road-deaths.csv", "road-deaths-bulgaria-by-person.csv", "road-accidents-mvr-monthly.csv",
-                "road-accidents-nsi.csv"],
+                "road-accidents-nsi.csv", "road-police.csv"],
         "chart": "road-deaths",
     },
     "/crime/": {
