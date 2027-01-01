@@ -42,3 +42,5 @@ date,id,path,page,text
 2026-12-30,producer,/producer-prices/,Producer prices,"What industrial and service companies in Bulgaria charge, by branch, from NSI, with producer price changes in every EU country from Eurostat."
 2026-12-30,emissions,/climate-and-emissions/,Climate and emissions,"Greenhouse gas emissions of Bulgaria by source since 1990, emissions per person in every EU country, cooling and heating degree days, and losses from extreme weather, from Eurostat."
 2026-12-30,quality,/quality-of-life/,Quality of life,"Satisfaction with life, trust in other people, healthy life years, how independent courts are seen to be and the Corruption Perceptions Index for Bulgaria and every EU country, from Eurostat."
+2027-01-01,gas,/natural-gas-prices/,Natural gas prices,"What homes and businesses in Bulgaria pay for natural gas since 2007, what the price is made of, and prices in every EU country with data, from Eurostat."
+2027-01-01,housing,/housing-conditions/,Housing conditions,"Overcrowded homes, owners and tenants, housing costs, damp and cold homes, and young adults living with their parents in Bulgaria and every EU country, from Eurostat."
