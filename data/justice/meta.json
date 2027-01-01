@@ -1,0 +1,48 @@
+{
+  "institution": "National Statistical Institute (NSI)",
+  "page": "https://www.nsi.bg/en/statistical-data/152",
+  "latest": "2025",
+  "files": {
+    "JST_1.1_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/JST_1.1_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/160/515",
+      "file_last_modified": "Wed, 01 Jul 2026 08:09:54 GMT"
+    },
+    "JST_3.2_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/JST_3.2_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/158/507",
+      "file_last_modified": "Tue, 07 Jul 2026 11:06:02 GMT"
+    },
+    "JST_3.3_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/JST_3.3_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/158/506",
+      "file_last_modified": "Wed, 01 Jul 2026 08:20:56 GMT"
+    },
+    "JST_3.6_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/JST_3.6_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/158/503",
+      "file_last_modified": "Tue, 30 Jun 2026 14:34:20 GMT"
+    },
+    "JST_3.7_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/JST_3.7_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/158/502",
+      "file_last_modified": "Tue, 30 Jun 2026 14:34:42 GMT"
+    },
+    "PRP_1_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/PRP_1_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/155/499",
+      "file_last_modified": "Thu, 23 Apr 2026 13:27:47 GMT"
+    },
+    "PRP_2_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/PRP_2_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/155/498",
+      "file_last_modified": "Thu, 23 Apr 2026 12:40:06 GMT"
+    },
+    "PRP_5_en.xlsx": {
+      "url": "https://www.nsi.bg/sites/default/files/files/data/timeseries/PRP_5_en.xlsx",
+      "page": "https://www.nsi.bg/en/statistical-data/155/495",
+      "file_last_modified": "Mon, 19 May 2025 08:33:17 GMT"
+    }
+  },
+  "retrieved": "2027-01-01"
+}

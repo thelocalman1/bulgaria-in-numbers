@@ -1,0 +1,697 @@
+year,table,key,accidents,killed,injured
+2020,cause,Driver,5562,439,6965
+2020,cause,Other cause,84,19,92
+2020,cause,Passenger,3,0,3
+2020,cause,Pedestrian,43,4,40
+2020,cause,Road conditions,12,1,13
+2020,cause,Technical fault,6,0,8
+2020,cause,Total,5710,463,7121
+2020,drunk driver,Total,331,21,434
+2020,province,Blagoevgrad,249,15,320
+2020,province,Burgas,367,26,432
+2020,province,Dobrich,107,18,134
+2020,province,Gabrovo,107,9,123
+2020,province,Haskovo,257,14,344
+2020,province,Kardzhali,99,6,128
+2020,province,Kyustendil,74,7,82
+2020,province,Lovech,161,17,235
+2020,province,Montana,133,13,178
+2020,province,Pazardzhik,215,16,282
+2020,province,Pernik,55,3,62
+2020,province,Pleven,208,13,254
+2020,province,Plovdiv,701,38,881
+2020,province,Razgrad,112,14,129
+2020,province,Ruse,285,14,369
+2020,province,Shumen,116,10,135
+2020,province,Silistra,76,12,94
+2020,province,Sliven,91,23,108
+2020,province,Smolyan,82,4,116
+2020,province,Sofia city,622,35,747
+2020,province,Sofia province,149,34,178
+2020,province,Stara Zagora,304,31,355
+2020,province,Targovishte,56,10,58
+2020,province,Total,5710,463,7121
+2020,province,Varna,569,29,702
+2020,province,Veliko Tarnovo,218,14,281
+2020,province,Vidin,95,14,124
+2020,province,Vratsa,155,14,209
+2020,province,Yambol,47,10,61
+2020,road,Farm road,1,0,2
+2020,road,First-class road,523,99,702
+2020,road,Forest road,1,0,1
+2020,road,Motorway,207,35,307
+2020,road,Municipal road,366,42,510
+2020,road,Off the road network,13,0,13
+2020,road,Second-class road,478,65,710
+2020,road,Third-class road,559,78,768
+2020,road,Total,2148,319,3013
+2020,severity,Badly injured,,,1556
+2020,severity,Lightly injured,,,5565
+2020,violation,Entering oncoming traffic,251,45,422
+2020,violation,Improper maneuver,1221,87,1527
+2020,violation,Improper overtaking,106,9,152
+2020,violation,Not giving way to a pedestrian,631,23,646
+2020,violation,Not giving way to another vehicle,782,33,1074
+2020,violation,Other violation,810,66,896
+2020,violation,Speeding or driving too fast for the conditions,1517,158,1932
+2020,violation,Total,5409,427,6782
+2021,age,10 to 14,,9,313
+2021,age,15 to 17,,23,320
+2021,age,18 to 20,,27,644
+2021,age,21 to 24,,32,577
+2021,age,25 to 64,,311,4298
+2021,age,6 to 9,,7,156
+2021,age,65 and over,,143,1122
+2021,age,Under 6,,9,179
+2021,cause,Driver,5945,548,7464
+2021,cause,Other cause,76,8,85
+2021,cause,Passenger,7,0,7
+2021,cause,Pedestrian,37,5,34
+2021,cause,Road conditions,10,0,12
+2021,cause,Technical fault,5,0,7
+2021,cause,Total,6080,561,7609
+2021,drunk driver,Total,304,15,364
+2021,hour,00-02,185,20,242
+2021,hour,02-04,107,63,140
+2021,hour,04-06,111,23,137
+2021,hour,06-08,388,49,480
+2021,hour,08-10,582,45,706
+2021,hour,10-12,710,59,842
+2021,hour,12-14,750,40,931
+2021,hour,14-16,740,50,921
+2021,hour,16-18,1005,68,1275
+2021,hour,18-20,766,61,964
+2021,hour,20-22,451,47,580
+2021,hour,22-24,285,36,391
+2021,kind,Angled collision,475,26,705
+2021,kind,Animal hit,31,2,35
+2021,kind,Child on skates or a sled hit,9,0,10
+2021,kind,Collision with a train,7,2,8
+2021,kind,Cyclist hit,273,14,266
+2021,kind,Embankment hit,113,8,127
+2021,kind,Guardrail hit,178,59,226
+2021,kind,Head-on collision,365,104,680
+2021,kind,Horse cart hit,31,3,48
+2021,kind,Obstacle on the road hit,22,1,24
+2021,kind,Other,306,24,347
+2021,kind,Parked vehicle hit,110,4,125
+2021,kind,Passenger fell,98,3,101
+2021,kind,Pedestrian hit,1419,92,1408
+2021,kind,Pole hit,119,16,143
+2021,kind,Rear-end collision,487,15,694
+2021,kind,Road worker hit,8,2,8
+2021,kind,Roadside structure hit,226,24,274
+2021,kind,Side collision,795,53,1082
+2021,kind,Stopped vehicle hit,140,5,170
+2021,kind,Total,6080,561,7609
+2021,kind,Tree hit,361,63,465
+2021,kind,Vehicle overturned off the road,398,34,528
+2021,kind,Vehicle overturned on the road,109,7,135
+2021,month,01,380,28,473
+2021,month,02,314,24,389
+2021,month,03,362,20,449
+2021,month,04,389,23,496
+2021,month,05,548,56,665
+2021,month,06,514,49,634
+2021,month,07,690,66,843
+2021,month,08,704,58,882
+2021,month,09,580,42,780
+2021,month,10,575,52,750
+2021,month,11,467,100,572
+2021,month,12,557,43,676
+2021,person,Drivers,,295,3599
+2021,person,Passengers,,170,2551
+2021,person,Pedestrians,,94,1449
+2021,place,In towns and villages,3751,164,4332
+2021,place,Outside towns and villages,2329,397,3277
+2021,province,Blagoevgrad,274,14,390
+2021,province,Burgas,396,28,538
+2021,province,Dobrich,123,13,158
+2021,province,Gabrovo,71,7,73
+2021,province,Haskovo,260,21,326
+2021,province,Kardzhali,129,4,161
+2021,province,Kyustendil,91,3,115
+2021,province,Lovech,205,29,280
+2021,province,Montana,161,15,207
+2021,province,Pazardzhik,210,25,258
+2021,province,Pernik,62,54,72
+2021,province,Pleven,226,23,276
+2021,province,Plovdiv,731,34,934
+2021,province,Razgrad,106,10,134
+2021,province,Ruse,300,23,372
+2021,province,Shumen,147,18,177
+2021,province,Silistra,98,9,130
+2021,province,Sliven,137,13,169
+2021,province,Smolyan,78,2,101
+2021,province,Sofia city,649,52,741
+2021,province,Sofia province,155,34,153
+2021,province,Stara Zagora,358,27,453
+2021,province,Targovishte,44,8,54
+2021,province,Total,6080,561,7609
+2021,province,Varna,550,22,686
+2021,province,Veliko Tarnovo,218,30,265
+2021,province,Vidin,71,6,86
+2021,province,Vratsa,183,23,248
+2021,province,Yambol,47,14,52
+2021,road,Farm road,2,0,2
+2021,road,First-class road,601,122,847
+2021,road,Forest road,7,0,8
+2021,road,Motorway,209,75,303
+2021,road,Municipal road,372,46,499
+2021,road,Off the road network,12,0,14
+2021,road,Second-class road,534,76,763
+2021,road,Third-class road,592,78,841
+2021,road,Total,2329,397,3277
+2021,severity,Badly injured,,,1458
+2021,severity,Lightly injured,,,6151
+2021,sex,Men,,417,4451
+2021,sex,Women,,144,3158
+2021,violation,Alcohol,64,3,74
+2021,violation,Drugs,9,2,11
+2021,violation,Entering oncoming traffic,313,67,540
+2021,violation,Improper maneuver,1342,102,1711
+2021,violation,Improper overtaking,108,20,168
+2021,violation,Not giving way to a pedestrian,729,21,748
+2021,violation,Not giving way to another vehicle,780,29,1055
+2021,violation,Other violation,912,154,987
+2021,violation,Speeding or driving too fast for the conditions,1575,136,2043
+2021,violation,Total,5791,532,7278
+2021,weekday,Friday,981,77,1210
+2021,weekday,Monday,966,80,1218
+2021,weekday,Saturday,790,67,1037
+2021,weekday,Sunday,733,89,960
+2021,weekday,Thursday,907,60,1133
+2021,weekday,Tuesday,889,123,1044
+2021,weekday,Wednesday,814,65,1007
+2022,age,10 to 14,,8,380
+2022,age,15 to 17,,17,370
+2022,age,18 to 20,,20,696
+2022,age,21 to 24,,25,572
+2022,age,25 to 64,,314,4632
+2022,age,6 to 9,,2,214
+2022,age,65 and over,,143,1374
+2022,age,Under 6,,2,184
+2022,cause,Driver,6470,514,8270
+2022,cause,Other cause,76,11,90
+2022,cause,Passenger,3,0,3
+2022,cause,Pedestrian,51,6,46
+2022,cause,Road conditions,6,0,7
+2022,cause,Technical fault,3,0,6
+2022,cause,Total,6609,531,8422
+2022,drunk driver,Total,309,23,403
+2022,hour,00-02,173,20,254
+2022,hour,02-04,113,11,161
+2022,hour,04-06,121,21,172
+2022,hour,06-08,427,42,561
+2022,hour,08-10,664,42,792
+2022,hour,10-12,842,49,1031
+2022,hour,12-14,831,52,1037
+2022,hour,14-16,813,75,1053
+2022,hour,16-18,1020,63,1271
+2022,hour,18-20,811,67,1026
+2022,hour,20-22,462,51,589
+2022,hour,22-24,332,38,475
+2022,kind,Angled collision,527,32,762
+2022,kind,Animal hit,23,1,27
+2022,kind,Child on skates or a sled hit,7,0,7
+2022,kind,Collision with a train,7,3,5
+2022,kind,Cyclist hit,319,16,308
+2022,kind,Embankment hit,123,7,162
+2022,kind,Guardrail hit,164,11,208
+2022,kind,Head-on collision,411,99,744
+2022,kind,Horse cart hit,33,2,45
+2022,kind,Obstacle on the road hit,29,2,32
+2022,kind,Other,462,33,531
+2022,kind,Parked vehicle hit,103,5,122
+2022,kind,Passenger fell,130,0,135
+2022,kind,Pedestrian hit,1533,89,1519
+2022,kind,Pole hit,118,17,151
+2022,kind,Rear-end collision,522,18,712
+2022,kind,Road worker hit,11,0,12
+2022,kind,Roadside structure hit,287,29,348
+2022,kind,Side collision,778,58,1126
+2022,kind,Stopped vehicle hit,154,11,213
+2022,kind,Total,6609,531,8422
+2022,kind,Tree hit,354,57,486
+2022,kind,Vehicle overturned off the road,391,36,612
+2022,kind,Vehicle overturned on the road,123,5,155
+2022,month,01,406,34,492
+2022,month,02,387,28,489
+2022,month,03,370,34,476
+2022,month,04,482,46,582
+2022,month,05,596,37,735
+2022,month,06,617,44,772
+2022,month,07,706,59,911
+2022,month,08,698,55,964
+2022,month,09,599,39,764
+2022,month,10,643,46,827
+2022,month,11,600,63,761
+2022,month,12,505,46,649
+2022,person,Drivers,,291,3975
+2022,person,Passengers,,146,2855
+2022,person,Pedestrians,,94,1579
+2022,place,In towns and villages,4184,170,4869
+2022,place,Outside towns and villages,2425,361,3553
+2022,province,Blagoevgrad,295,23,390
+2022,province,Burgas,445,32,556
+2022,province,Dobrich,132,15,168
+2022,province,Gabrovo,104,7,114
+2022,province,Haskovo,226,11,354
+2022,province,Kardzhali,118,9,147
+2022,province,Kyustendil,88,10,123
+2022,province,Lovech,228,18,335
+2022,province,Montana,201,13,257
+2022,province,Pazardzhik,247,20,313
+2022,province,Pernik,69,16,72
+2022,province,Pleven,249,22,325
+2022,province,Plovdiv,802,47,1014
+2022,province,Razgrad,121,11,156
+2022,province,Ruse,353,29,455
+2022,province,Shumen,121,11,137
+2022,province,Silistra,99,13,129
+2022,province,Sliven,138,21,162
+2022,province,Smolyan,79,3,93
+2022,province,Sofia city,711,43,845
+2022,province,Sofia province,132,26,148
+2022,province,Stara Zagora,340,34,446
+2022,province,Targovishte,91,7,112
+2022,province,Total,6609,531,8422
+2022,province,Varna,634,27,786
+2022,province,Veliko Tarnovo,252,28,351
+2022,province,Vidin,88,4,118
+2022,province,Vratsa,193,24,261
+2022,province,Yambol,53,7,55
+2022,road,Farm road,1,0,1
+2022,road,First-class road,656,115,936
+2022,road,Forest road,3,0,3
+2022,road,Motorway,202,32,314
+2022,road,Municipal road,359,42,466
+2022,road,Off the road network,6,0,9
+2022,road,Second-class road,596,88,961
+2022,road,Third-class road,602,84,863
+2022,road,Total,2425,361,3553
+2022,severity,Badly injured,,,1766
+2022,severity,Lightly injured,,,6656
+2022,sex,Men,,393,4959
+2022,sex,Women,,138,3463
+2022,violation,Alcohol,83,7,97
+2022,violation,Drugs,18,2,20
+2022,violation,Entering oncoming traffic,314,66,513
+2022,violation,Improper maneuver,1566,118,2074
+2022,violation,Improper overtaking,114,28,158
+2022,violation,Not giving way to a pedestrian,749,20,775
+2022,violation,Not giving way to another vehicle,834,21,1160
+2022,violation,Other violation,998,106,1106
+2022,violation,Speeding or driving too fast for the conditions,1602,119,2161
+2022,violation,Total,6278,487,8064
+2022,weekday,Friday,1096,72,1390
+2022,weekday,Monday,1012,81,1270
+2022,weekday,Saturday,908,94,1212
+2022,weekday,Sunday,766,82,1123
+2022,weekday,Thursday,964,71,1175
+2022,weekday,Tuesday,951,71,1142
+2022,weekday,Wednesday,912,60,1110
+2023,age,10 to 14,,10,396
+2023,age,15 to 17,,14,453
+2023,age,18 to 20,,29,806
+2023,age,21 to 24,,37,694
+2023,age,25 to 64,,292,4895
+2023,age,6 to 9,,2,252
+2023,age,65 and over,,138,1381
+2023,age,Under 6,,3,224
+2023,cause,Driver,6851,504,8944
+2023,cause,Other cause,81,16,96
+2023,cause,Passenger,1,0,1
+2023,cause,Pedestrian,51,5,48
+2023,cause,Road conditions,6,0,9
+2023,cause,Technical fault,3,0,3
+2023,cause,Total,6993,525,9101
+2023,drunk driver,Total,342,17,427
+2023,hour,00-02,201,38,304
+2023,hour,02-04,102,14,140
+2023,hour,04-06,113,14,181
+2023,hour,06-08,435,21,541
+2023,hour,08-10,719,45,900
+2023,hour,10-12,843,50,1047
+2023,hour,12-14,903,59,1139
+2023,hour,14-16,866,52,1152
+2023,hour,16-18,1050,72,1378
+2023,hour,18-20,879,65,1089
+2023,hour,20-22,514,62,682
+2023,hour,22-24,368,33,548
+2023,kind,Angled collision,539,22,775
+2023,kind,Animal hit,34,0,39
+2023,kind,Child on skates or a sled hit,6,0,7
+2023,kind,Collision with a train,12,5,11
+2023,kind,Cyclist hit,305,13,303
+2023,kind,Embankment hit,122,3,163
+2023,kind,Guardrail hit,194,13,289
+2023,kind,Head-on collision,374,105,766
+2023,kind,Horse cart hit,32,6,51
+2023,kind,Obstacle on the road hit,24,0,30
+2023,kind,Other,426,16,491
+2023,kind,Parked vehicle hit,108,1,130
+2023,kind,Passenger fell,168,2,173
+2023,kind,Pedestrian hit,1623,96,1615
+2023,kind,Pole hit,119,10,181
+2023,kind,Rear-end collision,568,26,823
+2023,kind,Road worker hit,15,0,15
+2023,kind,Roadside structure hit,254,15,351
+2023,kind,Side collision,941,71,1326
+2023,kind,Stopped vehicle hit,159,12,224
+2023,kind,Total,6993,525,9101
+2023,kind,Tree hit,374,62,493
+2023,kind,Vehicle overturned off the road,460,42,690
+2023,kind,Vehicle overturned on the road,136,5,155
+2023,month,01,466,36,592
+2023,month,02,376,36,511
+2023,month,03,494,35,658
+2023,month,04,446,32,586
+2023,month,05,591,54,812
+2023,month,06,637,35,824
+2023,month,07,747,59,985
+2023,month,08,773,61,993
+2023,month,09,667,50,854
+2023,month,10,655,55,829
+2023,month,11,578,39,732
+2023,month,12,563,33,725
+2023,person,Drivers,,282,4118
+2023,person,Passengers,,146,3267
+2023,person,Pedestrians,,97,1700
+2023,place,In towns and villages,4342,144,5065
+2023,place,Outside towns and villages,2651,381,4036
+2023,province,Blagoevgrad,313,26,435
+2023,province,Burgas,450,29,595
+2023,province,Dobrich,143,10,193
+2023,province,Gabrovo,116,13,146
+2023,province,Haskovo,240,15,308
+2023,province,Kardzhali,159,13,216
+2023,province,Kyustendil,94,6,137
+2023,province,Lovech,222,27,321
+2023,province,Montana,202,13,291
+2023,province,Pazardzhik,251,19,347
+2023,province,Pernik,77,3,82
+2023,province,Pleven,274,32,360
+2023,province,Plovdiv,838,39,1092
+2023,province,Razgrad,144,9,195
+2023,province,Ruse,353,21,427
+2023,province,Shumen,149,15,175
+2023,province,Silistra,72,8,94
+2023,province,Sliven,140,23,184
+2023,province,Smolyan,80,2,102
+2023,province,Sofia city,751,42,880
+2023,province,Sofia province,131,20,188
+2023,province,Stara Zagora,362,25,506
+2023,province,Targovishte,100,14,136
+2023,province,Total,6993,525,9101
+2023,province,Varna,703,30,845
+2023,province,Veliko Tarnovo,282,22,379
+2023,province,Vidin,78,16,104
+2023,province,Vratsa,195,22,267
+2023,province,Yambol,74,11,96
+2023,road,Farm road,0,0,0
+2023,road,First-class road,675,136,1056
+2023,road,Forest road,2,0,2
+2023,road,Motorway,257,25,421
+2023,road,Municipal road,406,41,585
+2023,road,Off the road network,11,1,14
+2023,road,Second-class road,620,93,944
+2023,road,Third-class road,680,85,1014
+2023,road,Total,2651,381,4036
+2023,severity,Badly injured,,,1794
+2023,severity,Lightly injured,,,7307
+2023,sex,Men,,413,5340
+2023,sex,Women,,112,3761
+2023,violation,Alcohol,83,4,102
+2023,violation,Drugs,21,2,22
+2023,violation,Entering oncoming traffic,338,74,647
+2023,violation,Improper maneuver,1671,85,2157
+2023,violation,Improper overtaking,112,9,165
+2023,violation,Not giving way to a pedestrian,800,25,819
+2023,violation,Not giving way to another vehicle,863,26,1180
+2023,violation,Other violation,1004,77,1130
+2023,violation,Speeding or driving too fast for the conditions,1715,157,2468
+2023,violation,Total,6607,459,8690
+2023,weekday,Friday,1089,82,1416
+2023,weekday,Monday,1062,86,1364
+2023,weekday,Saturday,996,90,1357
+2023,weekday,Sunday,814,66,1149
+2023,weekday,Thursday,1032,67,1305
+2023,weekday,Tuesday,975,65,1197
+2023,weekday,Wednesday,1025,69,1313
+2024,age,10 to 14,,3,391
+2024,age,15 to 17,,5,469
+2024,age,18 to 20,,29,742
+2024,age,21 to 24,,20,642
+2024,age,25 to 64,,263,4869
+2024,age,6 to 9,,3,197
+2024,age,65 and over,,153,1544
+2024,age,Under 6,,2,200
+2024,cause,Driver,6827,433,8671
+2024,cause,Other cause,221,32,259
+2024,cause,Passenger,7,0,8
+2024,cause,Pedestrian,102,11,96
+2024,cause,Road conditions,11,0,16
+2024,cause,Technical fault,5,2,4
+2024,cause,Total,7173,478,9054
+2024,drunk driver,Total,288,11,355
+2024,hour,00-02,221,22,292
+2024,hour,02-04,107,12,148
+2024,hour,04-06,86,6,115
+2024,hour,06-08,424,42,525
+2024,hour,08-10,727,42,868
+2024,hour,10-12,956,60,1151
+2024,hour,12-14,914,52,1184
+2024,hour,14-16,880,49,1110
+2024,hour,16-18,1124,73,1400
+2024,hour,18-20,864,54,1102
+2024,hour,20-22,519,32,685
+2024,hour,22-24,351,34,474
+2024,kind,Angled collision,654,46,906
+2024,kind,Animal hit,27,3,36
+2024,kind,Child on skates or a sled hit,6,0,7
+2024,kind,Collision with a train,10,1,11
+2024,kind,Cyclist hit,280,15,278
+2024,kind,Embankment hit,152,5,190
+2024,kind,Guardrail hit,205,15,235
+2024,kind,Head-on collision,421,93,904
+2024,kind,Horse cart hit,22,3,35
+2024,kind,Obstacle on the road hit,49,1,64
+2024,kind,Other,329,21,377
+2024,kind,Parked vehicle hit,102,6,121
+2024,kind,Passenger fell,164,1,173
+2024,kind,Pedestrian hit,1621,104,1597
+2024,kind,Pole hit,108,6,145
+2024,kind,Rear-end collision,578,17,805
+2024,kind,Road worker hit,12,0,13
+2024,kind,Roadside structure hit,307,18,385
+2024,kind,Side collision,928,40,1279
+2024,kind,Stopped vehicle hit,161,3,203
+2024,kind,Total,7173,478,9054
+2024,kind,Tree hit,393,40,477
+2024,kind,Vehicle overturned off the road,459,35,612
+2024,kind,Vehicle overturned on the road,185,5,201
+2024,month,01,508,30,637
+2024,month,02,437,21,526
+2024,month,03,521,31,664
+2024,month,04,550,27,668
+2024,month,05,507,34,655
+2024,month,06,717,54,848
+2024,month,07,771,53,967
+2024,month,08,766,47,1018
+2024,month,09,638,38,849
+2024,month,10,624,36,777
+2024,month,11,605,61,763
+2024,month,12,529,46,682
+2024,person,Drivers,,273,4463
+2024,person,Passengers,,94,2933
+2024,person,Pedestrians,,111,1643
+2024,place,In towns and villages,4471,150,5107
+2024,place,Outside towns and villages,2702,328,3947
+2024,province,Blagoevgrad,277,10,346
+2024,province,Burgas,485,26,600
+2024,province,Dobrich,136,15,171
+2024,province,Gabrovo,72,2,93
+2024,province,Haskovo,290,17,373
+2024,province,Kardzhali,172,11,235
+2024,province,Kyustendil,124,8,148
+2024,province,Lovech,284,36,419
+2024,province,Montana,221,17,301
+2024,province,Pazardzhik,263,17,355
+2024,province,Pernik,82,6,95
+2024,province,Pleven,284,26,367
+2024,province,Plovdiv,596,57,727
+2024,province,Razgrad,140,6,178
+2024,province,Ruse,388,19,497
+2024,province,Shumen,162,11,183
+2024,province,Silistra,70,6,77
+2024,province,Sliven,141,13,170
+2024,province,Smolyan,98,3,124
+2024,province,Sofia city,747,34,885
+2024,province,Sofia province,162,23,194
+2024,province,Stara Zagora,389,27,516
+2024,province,Targovishte,106,13,136
+2024,province,Total,7173,478,9054
+2024,province,Varna,826,30,1019
+2024,province,Veliko Tarnovo,294,18,384
+2024,province,Vidin,103,4,134
+2024,province,Vratsa,209,14,266
+2024,province,Yambol,52,9,61
+2024,road,Farm road,2,0,2
+2024,road,First-class road,706,108,1045
+2024,road,Forest road,3,0,4
+2024,road,Motorway,265,32,382
+2024,road,Municipal road,381,44,518
+2024,road,Off the road network,14,0,19
+2024,road,Second-class road,614,76,928
+2024,road,Third-class road,717,68,1049
+2024,road,Total,2702,328,3947
+2024,severity,Badly injured,,,1888
+2024,severity,Lightly injured,,,7166
+2024,sex,Men,,366,5313
+2024,sex,Women,,112,3741
+2024,violation,Alcohol,68,2,82
+2024,violation,Drugs,21,2,25
+2024,violation,Entering oncoming traffic,361,84,697
+2024,violation,Improper maneuver,1648,66,2060
+2024,violation,Improper overtaking,155,16,274
+2024,violation,Not giving way to a pedestrian,878,18,896
+2024,violation,Not giving way to another vehicle,1051,35,1364
+2024,violation,Other violation,663,49,757
+2024,violation,Speeding or driving too fast for the conditions,1829,134,2347
+2024,violation,Total,6674,406,8502
+2024,weekday,Friday,1137,72,1417
+2024,weekday,Monday,1122,88,1401
+2024,weekday,Saturday,975,75,1262
+2024,weekday,Sunday,841,56,1133
+2024,weekday,Thursday,1057,71,1324
+2024,weekday,Tuesday,1078,60,1335
+2024,weekday,Wednesday,963,56,1182
+2025,age,10 to 14,,7,400
+2025,age,15 to 17,,12,490
+2025,age,18 to 20,,33,714
+2025,age,21 to 24,,28,594
+2025,age,25 to 64,,241,4312
+2025,age,6 to 9,,1,176
+2025,age,65 and over,,131,1429
+2025,age,Under 6,,3,180
+2025,cause,Driver,6219,421,7800
+2025,cause,Other cause,296,30,347
+2025,cause,Passenger,12,1,11
+2025,cause,Pedestrian,111,4,110
+2025,cause,Road conditions,13,0,17
+2025,cause,Technical fault,4,0,10
+2025,cause,Total,6655,456,8295
+2025,drunk driver,Total,293,16,362
+2025,hour,00-02,183,20,247
+2025,hour,02-04,102,14,141
+2025,hour,04-06,114,14,146
+2025,hour,06-08,372,28,459
+2025,hour,08-10,651,40,768
+2025,hour,10-12,848,50,991
+2025,hour,12-14,855,55,1065
+2025,hour,14-16,867,58,1091
+2025,hour,16-18,972,64,1199
+2025,hour,18-20,809,48,999
+2025,hour,20-22,501,33,657
+2025,hour,22-24,381,32,532
+2025,kind,Angled collision,508,27,735
+2025,kind,Animal hit,31,2,40
+2025,kind,Child on skates or a sled hit,2,0,2
+2025,kind,Collision with a train,4,3,4
+2025,kind,Cyclist hit,246,16,234
+2025,kind,Embankment hit,131,12,163
+2025,kind,Guardrail hit,180,13,209
+2025,kind,Head-on collision,391,102,680
+2025,kind,Horse cart hit,31,2,49
+2025,kind,Obstacle on the road hit,31,2,36
+2025,kind,Other,458,20,508
+2025,kind,Parked vehicle hit,106,6,117
+2025,kind,Passenger fell,153,3,162
+2025,kind,Pedestrian hit,1536,63,1572
+2025,kind,Pole hit,114,9,167
+2025,kind,Rear-end collision,509,26,715
+2025,kind,Road worker hit,11,0,12
+2025,kind,Roadside structure hit,303,15,375
+2025,kind,Side collision,858,50,1170
+2025,kind,Stopped vehicle hit,145,5,204
+2025,kind,Total,6655,456,8295
+2025,kind,Tree hit,361,47,460
+2025,kind,Vehicle overturned off the road,389,31,501
+2025,kind,Vehicle overturned on the road,157,2,180
+2025,month,01,449,32,550
+2025,month,02,354,25,440
+2025,month,03,447,27,578
+2025,month,04,465,27,579
+2025,month,05,559,37,696
+2025,month,06,755,39,939
+2025,month,07,757,46,946
+2025,month,08,719,51,955
+2025,month,09,637,42,734
+2025,month,10,493,42,600
+2025,month,11,507,40,636
+2025,month,12,513,48,642
+2025,person,Drivers,,283,4039
+2025,person,Passengers,,104,2620
+2025,person,Pedestrians,,69,1624
+2025,place,In towns and villages,4196,145,4842
+2025,place,Outside towns and villages,2459,311,3453
+2025,province,Blagoevgrad,269,24,345
+2025,province,Burgas,490,23,611
+2025,province,Dobrich,138,12,181
+2025,province,Gabrovo,97,13,111
+2025,province,Haskovo,208,18,256
+2025,province,Kardzhali,140,2,175
+2025,province,Kyustendil,93,8,111
+2025,province,Lovech,218,14,291
+2025,province,Montana,225,13,336
+2025,province,Pazardzhik,226,20,301
+2025,province,Pernik,75,10,76
+2025,province,Pleven,278,18,363
+2025,province,Plovdiv,506,42,601
+2025,province,Razgrad,131,10,172
+2025,province,Ruse,412,11,520
+2025,province,Shumen,144,9,174
+2025,province,Silistra,73,13,94
+2025,province,Sliven,165,17,202
+2025,province,Smolyan,71,5,91
+2025,province,Sofia city,712,45,834
+2025,province,Sofia province,172,21,205
+2025,province,Stara Zagora,375,26,456
+2025,province,Targovishte,93,8,103
+2025,province,Total,6655,456,8295
+2025,province,Varna,730,25,892
+2025,province,Veliko Tarnovo,292,16,373
+2025,province,Vidin,77,12,114
+2025,province,Vratsa,192,12,248
+2025,province,Yambol,53,9,59
+2025,road,Farm road,1,0,2
+2025,road,First-class road,628,86,897
+2025,road,Forest road,0,0,0
+2025,road,Motorway,224,24,313
+2025,road,Municipal road,381,47,481
+2025,road,Off the road network,11,1,16
+2025,road,Second-class road,535,83,798
+2025,road,Third-class road,679,70,946
+2025,road,Total,2459,311,3453
+2025,severity,Badly injured,,,1850
+2025,severity,Lightly injured,,,6445
+2025,sex,Men,,341,4874
+2025,sex,Women,,115,3421
+2025,violation,Alcohol,75,2,98
+2025,violation,Drugs,16,2,19
+2025,violation,Entering oncoming traffic,321,64,525
+2025,violation,Improper maneuver,1296,70,1629
+2025,violation,Improper overtaking,113,21,153
+2025,violation,Not giving way to a pedestrian,806,19,841
+2025,violation,Not giving way to another vehicle,978,33,1273
+2025,violation,Other violation,827,69,906
+2025,violation,Speeding or driving too fast for the conditions,1683,119,2238
+2025,violation,Total,6115,399,7682
+2025,weekday,Friday,1077,60,1360
+2025,weekday,Monday,997,69,1256
+2025,weekday,Saturday,947,93,1188
+2025,weekday,Sunday,862,67,1117
+2025,weekday,Thursday,990,69,1226
+2025,weekday,Tuesday,887,56,1054
+2025,weekday,Wednesday,895,42,1094

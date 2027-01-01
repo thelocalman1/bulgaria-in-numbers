@@ -1,0 +1,808 @@
+table,key,year,value
+age,Men 14-17,2018,950
+age,Men 14-17,2019,967
+age,Men 14-17,2020,830
+age,Men 14-17,2021,923
+age,Men 14-17,2022,868
+age,Men 14-17,2023,709
+age,Men 14-17,2024,747
+age,Men 14-17,2025,663
+age,Men 18-24,2018,4668
+age,Men 18-24,2019,4502
+age,Men 18-24,2020,3960
+age,Men 18-24,2021,4878
+age,Men 18-24,2022,4778
+age,Men 18-24,2023,4468
+age,Men 18-24,2024,4075
+age,Men 18-24,2025,3885
+age,Men 25-29,2018,3573
+age,Men 25-29,2019,3340
+age,Men 25-29,2020,2857
+age,Men 25-29,2021,3176
+age,Men 25-29,2022,3170
+age,Men 25-29,2023,2946
+age,Men 25-29,2024,2694
+age,Men 25-29,2025,2558
+age,Men 30-39,2018,5971
+age,Men 30-39,2019,5859
+age,Men 30-39,2020,5270
+age,Men 30-39,2021,6136
+age,Men 30-39,2022,6073
+age,Men 30-39,2023,5933
+age,Men 30-39,2024,5619
+age,Men 30-39,2025,5486
+age,Men 40-49,2018,3767
+age,Men 40-49,2019,3781
+age,Men 40-49,2020,3491
+age,Men 40-49,2021,3896
+age,Men 40-49,2022,3910
+age,Men 40-49,2023,4015
+age,Men 40-49,2024,3873
+age,Men 40-49,2025,3818
+age,Men 50-59,2018,1987
+age,Men 50-59,2019,2017
+age,Men 50-59,2020,1820
+age,Men 50-59,2021,2023
+age,Men 50-59,2022,2105
+age,Men 50-59,2023,2081
+age,Men 50-59,2024,1946
+age,Men 50-59,2025,1991
+age,Men 60 and over,2018,1035
+age,Men 60 and over,2019,1030
+age,Men 60 and over,2020,1008
+age,Men 60 and over,2021,1075
+age,Men 60 and over,2022,1069
+age,Men 60 and over,2023,1015
+age,Men 60 and over,2024,987
+age,Men 60 and over,2025,997
+age,"Men, age unknown",2020,648
+age,Women 14-17,2018,49
+age,Women 14-17,2019,56
+age,Women 14-17,2020,44
+age,Women 14-17,2021,40
+age,Women 14-17,2022,44
+age,Women 14-17,2023,39
+age,Women 14-17,2024,34
+age,Women 14-17,2025,56
+age,Women 18-24,2018,335
+age,Women 18-24,2019,324
+age,Women 18-24,2020,336
+age,Women 18-24,2021,384
+age,Women 18-24,2022,377
+age,Women 18-24,2023,316
+age,Women 18-24,2024,301
+age,Women 18-24,2025,311
+age,Women 25-29,2018,299
+age,Women 25-29,2019,300
+age,Women 25-29,2020,293
+age,Women 25-29,2021,340
+age,Women 25-29,2022,310
+age,Women 25-29,2023,306
+age,Women 25-29,2024,286
+age,Women 25-29,2025,239
+age,Women 30-39,2018,586
+age,Women 30-39,2019,525
+age,Women 30-39,2020,564
+age,Women 30-39,2021,603
+age,Women 30-39,2022,632
+age,Women 30-39,2023,600
+age,Women 30-39,2024,593
+age,Women 30-39,2025,551
+age,Women 40-49,2018,374
+age,Women 40-49,2019,367
+age,Women 40-49,2020,388
+age,Women 40-49,2021,374
+age,Women 40-49,2022,406
+age,Women 40-49,2023,341
+age,Women 40-49,2024,359
+age,Women 40-49,2025,340
+age,Women 50-59,2018,240
+age,Women 50-59,2019,203
+age,Women 50-59,2020,178
+age,Women 50-59,2021,174
+age,Women 50-59,2022,199
+age,Women 50-59,2023,179
+age,Women 50-59,2024,202
+age,Women 50-59,2025,207
+age,Women 60 and over,2018,139
+age,Women 60 and over,2019,118
+age,Women 60 and over,2020,130
+age,Women 60 and over,2021,99
+age,Women 60 and over,2022,106
+age,Women 60 and over,2023,89
+age,Women 60 and over,2024,105
+age,Women 60 and over,2025,85
+age,"Women, age unknown",2020,72
+children acts,Anti-social acts,2013,6439
+children acts,Anti-social acts,2014,5372
+children acts,Anti-social acts,2015,6145
+children acts,Anti-social acts,2016,5754
+children acts,Anti-social acts,2017,6784
+children acts,Anti-social acts,2018,6866
+children acts,Anti-social acts,2019,6700
+children acts,Anti-social acts,2020,5289
+children acts,Anti-social acts,2021,5390
+children acts,Anti-social acts,2022,5002
+children acts,Anti-social acts,2023,6635
+children acts,Anti-social acts,2024,5609
+children acts,Anti-social acts,2025,5894
+children acts,Bodily harm,2013,226
+children acts,Bodily harm,2014,201
+children acts,Bodily harm,2015,237
+children acts,Bodily harm,2016,209
+children acts,Bodily harm,2017,224
+children acts,Bodily harm,2018,236
+children acts,Bodily harm,2019,239
+children acts,Bodily harm,2020,212
+children acts,Bodily harm,2021,182
+children acts,Bodily harm,2022,230
+children acts,Bodily harm,2023,232
+children acts,Bodily harm,2024,331
+children acts,Bodily harm,2025,306
+children acts,Crimes,2013,6007
+children acts,Crimes,2014,5402
+children acts,Crimes,2015,5362
+children acts,Crimes,2016,4980
+children acts,Crimes,2017,4971
+children acts,Crimes,2018,4857
+children acts,Crimes,2019,4943
+children acts,Crimes,2020,4417
+children acts,Crimes,2021,4329
+children acts,Crimes,2022,4388
+children acts,Crimes,2023,4642
+children acts,Crimes,2024,4835
+children acts,Crimes,2025,4741
+children acts,Drug crimes,2013,342
+children acts,Drug crimes,2014,356
+children acts,Drug crimes,2015,406
+children acts,Drug crimes,2016,407
+children acts,Drug crimes,2017,421
+children acts,Drug crimes,2018,475
+children acts,Drug crimes,2019,451
+children acts,Drug crimes,2020,354
+children acts,Drug crimes,2021,335
+children acts,Drug crimes,2022,402
+children acts,Drug crimes,2023,412
+children acts,Drug crimes,2024,451
+children acts,Drug crimes,2025,388
+children acts,Robbery,2013,223
+children acts,Robbery,2014,204
+children acts,Robbery,2015,157
+children acts,Robbery,2016,163
+children acts,Robbery,2017,192
+children acts,Robbery,2018,152
+children acts,Robbery,2019,162
+children acts,Robbery,2020,139
+children acts,Robbery,2021,113
+children acts,Robbery,2022,143
+children acts,Robbery,2023,164
+children acts,Robbery,2024,134
+children acts,Robbery,2025,163
+children acts,Theft,2013,3621
+children acts,Theft,2014,3210
+children acts,Theft,2015,3089
+children acts,Theft,2016,3019
+children acts,Theft,2017,2793
+children acts,Theft,2018,2670
+children acts,Theft,2019,2653
+children acts,Theft,2020,2222
+children acts,Theft,2021,2164
+children acts,Theft,2022,2405
+children acts,Theft,2023,2483
+children acts,Theft,2024,2538
+children acts,Theft,2025,2141
+children registered,New in the year,2013,3114
+children registered,New in the year,2014,3341
+children registered,New in the year,2015,2849
+children registered,New in the year,2016,3054
+children registered,New in the year,2017,3170
+children registered,New in the year,2018,3476
+children registered,New in the year,2019,3101
+children registered,New in the year,2020,3013
+children registered,New in the year,2021,2776
+children registered,New in the year,2022,2677
+children registered,New in the year,2023,2772
+children registered,New in the year,2024,2699
+children registered,New in the year,2025,2385
+children registered,Total,2013,10536
+children registered,Total,2014,10768
+children registered,Total,2015,9596
+children registered,Total,2016,9096
+children registered,Total,2017,9146
+children registered,Total,2018,9098
+children registered,Total,2019,9167
+children registered,Total,2020,8899
+children registered,Total,2021,8807
+children registered,Total,2022,8626
+children registered,Total,2023,8520
+children registered,Total,2024,8430
+children registered,Total,2025,7892
+children victims,Bodily harm,2013,270
+children victims,Bodily harm,2014,215
+children victims,Bodily harm,2015,277
+children victims,Bodily harm,2016,267
+children victims,Bodily harm,2017,240
+children victims,Bodily harm,2018,285
+children victims,Bodily harm,2019,226
+children victims,Bodily harm,2020,185
+children victims,Bodily harm,2021,222
+children victims,Bodily harm,2022,229
+children victims,Bodily harm,2023,246
+children victims,Bodily harm,2024,294
+children victims,Theft,2013,913
+children victims,Theft,2014,947
+children victims,Theft,2015,831
+children victims,Theft,2016,849
+children victims,Theft,2017,717
+children victims,Theft,2018,758
+children victims,Theft,2019,579
+children victims,Theft,2020,342
+children victims,Theft,2021,487
+children victims,Theft,2022,494
+children victims,Theft,2023,468
+children victims,Theft,2024,436
+children victims,Total,2013,1937
+children victims,Total,2014,1788
+children victims,Total,2015,1751
+children victims,Total,2016,1754
+children victims,Total,2017,1463
+children victims,Total,2018,1634
+children victims,Total,2019,1280
+children victims,Total,2020,941
+children victims,Total,2021,1065
+children victims,Total,2022,1163
+children victims,Total,2023,1300
+children victims,Total,2024,1215
+convicted,Men,2013,31374
+convicted,Men,2014,29250
+convicted,Men,2015,25446
+convicted,Men,2016,25778
+convicted,Men,2017,23662
+convicted,Men,2018,21951
+convicted,Men,2019,21496
+convicted,Men,2020,19884
+convicted,Men,2021,22107
+convicted,Men,2022,21973
+convicted,Men,2023,21167
+convicted,Men,2024,19941
+convicted,Men,2025,19398
+convicted,"Men per 100,000",2013,1026
+convicted,"Men per 100,000",2014,964
+convicted,"Men per 100,000",2015,846
+convicted,"Men per 100,000",2016,865
+convicted,"Men per 100,000",2017,802
+convicted,"Men per 100,000",2018,751
+convicted,"Men per 100,000",2019,742
+convicted,"Men per 100,000",2020,691
+convicted,"Men per 100,000",2021,775
+convicted,"Men per 100,000",2022,822
+convicted,"Men per 100,000",2023,794
+convicted,"Men per 100,000",2024,748
+convicted,"Men per 100,000",2025,728
+convicted,"Per 100,000",2013,539
+convicted,"Per 100,000",2014,506
+convicted,"Per 100,000",2015,445
+convicted,"Per 100,000",2016,457
+convicted,"Per 100,000",2017,421
+convicted,"Per 100,000",2018,395
+convicted,"Per 100,000",2019,388
+convicted,"Per 100,000",2020,365
+convicted,"Per 100,000",2021,406
+convicted,"Per 100,000",2022,428
+convicted,"Per 100,000",2023,411
+convicted,"Per 100,000",2024,389
+convicted,"Per 100,000",2025,379
+convicted,Total,2013,34113
+convicted,Total,2014,31849
+convicted,Total,2015,27787
+convicted,Total,2016,28301
+convicted,Total,2017,25800
+convicted,Total,2018,23973
+convicted,Total,2019,23389
+convicted,Total,2020,21889
+convicted,Total,2021,24121
+convicted,Total,2022,24047
+convicted,Total,2023,23037
+convicted,Total,2024,21821
+convicted,Total,2025,21187
+convicted,Women,2013,2739
+convicted,Women,2014,2599
+convicted,Women,2015,2341
+convicted,Women,2016,2523
+convicted,Women,2017,2138
+convicted,Women,2018,2022
+convicted,Women,2019,1893
+convicted,Women,2020,2005
+convicted,Women,2021,2014
+convicted,Women,2022,2074
+convicted,Women,2023,1870
+convicted,Women,2024,1880
+convicted,Women,2025,1789
+convicted,"Women per 100,000",2013,84
+convicted,"Women per 100,000",2014,80
+convicted,"Women per 100,000",2015,72
+convicted,"Women per 100,000",2016,79
+convicted,"Women per 100,000",2017,68
+convicted,"Women per 100,000",2018,64
+convicted,"Women per 100,000",2019,61
+convicted,"Women per 100,000",2020,64
+convicted,"Women per 100,000",2021,66
+convicted,"Women per 100,000",2022,70
+convicted,"Women per 100,000",2023,64
+convicted,"Women per 100,000",2024,64
+convicted,"Women per 100,000",2025,61
+convicted 14-17,Men,2013,1787
+convicted 14-17,Men,2014,1556
+convicted 14-17,Men,2015,1198
+convicted 14-17,Men,2016,1038
+convicted 14-17,Men,2017,1085
+convicted 14-17,Men,2018,950
+convicted 14-17,Men,2019,967
+convicted 14-17,Men,2020,830
+convicted 14-17,Men,2021,923
+convicted 14-17,Men,2022,868
+convicted 14-17,Men,2023,709
+convicted 14-17,Men,2024,747
+convicted 14-17,Men,2025,663
+convicted 14-17,"Men per 100,000",2013,1396
+convicted 14-17,"Men per 100,000",2014,1212
+convicted 14-17,"Men per 100,000",2015,927
+convicted 14-17,"Men per 100,000",2016,794
+convicted 14-17,"Men per 100,000",2017,834
+convicted 14-17,"Men per 100,000",2018,737
+convicted 14-17,"Men per 100,000",2019,748
+convicted 14-17,"Men per 100,000",2020,613
+convicted 14-17,"Men per 100,000",2021,688
+convicted 14-17,"Men per 100,000",2022,676
+convicted 14-17,"Men per 100,000",2023,534
+convicted 14-17,"Men per 100,000",2024,548
+convicted 14-17,"Men per 100,000",2025,485
+convicted 14-17,"Per 100,000",2013,757
+convicted 14-17,"Per 100,000",2014,655
+convicted 14-17,"Per 100,000",2015,494
+convicted 14-17,"Per 100,000",2016,436
+convicted 14-17,"Per 100,000",2017,456
+convicted 14-17,"Per 100,000",2018,400
+convicted 14-17,"Per 100,000",2019,408
+convicted 14-17,"Per 100,000",2020,342
+convicted 14-17,"Per 100,000",2021,370
+convicted 14-17,"Per 100,000",2022,367
+convicted 14-17,"Per 100,000",2023,290
+convicted 14-17,"Per 100,000",2024,295
+convicted 14-17,"Per 100,000",2025,270
+convicted 14-17,Total,2013,1880
+convicted 14-17,Total,2014,1633
+convicted 14-17,Total,2015,1243
+convicted 14-17,Total,2016,1108
+convicted 14-17,Total,2017,1152
+convicted 14-17,Total,2018,999
+convicted 14-17,Total,2019,1023
+convicted 14-17,Total,2020,874
+convicted 14-17,Total,2021,963
+convicted 14-17,Total,2022,912
+convicted 14-17,Total,2023,748
+convicted 14-17,Total,2024,781
+convicted 14-17,Total,2025,719
+convicted 14-17,Women,2013,93
+convicted 14-17,Women,2014,77
+convicted 14-17,Women,2015,45
+convicted 14-17,Women,2016,70
+convicted 14-17,Women,2017,67
+convicted 14-17,Women,2018,49
+convicted 14-17,Women,2019,56
+convicted 14-17,Women,2020,44
+convicted 14-17,Women,2021,40
+convicted 14-17,Women,2022,44
+convicted 14-17,Women,2023,39
+convicted 14-17,Women,2024,34
+convicted 14-17,Women,2025,56
+convicted 14-17,"Women per 100,000",2013,77
+convicted 14-17,"Women per 100,000",2014,64
+convicted 14-17,"Women per 100,000",2015,37
+convicted 14-17,"Women per 100,000",2016,57
+convicted 14-17,"Women per 100,000",2017,55
+convicted 14-17,"Women per 100,000",2018,41
+convicted 14-17,"Women per 100,000",2019,47
+convicted 14-17,"Women per 100,000",2020,35
+convicted 14-17,"Women per 100,000",2021,32
+convicted 14-17,"Women per 100,000",2022,37
+convicted 14-17,"Women per 100,000",2023,31
+convicted 14-17,"Women per 100,000",2024,26
+convicted 14-17,"Women per 100,000",2025,43
+offence,Bodily harm,2013,741
+offence,Bodily harm,2014,765
+offence,Bodily harm,2015,701
+offence,Bodily harm,2016,739
+offence,Bodily harm,2017,789
+offence,Bodily harm,2018,700
+offence,Bodily harm,2019,706
+offence,Bodily harm,2020,667
+offence,Bodily harm,2021,722
+offence,Bodily harm,2022,653
+offence,Bodily harm,2023,699
+offence,Bodily harm,2024,865
+offence,Bodily harm,2025,923
+offence,Bribery,2013,104
+offence,Bribery,2014,71
+offence,Bribery,2015,78
+offence,Bribery,2016,119
+offence,Bribery,2017,111
+offence,Bribery,2018,136
+offence,Bribery,2019,108
+offence,Bribery,2020,81
+offence,Bribery,2021,83
+offence,Bribery,2022,58
+offence,Bribery,2023,86
+offence,Bribery,2024,60
+offence,Bribery,2025,41
+offence,Coercion and threats,2013,218
+offence,Coercion and threats,2014,189
+offence,Coercion and threats,2015,204
+offence,Coercion and threats,2016,214
+offence,Coercion and threats,2017,213
+offence,Coercion and threats,2018,228
+offence,Coercion and threats,2019,316
+offence,Coercion and threats,2020,327
+offence,Coercion and threats,2021,351
+offence,Coercion and threats,2022,317
+offence,Coercion and threats,2023,361
+offence,Coercion and threats,2024,494
+offence,Coercion and threats,2025,597
+offence,Document crimes,2013,894
+offence,Document crimes,2014,762
+offence,Document crimes,2015,644
+offence,Document crimes,2016,868
+offence,Document crimes,2017,830
+offence,Document crimes,2018,785
+offence,Document crimes,2019,747
+offence,Document crimes,2020,685
+offence,Document crimes,2021,798
+offence,Document crimes,2022,945
+offence,Document crimes,2023,761
+offence,Document crimes,2024,653
+offence,Document crimes,2025,637
+offence,Drug crimes,2013,1491
+offence,Drug crimes,2014,1388
+offence,Drug crimes,2015,1570
+offence,Drug crimes,2016,1906
+offence,Drug crimes,2017,1991
+offence,Drug crimes,2018,1963
+offence,Drug crimes,2019,2343
+offence,Drug crimes,2020,2327
+offence,Drug crimes,2021,2753
+offence,Drug crimes,2022,2413
+offence,Drug crimes,2023,2869
+offence,Drug crimes,2024,2812
+offence,Drug crimes,2025,3195
+offence,Fraud,2013,554
+offence,Fraud,2014,516
+offence,Fraud,2015,559
+offence,Fraud,2016,686
+offence,Fraud,2017,602
+offence,Fraud,2018,525
+offence,Fraud,2019,460
+offence,Fraud,2020,390
+offence,Fraud,2021,381
+offence,Fraud,2022,379
+offence,Fraud,2023,352
+offence,Fraud,2024,375
+offence,Fraud,2025,328
+offence,"Homicide, including attempts",2013,111
+offence,"Homicide, including attempts",2014,108
+offence,"Homicide, including attempts",2015,132
+offence,"Homicide, including attempts",2016,101
+offence,"Homicide, including attempts",2017,102
+offence,"Homicide, including attempts",2018,98
+offence,"Homicide, including attempts",2019,82
+offence,"Homicide, including attempts",2020,64
+offence,"Homicide, including attempts",2021,75
+offence,"Homicide, including attempts",2022,55
+offence,"Homicide, including attempts",2023,70
+offence,"Homicide, including attempts",2024,62
+offence,"Homicide, including attempts",2025,62
+offence,Hooliganism,2013,403
+offence,Hooliganism,2014,403
+offence,Hooliganism,2015,402
+offence,Hooliganism,2016,401
+offence,Hooliganism,2017,355
+offence,Hooliganism,2018,336
+offence,Hooliganism,2019,399
+offence,Hooliganism,2020,309
+offence,Hooliganism,2021,288
+offence,Hooliganism,2022,296
+offence,Hooliganism,2023,260
+offence,Hooliganism,2024,296
+offence,Hooliganism,2025,292
+offence,Illegal border crossing,2013,2895
+offence,Illegal border crossing,2014,4195
+offence,Illegal border crossing,2015,2732
+offence,Illegal border crossing,2016,1771
+offence,Illegal border crossing,2017,897
+offence,Illegal border crossing,2018,666
+offence,Illegal border crossing,2019,578
+offence,Illegal border crossing,2020,488
+offence,Illegal border crossing,2021,1303
+offence,Illegal border crossing,2022,1442
+offence,Illegal border crossing,2023,887
+offence,Illegal border crossing,2024,1075
+offence,Illegal border crossing,2025,943
+offence,Not paying alimony or child support,2013,608
+offence,Not paying alimony or child support,2014,668
+offence,Not paying alimony or child support,2015,558
+offence,Not paying alimony or child support,2016,577
+offence,Not paying alimony or child support,2017,514
+offence,Not paying alimony or child support,2018,385
+offence,Not paying alimony or child support,2019,428
+offence,Not paying alimony or child support,2020,396
+offence,Not paying alimony or child support,2021,392
+offence,Not paying alimony or child support,2022,389
+offence,Not paying alimony or child support,2023,376
+offence,Not paying alimony or child support,2024,360
+offence,Not paying alimony or child support,2025,370
+offence,"Rape, including attempts",2013,101
+offence,"Rape, including attempts",2014,87
+offence,"Rape, including attempts",2015,51
+offence,"Rape, including attempts",2016,61
+offence,"Rape, including attempts",2017,47
+offence,"Rape, including attempts",2018,65
+offence,"Rape, including attempts",2019,40
+offence,"Rape, including attempts",2020,51
+offence,"Rape, including attempts",2021,44
+offence,"Rape, including attempts",2022,28
+offence,"Rape, including attempts",2023,28
+offence,"Rape, including attempts",2024,26
+offence,"Rape, including attempts",2025,35
+offence,Robbery,2013,964
+offence,Robbery,2014,847
+offence,Robbery,2015,706
+offence,Robbery,2016,668
+offence,Robbery,2017,703
+offence,Robbery,2018,641
+offence,Robbery,2019,571
+offence,Robbery,2020,589
+offence,Robbery,2021,511
+offence,Robbery,2022,481
+offence,Robbery,2023,512
+offence,Robbery,2024,508
+offence,Robbery,2025,466
+offence,Theft,2013,9864
+offence,Theft,2014,7794
+offence,Theft,2015,6054
+offence,Theft,2016,5346
+offence,Theft,2017,4443
+offence,Theft,2018,3802
+offence,Theft,2019,3831
+offence,Theft,2020,3571
+offence,Theft,2021,3704
+offence,Theft,2022,3693
+offence,Theft,2023,3663
+offence,Theft,2024,3583
+offence,Theft,2025,3281
+offence,Total,2013,34113
+offence,Total,2014,31849
+offence,Total,2015,27787
+offence,Total,2016,28301
+offence,Total,2017,25800
+offence,Total,2018,23973
+offence,Total,2019,23389
+offence,Total,2020,21889
+offence,Total,2021,24121
+offence,Total,2022,24047
+offence,Total,2023,23037
+offence,Total,2024,21821
+offence,Total,2025,21187
+offence,Traffic and transport crimes,2013,8239
+offence,Traffic and transport crimes,2014,7841
+offence,Traffic and transport crimes,2015,7960
+offence,Traffic and transport crimes,2016,9273
+offence,Traffic and transport crimes,2017,8979
+offence,Traffic and transport crimes,2018,9250
+offence,Traffic and transport crimes,2019,8472
+offence,Traffic and transport crimes,2020,7438
+offence,Traffic and transport crimes,2021,8323
+offence,Traffic and transport crimes,2022,8666
+offence,Traffic and transport crimes,2023,7626
+offence,Traffic and transport crimes,2024,6893
+offence,Traffic and transport crimes,2025,6894
+offence,Vehicle theft,2013,179
+offence,Vehicle theft,2014,170
+offence,Vehicle theft,2015,182
+offence,Vehicle theft,2016,172
+offence,Vehicle theft,2017,190
+offence,Vehicle theft,2018,166
+offence,Vehicle theft,2019,177
+offence,Vehicle theft,2020,168
+offence,Vehicle theft,2021,199
+offence,Vehicle theft,2022,174
+offence,Vehicle theft,2023,191
+offence,Vehicle theft,2024,153
+offence,Vehicle theft,2025,141
+offence,Weapons and explosives,2013,448
+offence,Weapons and explosives,2014,370
+offence,Weapons and explosives,2015,295
+offence,Weapons and explosives,2016,315
+offence,Weapons and explosives,2017,351
+offence,Weapons and explosives,2018,276
+offence,Weapons and explosives,2019,265
+offence,Weapons and explosives,2020,241
+offence,Weapons and explosives,2021,222
+offence,Weapons and explosives,2022,202
+offence,Weapons and explosives,2023,229
+offence,Weapons and explosives,2024,161
+offence,Weapons and explosives,2025,154
+outcome,Acquittal sentence,2018,794
+outcome,Acquittal sentence,2019,669
+outcome,Acquittal sentence,2020,726
+outcome,Acquittal sentence,2021,641
+outcome,Acquittal sentence,2022,689
+outcome,Acquittal sentence,2023,666
+outcome,Acquittal sentence,2024,744
+outcome,Acquittal sentence,2025,594
+outcome,Conditional sentence,2018,14989
+outcome,Conditional sentence,2019,14385
+outcome,Conditional sentence,2020,13007
+outcome,Conditional sentence,2021,15241
+outcome,Conditional sentence,2022,15866
+outcome,Conditional sentence,2023,14891
+outcome,Conditional sentence,2024,13596
+outcome,Conditional sentence,2025,12932
+outcome,Effective sentence,2018,10176
+outcome,Effective sentence,2019,10577
+outcome,Effective sentence,2020,10633
+outcome,Effective sentence,2021,10747
+outcome,Effective sentence,2022,10222
+outcome,Effective sentence,2023,10278
+outcome,Effective sentence,2024,10235
+outcome,Effective sentence,2025,10313
+outcome,Release from penalty,2018,4900
+outcome,Release from penalty,2019,4375
+outcome,Release from penalty,2020,4072
+outcome,Release from penalty,2021,3843
+outcome,Release from penalty,2022,3422
+outcome,Release from penalty,2023,3647
+outcome,Release from penalty,2024,4078
+outcome,Release from penalty,2025,4306
+outcome,Suspension,2018,295
+outcome,Suspension,2019,270
+outcome,Suspension,2020,289
+outcome,Suspension,2021,268
+outcome,Suspension,2022,248
+outcome,Suspension,2023,282
+outcome,Suspension,2024,282
+outcome,Suspension,2025,269
+outcome,Total,2018,31154
+outcome,Total,2019,30276
+outcome,Total,2020,28727
+outcome,Total,2021,30740
+outcome,Total,2022,30447
+outcome,Total,2023,29764
+outcome,Total,2024,28935
+outcome,Total,2025,28414
+penalty,Fine,2018,1221
+penalty,Fine,2019,1392
+penalty,Fine,2020,1331
+penalty,Fine,2021,1400
+penalty,Fine,2022,1287
+penalty,Fine,2023,1505
+penalty,Fine,2024,1578
+penalty,Fine,2025,1682
+penalty,From 1 to 3 years,2018,2958
+penalty,From 1 to 3 years,2019,2991
+penalty,From 1 to 3 years,2020,2791
+penalty,From 1 to 3 years,2021,2791
+penalty,From 1 to 3 years,2022,2548
+penalty,From 1 to 3 years,2023,3050
+penalty,From 1 to 3 years,2024,3126
+penalty,From 1 to 3 years,2025,3240
+penalty,From 10 to 15 years,2018,33
+penalty,From 10 to 15 years,2019,29
+penalty,From 10 to 15 years,2020,19
+penalty,From 10 to 15 years,2021,28
+penalty,From 10 to 15 years,2022,17
+penalty,From 10 to 15 years,2023,21
+penalty,From 10 to 15 years,2024,19
+penalty,From 10 to 15 years,2025,20
+penalty,From 15 to 20 years,2018,23
+penalty,From 15 to 20 years,2019,19
+penalty,From 15 to 20 years,2020,17
+penalty,From 15 to 20 years,2021,20
+penalty,From 15 to 20 years,2022,19
+penalty,From 15 to 20 years,2023,32
+penalty,From 15 to 20 years,2024,22
+penalty,From 15 to 20 years,2025,24
+penalty,From 20 to 30 years,2018,6
+penalty,From 20 to 30 years,2019,7
+penalty,From 20 to 30 years,2020,4
+penalty,From 20 to 30 years,2021,3
+penalty,From 20 to 30 years,2022,2
+penalty,From 20 to 30 years,2023,1
+penalty,From 20 to 30 years,2024,0
+penalty,From 20 to 30 years,2025,0
+penalty,From 3 to 4 years,2018,191
+penalty,From 3 to 4 years,2019,199
+penalty,From 3 to 4 years,2020,186
+penalty,From 3 to 4 years,2021,178
+penalty,From 3 to 4 years,2022,132
+penalty,From 3 to 4 years,2023,163
+penalty,From 3 to 4 years,2024,139
+penalty,From 3 to 4 years,2025,142
+penalty,From 4 to 5 years,2018,88
+penalty,From 4 to 5 years,2019,76
+penalty,From 4 to 5 years,2020,63
+penalty,From 4 to 5 years,2021,57
+penalty,From 4 to 5 years,2022,55
+penalty,From 4 to 5 years,2023,49
+penalty,From 4 to 5 years,2024,57
+penalty,From 4 to 5 years,2025,51
+penalty,From 5 to 10 years,2018,152
+penalty,From 5 to 10 years,2019,138
+penalty,From 5 to 10 years,2020,114
+penalty,From 5 to 10 years,2021,121
+penalty,From 5 to 10 years,2022,83
+penalty,From 5 to 10 years,2023,74
+penalty,From 5 to 10 years,2024,74
+penalty,From 5 to 10 years,2025,61
+penalty,From 6 months to 1 year,2018,5492
+penalty,From 6 months to 1 year,2019,5697
+penalty,From 6 months to 1 year,2020,5385
+penalty,From 6 months to 1 year,2021,5825
+penalty,From 6 months to 1 year,2022,6024
+penalty,From 6 months to 1 year,2023,6586
+penalty,From 6 months to 1 year,2024,6128
+penalty,From 6 months to 1 year,2025,5832
+penalty,Life imprisonment,2018,2
+penalty,Life imprisonment,2019,1
+penalty,Life imprisonment,2020,2
+penalty,Life imprisonment,2021,2
+penalty,Life imprisonment,2022,3
+penalty,Life imprisonment,2023,1
+penalty,Life imprisonment,2024,5
+penalty,Life imprisonment,2025,3
+penalty,Life imprisonment without parole,2018,0
+penalty,Life imprisonment without parole,2019,0
+penalty,Life imprisonment without parole,2020,0
+penalty,Life imprisonment without parole,2021,0
+penalty,Life imprisonment without parole,2022,0
+penalty,Life imprisonment without parole,2023,0
+penalty,Life imprisonment without parole,2024,0
+penalty,Life imprisonment without parole,2025,0
+penalty,Others,2018,175
+penalty,Others,2019,180
+penalty,Others,2020,110
+penalty,Others,2021,135
+penalty,Others,2022,138
+penalty,Others,2023,99
+penalty,Others,2024,91
+penalty,Others,2025,109
+penalty,"Prison, all terms",2018,19615
+penalty,"Prison, all terms",2019,18787
+penalty,"Prison, all terms",2020,17162
+penalty,"Prison, all terms",2021,19395
+penalty,"Prison, all terms",2022,19706
+penalty,"Prison, all terms",2023,18940
+penalty,"Prison, all terms",2024,17623
+penalty,"Prison, all terms",2025,16864
+penalty,Probation,2018,2960
+penalty,Probation,2019,3029
+penalty,Probation,2020,3284
+penalty,Probation,2021,3189
+penalty,Probation,2022,2913
+penalty,Probation,2023,2492
+penalty,Probation,2024,2524
+penalty,Probation,2025,2529
+penalty,Total,2018,23973
+penalty,Total,2019,23389
+penalty,Total,2020,21889
+penalty,Total,2021,24121
+penalty,Total,2022,24047
+penalty,Total,2023,23037
+penalty,Total,2024,21821
+penalty,Total,2025,21187
+penalty,Up to 6 months,2018,10672
+penalty,Up to 6 months,2019,9631
+penalty,Up to 6 months,2020,8583
+penalty,Up to 6 months,2021,10372
+penalty,Up to 6 months,2022,10826
+penalty,Up to 6 months,2023,8964
+penalty,Up to 6 months,2024,8058
+penalty,Up to 6 months,2025,7494

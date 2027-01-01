@@ -323,6 +323,48 @@ def crime_month():
             "/crime/")
 
 
+def speeding_deaths():
+    import road_report as rr
+    by, m = rr.load()
+    y = m["latest"]
+    return ("safety", "Deaths in speeding accidents", whole(by[(y, "violation", "Speeding or driving too fast for the conditions")]["killed"]),
+            f"People killed in accidents where the driver's main violation was speed, {y}",
+            {"label": f"Ministry of Interior and NSI, Road accidents {y}", "url": m["page"], "retrieved": m["files"][y]["retrieved"]},
+            "/road-safety/")
+
+
+def _police(table: str, key: str, name: str, label: str):
+    import road_police as rp
+    rows, m = rp.load(), json.loads(rp.META_PATH.read_text())
+    p = m["latest"][table]
+    return ("safety", name, whole(rp.values(rows, table, p)[key]), f"{label}, {rp.period(p)}",
+            {"label": "Ministry of Interior (MVR), Road Police", "url": m["pages"][table], "retrieved": m["retrieved"]}, "/road-safety/")
+
+
+def drunk_drivers():
+    return _police("checks", "drunk", "Drunk drivers caught", "Drivers caught with 0.5 per mille of alcohol or more")
+
+
+def scooter_accidents():
+    return _police("scooters", "Accidents", "Electric scooter accidents", "Accidents with electric scooters and similar vehicles")
+
+
+def _convicted(table: str, name: str, label: str, file: str):
+    import justice
+    by, m = justice.load()
+    y, v = max(by[(table, "Total")].items())
+    return ("safety", name, whole(v), f"{label}, {y}",
+            {"label": f"NSI, {file}", "url": m["files"][file]["page"], "retrieved": m["retrieved"]}, "/crime/")
+
+
+def convicted():
+    return _convicted("convicted", "People convicted", "People convicted of a crime and punished", "JST_3.6_en.xlsx")
+
+
+def convicted_teens():
+    return _convicted("convicted 14-17", "Teenagers convicted", "People aged 14 to 17 convicted of a crime", "JST_3.7_en.xlsx")
+
+
 def rail_accidents():
     return _rail_nsi("accidents", "Rail accidents", "Accidents on Bulgaria's railways")
 
@@ -684,7 +726,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, core_infla
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, murders, thefts, crime_month, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 

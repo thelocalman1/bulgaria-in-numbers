@@ -128,6 +128,13 @@ SOURCES = [
     Source("road", "fetch_road.py", ("sdg_11_40", "tran_sf_roadus"), watch=r"/road-safety/",
            paths=("scripts/mvr.py",)),
     Source("crime", "fetch_crime.py", ("crim_off_cat",), watch=r"/crime/", paths=("scripts/mvr.py",)),
+    # NSI lists the yearly road report without a press release; the daily full check finds it.
+    Source("roadnsi", "fetch_road_nsi.py", watch=r"^NSI \|.*/road-safety/",
+           paths=("scripts/mvr.py", "scripts/fetch_industry_nsi.py")),
+    # Monthly PDFs on no fixed day, like "road"; the daily full check finds a new one.
+    Source("roadpolice", "fetch_road_police.py", paths=("scripts/mvr.py", "scripts/fetch_road.py")),
+    Source("justice", "fetch_justice.py", watch=r"^NSI \|.*/crime/",
+           paths=("scripts/fetch_nsi_tables.py", "scripts/fetch_industry_nsi.py")),
     Source("farm", "fetch_farm.py", ("aact_eaa06", "aact_eaa01"), watch=r"/farm-productivity/"),
     Source("taxes", "fetch_taxes.py", ("gov_10a_taxag",), watch=r"/taxes/",
            paths=("scripts/eurostat_topic.py",)),

@@ -9,6 +9,7 @@ import html
 import json
 
 import embed
+import justice
 import nav
 import ranks
 import viz
@@ -340,6 +341,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="download"><a href="/data/crime-eu.csv" download>Download recorded offences for all EU countries as CSV</a></p>
   </section>
 
+{justice.sections(PATH, fmt_date) if justice.available() else ""}
   <section class="block two">
     <div>
       <h2>What registered crime measures</h2>
@@ -372,14 +374,15 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block source">
     <h2>Source and method</h2>
     <dl>
-      <dt>Institution</dt><dd>Ministry of Interior of Bulgaria (MVR), and Eurostat, the statistical office of the European Union</dd>
+      <dt>Institution</dt><dd>Ministry of Interior of Bulgaria (MVR), the National Statistical Institute (NSI), and Eurostat, the statistical office of the European Union</dd>
       <dt>Yearly figures</dt><dd>MVR, <a href="{e(ym.get('page', ''))}">yearly police statistics</a>, file <a href="{e(ym.get('url', ''))}">{e(ym.get('url', '').rsplit('/', 1)[-1])}</a>, sheets "Общо състояние" (registered and solved since 2000), "Т1-крим" (by kind) and "Т2-крим" (by province). Retrieved {fmt_date(ym.get('retrieved', ''))}.</dd>
       <dt>Monthly figures</dt><dd>MVR, <a href="{e(mm.get('page', ''))}">monthly bulletin on the state of crime</a>, one PDF a month. Latest: {month_label(mm['latest_period']) if mm.get('latest_period') else 'n/a'}. Retrieved {fmt_date(mm.get('retrieved', ''))}.</dd>
       <dt>EU comparison</dt><dd><a href="{BROWSER.format(em['dataset'])}">{e(em.get('dataset_label') or 'Police-recorded offences by offence category')}</a>, code {e(em['dataset'])}, per hundred thousand inhabitants (P_HTHAB). Updated by Eurostat {fmt_date(em.get('eurostat_updated', ''))}. <a href="{e(em['query_url'])}">API query</a></dd>
+      {justice.source_row(fmt_date) if justice.available() else ""}
       <dt>Latest period</dt><dd>{y} (yearly), {month_label(monthly[-1]['period']) if monthly else 'n/a'} (monthly), {ey} (EU)</dd>
     </dl>
     <p>Text is generated from the data by code. The counts, rates and shares solved are as
-    published by the Ministry of Interior and Eurostat; the changes between years and the
+    published by the Ministry of Interior, NSI and Eurostat; the shares, the changes between years and the
     rankings are our calculation. The ministry's files are in Bulgarian; the names of crimes and
     provinces are our translation.</p>
   </section>
@@ -389,7 +392,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p>The text and chart on this page are licensed under
     <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Please credit
     Bulgaria in Numbers with a link to this page. The underlying data is from the Ministry of
-    Interior of Bulgaria, and &copy; European Union, published by Eurostat and reused under its
+    Interior of Bulgaria, the National Statistical Institute, and &copy; European Union, published by Eurostat and reused under its
     <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>.</p>
   </section>
 </article>

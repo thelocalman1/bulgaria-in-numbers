@@ -18,7 +18,7 @@ SOURCES = [
     ("National Statistical Institute (NSI)", "Bulgaria's own statistical office.",
      ["/inflation/", "/wages/", "/migration/", "/job-vacancies/", "/industrial-production/", "/rail-safety/",
       "/business-climate/", "/producer-prices/", "/tourism/", "/electricity-prices/",
-      "/fuel-prices/", "/shopping-basket/"]),
+      "/fuel-prices/", "/shopping-basket/", "/road-safety/", "/crime/"]),
     ("Bulgarian National Bank", "Trade, foreign investment, loans, interest rates, external debt and economic forecasts.",
      ["/trade-and-investment/", "/interest-rates-and-loans/", "/external-debt-and-reserves/", "/economic-forecasts/"]),
     ("Ministry of Finance", "Monthly budget and government debt figures.", ["/government-debt-and-budget/"]),
