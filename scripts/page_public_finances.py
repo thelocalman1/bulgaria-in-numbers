@@ -92,6 +92,49 @@ def load_mf_debt() -> list[dict]:
         return sorted(csv.DictReader(f), key=lambda r: r["period"])
 
 
+def load_state() -> list[dict]:
+    p = MINFIN_DIR / "state_budget_monthly.csv"
+    if not p.exists():
+        return []
+    with p.open(newline="", encoding="utf-8") as f:
+        return sorted(csv.DictReader(f), key=lambda r: r["period"])
+
+
+TAXES = [("vat", "Value added tax (VAT)", "VAT"), ("income", "Personal income tax", "personal income tax"),
+         ("excise", "Excise duties (fuel, tobacco, alcohol)", "excise duties"),
+         ("corporate", "Corporate tax, including tax on dividends", "corporate tax"),
+         ("customs", "Customs duties", "customs duties"),
+         ("insurance", "Tax on insurance premiums", "the tax on insurance premiums"),
+         ("other", "Other taxes", "other taxes")]
+
+
+def state_taxes_block(s: dict, e) -> str:
+    """Which taxes the state budget lives on, from table 1 of the monthly bulletin."""
+    total = float(s["taxes"])
+    items = sorted(((lab, short, float(s[f]), float(s[f + "_plan"])) for f, lab, short in TAXES), key=lambda x: -x[2])
+    rows = "\n".join(f'<tr><th scope="row">{e(lab)}</th><td>{v:,.1f}</td><td>{100 * v / total:.1f}%</td>'
+                     f'<td>{100 * v / plan:.1f}%</td></tr>' for lab, _s, v, plan in items)
+    months = "January" if s["period"].endswith("-01") else f"January to {month_name(s['period']).split()[0]}"
+    a, b = items[0], items[1]
+    text = (f"The state budget alone collected {bn(total)} in taxes from {months} {s['period'][:4]}. "
+            f"Of every €100, about €{100 * a[2] / total:.0f} came from {a[1]} and €{100 * b[2] / total:.0f} from {b[1]}. "
+            f"Taxes collected so far equal {100 * total / float(s['taxes_plan']):.1f}% of the amount planned for the year.")
+    return f"""
+    <h3>Which taxes brought in the money</h3>
+    <p>{e(text)}</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Tax, {e(months)} {s['period'][:4]}</th><th scope="col">€ million</th><th scope="col">Share of taxes</th><th scope="col">Collected, % of year's plan</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">State budget only. Social security and health contributions go to separate funds, and
+    property taxes to municipalities, so neither is counted here.</p>
+    <p class="download"><a href="/data/minfin-state-budget-monthly.csv" download>Download the taxes as CSV</a></p>"""
+
+
 def mf_debt_block(rows: list[dict], e) -> str:
     r = rows[-1]
     m = month_name(r["period"])
@@ -102,8 +145,10 @@ def mf_debt_block(rows: list[dict], e) -> str:
     prev = rows[-2] if len(rows) > 1 else None
     if prev:
         d = tot - float(prev["total"])
-        text.append(f"At the end of {month_name(prev['period'])} the figure was {bn(float(prev['total']))}, "
-                    f"so debt {'rose' if d > 0 else 'fell'} by {bn(d)}.")
+        # In billions a small change would read "rose by €0.0 billion", so it is given in millions.
+        size = bn(d) if abs(d) >= 100 else f"€{abs(d):.0f} million"
+        text.append(f"That was almost the same as at the end of {month_name(prev['period'])}." if abs(d) < 1 else
+                    f"Debt {'rose' if d > 0 else 'fell'} by {size} from the end of {month_name(prev['period'])}.")
     if r.get("guaranteed"):
         text.append(f"On top of that, the state had guaranteed {bn(float(r['guaranteed']))} of loans taken by others.")
     trows = "\n".join(
@@ -187,6 +232,10 @@ def minfin_text(r: dict) -> list[str]:
     if r.get("fiscal_reserve") and r.get("fiscal_reserve_date"):
         out.append(f"The fiscal reserve, the government's cash buffer, stood at {bn(float(r['fiscal_reserve']))} "
                    f"at the end of {month_name(r['fiscal_reserve_date'][:7]).split()[0]}.")
+        st = next((x for x in load_state() if x["period"] == r["period"] and x.get("reserve_deposits")), None)
+        if st:
+            out.append(f"Of that, {bn(float(st['reserve_deposits']))} was money in bank accounts and "
+                       f"{bn(float(st['reserve_eu_claims']))} was still due from EU funds.")
     return out
 
 
@@ -272,6 +321,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
     mf_debt_html = mf_debt_block(mfd, e) if mfd else ""
     mf_block, mf_dd = "", ""
     kfp_html = kfp_block(kfp[-1], e) if kfp else ""
+    state = load_state()
+    taxes_html = state_taxes_block(state[-1], e) if state else ""
     kfp_link = (f' &middot; <a href="/data/minfin/{e(kfp[-1]["file"])}">Consolidated fiscal programme table for '
                 f'{e(month_name(kfp[-1]["period"]))}</a> (Excel, archived copy)' if kfp else "")
     if mf:
@@ -297,6 +348,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     <p class="note">Cash figures from the Ministry of Finance on the national method, added up from January.
     They differ from Eurostat's deficit below, which counts income and spending when they are due
     rather than when money moves.</p>
+{taxes_html}
 {kfp_html}
     <p class="download"><a href="/data/minfin/{e(r['file'])}">Ministry of Finance bulletin for {e(month_name(r['period']))}</a> (PDF, archived copy){kfp_link} &middot; <a href="/data/minfin-budget-monthly.csv" download>Download the monthly figures as CSV</a></p>
   </section>"""

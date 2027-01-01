@@ -24,6 +24,13 @@ external, and as a share of GDP. Its table repeats the last few quarter ends and
 revisions marked "*", so every date in it is stored and a newer bulletin overwrites older values.
 Figures go to data/minfin/debt_monthly.csv and the file to data/minfin/debt/DEBT_<year>-<month>.pdf.
 
+The budget bulletin's table 1 (the state budget alone: each tax, and the amount planned for the
+year) and the make-up of the fiscal reserve go to data/minfin/state_budget_monthly.csv.
+
+Three more files on the same web pages are recognized and put away in data/minfin/extra/ without
+being read: the state budget table and the fiscal reserve table (.xls, .xlsx), whose figures the
+bulletin already holds, and the treasury's daily cash flow forecast, which is not a final figure.
+
 A file that cannot be read, or whose figures do not add up, stays in the inbox and the step
 fails, so the pipeline alert issue says so. Exit codes: 0 = OK or nothing to do, 2 = a file
 could not be read.
@@ -36,6 +43,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -191,6 +199,89 @@ def check_kfp(r: dict) -> None:
         raise ReadError(f"Spending items add up to {parts:.1f}, not {r['expenditure']}.")
 
 
+STATE_CSV = DATA_DIR / "state_budget_monthly.csv"
+STATE_ROWS = {"Данъчни приходи": "taxes", "Корпоративни данъци": "corporate", "ДДФЛ": "income", "ДДС": "vat",
+              "Акцизи": "excise", "Данък в/у застрахователните премии": "insurance",
+              "Мита и митнически такси": "customs", "Други данъци": "other"}
+STATE_FIELDS = (["period"] + list(STATE_ROWS.values()) + [f"{f}_plan" for f in STATE_ROWS.values()]
+                + ["reserve_deposits", "reserve_eu_claims", "file", "read"])
+
+
+def parse_state(layout: str, flat: str) -> dict:
+    """Table 1 of the budget bulletin (the state budget alone) and the parts of the fiscal reserve."""
+    lines = layout.splitlines()
+    i = next((k for k, ln in enumerate(lines) if re.match(r"\s*Таблица\d?\s*№\s*1\b", ln)), None)
+    if i is None:
+        raise ReadError("Table 1 (state budget) not found.")
+    r = {}
+    for ln in lines[i + 1:i + 30]:
+        cells = re.split(r"\s{2,}", ln.strip())
+        field = STATE_ROWS.get(cells[0].lstrip("- "))
+        if field and field not in r and len(cells) >= 3:
+            r[f"{field}_plan"], r[field] = num(cells[1]), num(cells[2])
+    missing = [f for f in STATE_ROWS.values() if f not in r]
+    if missing:
+        raise ReadError(f"Table 1 (state budget) has no row for {', '.join(missing)}.")
+    for suffix in ("", "_plan"):
+        parts = sum(r[f + suffix] for f in STATE_ROWS.values() if f != "taxes")
+        if abs(parts - r["taxes" + suffix]) > TOLERANCE:
+            raise ReadError(f"State budget taxes add up to {parts:.1f}, not {r['taxes' + suffix]}.")
+    m = re.search(r"Размерът на фискалния резерв към \S+ г\. е " + NUM + r" млн\. евро, в т\. ?ч\. " + NUM
+                  + r" млн\. евро депозити .{0,60}? и " + NUM + r" млн\. евро вземания", flat)
+    if m:
+        if abs(num(m[2]) + num(m[3]) - num(m[1])) > TOLERANCE:
+            raise ReadError("The two parts of the fiscal reserve do not add up to its total.")
+        r["reserve_deposits"], r["reserve_eu_claims"] = num(m[2]), num(m[3])
+    return r
+
+
+def load_state() -> list[dict]:
+    if not STATE_CSV.exists():
+        return []
+    with STATE_CSV.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def save_state(rows: list[dict]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    with STATE_CSV.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=STATE_FIELDS)
+        w.writeheader()
+        for x in sorted(rows, key=lambda x: x["period"]):
+            w.writerow({k: (f"{x[k]:.10g}" if isinstance(x.get(k), float) else x.get(k, "")) for k in STATE_FIELDS})
+
+
+EXTRA_DIR = DATA_DIR / "extra"
+
+
+def sheet_text(path: Path) -> str:
+    """All the words in an Excel file, in capitals. Needs no package for .xlsx."""
+    if path.suffix.lower() == ".xlsx":
+        with zipfile.ZipFile(path) as z:
+            xml = " ".join(z.read(n).decode("utf-8", "replace") for n in z.namelist()
+                           if n == "xl/sharedStrings.xml" or n.startswith("xl/worksheets/sheet"))
+        text = re.sub(r"<[^>]+>", " ", xml)
+    else:
+        import xlrd
+        sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        text = " ".join(str(c.value) for i in range(sh.nrows) for c in sh.row(i))
+    return re.sub(r"\s+", " ", text).upper()
+
+
+def extra_name(text: str) -> str | None:
+    """Archive name for a known table the site does not read, or None."""
+    day = re.search(r"КЪМ \d\d\.(\d\d)\.(\d{4})", text)
+    if "ИЗПЪЛНЕНИЕТО НА ДЪРЖАВНИЯ БЮДЖЕТ" in text and day:
+        return f"STATE_BUDGET_{day[2]}-{day[1]}"
+    if "ФИСКАЛЕН РЕЗЕРВ" in text and day:
+        return f"FISCAL_RESERVE_{day[2]}-{day[1]}"
+    month = re.search(r"(" + "|".join(MONTHS) + r") (\d{4})", text)
+    # The title is letter-spaced ("П Р О Г Н О З А ..."), so compare without spaces.
+    if "ПРОГНОЗА" in text.replace(" ", "") and "НЕТНИКАСОВИПОТОЦИ" in text.replace(" ", "") and month:
+        return f"CASH_FORECAST_{month[2]}-{MONTHS[month[1]]:02d}"
+    return None
+
+
 def load_kfp() -> list[dict]:
     if not KFP_CSV.exists():
         return []
@@ -308,14 +399,25 @@ def save(rows: list[dict]) -> None:
 
 
 def main() -> int:
-    files = sorted(p for p in INBOX.glob("*") if p.is_file() and p.suffix.lower() in (".pdf", ".xls")) if INBOX.exists() else []
+    files = sorted(p for p in INBOX.glob("*") if p.is_file() and p.suffix.lower() in (".pdf", ".xls", ".xlsx")) if INBOX.exists() else []
     if not files:
         print("MinFin inbox is empty.")
         return 0
     rows = {x["period"]: x for x in load()}
     kfp = {x["period"]: x for x in load_kfp()}
+    state = {x["period"]: x for x in load_state()}
     failed = []
-    for path in [f for f in files if f.suffix.lower() == ".xls"]:
+    for path in [f for f in files if f.suffix.lower() != ".pdf"]:
+        try:
+            extra = extra_name(sheet_text(path))
+        except Exception:  # noqa: BLE001  (reported below, when the file is read as a КФП table)
+            extra = None
+        if extra:
+            dest = EXTRA_DIR / (extra + path.suffix.lower())
+            EXTRA_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(path), dest)
+            print(f"{path.name}: not needed for the site, kept as data/minfin/extra/{dest.name}.")
+            continue
         try:
             r = parse_kfp(path)
             check_kfp(r)
@@ -358,6 +460,7 @@ def main() -> int:
         try:
             r = parse(flat)
             check(r)
+            st = parse_state(pdf_layout(path), flat)
         except (ReadError, ValueError, subprocess.CalledProcessError) as e:
             print(f"::error::Could not read {path.name}: {e} The file stays in inbox/minfin/.")
             failed.append(path.name)
@@ -373,10 +476,13 @@ def main() -> int:
             print(f"{path.name}: {r['period']} replaces the stored bulletin (revised or reissued).")
         shutil.move(str(path), dest)
         rows[r["period"]] = r
+        state[r["period"]] = {**st, "period": r["period"], "file": dest.name, "read": r["read"]}
         print(f"{dest.name}: revenue {r['revenue']:,.1f}, spending {r['expenditure']:,.1f}, "
               f"balance {r['balance']:,.1f} EUR million ({r['balance_pct_gdp']}% of GDP).")
     if rows:
         save(list(rows.values()))
+    if state:
+        save_state(list(state.values()))
     if debt:
         save_debt(list(debt.values()))
     if failed:
