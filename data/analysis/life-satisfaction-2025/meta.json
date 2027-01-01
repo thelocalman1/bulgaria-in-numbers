@@ -1,0 +1,131 @@
+{
+ "retrieved": "2027-01-01",
+ "series": {
+  "life": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, people aged 16 and over, average from 0 to 10",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE16&sinceTimePeriod=2013&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+  },
+  "low": {
+   "dataset": "ilc_pw05",
+   "label": "Overall life satisfaction by level of satisfaction, age and educational attainment",
+   "what": "People with low satisfaction with life, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw05?isced11=TOTAL&sex=T&age=Y_GE16&lev_satis=LOW&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "high": {
+   "dataset": "ilc_pw05",
+   "label": "Overall life satisfaction by level of satisfaction, age and educational attainment",
+   "what": "People with high satisfaction with life, %",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw05?isced11=TOTAL&sex=T&age=Y_GE16&lev_satis=HIGH&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y16-29": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y16-29",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y16-29&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y25-34": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y25-34",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y25-34&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y35-49": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y35-49",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y35-49&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y50-64": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y50-64",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y50-64&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y65-74": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y65-74",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y65-74&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y_GE65": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y_GE65",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE65&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "age_Y_GE75": {
+   "dataset": "ilc_pw01",
+   "label": "Overall life satisfaction by sex, age and educational attainment",
+   "what": "Satisfaction with life, age group Y_GE75",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE75&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "income_QU1": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, income group QU1",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=QU1&deg_urb=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "income_QU2": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, income group QU2",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=QU2&deg_urb=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "income_QU3": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, income group QU3",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=QU3&deg_urb=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "income_QU4": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, income group QU4",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=QU4&deg_urb=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "income_QU5": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, income group QU5",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=QU5&deg_urb=TOTAL&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG1": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, type of area DEG1",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=TOTAL&deg_urb=DEG1&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG2": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, type of area DEG2",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=TOTAL&deg_urb=DEG2&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  },
+  "place_DEG3": {
+   "dataset": "ilc_pw02",
+   "label": "Overall life satisfaction by income quintile, household composition and degree of urbanisation",
+   "what": "Satisfaction with life, type of area DEG3",
+   "eurostat_updated": "2026-12-16T23:00:00+0100",
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw02?quant_inc=TOTAL&deg_urb=DEG3&hhcomp=TOTAL&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+  }
+ }
+}
