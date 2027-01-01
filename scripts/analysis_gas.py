@@ -37,7 +37,7 @@ BNR = "https://bnrnews.bg/sofia/post/573746/bitovite-potrebiteli-na-gaz-shte-pol
 E_NEWS = ("https://3e-news.net/bg/a/view/75724/kevr-shte-obsydi-predlojenieto-na-bulgargaz-za-cena-na-gaza-ot-"
           "70-77-evro-m-vtch-za-januari-2027-g")
 CHASA = "https://www.24chasa.bg/biznes/article/24179751"
-PICK = 1   # Pesho picks one of the three headlines
+PICK = 2   # the headline Pesho picked, January 1
 
 
 def available() -> bool:
@@ -102,8 +102,8 @@ def build(page) -> tuple[str, dict]:
     if not ok:
         raise ValueError("analysis_gas: the typed text no longer matches the data.")
 
-    dek = (f"After the refund, the {m(last)} price comes to {eur(net(last))} for 1,000 kilowatt-hours. "
-           f"A year earlier it was {eur(home[was])}.")
+    dek = (f"After the refund, the {m(last)} price comes to {eur(net(last))} for 1,000 kilowatt-hours, "
+           f"{up(net(last), home[was])}% more than a year earlier.")
     hook = (f"In {m(last)}, homes in Sofia that use natural gas could be charged up to {eur(home[last])} for every 1,000 kilowatt-hours. "
             f"In {m(was)} the limit was {eur(home[was])}.")
     lead = (f"The energy regulator KEVR sets this limit every month. The prices here are for customers of Overgas, the supplier in Sofia, and do "
