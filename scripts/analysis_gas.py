@@ -152,7 +152,7 @@ def build(page) -> tuple[str, dict]:
     t2 = f"Highest price of natural gas for homes by town, {m(last)}"
     c2 = '<ol class="ranking">\n' + "\n".join(
         f'<li class="{"me" if n == "Sofia" else ""}"><span class="c">{e(n)}</span><span class="bar"><i style="width:{100 * v / dear[1]:.1f}%"></i></span>'
-        f'<span class="v">{eur(v)}</span></li>' for n, v in towns) + "\n</ol>"
+        f'<span class="v">{eur(v)}</span></li>' for n, v in towns[::-1]) + "\n</ol>"
     trs = "\n".join(f'<tr><th scope="row">{m(p)}</th><td>€{home[p]:.2f}</td><td>€{refund(p):.2f}</td><td>€{net(p):.2f}</td></tr>'
                     for p in sorted(home) if p >= ref["first"])
 
