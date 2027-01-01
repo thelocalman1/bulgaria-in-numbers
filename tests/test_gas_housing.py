@@ -1,6 +1,7 @@
 """Wording for the natural gas prices and housing conditions pages. The values are SYNTHETIC."""
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -118,6 +119,16 @@ class Housing(unittest.TestCase):
         self.assertEqual(wr.fits(["nrg_pc_204"]), ["/electricity-prices/"])
         self.assertEqual(wr.fits(["ilc_lvho05a"]), ["/housing-conditions/"])
         self.assertEqual(wr.fits(["ilc_li02"]), ["/poverty-and-inequality/"])
+
+
+class GasArticle(unittest.TestCase):
+    def test_article_builds_and_checks_its_figures(self):
+        import analysis_gas as ag
+        home, gas, towns, meta = ag._read()
+        render = lambda title, desc, path, body: body  # noqa: E731
+        self.assertIn(ag.eur(home[ag.JAN]), ag.build(render)[0])
+        with mock.patch.object(ag, "_read", lambda: ({**home, ag.JAN: 60.0}, gas, towns, meta)), self.assertRaises(ValueError):
+            ag.build(render)
 
 
 if __name__ == "__main__":
