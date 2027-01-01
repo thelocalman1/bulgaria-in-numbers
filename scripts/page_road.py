@@ -11,6 +11,7 @@ import json
 import embed
 import nav
 import ranks
+import road_report
 import viz
 from chart import line_chart
 from common import ROOT, MONTHS
@@ -222,9 +223,24 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </div>
   </section>"""
 
-    mvr_years = ""
+    mvr_years = report = report_row = ""
     fy = full_years(ytd)
-    if fy:
+    if road_report.available():
+        by_report, rm = road_report.load()
+        ry = rm["latest"]
+        if ry >= y:   # the yearly report is at least as new as Eurostat's table by road user
+            who_block = road_report.who_section(by_report, ry)
+        report = road_report.sections(PATH, f"Ministry of Interior and NSI, Road accidents {ry}", rm["page"])
+        report_row = road_report.source_row(fmt_date)
+        mvr_years = f"""
+  <section class="block">
+    <h2>Whole-year counts from the Ministry of Interior</h2>
+    <p>Accidents in which someone was killed or injured, from the yearly report the ministry publishes with the
+    National Statistical Institute. The count of deaths can differ slightly from Eurostat's.</p>
+    {road_report.whole_years(fy)}
+    <p class="download"><a href="/data/road-accidents-nsi.csv" download>Download the yearly report's figures as CSV</a></p>
+  </section>"""
+    elif fy:
         yrows = "".join(f'<tr><th scope="row">{r["period"][:4]}</th><td>{whole(r["accidents"])}</td>'
                         f'<td>{whole(r["killed"])}</td><td>{whole(r["injured"])}</td></tr>' for r in reversed(fy))
         mvr_years = f"""
@@ -299,6 +315,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
                   like="road-deaths")}
     <p class="note">People killed per 100,000 inhabitants, {y}.{e(miss)}</p>
   </section>
+{report}
 {who_block}
 {mvr_years}
   <section class="block two">
@@ -332,15 +349,16 @@ def build(page, fmt_date) -> tuple[str, dict]:
   <section class="block source">
     <h2>Source and method</h2>
     <dl>
-      <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from the European Commission's CARE database of road accidents reported by national police forces; and Bulgaria's Ministry of Interior</dd>
+      <dt>Institution</dt><dd>Eurostat, the statistical office of the European Union, from the European Commission's CARE database of road accidents reported by national police forces; and Bulgaria's Ministry of Interior and National Statistical Institute</dd>
       <dt>Deaths</dt><dd><a href="{BROWSER.format(dm['dataset'])}">{e(dm.get('dataset_label') or 'Road traffic deaths')}</a>, code {e(dm['dataset'])}, all roads (TOTAL), number (NR) and rate per 100,000 inhabitants (RT). Updated by Eurostat {fmt_date(dm.get('eurostat_updated', ''))}. <a href="{e(dm['query_url'])}">API query</a></dd>
       <dt>Who died</dt><dd><a href="{BROWSER.format(pm['dataset'])}">{e(pm.get('dataset_label') or 'Persons killed in road accidents')}</a>, code {e(pm['dataset'])}, both sexes, number. Updated by Eurostat {fmt_date(pm.get('eurostat_updated', ''))}. <a href="{e(pm['query_url'])}">API query</a></dd>
       {mvr_dd}
+      {report_row}
       <dt>Latest period</dt><dd>{y} for EU comparisons{f"; {month_long(run['period'])} {run['period'][:4]} for the Ministry of Interior's running count" if run else ""}</dd>
       <dt>Retrieved</dt><dd>{fmt_date(meta['retrieved'])}</dd>
     </dl>
-    <p>Text is generated from the data by code. The counts and rates are as published by Eurostat
-    and the Ministry of Interior; the rankings and the differences between years are our
+    <p>Text is generated from the data by code. The counts and rates are as published by Eurostat,
+    the Ministry of Interior and the National Statistical Institute; the rankings, shares and the differences between years are our
     calculation. Bulgarian figures read from the ministry's reports are in Bulgarian and are
     translated by us.</p>
   </section>
@@ -352,7 +370,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     Bulgaria in Numbers with a link to this page. The underlying data is
     &copy; European Union, published by Eurostat and reused under its
     <a href="https://ec.europa.eu/eurostat/about-us/policies/copyright">copyright policy</a>,
-    and from the Ministry of Interior of Bulgaria.</p>
+    and from the Ministry of Interior and the National Statistical Institute of Bulgaria.</p>
   </section>
 </article>
 """

@@ -227,24 +227,25 @@ DATASETS = {
         "name": "Road deaths in Bulgaria compared with the EU",
         "description": "People killed on Bulgaria's roads each year and relative to population compared "
                        "with every EU country, who died by road user and age, and this year's "
-                       "accidents, deaths and injuries month by month, from Eurostat and the "
-                       "Ministry of Interior.",
+                       "accidents, deaths and injuries month by month, and where, when and why people were killed, "
+                       "from Eurostat, the Ministry of Interior and NSI.",
         "keywords": ["road safety", "road deaths", "traffic accidents", "Bulgaria", "EU"],
         "sources": [(EUROSTAT, "sdg_11_40"), (EUROSTAT, "tran_sf_roadus"),
-                    (MVR, "https://www.mvr.bg/opp/")],
-        "csv": ["road-deaths.csv", "road-deaths-bulgaria-by-person.csv", "road-accidents-mvr-monthly.csv"],
+                    (MVR, "https://www.mvr.bg/opp/"), (NSI, "https://www.nsi.bg/en/statistical-data/423")],
+        "csv": ["road-deaths.csv", "road-deaths-bulgaria-by-person.csv", "road-accidents-mvr-monthly.csv",
+                "road-accidents-nsi.csv"],
         "chart": "road-deaths",
     },
     "/crime/": {
         "name": "Recorded crime in Bulgaria by kind, province and month",
         "description": "Crimes registered and solved by the police in Bulgaria since 2000, by kind of "
                        "crime and by province, the monthly police bulletin, and murder, robbery and "
-                       "theft rates compared with other EU countries, from the Ministry of Interior "
-                       "and Eurostat.",
+                       "theft rates compared with other EU countries, and people convicted in court by crime and "
+                       "punishment, from the Ministry of Interior, NSI and Eurostat.",
         "keywords": ["crime", "police statistics", "murder rate", "theft", "Bulgaria", "EU"],
-        "sources": [(MVR, "https://www.mvr.bg/dkiad/"), (EUROSTAT, "crim_off_cat")],
+        "sources": [(MVR, "https://www.mvr.bg/dkiad/"), (NSI, "https://www.nsi.bg/en/statistical-data/152"), (EUROSTAT, "crim_off_cat")],
         "csv": ["crime-mvr-by-year.csv", "crime-mvr-by-kind.csv", "crime-mvr-by-province.csv",
-                "crime-mvr-monthly.csv", "crime-eu.csv"],
+                "crime-mvr-monthly.csv", "crime-eu.csv", "courts-and-convictions-nsi.csv"],
         "chart": "crime-registered",
     },
     "/rail-safety/": {

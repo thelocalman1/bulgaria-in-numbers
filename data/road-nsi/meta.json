@@ -1,0 +1,29 @@
+{
+  "institution": "Ministry of Interior and National Statistical Institute (NSI)",
+  "title": "Road accidents in the Republic of Bulgaria",
+  "page": "https://www.nsi.bg/en/statistical-data/423",
+  "files": {
+    "2021": {
+      "url": "https://www.nsi.bg/en/file/17227/ptp_2021.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "2022": {
+      "url": "https://www.nsi.bg/en/file/17301/ptp_2022.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "2023": {
+      "url": "https://www.nsi.bg/en/file/17613/PTP_2023.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "2024": {
+      "url": "https://www.nsi.bg/en/file/31107/PTP_2024.pdf",
+      "retrieved": "2027-01-01"
+    },
+    "2025": {
+      "url": "https://www.nsi.bg/en/file/39756/PTP_2025.pdf",
+      "retrieved": "2027-01-01"
+    }
+  },
+  "latest": "2025",
+  "retrieved": "2027-01-01"
+}
