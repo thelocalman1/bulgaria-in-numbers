@@ -267,11 +267,16 @@
    "label": "People living in an overcrowded home, 2025",
    "day": "2027-01-01",
    "figure": "32.5%"
+  },
+  "natural-gas-monthly": {
+   "label": "Highest gas price for homes in Sofia per kWh, before VAT, December 2026",
+   "day": "2027-01-01",
+   "figure": "8.8c"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2027-01-01": 2
+  "2027-01-01": 3
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
