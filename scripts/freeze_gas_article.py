@@ -24,13 +24,14 @@ import topic_page as tp  # noqa: E402
 OUT = ROOT / "data" / "analysis" / "gas-prices-2027"
 LAST = "2027-01"
 # Place -> the supplier's line in the decision. The price for homes is the last number of the first line
-# at or after it whose last number stands in the column for homes.
+# at or after it whose last number stands in the column for homes. (Belene shares the price of Svishtov, but there
+# the cost of compressed gas is added on top.)
 TOWNS = {
     "Sofia": r'"Овергаз Мрежи" АД – Столична община',
     "Varna (three districts)": r'"Примагаз" АД',
     "Sliven": r'"Газтрейд Сливен" ЕООД – община Сливен',
     "Gabrovo": r'"Ситигаз България" ЕАД – [oо]бщина Габрово',
-    "Svishtov and Belene": r'"ТЕЦЕКО" ЕООД',
+    "Svishtov": r'"ТЕЦЕКО" ЕООД',
     "Samokov": r'"Комекес" АД – община Самоков',
     "Botevgrad": r'"Балкангаз-2000" АД – община Ботевград',
     "Karlovo": r'"Карловогаз" ООД',

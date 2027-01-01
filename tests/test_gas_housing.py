@@ -122,18 +122,13 @@ class Housing(unittest.TestCase):
 
 
 class GasArticle(unittest.TestCase):
-    def test_text_follows_the_january_decision(self):
+    def test_article_builds_and_checks_its_figures(self):
         import analysis_gas as ag
         home, gas, towns, meta = ag._read()
-        home, gas = {p: v for p, v in home.items() if p <= ag.DEC}, {p: v for p, v in gas.items() if p <= ag.DEC}
-        for price, supply, words in ((90.99, 67.91, "3.4% more than in December"), (84.00, 61.10, "4.6% less than in December")):
-            new = ({**home, ag.JAN: price}, {**gas, ag.JAN: supply},
-                   [(n, price if n == "Sofia" else v) for n, v in towns], meta)
-            with mock.patch.object(ag, "_read", lambda new=new: new):
-                text = ag.build(lambda title, desc, path, body: body)[0]
-            self.assertIn(words, text)
-            self.assertIn("January 2027", text)
-            self.assertNotIn("was due to set", text)
+        render = lambda title, desc, path, body: body  # noqa: E731
+        self.assertIn(ag.eur(home[ag.JAN]), ag.build(render)[0])
+        with mock.patch.object(ag, "_read", lambda: ({**home, ag.JAN: 60.0}, gas, towns, meta)), self.assertRaises(ValueError):
+            ag.build(render)
 
 
 if __name__ == "__main__":

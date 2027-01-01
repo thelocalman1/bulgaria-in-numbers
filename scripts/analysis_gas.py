@@ -2,8 +2,7 @@
 
 Every price comes from data/analysis/gas-prices-2027/ (freeze_gas_article.py), which is the energy
 regulator KEVR's monthly decisions. Prices are in euros for 1,000 kilowatt-hours before VAT, the same
-number as KEVR's euros per MWh. The text goes in order of time and covers January 2027 once that
-decision is in the frozen data.
+number as KEVR's euros per MWh. The text goes in order of time, up to January 2027.
 """
 from __future__ import annotations
 
@@ -93,18 +92,18 @@ def build(page) -> tuple[str, dict]:
 
     # Some words are typed, so check what they claim.
     y26 = [f"2026-{i:02d}" for i in range(1, 13)]
-    ok = (min(home) == "2023-01" and home["2023-01"] == max(home.values()) and low == "2024-05" and last in (DEC, JAN)
-          and all(home[p] < home[DEC] for p in home if "2023-01" < p < DEC)
+    ok = (min(home) == "2023-01" and home["2023-01"] == max(home.values()) and low == "2024-05" and last == JAN
+          and all(home[p] < home[DEC] for p in home if "2023-01" < p < DEC) and home[DEC] < home[JAN] and abs((home[JAN] - gas[JAN]) - (home[DEC] - gas[DEC])) < 0.1
           and all(gas[b] > gas[a] for a, b in zip(y26[5:], y26[6:])) and gas["2026-06"] < gas["2026-05"]
           and home["2026-11"] / home["2026-10"] == max(home[b] / home[a] for a, b in zip(y26, y26[1:]))
-          and [t for t, _v in towns[-3:]] == ["Karlovo", "Svilengrad", "Gotse Delchev"] and dict(towns)["Sofia"] == home[last]
-          and dear[0] == "Gotse Delchev" and cheap[0] == "Svishtov and Belene" and ref["share"] == 0.5)
+          and [t for t, _v in towns[-3:]] == ["Karlovo", "Gotse Delchev", "Svilengrad"] and dict(towns)["Sofia"] == home[last]
+          and dear[0] == "Svilengrad" and cheap[0] == "Svishtov" and ref["share"] == 0.5)
     if not ok:
         raise ValueError("analysis_gas: the typed text no longer matches the data.")
 
     dek = (f"After the refund, the {m(last)} price comes to {eur(net(last))} for 1,000 kilowatt-hours, "
            f"{up(net(last), home[was])}% more than a year earlier.")
-    hook = (f"In {m(last)}, homes in Sofia that use natural gas could be charged up to {eur(home[last])} for every 1,000 kilowatt-hours. "
+    hook = (f"In {m(last)}, homes in Sofia that use natural gas can be charged up to {eur(home[last])} for every 1,000 kilowatt-hours. "
             f"In {m(was)} the limit was {eur(home[was])}.")
     lead = (f"The energy regulator KEVR sets this limit every month. The prices here are for customers of Overgas, the supplier in Sofia, and do "
             f"not include VAT of {VAT:.0%}. With VAT, {eur(home[last])} becomes {eur(home[last] * (1 + VAT))}.")
@@ -112,7 +111,7 @@ def build(page) -> tuple[str, dict]:
               f"{eur(home['2023-01'])}. It then fell, and by {m(low)} it was down to {eur(home[low])}.")
     then2_p = (f"It was higher again in 2025, and ended that year at {eur(home['2025-12'])}. In the first half of 2026 it changed little, and in June "
                f"it stood at {eur(home['2026-06'])}.")
-    rise_p = (f"From July the price went up every month. It reached {eur(home['2026-10'])} in October. The largest increase came in November, "
+    rise_p = (f"From July 2026 the price went up every month. It reached {eur(home['2026-10'])} in October. The largest increase came in November, "
               f"when it rose to {eur(home['2026-11'])}, and in December it was {eur(home[DEC])}, the highest since {m('2023-01')}.")
     war_p = ("The cause was outside Bulgaria. The war with Iran and the closure of the Strait of Hormuz stopped deliveries of liquefied gas from "
              "Qatar, and Europe was heading into the winter with little gas in storage,")
@@ -127,15 +126,11 @@ def build(page) -> tuple[str, dict]:
     asked = (f'Bulgargaz first asked for an increase of 8.9% for January, as <a href="{E_NEWS}" hreflang="bg">3e-news</a> reported. By the end of '
              f'December gas prices in Europe had fallen, and its chief executive said that about 4.5% would be enough, according to '
              f'<a href="{CHASA}" hreflang="bg">24 Chasa</a>.')
-    if last == JAN:
-        c = viz.pct_change(home[JAN], home[DEC])
-        moved = "almost the same as in December" if abs(c) < 0.5 else f"{abs(c):.1f}% {'more' if c > 0 else 'less'} than in December"
-        jan_p = (f"KEVR set the January limit for homes in Sofia at {eur(home[JAN])}, {moved}. The refund for January is {eur(refund(JAN))}, "
-                 f"which brings the price to {eur(net(JAN))}.")
-    else:
-        jan_p = "KEVR was due to set the January price on January 1. Its decision will appear on our natural gas page."
+    jan_p = (f"KEVR approved {viz.pct_change(gas[JAN], gas[DEC]):.1f}%. The limit for homes in Sofia went up by less, "
+             f"{viz.pct_change(home[JAN], home[DEC]):.1f}%, because the cost of delivery stayed almost the same. It is now {eur(home[JAN])}. The refund "
+             f"for January is {eur(refund(JAN))}, which brings the price to {eur(net(JAN))}.")
     town_p = (f"Every local supplier has its own limit. In {m(last)} it ranged from {eur(cheap[1])} in {cheap[0]} to {eur(dear[1])} in {dear[0]}. The "
-              f"limits in Gotse Delchev, Svilengrad and Karlovo include the extra cost of supplying the gas in compressed form.")
+              f"limits in Svilengrad, Gotse Delchev and Karlovo include the extra cost of supplying the gas in compressed form.")
     few_p = (f"Natural gas is a small part of how homes in Bulgaria are heated. In {share['period']} it covered {share['bg']}% of the energy "
              f"households used. The EU average was {share['eu']}%.")
     few2_p = "The prices of electricity and district heating for homes are set separately, and the government says they will not go up before July 2027,"
@@ -167,7 +162,7 @@ def build(page) -> tuple[str, dict]:
   <section class="hero">
     <div class="figure">
       <span class="num">{eur(home[last])}</span>
-      <span class="num-label">The most that homes in Sofia could be charged for 1,000 kWh of natural gas in {m(last)}, before VAT</span>
+      <span class="num-label">The most that homes in Sofia can be charged for 1,000 kWh of natural gas in {m(last)}, before VAT</span>
     </div>
     <div class="explain">
       <p>{e(hook)}</p>
@@ -183,7 +178,7 @@ def build(page) -> tuple[str, dict]:
   </section>
 
   <section class="block">
-    <h2>Six increases in a row</h2>
+    <h2>Six increases in the second half of 2026</h2>
     <div class="prose"><p>{e(rise_p)}</p>
     <p>{e(war_p)} <a href="{EURONEWS}">Euronews</a> reported in October.</p>
     <p>{e(parts_p)}</p></div>
