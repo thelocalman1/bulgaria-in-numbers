@@ -1192,6 +1192,34 @@ def card_emissions() -> dict | None:
         "post": [lead] + rest[:2]}
 
 
+def card_gas() -> dict | None:
+    import page_gas as m
+    if not m.available():
+        return None
+    by, meta = m.load()
+    bg, eu = by[("home", "BG")], by.get(("home", "EU27_2020"), [])
+    cur = bg[-1]
+    lead, rest = m.sentences(by)
+    series = [{"name": "Bulgaria", "color": ACCENT, "points": _pts(bg)}]
+    if eu:
+        series.append({"name": "EU", "color": OTHER, "points": _pts([r for r in eu if r["period"] >= bg[0]["period"]])})
+    return {
+        "slug": "natural-gas-prices", "path": m.PATH, "kicker": "Prices and energy", "question": "What does natural gas cost in Bulgaria?",
+        "figure": m.short(cur["value"]), "label": f"Natural gas for homes per kWh, taxes included, {m.months(cur['period'])}{_status(cur)}",
+        "sentence": rest[0] if rest else lead,
+        "visual": svg_lines(series, lambda p: p[:4] if p.endswith("S1") and int(p[:4]) % 5 == 0 else None, m.short,
+                            lambda t: f"{t:g}c", floor_zero=True),
+        "caption": f"Price per kWh for homes, {bg[0]['period'][:4]} to {cur['period'][:4]}",
+        "source": f"Eurostat, gas prices ({meta['series']['home']['dataset']})", "post": [lead] + rest[:2]}
+
+
+def card_housing() -> dict | None:
+    import page_housing as m
+    return _bg_eu_card(m, "crowded", "housing-conditions", "How many people in Bulgaria live in overcrowded homes?", m.pct,
+                       "People living in an overcrowded home", "Overcrowding, Bulgaria and EU",
+                       "EU-SILC", lambda t: f"{t:g}%", kicker="People")
+
+
 def card_quality() -> dict | None:
     import page_quality as m
     import topic_page as tp
@@ -1274,7 +1302,7 @@ SHORT = {"cheese": "White cheese", "mince": "Minced meat", "chicken": "Whole chi
 CARDS = [card_inflation, card_wages, card_minimum_wage, card_unemployment, card_vacancies,
          card_population, card_migration, card_protection, card_road, card_crime, card_rail, card_gdp, card_industry, card_ai, card_farm, card_trade, card_public_finances, card_state_budget, card_pensions, card_loans, card_extdebt, card_electricity, card_power_mix, card_household_energy, card_fuel, card_fuel_change,
          card_basket, card_euro, card_growth, card_labor_costs, card_construction, card_house_prices, card_poverty, card_forecasts, card_bnb_forecast,
-         card_taxes, card_eu_money, card_waste, card_emissions, card_quality, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
+         card_taxes, card_eu_money, card_waste, card_emissions, card_gas, card_housing, card_quality, card_climate, card_producer_prices, card_births, card_online, card_health, card_education, card_tourism, card_elections]
 
 
 def find_chrome() -> str:

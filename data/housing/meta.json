@@ -1,0 +1,140 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "crowded": {
+      "dataset": "ilc_lvho05a",
+      "dataset_label": "Overcrowding rate by age, sex and poverty status - total population",
+      "series": "People living in overcrowded homes, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&age=TOTAL&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "crowded_child": {
+      "dataset": "ilc_lvho05a",
+      "dataset_label": "Overcrowding rate by age, sex and poverty status - total population",
+      "series": "People under 18 living in overcrowded homes, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&age=Y_LT18&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "crowded_old": {
+      "dataset": "ilc_lvho05a",
+      "dataset_label": "Overcrowding rate by age, sex and poverty status - total population",
+      "series": "People aged 65 and over living in overcrowded homes, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=TOTAL&age=Y_GE65&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "crowded_poor": {
+      "dataset": "ilc_lvho05a",
+      "dataset_label": "Overcrowding rate by age, sex and poverty status - total population",
+      "series": "People below the poverty line living in overcrowded homes, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho05a?rskpovth=B_60&age=TOTAL&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "rooms": {
+      "dataset": "ilc_lvho03",
+      "dataset_label": "Average number of rooms per person by tenure status and dwelling type from 2003 onwards",
+      "series": "Average number of rooms per person",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho03?building=TOTAL&tenure=TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "owner": {
+      "dataset": "ilc_lvho02",
+      "dataset_label": "Distribution of population by tenure status, type of household and income group",
+      "series": "People living in a home their household owns, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=OWN&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "mortgage": {
+      "dataset": "ilc_lvho02",
+      "dataset_label": "Distribution of population by tenure status, type of household and income group",
+      "series": "People living in an owned home with a mortgage or housing loan, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=OWN_L&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "rent_market": {
+      "dataset": "ilc_lvho02",
+      "dataset_label": "Distribution of population by tenure status, type of household and income group",
+      "series": "People living in a home rented at market price, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=RENT_MKT&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "rent_free": {
+      "dataset": "ilc_lvho02",
+      "dataset_label": "Distribution of population by tenure status, type of household and income group",
+      "series": "People living in a home at a reduced rent or free, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho02?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&tenure=RENT_FR&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cost_heavy": {
+      "dataset": "ilc_lvho07a",
+      "dataset_label": "Housing cost overburden rate by age, sex and poverty status",
+      "series": "People in households that spend over 40% of their income on housing, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?rskpovth=TOTAL&age=TOTAL&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cost_heavy_poor": {
+      "dataset": "ilc_lvho07a",
+      "dataset_label": "Housing cost overburden rate by age, sex and poverty status",
+      "series": "The same for people below the poverty line, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07a?rskpovth=B_60&age=TOTAL&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cost_median": {
+      "dataset": "ilc_lvho08a",
+      "dataset_label": "Median of the housing cost burden distribution by age, sex and poverty status",
+      "series": "Share of income spent on housing, median, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho08a?rskpovth=TOTAL&age=TOTAL&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "parents": {
+      "dataset": "ilc_lvps08",
+      "dataset_label": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+      "series": "People aged 25 to 34 who live with their parents, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps08?age=Y25-34&sex=T&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "parents_men": {
+      "dataset": "ilc_lvps08",
+      "dataset_label": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+      "series": "Men aged 25 to 34 who live with their parents, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps08?age=Y25-34&sex=M&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "parents_women": {
+      "dataset": "ilc_lvps08",
+      "dataset_label": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+      "series": "Women aged 25 to 34 who live with their parents, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvps08?age=Y25-34&sex=F&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "cold": {
+      "dataset": "ilc_mdes01",
+      "dataset_label": "Inability to keep home adequately warm",
+      "series": "People who cannot afford to keep their home adequately warm, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes01?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "damp": {
+      "dataset": "ilc_mdho01",
+      "dataset_label": "Total population living in a dwelling with a leaking roof, damp walls, floors or foundation, or rot in window frames or floor",
+      "series": "People in homes with a leaking roof, damp or rot, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdho01?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&sex=T&age=TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "noise": {
+      "dataset": "ilc_mddw01",
+      "dataset_label": "Noise from neighbours or from the street",
+      "series": "People bothered by noise from neighbors or the street, %",
+      "eurostat_updated": "2026-12-16T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mddw01?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "no_bath": {
+      "dataset": "ilc_mdho05",
+      "dataset_label": "Total population having neither a bath, nor a shower, nor indoor flushing toilet in their household",
+      "series": "People in homes without a bath, shower or indoor flushing toilet, %",
+      "eurostat_updated": "2026-12-08T23:00:00+0100",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdho05?hhcomp=TOTAL&rskpovth=TOTAL&unit=PC&sex=T&age=TOTAL&sinceTimePeriod=2006&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-12-16T23:00:00+0100",
+  "retrieved": "2027-01-01"
+}

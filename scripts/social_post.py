@@ -83,6 +83,7 @@ TOPIC_TAGS = {
     "trade": ["#Trade", "#Investment"], "government-debt": ["#PublicDebt", "#Budget"],
     "state-budget": ["#Budget", "#PublicFinance"],
     "electricity-prices": ["#Electricity", "#Energy"], "household-energy": ["#Electricity", "#Energy"],
+    "natural-gas-prices": ["#NaturalGas", "#Energy"], "housing-conditions": ["#Housing", "#EU"],
     "economic-growth": ["#Economy", "#GDP"], "labor-costs": ["#Jobs", "#LabourMarket"],
     "construction": ["#Construction", "#Economy"],
     "taxes": ["#Taxes", "#Economy"], "eu-money": ["#EUbudget", "#EUfunds"], "waste-and-recycling": ["#Recycling", "#Environment"],

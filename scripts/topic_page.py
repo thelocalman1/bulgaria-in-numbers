@@ -79,7 +79,7 @@ def ranking_block(by: dict, key: str, period: str, heading: str, intro: str, fmt
 
 def bg_eu_chart(by: dict, key: str, title: str, fmt, tick_fmt=None, floor_zero: bool = False,
                 every: int = 5, since: str = "", hover_label=str) -> str:
-    """Yearly, quarterly or monthly data; the axis shows a year at its first period."""
+    """Yearly, half-yearly, quarterly or monthly data; the axis shows a year at its first period."""
     bg = [r for r in by[(key, "BG")] if r["period"] >= since]
     eu = [r for r in by.get((key, EU), []) if r["period"] >= bg[0]["period"]]
     series = [{"name": "Bulgaria", "key": "bg", "points": bg}]
@@ -88,7 +88,7 @@ def bg_eu_chart(by: dict, key: str, title: str, fmt, tick_fmt=None, floor_zero: 
     tick_fmt = tick_fmt or (lambda v: f"{v:g}")
 
     def years(step):
-        return lambda p: p[:4] if p[4:] in ("", "-Q1", "-01") and int(p[:4]) % step == 0 else ""
+        return lambda p: p[:4] if p[4:] in ("", "-Q1", "-S1", "-01") and int(p[:4]) % step == 0 else ""
     opts = dict(tick_fmt=tick_fmt, value_fmt=fmt, hover_label=hover_label, floor_zero=floor_zero,
                 x_label=years(every),
                 gap=("bg", "ea") if eu else None)

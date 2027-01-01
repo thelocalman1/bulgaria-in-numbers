@@ -183,7 +183,8 @@ def build(page, fmt_date) -> tuple[str, dict]:
       <h2>What it leaves out</h2>
       <p>The index tracks how prices change, not what a home costs in euros per square meter.
       It covers the whole country, so a fast rise in Sofia and a slow one in smaller towns
-      come out as one average. Rents are not part of it; they are counted in inflation.</p>
+      come out as one average. Rents are not part of it; they are counted in inflation. Crowding, owners and tenants, and
+      what housing costs take from income are on the <a href="/housing-conditions/">housing conditions</a> page.</p>
     </div>
   </section>
 

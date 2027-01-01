@@ -146,6 +146,8 @@ RELEASED = {
     "climate-and-emissions": ("Climate and emissions", "cloud-sun",
                               lambda: _iso(_meta("emissions")["series"]["total"]["eurostat_updated"])),
     "quality-of-life": ("Quality of life", "smile", lambda: _iso(_meta("quality")["series"]["life"]["eurostat_updated"])),
+    "natural-gas-prices": ("Natural gas prices", "heater", lambda: _iso(_meta("gas")["series"]["home"]["eurostat_updated"])),
+    "housing-conditions": ("Housing conditions", "building", lambda: _iso(_meta("housing")["series"]["crowded"]["eurostat_updated"])),
     "waste-and-recycling": ("Waste and recycling", "recycle",
                             lambda: _iso(_meta("waste")["series"]["municipal_recycling"]["eurostat_updated"])),
     "house-prices": ("House prices", "home", lambda: _iso(_meta("house-prices")["eurostat_updated"])),

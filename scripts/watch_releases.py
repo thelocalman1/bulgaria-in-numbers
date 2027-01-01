@@ -95,8 +95,10 @@ PAGES = [
     ("gov_10a_taxag", "/taxes/"), ("cei_wm", "/waste-and-recycling/"), ("env_ac_cur", "/waste-and-recycling/"),
     ("env_wasmun", "/waste-and-recycling/"),
     ("gov_10", "/government-debt-and-budget/"), ("teina2", "/government-debt-and-budget/"),
+    ("nrg_pc_202", "/natural-gas-prices/"), ("nrg_pc_203", "/natural-gas-prices/"), ("nrg_d_hhq", "/natural-gas-prices/"),
     ("nrg_pc_", "/electricity-prices/"), ("nrg_cb_pem", "/electricity-prices/"), ("nrg_ind_ren", "/electricity-prices/"),
     ("migr_asytp", "/migration/"),
+    ("ilc_lv", "/housing-conditions/"), ("ilc_mdho", "/housing-conditions/"), ("ilc_mddw", "/housing-conditions/"),
     ("prc_hpi", "/house-prices/"), ("ilc_", "/poverty-and-inequality/"),
     ("nrg_pc_", "/electricity-prices/"), ("spr_exp_pens", "/pensions/"),
 ]

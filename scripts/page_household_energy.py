@@ -257,7 +257,7 @@ def build(page, fmt_date) -> tuple[str, dict]:
     </table></div>""", legend=f"Heat in hot water, EUR per MWh before VAT, from {fmt_date(hstart)}.",
                   source=f"KEVR, Decision {hd['decision']} of {fmt_date(hd['decision_date'])}", source_url=hd["url"])}
     <p class="note">Heat delivered as hot water, before VAT, from {fmt_date(hstart)}. The 12 companies are those in KEVR's
-    list of heating prices for households. A megawatt-hour is 1,000 kWh.</p>
+    list of heating prices for households. A megawatt-hour is 1,000 kWh. Gas for homes is on the <a href="/natural-gas-prices/">natural gas prices</a> page.</p>
   </section>
 
   <section class="block">

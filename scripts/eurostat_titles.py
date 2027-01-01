@@ -6,6 +6,20 @@ A test fails when a dataset is added to seo.DATASETS without a title here.
 """
 
 TITLES = {
+    "nrg_pc_202": "Gas prices for household consumers - half-yearly data",
+    "nrg_pc_203": "Gas prices for non-household consumers - half-yearly data",
+    "nrg_pc_202_c": "Gas prices components for household consumers",
+    "nrg_d_hhq": "Households energy consumption - quantities",
+    "ilc_lvho05a": "Overcrowding rate by age, sex and poverty status - total population",
+    "ilc_lvho03": "Average number of rooms per person by tenure status and dwelling type from 2003 onwards",
+    "ilc_lvho02": "Distribution of population by tenure status, type of household and income group",
+    "ilc_lvho07a": "Housing cost overburden rate by age, sex and poverty status",
+    "ilc_lvho08a": "Median of the housing cost burden distribution by age, sex and poverty status",
+    "ilc_lvps08": "Persons living with their parents or contributing/benefiting from the household income (population aged 18 to 34 years)",
+    "ilc_mdes01": "Inability to keep home adequately warm",
+    "ilc_mdho01": "Total population living in a dwelling with a leaking roof, damp walls, floors or foundation, or rot in window frames or floor",
+    "ilc_mddw01": "Noise from neighbours or from the street",
+    "ilc_mdho05": "Total population having neither a bath, nor a shower, nor indoor flushing toilet in their household",
     "env_air_gge": "Greenhouse gas emissions by source sector",
     "ext_lt_intratrd": "Intra and extra-EU trade by member state and by product group",
     "ilc_pw01": "Overall life satisfaction by sex, age and educational attainment",

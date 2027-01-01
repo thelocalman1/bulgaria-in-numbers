@@ -1,0 +1,70 @@
+{
+  "institution": "Eurostat",
+  "series": {
+    "home": {
+      "dataset": "nrg_pc_202",
+      "dataset_label": "Gas prices for household consumers - half-yearly data",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, all taxes included, euro per kWh",
+      "eurostat_updated": "2026-10-19T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR&sinceTimePeriod=2007-S2&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "home_no_tax": {
+      "dataset": "nrg_pc_202",
+      "dataset_label": "Gas prices for household consumers - half-yearly data",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, before taxes, euro per kWh",
+      "eurostat_updated": "2026-10-19T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?nrg_cons=GJ20-199&unit=KWH&tax=X_TAX&currency=EUR&sinceTimePeriod=2007-S2&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "home_pps": {
+      "dataset": "nrg_pc_202",
+      "dataset_label": "Gas prices for household consumers - half-yearly data",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, all taxes included, purchasing power standards per kWh",
+      "eurostat_updated": "2026-10-19T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=PPS&sinceTimePeriod=2007-S2&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "business": {
+      "dataset": "nrg_pc_203",
+      "dataset_label": "Gas prices for non-household consumers - half-yearly data",
+      "series": "Natural gas for businesses using 10,000 to 99,999 GJ a year, without VAT, euro per kWh",
+      "eurostat_updated": "2026-10-19T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_203?nrg_cons=GJ10000-99999&unit=KWH&tax=X_VAT&currency=EUR&sinceTimePeriod=2007-S2&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "part_energy": {
+      "dataset": "nrg_pc_202_c",
+      "dataset_label": "Gas prices components for household consumers",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, energy and supply, euro per kWh",
+      "eurostat_updated": "2026-10-05T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202_c?nrg_cons=GJ20-199&unit=KWH&currency=EUR&nrg_prc=NRG_SUP&sinceTimePeriod=2017&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "part_network": {
+      "dataset": "nrg_pc_202_c",
+      "dataset_label": "Gas prices components for household consumers",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, network costs, euro per kWh",
+      "eurostat_updated": "2026-10-05T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202_c?nrg_cons=GJ20-199&unit=KWH&currency=EUR&nrg_prc=NETC&sinceTimePeriod=2017&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "part_taxes": {
+      "dataset": "nrg_pc_202_c",
+      "dataset_label": "Gas prices components for household consumers",
+      "series": "Natural gas for homes using 20 to 199 GJ a year, taxes, fees and levies, euro per kWh",
+      "eurostat_updated": "2026-10-05T23:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202_c?nrg_cons=GJ20-199&unit=KWH&currency=EUR&nrg_prc=TAX_FEE_LEV_CHRG&sinceTimePeriod=2017&geo=BG&geo=EU27_2020&lang=EN"
+    },
+    "home_gas": {
+      "dataset": "nrg_d_hhq",
+      "dataset_label": "Households energy consumption - quantities",
+      "series": "Energy used by households, natural gas, terajoules",
+      "eurostat_updated": "2026-06-09T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_d_hhq?nrg_bal=FC_OTH_HH_E&siec=G3000&unit=TJ&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    },
+    "home_energy": {
+      "dataset": "nrg_d_hhq",
+      "dataset_label": "Households energy consumption - quantities",
+      "series": "Energy used by households, all energy, terajoules",
+      "eurostat_updated": "2026-06-09T11:00:00+0200",
+      "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_d_hhq?nrg_bal=FC_OTH_HH_E&siec=TOTAL&unit=TJ&sinceTimePeriod=2010&geo=AT&geo=BE&geo=BG&geo=CY&geo=CZ&geo=DE&geo=DK&geo=EE&geo=EL&geo=ES&geo=FI&geo=FR&geo=HR&geo=HU&geo=IE&geo=IT&geo=LT&geo=LU&geo=LV&geo=MT&geo=NL&geo=PL&geo=PT&geo=RO&geo=SE&geo=SI&geo=SK&geo=EU27_2020&lang=EN"
+    }
+  },
+  "eurostat_updated": "2026-10-19T11:00:00+0200",
+  "retrieved": "2027-01-01"
+}
