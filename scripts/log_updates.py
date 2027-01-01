@@ -53,6 +53,12 @@ def _meta(name: str, file: str = "meta.json") -> dict:
     return json.loads((DATA / name / file).read_text())
 
 
+def _decided(name: str, file: str) -> str:
+    """The date of the newest decision in a CSV of KEVR prices."""
+    with (DATA / name / file).open(newline="", encoding="utf-8") as f:
+        return max(r["decision_date"] for r in csv.DictReader(f))
+
+
 def _nsi_seen(name: str) -> str:
     """The day our fetch first saw the newest period of a group in fetch_nsi_tables.py."""
     return list(_meta(name)["first_seen"].values())[-1]
@@ -147,6 +153,7 @@ RELEASED = {
                               lambda: _iso(_meta("emissions")["series"]["total"]["eurostat_updated"])),
     "quality-of-life": ("Quality of life", "smile", lambda: _iso(_meta("quality")["series"]["life"]["eurostat_updated"])),
     "natural-gas-prices": ("Natural gas prices", "heater", lambda: _iso(_meta("gas")["series"]["home"]["eurostat_updated"])),
+    "natural-gas-monthly": ("Natural gas prices", "heater", lambda: _decided("gas", "kevr.csv")),
     "housing-conditions": ("Housing conditions", "building", lambda: _iso(_meta("housing")["series"]["crowded"]["eurostat_updated"])),
     "waste-and-recycling": ("Waste and recycling", "recycle",
                             lambda: _iso(_meta("waste")["series"]["municipal_recycling"]["eurostat_updated"])),

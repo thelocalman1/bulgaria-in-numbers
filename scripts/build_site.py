@@ -247,7 +247,7 @@ NEW_CSV = {
     "taxes": [("taxes.csv", "taxes.csv")],
     "eumoney": [("eu-money.csv", "eu-money.csv")],
     "emissions": [("emissions.csv", "climate-and-emissions.csv")], "quality": [("quality.csv", "quality-of-life.csv")],
-    "gas": [("gas.csv", "natural-gas-prices.csv")], "housing": [("housing.csv", "housing-conditions.csv")],
+    "gas": [("gas.csv", "natural-gas-prices.csv"), ("kevr.csv", "natural-gas-monthly.csv")], "housing": [("housing.csv", "housing-conditions.csv")],
     "waste": [("waste.csv", "waste-and-recycling.csv")],
     "climate": [("nsi-climate/nsi-climate.csv", "business-climate.csv"), ("sentiment/sentiment.csv", "economic-sentiment.csv")],
     "producer": [("producer-prices/producer-prices.csv", "producer-prices.csv"),

@@ -225,11 +225,13 @@ DATASETS = {
     },
     "/natural-gas-prices/": {
         "name": "Natural gas prices in Bulgaria compared with the EU",
-        "description": "What homes and businesses in Bulgaria pay for natural gas since 2007, what the price is made of, "
-                       "and prices in every EU country with data, from Eurostat.",
+        "description": "The gas price approved every month, what homes and businesses in Bulgaria have paid since 2007, "
+                       "and prices in every EU country with data, from the energy regulator KEVR and Eurostat.",
         "keywords": ["natural gas", "gas prices", "households", "energy", "Bulgaria", "EU"],
-        "sources": [(EUROSTAT, "nrg_pc_202"), (EUROSTAT, "nrg_pc_203"), (EUROSTAT, "nrg_pc_202_c"), (EUROSTAT, "nrg_d_hhq")],
-        "csv": ["natural-gas-prices.csv"],
+        "sources": [(EUROSTAT, "nrg_pc_202"), (EUROSTAT, "nrg_pc_203"), (EUROSTAT, "nrg_pc_202_c"), (EUROSTAT, "nrg_d_hhq"),
+                    ({"@type": "GovernmentOrganization", "name": "Energy and Water Regulatory Commission",
+                      "url": "https://www.dker.bg"}, "https://www.dker.bg/")],
+        "csv": ["natural-gas-prices.csv", "natural-gas-monthly.csv"],
         "chart": "natural-gas",
     },
     "/housing-conditions/": {
