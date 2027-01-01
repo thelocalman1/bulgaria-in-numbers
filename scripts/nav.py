@@ -81,6 +81,9 @@ ICONS = {
     # climate and emissions, quality of life (Lucide "cloud-sun", "smile")
     "cloud-sun": '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
     "smile": '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
+    # natural gas prices, housing conditions (Lucide "heater", "building-2")
+    "heater": '<path d="M11 8c2-3-2-3 0-6"/><path d="M15.5 8c2-3-2-3 0-6"/><path d="M6 10h.01"/><path d="M6 14h.01"/><path d="M10 16v-4"/><path d="M14 16v-4"/><path d="M18 16v-4"/><path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3"/><path d="M5 20v2"/><path d="M19 20v2"/>',
+    "building": '<path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/>',
     # small chevron for the menu buttons
     "chevron": '<path d="m6 9 6 6 6-6"/>',
 }
@@ -93,7 +96,7 @@ ICONS = {
 TOPICS = [
     {"id": "prices", "name": "Prices and energy", "path": "/prices/",
      "intro": "How fast prices are rising in Bulgaria, how they have moved since the switch to the euro, "
-              "what companies charge, and what fuel, electricity, homes and a basket of staple foods cost.",
+              "what companies charge, and what fuel, electricity, gas, homes and a basket of staple foods cost.",
      "pages": [
         ("inflation", "Inflation", "/inflation/", "trending-up"),
         ("euro", "Prices since the euro", "/prices-since-euro/", "euro"),
@@ -103,6 +106,7 @@ TOPICS = [
         ("houseprices", "House prices", "/house-prices/", "home"),
         ("electricity", "Electricity prices", "/electricity-prices/", "plug"),
         ("householdenergy", "Household energy prices", "/household-energy-prices/", "flame"),
+        ("gas", "Natural gas prices", "/natural-gas-prices/", "heater"),
     ]},
     {"id": "work", "name": "Work and pay", "path": "/work-and-pay/",
      "intro": "What people in Bulgaria earn, what an hour of work costs employers, how many are out of work and how many jobs employers "
@@ -146,12 +150,13 @@ TOPICS = [
     ]},
     {"id": "people", "name": "People", "path": "/people/",
      "intro": "How many people live in Bulgaria, how many children they have, who moves to and from the country, how many live below "
-              "the poverty line and how the provinces compare.",
+              "the poverty line, what their homes are like and how the provinces compare.",
      "pages": [
         ("population", "Population", "/population/", "population"),
         ("births", "Births and families", "/births-and-families/", "baby"),
         ("migration", "Migration", "/migration/", "plane"),
         ("poverty", "Poverty and inequality", "/poverty-and-inequality/", "hand-heart"),
+        ("housing", "Housing conditions", "/housing-conditions/", "building"),
         ("provinces", "Provinces compared", "/provinces/", "map-pin"),
     ]},
     {"id": "society", "name": "Society", "path": "/society/",

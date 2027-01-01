@@ -617,6 +617,26 @@ def emissions_per_person():
             eurostat_src(m["series"]["per_head"]["dataset"], m["retrieved"]), pe.PATH)
 
 
+def gas_business():
+    from page_gas import months, short
+    return _topic("gas", "business", "prices", "Natural gas price for businesses", "Natural gas for medium-sized businesses per kWh, before VAT",
+                  "/natural-gas-prices/", lambda v: short(100 * v), months)
+
+
+def home_owners():
+    return _topic("housing", "owner", "people", "Home ownership", "People living in a home their household owns", "/housing-conditions/", pct, str)
+
+
+def housing_costs():
+    return _topic("housing", "cost_heavy", "people", "Heavy housing costs", "People in households that spend over 40% of income on housing",
+                  "/housing-conditions/", pct, str)
+
+
+def with_parents():
+    return _topic("housing", "parents", "people", "Adults living with their parents", "People aged 25 to 34 who live with their parents",
+                  "/housing-conditions/", pct, str)
+
+
 def healthy_years():
     return _topic("quality", "healthy_years", "society", "Healthy life years",
                   "Years a newborn can expect to live without a limiting health problem", "/quality-of-life/", lambda v: f"{v:.1f}", str)
@@ -726,7 +746,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, core_infla
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, gas_business, home_owners, housing_costs, with_parents, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 
@@ -739,7 +759,7 @@ FIGURE_NAMES = {"petrol": "Petrol price", "basket": "Shopping basket cost", "mig
                 "vacancies": "Job vacancy rate", "unemployment": "Unemployment rate",
                 "health": "Life expectancy at birth", "education": "Early school leavers",
                 "elections": "Election turnout", "tourism": "Tourist nights",
-                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "climate": "Business climate", "emissions": "Greenhouse gas emissions", "quality": "Satisfaction with life", "producer": "Producer prices, change in a year", "online": "Internet use",
+                "taxes": "Taxes as a share of GDP", "eumoney": "Money received from the EU", "waste": "Municipal waste recycled", "births": "Children per woman", "climate": "Business climate", "emissions": "Greenhouse gas emissions", "gas": "Natural gas price for homes", "housing": "Overcrowded homes", "quality": "Satisfaction with life", "producer": "Producer prices, change in a year", "online": "Internet use",
                 "growth": "Economic growth, yearly", "laborcosts": "Labor costs, change in a year",
                 "construction": "Construction output, change in a year",
                 "houseprices": "House prices, change in a year", "poverty": "At-risk-of-poverty rate",

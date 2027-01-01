@@ -54,6 +54,8 @@ import page_waste  # noqa: E402
 import page_births  # noqa: E402
 import page_climate  # noqa: E402
 import page_emissions  # noqa: E402
+import page_gas  # noqa: E402
+import page_housing  # noqa: E402
 import page_quality  # noqa: E402
 import eu_trade  # noqa: E402
 import core_inflation  # noqa: E402
@@ -233,7 +235,7 @@ def available_pages() -> set[str]:
 # Pages added on Dec 16, 2026: page id -> module with available(), build(page, fmt_date) and PATH.
 NEW_PAGES = {"vacancies": page_vacancies, "rail": page_rail, "farm": page_farm,
              "migration": page_migration, "trade": page_trade, "publicfinance": page_public_finances,
-             "electricity": page_electricity, "householdenergy": page_household_energy, "health": page_health, "education": page_education,
+             "electricity": page_electricity, "householdenergy": page_household_energy, "gas": page_gas, "housing": page_housing, "health": page_health, "education": page_education,
              "tourism": page_tourism, "elections": page_elections,
              "taxes": page_taxes, "eumoney": page_eu_money, "waste": page_waste, "births": page_births, "climate": page_climate, "emissions": page_emissions, "quality": page_quality, "producer": page_producer_prices, "online": page_online, "growth": page_growth, "laborcosts": page_labor_costs, "construction": page_construction,
              "houseprices": page_house_prices, "poverty": page_poverty, "forecasts": page_forecasts, "provinces": page_provinces,
@@ -244,6 +246,7 @@ NEW_CSV = {
     "taxes": [("taxes.csv", "taxes.csv")],
     "eumoney": [("eu-money.csv", "eu-money.csv")],
     "emissions": [("emissions.csv", "climate-and-emissions.csv")], "quality": [("quality.csv", "quality-of-life.csv")],
+    "gas": [("gas.csv", "natural-gas-prices.csv")], "housing": [("housing.csv", "housing-conditions.csv")],
     "waste": [("waste.csv", "waste-and-recycling.csv")],
     "climate": [("nsi-climate/nsi-climate.csv", "business-climate.csv"), ("sentiment/sentiment.csv", "economic-sentiment.csv")],
     "producer": [("producer-prices/producer-prices.csv", "producer-prices.csv"),

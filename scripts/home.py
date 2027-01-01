@@ -53,7 +53,8 @@ TILES = {
     "prices": [("inflation", "Inflation", "trending-up"), ("euro", "Prices since the euro", "euro"),
                ("producer", "Producer prices", "package"), ("petrol", "Fuel prices", "fuel"), ("basket", "Shopping basket", "basket"),
                ("houseprices", "House prices", "home"), ("electricity", "Electricity prices", "plug"),
-               ("householdenergy", "Household energy prices", "flame")],
+               ("householdenergy", "Household energy prices", "flame"),
+               ("gas", "Natural gas prices", "heater")],
     "work": [("average-wage", "Average wage", "wallet"), ("minimum-wage", "Minimum wage", "hand-coins"),
              ("laborcosts", "Labor costs", "clock"), ("unemployment", "Unemployment", "job-search"),
              ("vacancies", "Job vacancies", "clipboard-list")],
@@ -67,7 +68,7 @@ TILES = {
               ("pensions", "Average pension", "piggy-bank"),
               ("loans", "Home loan rate", "percent"), ("extdebt", "External debt", "globe")],
     "people": [("population", "Population", "population"), ("births", "Births and families", "baby"), ("migration", "Migration", "plane"),
-               ("poverty", "Poverty and inequality", "hand-heart"),
+               ("poverty", "Poverty and inequality", "hand-heart"), ("housing", "Housing conditions", "building"),
                ("provinces", "Provinces compared", "map-pin")],
     "society": [("health", "Health", "heart-pulse"), ("education", "Education", "graduation-cap"),
                 ("online", "Life online", "wifi"),
@@ -193,6 +194,11 @@ def tile_parts(key: str, s: dict) -> tuple[str, str, str] | None:
     if key == "householdenergy":
         return (f"{s['value']:.1f}c", "Household electricity per kWh by day, VAT included, western Bulgaria",
                 "/household-energy-prices/")
+    if key == "gas":
+        from page_gas import months, short
+        return short(s["value"]), f"Natural gas for homes per kWh, taxes included, {months(s['period'])}", "/natural-gas-prices/"
+    if key == "housing":
+        return f"{s['value']:.1f}%", f"People living in an overcrowded home, {s['period']}", "/housing-conditions/"
     if key == "electricity":
         return (f"€{s['value']:,.0f}", f"Wholesale electricity price per megawatt-hour, {month_name(s['period'])}",
                 "/electricity-prices/")

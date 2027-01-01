@@ -223,6 +223,26 @@ DATASETS = {
         "csv": ["household-electricity-tariffs.csv", "district-heating-prices.csv", "household-energy-eurostat.csv"],
         "chart": "household-energy-index",
     },
+    "/natural-gas-prices/": {
+        "name": "Natural gas prices in Bulgaria compared with the EU",
+        "description": "What homes and businesses in Bulgaria pay for natural gas since 2007, what the price is made of, "
+                       "and prices in every EU country with data, from Eurostat.",
+        "keywords": ["natural gas", "gas prices", "households", "energy", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "nrg_pc_202"), (EUROSTAT, "nrg_pc_203"), (EUROSTAT, "nrg_pc_202_c"), (EUROSTAT, "nrg_d_hhq")],
+        "csv": ["natural-gas-prices.csv"],
+        "chart": "natural-gas",
+    },
+    "/housing-conditions/": {
+        "name": "Housing conditions in Bulgaria compared with the EU",
+        "description": "Overcrowded homes, owners and tenants, housing costs, damp and cold homes, and young adults living "
+                       "with their parents in Bulgaria and every EU country, from Eurostat.",
+        "keywords": ["housing", "overcrowding", "home ownership", "rent", "housing costs", "Bulgaria", "EU"],
+        "sources": [(EUROSTAT, "ilc_lvho05a"), (EUROSTAT, "ilc_lvho02"), (EUROSTAT, "ilc_lvho07a"), (EUROSTAT, "ilc_lvho08a"),
+                    (EUROSTAT, "ilc_lvho03"), (EUROSTAT, "ilc_lvps08"), (EUROSTAT, "ilc_mdes01"), (EUROSTAT, "ilc_mdho01"),
+                    (EUROSTAT, "ilc_mddw01"), (EUROSTAT, "ilc_mdho05")],
+        "csv": ["housing-conditions.csv"],
+        "chart": "overcrowding",
+    },
     "/road-safety/": {
         "name": "Road deaths in Bulgaria compared with the EU",
         "description": "People killed on Bulgaria's roads each year and relative to population compared "
