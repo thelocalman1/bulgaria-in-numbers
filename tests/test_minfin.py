@@ -51,6 +51,38 @@ class MinfinInbox(unittest.TestCase):
             rm.parse("Some other PDF")
 
 
+class StateBudget(unittest.TestCase):
+    LAYOUT = """
+        Таблица4 №1                                                (млн. евро)
+      Общо приходи, помощи и дарения            1 100,0       600,0       54,5%
+        -Данъчни приходи                        1 000,0       500,0       50,0%
+          Корпоративни данъци                     150,0       100,0       66,7%
+          ДДФЛ                                    200,0       100,0       50,0%
+          ДДС                                     500,0       250,0       50,0%
+          Акцизи                                  120,0        40,0       33,3%
+          Данък в/у застрахователните премии       10,0         3,0       30,0%
+          Мита и митнически такси                  10,0         4,0       40,0%
+          Други данъци                             10,0         3,0       30,0%
+"""
+    FLAT = ("Размерът на фискалния резерв към 31.03.2027 г. е 9 000,5 млн. евро, в т. ч. 7 000,5 млн. евро "
+            "депозити на фискалния резерв в БНБ и банки и 2 000,0 млн. евро вземания от фондовете")
+
+    def test_parse(self):
+        r = rm.parse_state(self.LAYOUT, self.FLAT)
+        self.assertEqual((r["vat"], r["vat_plan"], r["taxes"]), (250.0, 500.0, 500.0))
+        self.assertEqual((r["reserve_deposits"], r["reserve_eu_claims"]), (7000.5, 2000.0))
+
+    def test_rejects_taxes_that_do_not_add_up(self):
+        with self.assertRaises(rm.ReadError):
+            rm.parse_state(self.LAYOUT.replace("250,0", "350,0"), self.FLAT)
+
+    def test_extra_files_are_recognized(self):
+        self.assertEqual(rm.extra_name("ЗА ИЗПЪЛНЕНИЕТО НА ДЪРЖАВНИЯ БЮДЖЕТ КЪМ 30.11.2026 Г."), "STATE_BUDGET_2026-11")
+        self.assertEqual(rm.extra_name("ФИСКАЛЕН РЕЗЕРВ* КЪМ 30.11.2026 Г."), "FISCAL_RESERVE_2026-11")
+        self.assertEqual(rm.extra_name("П Р О Г Н О З А З А ДЕКЕМВРИ 2026 Г. НЕТНИ КАСОВИ ПОТОЦИ"), "CASH_FORECAST_2026-12")
+        self.assertIsNone(rm.extra_name("КОНСОЛИДИРАНА ФИСКАЛНА ПРОГРАМА КЪМ 30.11.2026"))
+
+
 class KfpTable(unittest.TestCase):
     ROW = {"revenue": 100.0, "expenditure": 110.0, "transfers_net": 0.0, "eu_contribution": 5.0, "balance": -15.0,
            "staff": 30.0, "running_costs": 10.0, "interest": 5.0, "social": 40.0, "subsidies": 5.0,
