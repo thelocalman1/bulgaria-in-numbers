@@ -98,7 +98,7 @@ def build(page) -> tuple[str, dict]:
               "adult. Two children under 12 can share a room, and so can two teenagers of the same sex. If a couple with a "
               "small child lives in an apartment with a living room and one bedroom, they are one room short.")
     past_p = ("Most people in Bulgaria already owned their homes when communist rule ended. Tenants of state housing had been allowed to buy "
-              "it, and sooner or later most did. Bulgaria began the 1990s with 91% of homes owned by the people living in them, according to")
+              "it, and sooner or later most did. Bulgaria began the 1990s with a home ownership rate of 91%, according to")
     then_p = (f"In {A}, {n1(bg[A])} of people in Bulgaria lived in overcrowded homes. The share has gone down every year since, to "
               f"{n1(bg[2020])} in 2020 and {n1(bg[B])} in {B}. In the EU as a whole it changed little over the same years.")
     own_p = (f"Ownership rose slightly in that time, from {n1(s('owner')[A])} to {n1(s('owner')[B])}. Few owners owe money on their homes. "
@@ -112,7 +112,7 @@ def build(page) -> tuple[str, dict]:
     place_p = (f"Space is shortest in the cities, where {n1(s(city)[B])} of people live in overcrowded homes. In rural areas it is {n1(s(rural)[B])}. "
                f"Many young adults also stay in the family home: {n1(s('parents')[B])} of people aged 25 to 34 live with their parents, and the EU "
                f"average is {n1(s('parents', EU)[B])}.")
-    rent_p = (f"People who rent at market prices have the least space, and about half of them live in overcrowded homes. They are a small group, "
+    rent_p = (f"People who rent at market prices are the most likely to be short of space, and about half of them live in overcrowded homes. They are a small group, "
               f"only {n1(s('rent')[B])} of the population. Among owners without a mortgage the share is {n1(s(clear)[B])}, close to the average for "
               f"the whole country.")
     rent2_p = (f"Owners in Bulgaria are therefore more likely to be short of space than people who rent in the EU as a whole, "
