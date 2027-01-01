@@ -1,13 +1,4 @@
 {
- "failed": {
-  "cpi": "2027-01-01",
-  "cpiitems": "2027-01-01",
-  "industrynsi": "2027-01-01",
-  "justice": "2027-01-01",
-  "migration": "2027-01-01",
-  "nsitables": "2027-01-01",
-  "roadnsi": "2027-01-01",
-  "wages": "2027-01-01"
- },
+ "failed": {},
  "full_check": "2027-01-01"
 }
