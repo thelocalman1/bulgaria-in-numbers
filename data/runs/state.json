@@ -1,4 +1,6 @@
 {
- "failed": {},
+ "failed": {
+  "minfin": "2027-01-01"
+ },
  "full_check": "2027-01-01"
 }
