@@ -66,6 +66,7 @@ import trips  # noqa: E402
 import energy_output  # noqa: E402
 import investment_position  # noqa: E402
 import page_online  # noqa: E402
+import page_journalists  # noqa: E402
 import page_labor_costs  # noqa: E402
 import page_construction  # noqa: E402
 import page_poverty  # noqa: E402
@@ -107,7 +108,7 @@ CONTACT_EMAIL = "hi@bulgariainnumbers.eu"
 # Empty turns the signup off: the form then says it is not connected yet.
 NEWSLETTER_FROM = "newsletter@bulgariainnumbers.eu"
 # Pages that show their own signup form or where one would be out of place.
-NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/", "/method/", "/search/")
+NO_SIGNUP_PATHS = ("/newsletter/", "/contact/", "/privacy/", "/corrections/", "/about/", "/support/", "/method/", "/search/", "/journalists/")
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 EURO_LINK = ('\n      <p>For how prices have moved since Bulgaria adopted the euro, category by category, '
              'see <a href="/prices-since-euro/">prices since the euro</a>.</p>')
@@ -357,7 +358,7 @@ def page(title: str, description: str, path: str, body: str) -> str:
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <p class="foot-links"><a href="/method/">How we get the numbers</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
+    <p class="foot-links"><a href="/journalists/">For journalists</a><a href="/method/">How we get the numbers</a><a href="/about/">How this site is made</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a href="/corrections/">Corrections</a><a href="/privacy/">Privacy</a>{support.footer_link()}{cookie_link}{social_links.icons_html()}</p>
   </div>
 </footer>{support_pop}
 <script src="/assets/theme.js?v={ASSET_V}" defer></script>
@@ -734,31 +735,24 @@ def about_page() -> str:
     body = """
 <article class="indicator">
   <h1>How this site is made</h1>
-  <p class="lead">Bulgaria in Numbers is an independent site. Every figure on it comes from a
-  public source, which is named and linked beside the figure.</p>
+  <p class="lead">Bulgaria in Numbers is an independent site. Its figures come from public sources,
+  nearly all of them official institutions, and each page names the ones it uses.</p>
   <h2>Where the numbers come from</h2>
-  <p>A program runs four times a day. It downloads the latest data from Eurostat, the National
-  Statistical Institute, the European Commission and the Commission for Consumer Protection,
-  checks it, and rebuilds the pages, charts and downloads from it. If a download fails or a value
-  moves in a way that looks implausible, the old figures stay up until the change has been checked
-  by hand. Only two kinds of figure are entered by hand: the minimum wage amounts, copied from the
-  decrees published in the State Gazette, and one estimate from the European Central Bank on the
-  prices since the euro page. Both are marked as such where they appear. The institutions
-  behind the figures are listed on <a href="/method/">How we get the numbers</a>.</p>
+  <p>Almost all figures are taken straight from the data the institutions publish. A few are entered
+  by hand from a named source, such as the minimum wage amounts in new government decrees. The
+  institutions are listed on <a href="/method/">How we get the numbers</a>.</p>
   <h2>How we use AI</h2>
-  <p>We use an AI assistant, Claude by Anthropic, to help write the code that runs the site and to
-  draft the sentence templates that turn the data into plain English. The AI does not supply any
-  figures. Each number in the text is filled in by the code from the downloaded data, so a sentence
-  such as "prices rose 6.0%" changes only when the official figure changes. A person reviews the
-  code, the wording and the published pages, and checks the figures against the original sources.</p>
+  <p>We use an AI assistant, Claude by Anthropic, to help build the site and to draft its text,
+  including the articles. The AI is not a source for any figure. The numbers come from the sources
+  named on each page, and a person decides what is published.</p>
   <h2>When we get something wrong</h2>
   <p>If something looks wrong, please <a href="/contact/">tell us</a>. Every correction is listed
   with its date on the <a href="/corrections/">corrections page</a>.</p>""" + support.about_section() + """
 </article>
 """
     return page("How this site is made | Bulgaria in Numbers",
-                "Where the figures on Bulgaria in Numbers come from, how they are checked, and how "
-                "we use AI to build the site.",
+                "Where the figures on Bulgaria in Numbers come from, how we use AI, and who pays for "
+                "the site.",
                 "/about/", body)
 
 
@@ -786,6 +780,8 @@ def contact_page() -> str:
   <p>If you think something on the site is wrong, please name the page and the figure. We check every
   report against the original source, and when we make a mistake we fix it and list it on the
   <a href="/corrections/">corrections page</a>.</p>
+  <p>Journalists can find how to embed our charts, download the data and credit us on
+  <a href="/journalists/">For journalists</a>.</p>
   <p class="follow-label">Follow us</p>
   {social_links.icons_html("social-icons large")}
   </div>
@@ -907,6 +903,7 @@ def main() -> int:
                           ("corrections/index.html", corrections_page()),
                           ("about/index.html", about_page()),
                           *page_method.build(page).items(),
+                          *page_journalists.build(page).items(),
                           ("contact/index.html", contact_page()),
                           ("contact/sent/index.html", contact_sent_page()),
                           ("contact/send.php", contact_handler()),
