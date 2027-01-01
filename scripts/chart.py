@@ -45,7 +45,8 @@ def wrap_label(name: str, width: int) -> list[str]:
 def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: str = "",
                tick_fmt=_pct, value_fmt=None, x_label=_year_start, hover_label=month_short,
                floor_zero: bool = True, pad_r: int = PAD_R, gap: tuple[str, str] | None = None,
-               notes: bool = False, peak: bool = False, y_domain: tuple[float, float] | None = None) -> str:
+               notes: bool = False, peak: bool = False, y_domain: tuple[float, float] | None = None,
+               axis: list[str] | None = None) -> str:
     """series: [{name, key, points:[{period,value,status}]}]; first is primary. Color via CSS .s-<key>.
 
     The defaults draw monthly percentages. Other charts pass their own formatters; when
@@ -55,10 +56,11 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
     is lower (site color rule, see viz.py). notes=True writes the dated notes from
     data/charts/notes.csv on the primary line; peak=True also marks the primary's highest point.
     Notes are drawn on wide charts only, where there is room. y_domain=(lo, hi) widens the
-    scale to include that range, so small multiples can share one scale."""
+    scale to include that range, so small multiples can share one scale. axis lists every period
+    the horizontal scale should have, so years without a value still take up their space."""
     raw = value_fmt is not None
     value_fmt = value_fmt or (lambda v: f"{v:.1f}%")
-    periods = sorted({p["period"] for s in series for p in s["points"]})
+    periods = sorted({p["period"] for s in series for p in s["points"]} | set(axis or []))
     xi = {p: i for i, p in enumerate(periods)}
     vals = [p["value"] for s in series for p in s["points"]]
     if y_domain:  # shared scale for small multiples
@@ -137,6 +139,8 @@ def line_chart(series: list[dict], title: str, W: int = 720, H: int = 360, cls: 
 
     for p in periods:
         here = [k for k in by_key if p in by_key[k]]
+        if not here:   # a year listed in axis that has no value
+            continue
         if raw:
             data = " ".join(f'data-{k}="{html.escape(value_fmt(by_key[k][p]["value"]))}"' for k in here)
         else:

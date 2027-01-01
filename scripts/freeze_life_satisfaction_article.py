@@ -33,7 +33,7 @@ QUERIES = {
     "low": ("ilc_pw05", ADULTS + [("lev_satis", "LOW")], TWO, "People with low satisfaction with life, %"),
     "high": ("ilc_pw05", ADULTS + [("lev_satis", "HIGH")], TWO, "People with high satisfaction with life, %"),
     **{f"age_{a}": ("ilc_pw01", PEOPLE + [("age", a)], TWO, f"Satisfaction with life, age group {a}")
-       for a in ("Y16-29", "Y25-34", "Y35-49", "Y50-64", "Y65-74", "Y_GE65", "Y_GE75")},
+       for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64", "Y65-74", "Y_GE75")},
     **{f"income_{q}": ("ilc_pw02", home(income=q), TWO, f"Satisfaction with life, income group {q}")
        for q in ("QU1", "QU2", "QU3", "QU4", "QU5")},
     **{f"place_{d}": ("ilc_pw02", home(place=d), TWO, f"Satisfaction with life, type of area {d}")

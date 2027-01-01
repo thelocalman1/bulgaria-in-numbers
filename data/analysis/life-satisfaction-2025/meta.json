@@ -22,12 +22,12 @@
    "eurostat_updated": "2026-12-16T23:00:00+0100",
    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw05?isced11=TOTAL&sex=T&age=Y_GE16&lev_satis=HIGH&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
   },
-  "age_Y16-29": {
+  "age_Y16-24": {
    "dataset": "ilc_pw01",
    "label": "Overall life satisfaction by sex, age and educational attainment",
-   "what": "Satisfaction with life, age group Y16-29",
+   "what": "Satisfaction with life, age group Y16-24",
    "eurostat_updated": "2026-12-16T23:00:00+0100",
-   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y16-29&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
+   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y16-24&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
   },
   "age_Y25-34": {
    "dataset": "ilc_pw01",
@@ -56,13 +56,6 @@
    "what": "Satisfaction with life, age group Y65-74",
    "eurostat_updated": "2026-12-16T23:00:00+0100",
    "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y65-74&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
-  },
-  "age_Y_GE65": {
-   "dataset": "ilc_pw01",
-   "label": "Overall life satisfaction by sex, age and educational attainment",
-   "what": "Satisfaction with life, age group Y_GE65",
-   "eurostat_updated": "2026-12-16T23:00:00+0100",
-   "query_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pw01?isced11=TOTAL&sex=T&age=Y_GE65&sinceTimePeriod=2013&geo=BG&geo=EU27_2020&lang=EN"
   },
   "age_Y_GE75": {
    "dataset": "ilc_pw01",
