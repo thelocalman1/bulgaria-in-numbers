@@ -257,11 +257,21 @@
    "label": "Change in producer prices in a year, November 2026",
    "day": "2026-12-31",
    "figure": "+23.6%"
+  },
+  "natural-gas-prices": {
+   "label": "Natural gas for homes per kWh, taxes included, January to June 2026",
+   "day": "2027-01-01",
+   "figure": "6.5c"
+  },
+  "housing-conditions": {
+   "label": "People living in an overcrowded home, 2025",
+   "day": "2027-01-01",
+   "figure": "32.5%"
   }
  },
  "auto_since": "2026-12-17",
  "data_posts": {
-  "2026-12-31": 3
+  "2027-01-01": 2
  },
  "articles_done": [
   "/analysis/road-deaths-2026/",
