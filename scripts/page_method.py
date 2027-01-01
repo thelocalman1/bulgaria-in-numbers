@@ -32,8 +32,8 @@ SOURCES = [
     ("European Central Bank", "An estimate of how much the euro changeover raised prices.",
      ["/prices-since-euro/"]),
     ("IMF and World Bank", "Economic forecasts.", ["/economic-forecasts/", "/government-debt-and-budget/"]),
-    ("Energy and Water Regulatory Commission (KEVR)", "Household electricity and heating prices.",
-     ["/household-energy-prices/"]),
+    ("Energy and Water Regulatory Commission (KEVR)", "Household electricity, heating and natural gas prices.",
+     ["/household-energy-prices/", "/natural-gas-prices/"]),
     ("Electricity market", "Prices from the Bulgarian energy exchange (IBEX). Older months and neighboring "
      "countries come from Ember, an energy think tank, and are not official statistics.",
      ["/electricity-prices/"]),

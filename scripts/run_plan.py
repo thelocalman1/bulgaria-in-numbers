@@ -114,6 +114,8 @@ SOURCES = [
            calendar=r"^Eurostat: HICP inflation", watch=r"^KEVR", paths=("scripts/eurostat_topic.py", "data/household-energy/notices.csv")),
     Source("gas", "fetch_gas.py", ("nrg_pc_202", "nrg_pc_203", "nrg_pc_202_c", "nrg_d_hhq"), watch=r"/natural-gas-prices/",
            paths=("scripts/eurostat_topic.py",)),
+    # KEVR decides the gas price around the first of each month; the daily full check finds a new decision.
+    Source("gaskevr", "fetch_gas_kevr.py", watch=r"^KEVR", paths=("scripts/fetch_household_energy.py",)),
     Source("housing", "fetch_housing.py", ("ilc_lvho05a", "ilc_lvho02", "ilc_lvho07a", "ilc_lvho08a", "ilc_lvho03", "ilc_lvps08",
                                            "ilc_mdes01", "ilc_mdho01", "ilc_mddw01", "ilc_mdho05"),
            watch=r"/housing-conditions/", paths=("scripts/eurostat_topic.py",)),

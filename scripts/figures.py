@@ -617,6 +617,17 @@ def emissions_per_person():
             eurostat_src(m["series"]["per_head"]["dataset"], m["retrieved"]), pe.PATH)
 
 
+def gas_monthly():
+    import page_gas as m
+    rows = m.monthly()
+    if not rows:
+        return None
+    r = rows[-1]
+    return ("prices", "Monthly natural gas price, Sofia", m.short(r["home"]),
+            f"Highest approved price for homes supplied by Overgas per kWh, before VAT, {month_name(r['period'])}",
+            {"label": f"KEVR, Decision {r['decision']}", "url": r["url"], "retrieved": _meta("gas/kevr.json")["retrieved"]}, m.PATH + "#monthly")
+
+
 def gas_business():
     from page_gas import months, short
     return _topic("gas", "business", "prices", "Natural gas price for businesses", "Natural gas for medium-sized businesses per kWh, before VAT",
@@ -746,7 +757,7 @@ EXTRAS = [heating_sofia, renewable_electricity, renewable_all_energy, core_infla
           births, deaths, natural_change, immigrants, emigrants, temporary_protection,
           gdp_euros, growth_quarter, gdp_quarter_euros, employment, hourly_labor_cost, construction_month,
           consumption_per_person, industry_annual, innovation_active, fdi_flow, fdi_stock,
-          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, gas_business, home_owners, housing_costs, with_parents, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
+          road_running, road_injured, speeding_deaths, drunk_drivers, scooter_accidents, murders, thefts, crime_month, convicted, convicted_teens, rail_accidents, rail_killed, arope, proper_meal, gini, poverty_line, vat_revenue, hospital_stays, heart_deaths, air_pollution_deaths, smokers, trips_abroad, foreign_visits, trip_spending, emissions_per_person, gas_monthly, gas_business, home_owners, housing_costs, with_parents, healthy_years, courts_independent, corruption_index, long_term_unemployment, young_not_working, exports_to_eu, electricity_generated, gas_delivered, economic_sentiment, consumer_confidence, capacity_use, service_producer_prices, investment_position, first_birth_age, outside_marriage, online_shoppers, digital_skills, recycled_materials, municipal_waste, bnb_growth, imf_growth, wb_growth, ec_inflation, bnb_inflation,
           sofia_city_population, region_unemployment_high, region_unemployment_low]
 
 

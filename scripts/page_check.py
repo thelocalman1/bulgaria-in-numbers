@@ -48,6 +48,7 @@ PERIODS = [
     ("Ember wholesale electricity", "/electricity-prices/", "electricity/wholesale_monthly_ember.csv", "period", 50),
     ("European Commission EU spending and revenue", "/eu-money/", "eu-money/eu-money.csv", "period", 670),
     ("EC Weekly Oil Bulletin", "/fuel-prices/", "fuel/fuel_prices_weekly.csv", "period", 21),
+    ("KEVR monthly gas price", "/natural-gas-prices/", "gas/kevr.csv", "period", 12),
     ("KZP shop prices", "/shopping-basket/", "basket/basket_daily.csv", "date", 5),
 ]
 
