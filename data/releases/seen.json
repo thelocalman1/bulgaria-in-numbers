@@ -337,7 +337,8 @@
   "Commission marks 20 years of EU membership for Bulgaria and Romania https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2913",
   "Factsheet on the 20th anniversary of Romania's membership in the European Union https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2924",
   "Video Message by President von der Leyen on the 20th anniversary of Romania's membership in the European Union https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2907",
-  "Factsheet on the 20th anniversary of Bulgaria's membership in the European Union https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2923"
+  "Factsheet on the 20th anniversary of Bulgaria's membership in the European Union https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2923",
+  "EU-Indonesia trade and investment agreements start applying https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2912"
  ],
  "Employment Agency monthly bulletins (BG)": [
   "https://www.az.government.bg/bg/stats/view/2/475/",
@@ -587,6 +588,7 @@
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
  ],
  "minfin_reminded": "minfin-2026-11-1",
+ "ibex_reminded": "ibex-2026-12-1",
  "x_mailed": [
   "road-safety-2026-12-22",
   "crime-2026-12-22",
@@ -612,6 +614,5 @@
   "producer-prices-2026-12-31",
   "article:/articles/eu-20-years-2027-01-01"
  ],
- "page_check": [],
- "ibex_reminded": "ibex-2026-12-1"
+ "page_check": []
 }
