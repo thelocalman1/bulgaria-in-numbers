@@ -575,14 +575,15 @@
   "https://www.dker.bg/news/1406/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1408/65/pokana-za-obschestveno-obszhdane.html",
   "https://www.dker.bg/news/1407/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html",
+  "https://www.dker.bg/news/1417/65/kevr-utvrdi-tsena-na-prirodniya-gaz-za-m-yanuari-v-razmer-na-67-20-evro-MWh.html",
   "https://www.dker.bg/news/1416/65/kevr-prizova-bulgargaz-da-prerazgleda-zayavlenieto-si-za-tsenata-na-gaza-za-mesets-yanuari.html",
   "https://www.dker.bg/news/1415/65/komisiyata-za-energijno-i-vodno-regulirane-opredeli-koefitsienti-za-obsluzhvane-na-dejnostta-po-sektori-za-2027-g.html",
   "https://www.dker.bg/news/1414/65/kevr-zadlzhi-toplofikatsiya-sofiya-da-izplascha-neustojki-i-da-otchita-ezhemesechno-izplnenieto-pred-regulatora.html",
   "https://www.dker.bg/news/1413/65/kevr-potvrdi-angazhimenta-si-za-zapazvane-na-dejstvaschite-tseni-na-elektricheskata-i-na-toplinnata-energiya-za-domakinstvata-sled-1-yanuari-2027-g.html",
   "https://www.dker.bg/news/1412/65/spravka-na-kevr-pokazva-potreblenieto-na-elektroenergiya-v-domakinstvata-narastva-s-60-65-protsenta-prez-m-dekemvri-v-sravnenie-s-predhodniya-mesets.html",
   "https://www.dker.bg/news/1411/65/kevr-opredeli-kompensatsii-za-mesets-noemvri-za-pokrivane-na-chast-ot-razhodite-na-bitovite-krajni-klienti-za-elektricheska-energiya.html",
-  "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html",
-  "https://www.dker.bg/news/1409/65/pokana-za-obschestveno-obszhdane.html"
+  "https://www.dker.bg/news/1410/65/kevr-tsenite-na-elektricheskata-i-na-toplinnata-energiya-za-bitovite-potrebiteli-ostavat-bez-promyana-sled-1-yanuari-2027-g.html"
  ],
  "NSI calendar": [
   "bin-release-2026-12-17-3@bulgariainnumbers.eu"
@@ -615,7 +616,8 @@
   "article:/articles/eu-20-years-2027-01-01",
   "natural-gas-prices-2027-01-01",
   "housing-conditions-2027-01-01",
-  "natural-gas-monthly-2027-01-01"
+  "natural-gas-monthly-2027-01-01",
+  "article:/articles/minimum-wage-2027-2027-01-02"
  ],
  "page_check": []
 }
