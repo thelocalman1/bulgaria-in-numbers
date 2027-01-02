@@ -412,6 +412,37 @@ def spark_graph(sp: dict, cap: str) -> str:
     return "".join(out)
 
 
+def running_total(steps: list[tuple[str, float]], fmt) -> str:
+    """Large columns that add up to the headline number, one per year."""
+    top, base = 520, 1036
+    totals = [sum(v for _, v in steps[:i + 1]) for i in range(len(steps))]
+    pitch = (RIGHT - LEFT) / len(steps)
+    marked = set(range(len(steps) - 1, -1, -6))
+    out = [label(LEFT, 640, f"Total since {steps[0][0]},"), label(LEFT, 682, "added up year by year")]
+    for i, ((year, _), t) in enumerate(zip(steps, totals)):
+        x, last = LEFT + pitch * i, i == len(steps) - 1
+        y = base - t / totals[-1] * (base - top)
+        out.append(bar(x + 4, y, base, pitch - 8, HOT if last else WHITE))
+        if last:
+            out.append(label(x + pitch - 4, y - 16, fmt(t), HOT, "end"))
+        elif i in marked:
+            out.append(label(x + pitch - 4, y - 16, fmt(t), WHITE, "end") if i else label(LEFT + 4, y - 40, fmt(t)))
+        if i in marked:
+            out.append(label(x + pitch / 2, BASE, year, SOFT, "middle", "t"))
+    return "".join(out)
+
+
+def eu_money_total() -> str:
+    import page_eu_money as m
+    v, years = m.load()[:2]
+    return running_total([(y, m.received(v, y)) for y in years], lambda t: f"€{t / 1000:.1f}bn")
+
+
+# Headline figures that are a sum over many years: the small trend line under them says little, so
+# the picture shows how the sum grew.
+TOTALS = {"eu-money-headline": eu_money_total}
+
+
 def fonts() -> str:
     def b64(n):
         return base64.b64encode((ROOT / "social" / "fonts" / f"{n}-normal.woff2").read_bytes()).decode()
@@ -453,12 +484,12 @@ const over=()=>b.offsetHeight+side.offsetHeight+20>t.clientHeight;
 if(!shrink(b,110,()=>b.offsetWidth>1080))bad.push('number');
 if(!shrink(h,36,over)&&!shrink(b,110,over))bad.push('words')}}
 const g=q('#fig');if(g){g.style.top=(k.offsetTop+k.offsetHeight+20)+'px';if(!shrink(b,120,()=>b.offsetWidth>1080))bad.push('number');
-const lim=g.dataset.graph?750:1060,over=()=>g.offsetTop+g.offsetHeight>lim;
+const lim=+g.dataset.graph||1060,over=()=>g.offsetTop+g.offsetHeight>lim;
 if(!shrink(h,36,over)&&!shrink(b,150,over))bad.push('words');
 if(!g.dataset.graph)g.style.top=Math.max(g.offsetTop,(1160-g.offsetHeight)/2)+'px'}
 const a=q('#art');if(a){const o=()=>a.scrollHeight>a.clientHeight+1||q('#art h1').scrollWidth>1081;if(!shrink(q('#art h1'),60,o))bad.push('headline')}
 document.querySelectorAll('svg text').forEach(e=>{const r=e.getBoundingClientRect();
-if(r.left<20||r.right>1180||r.top<(t?470:g?740:60)||r.bottom>1105)bad.push('label "'+e.textContent+'"')});
+if(r.left<20||r.right>1180||r.top<(t?470:g?(+g.dataset.graph||750)-60:60)||r.bottom>1105)bad.push('label "'+e.textContent+'"')});
 document.querySelectorAll('#map div').forEach(e=>{if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1){const s=e.firstChild;s.style.fontSize='15px';
 if(e.scrollWidth>e.clientWidth+1)bad.push('tile '+s.textContent)}});
 return bad.join('; ')||'ok'})()"""
@@ -484,7 +515,7 @@ def poster(p: dict) -> str:
     if p["kind"] == "article":
         top = f'<div id="art"><h1>{esc(p["title"])}</h1><p>{esc(p["words"])}</p></div>'
     elif p["kind"] == "figure":
-        top = f'<div id="fig"{" data-graph=1" if svg else ""}><div id="b" style="display:inline-block">{esc(p["big"])}</div><h2>{esc(p["words"])}</h2>{small}</div>'
+        top = f'<div id="fig"{f" data-graph={p['graph_top']}" if svg else ""}><div id="b" style="display:inline-block">{esc(p["big"])}</div><h2>{esc(p["words"])}</h2>{small}</div>'
     else:
         top = f'<div id="top"><div id="b">{esc(p["big"])}</div><div id="s">{small}<h2>{esc(p["words"])}</h2></div></div>'
     return (f'<div style="--hot:{hot};--alt:{alt}">{kicker}{top}{svg}{p.get("extra", "")}'
@@ -623,9 +654,12 @@ def from_figure(base: dict, wrap: Node) -> dict:
              "zero": float(zero.attrs["y1"]) if zero else None}
         rising = g["line"][-1][1] <= g["line"][0][1] if g["line"] else not (number(fig.one("num").text()) or 0) < 0
         svg = spark_graph(g, re.sub(r": red .*$", "", cap.text()) if cap else "")
+    if base["slug"] in TOTALS:
+        svg = TOTALS[base["slug"]]()
     extra = ([note.text()] if note else []) + chips
     return {**base, "kind": "figure", "big": fig.one("num").text(), "words": fig.one("num-label").text(),
-            "small": "    ".join(extra), "svg": svg, "rising": rising}
+            "small": "    ".join(extra), "svg": svg, "rising": rising,
+            "graph_top": 520 if base["slug"] in TOTALS else 750}
 
 
 def from_map(base: dict, wrap: Node) -> dict:

@@ -128,5 +128,14 @@ class SimpleTest(unittest.TestCase):
         self.assertEqual(got, "Air caused 104 deaths per 100,000. That comes to 6,729 deaths.")
 
 
+class TotalTest(unittest.TestCase):
+    def test_eu_money_columns_add_up_to_the_headline(self):
+        import page_eu_money as m
+        v, years, _ = m.load()
+        svg = si.TOTALS["eu-money-headline"]()
+        self.assertEqual(svg.count("<rect"), len(years))
+        self.assertIn(f">€{m.totals(v, years)['received'] / 1000:.1f}bn<", svg)
+
+
 if __name__ == "__main__":
     unittest.main()
