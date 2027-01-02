@@ -29,14 +29,14 @@ TOPIC = "Energy"
 VAT = 0.20
 DEC, JAN = "2026-12", "2027-01"
 EURONEWS = "https://www.euronews.com/2026/10/27/european-natural-gas-prices-soar-what-it-means-for-your-winter-bills"
-NOVINITE = ("https://www.novinite.com/articles/241412/Progressive+Bulgaria:+Gas+Price+Hike+Will+Not+Affect+"
-            "Household+Electricity+and+Heating+Bills")
+NOVINITE = "https://www.novinite.com/articles/242284"
+FAKTI = ("https://fakti.bg/en/bulgaria/1096582-kevr-blamira-rumen-radev-gazat-poskapva-s-rekordnite-3252-prez-noemvri-"
+         "do-5843-evro")
 SOFIA_GLOBE = "https://sofiaglobe.com/2026/11/02/bulgaria-utilities-regulator-raises-gas-prices-by-32-5-for-november-2026/"
 BNR = "https://bnrnews.bg/sofia/post/573746/bitovite-potrebiteli-na-gaz-shte-poluchat-kompensatsii-direktno-vav-fakturite-si"
 E_NEWS = ("https://3e-news.net/bg/a/view/75724/kevr-shte-obsydi-predlojenieto-na-bulgargaz-za-cena-na-gaza-ot-"
           "70-77-evro-m-vtch-za-januari-2027-g")
 CHASA = "https://www.24chasa.bg/biznes/article/24179751"
-BGNES = "https://www.bgnes.bg/kevr-utvardi-cena-na-prirodniq-gaz-za-m-qnuari-v-razmer-na-67-20-evro-mwh"
 PICK = 2   # the headline Pesho picked, January 1
 
 
@@ -128,7 +128,7 @@ def build(page) -> tuple[str, dict]:
              f'December gas prices in Europe had fallen, and its chief executive said that about 4.5% would be enough, according to '
              f'<a href="{CHASA}" hreflang="bg">24 Chasa</a>.')
     jan_p = (f'KEVR asked the company for a lower price and on January 1 approved an increase of {viz.pct_change(gas[JAN], gas[DEC]):.1f}%, '
-             f'<a href="{BGNES}" hreflang="bg">BGNES</a> reported.')
+             f'<a href="{NOVINITE}">Novinite</a> reported.')
     jan2_p = (f"The limit for homes in Sofia went up by less, "
              f"{viz.pct_change(home[JAN], home[DEC]):.1f}%, because the cost of delivery stayed almost the same. It is now {eur(home[JAN])}. The refund "
              f"for January is {eur(refund(JAN))}, which brings the price to {eur(net(JAN))}.")
@@ -217,7 +217,7 @@ def build(page) -> tuple[str, dict]:
     <div class="prose">
       <h2>Who is affected</h2>
       <p>{e(few_p)}</p>
-      <p>{e(few2_p)} <a href="{NOVINITE}">Novinite</a> reported.</p>
+      <p>{e(few2_p)} <a href="{FAKTI}">Fakti.bg</a> reported.</p>
     </div>
     <p class="note">New prices appear every month on our <a href="/natural-gas-prices/">natural gas prices</a> page.</p>
   </section>
@@ -229,6 +229,7 @@ def build(page) -> tuple[str, dict]:
       <dt>The refund</dt><dd><a href="{e(ref['url'])}" hreflang="bg">Overgas</a> and <a href="{BNR}" hreflang="bg">Bulgarian National Radio</a> (both in Bulgarian).</dd>
       <dt>Gas in household energy</dt><dd>Eurostat, dataset <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq/default/table?lang=en">nrg_d_hhq</a>, updated {_date(share['updated'])}.</dd>
       <dt>The November increase</dt><dd><a href="{SOFIA_GLOBE}">The Sofia Globe</a>, November 2, 2026.</dd>
+      <dt>The January decision</dt><dd><a href="{NOVINITE}">Novinite</a>, January 2, 2027, also for electricity and heating prices.</dd>
       <dt>Retrieved</dt><dd>{got}</dd>
     </dl>
     <p>KEVR publishes prices in euros per megawatt-hour, which equals 1,000 kilowatt-hours. They include delivery through the city network
